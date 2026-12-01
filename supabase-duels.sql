@@ -1095,3 +1095,5 @@ on conflict (qid) do update set answer = excluded.answer, course = excluded.cour
 -- and draws questions from duel_key.course = '<grade>:<subject>' ('ב:gifted' for grade ב).
 create or replace function public.subject_of(p_id text) returns text
 language sql immutable as $$ select nullif(split_part(p_id, '~', 2), '') $$;
+
+-- grade ה · שפה (rows "<id>~hebrew"): no duels – every question needs a reading passage. duel_invite returns reason 'no_duels'.
