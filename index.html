@@ -7124,7 +7124,7 @@ function celebrate(ev){
 function podiumState(rows){return rows.slice(0,3).map((r,i)=>({k:r.key,n:r.name,c:r.cls,p:placeOf(rows,i)}))}
 function podiumCheck(redraw){
   if(!LIVE)return;
-  const rows=boardRows(),now=podiumState(rows),prev=ls.get("podium",null);ls.set("podium",now);
+  const pk="podium:"+GRADE+":"+SUBJECT+(VISITING()?":view":""),rows=boardRows(),now=podiumState(rows),prev=ls.get(pk,null);ls.set(pk,now);   // each grade and subject has its own podium: switching between them is not a change
   if(!prev)return;                       // first visit on this device: just remember the podium
   if(JSON.stringify(prev)===JSON.stringify(now))return;
   const myKey=me?(me.name.trim()+"|"+me.cls).toLowerCase():"";
