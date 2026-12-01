@@ -6923,7 +6923,9 @@ function mergeP(a,b){
   if(b.duelTry&&!a.duelTry)out.duelTry=b.duelTry;
   if(a.h||b.h){const ha=a.h||{},hb=b.h||{},h=out.h={days:{...(hb.days||{})},sims:{...(hb.sims||{}),...(ha.sims||{})},mistakes:{...(hb.mistakes||{}),...(ha.mistakes||{})},open:{...(hb.open||{})}};
     for(const [k,v] of Object.entries(ha.days||{})){const o=h.days[k];h.days[k]=!o?v:{...o,...v,done:!!(o.done||v.done),doneAt:o.doneAt&&v.doneAt?(o.doneAt<v.doneAt?o.doneAt:v.doneAt):o.doneAt||v.doneAt,tries:Math.max(o.tries||0,v.tries||0),practice:{...(o.practice||{}),...(v.practice||{})}}}
-    for(const [k,v] of Object.entries(hb.sims||{}))if(ha.sims&&ha.sims[k]&&v.at<ha.sims[k].at)h.sims[k]=v;   // the first attempt is the one on record
+    for(const [k,v] of Object.entries(hb.sims||{}))if(ha.sims&&ha.sims[k]&&v.at<ha.sims[k].at)h.sims[k]=v;
+    const sd={...(hb.simDraft||{})};for(const [k,v] of Object.entries(ha.simDraft||{})){const o=sd[k];sd[k]=!o||Object.keys(v.ans||{}).length>=Object.keys(o.ans||{}).length?v:o}
+    for(const k of Object.keys(sd))if(h.sims[k])delete sd[k];h.simDraft=sd;   // the first attempt is the one on record
     for(const [k,v] of Object.entries(ha.open||{})){const o=h.open[k];h.open[k]=!o||v.ticks.filter(Boolean).length>=o.ticks.filter(Boolean).length?v:o}}
   return out;
 }
@@ -8140,13 +8142,19 @@ function hOpenDay(n){
 function hSimIntro(n){const d=hDay(n),s=HD.sims[d.sim],rec=HP().sims[d.sim];
   root.innerHTML=hShell(n,null,`<p>${esc(s.intro)}</p><ul class="points"><li><span><b>${s.questions.length} שאלות</b> על ${s.passages.length} טקסטים.</span></li><li><span><b>${s.minutes} דקות.</b> השעון לא עוצר את המבחן – אפשר לסיים גם אחרי הזמן.</span></li><li><span>אין משוב במהלך הסימולציה. אפשר לסמן שאלות לחזרה.</span></li></ul>
     ${rec?`<div class="fb good">כבר עשית את הסימולציה: <b>${rec.total}%</b>. אפשר לעשות תרגול חוזר – הציון השמור לא ישתנה.</div>${hDims(rec)}`:""}
-    <button class="btn xp block" id="hgo">${rec?"↺ תרגול חוזר":"להתחיל את הסימולציה ←"}</button>`);
+    ${!rec&&HP().simDraft&&HP().simDraft[d.sim]?(()=>{const dr=HP().simDraft[d.sim],done=s.questions.filter(q=>dr.ans[q.id]!=null&&String(dr.ans[q.id]).trim()!=="").length,left=Math.round((dr.start+s.minutes*60000-Date.now())/60000);
+      return `<div class="fb good">📌 התחלת את הסימולציה, והתשובות שלך נשמרו: <b>${done} מתוך ${s.questions.length}</b> שאלות. ${dr.submitted?"נשאר רק לבדוק את השאלות הפתוחות ולראות את הציון.":left>0?`נשארו ${left} דקות.`:"הזמן כבר נגמר, אבל אפשר לסיים ולהגיש."}</div>`})():""}
+    <button class="btn xp block" id="hgo">${rec?"↺ תרגול חוזר":HP().simDraft&&HP().simDraft[d.sim]?"להמשיך מאיפה שעצרתי ←":"להתחיל את הסימולציה ←"}</button>`);
   bindNav();document.getElementById("hgo").onclick=()=>hSim(n,!!rec);
 }
 function hSim(n,practice){
-  const d=hDay(n),s=HD.sims[d.sim],qs=s.questions,end=Date.now()+s.minutes*60000;
-  const ans={},flag=new Set(),opts={};qs.forEach(q=>{if(q.type==="mc")opts[q.id]=shuffle(q.o.slice())});
-  let i=0,overtime=false,warned=false,act=null;
+  const d=hDay(n),s=HD.sims[d.sim],qs=s.questions;
+  const drafts=HP().simDraft||(HP().simDraft={});let dr=!practice&&drafts[d.sim];
+  if(!dr){dr={start:Date.now(),ans:{},flag:[],opts:{},i:0};qs.forEach(q=>{if(q.type==="mc")dr.opts[q.id]=shuffle(q.o.slice())});if(!practice){drafts[d.sim]=dr;save()}}
+  const end=dr.start+s.minutes*60000,ans=dr.ans,opts=dr.opts,flag=new Set(dr.flag);
+  qs.forEach(q=>{if(q.type==="mc"&&!opts[q.id])opts[q.id]=shuffle(q.o.slice())});
+  const keep=()=>{dr.flag=[...flag];dr.i=i;if(!practice){drafts[d.sim]=dr;save()}};
+  let i=Math.min(dr.i||0,qs.length-1),overtime=Date.now()>end,warned=Date.now()>end-600000,act=null;
   const left=()=>Math.round((end-Date.now())/1000);
   const clock=()=>{const el=document.getElementById("hsclock");if(!el)return;const t=left();
     if(t<=600&&!warned&&t>0){warned=true;toast("נשארו 10 דקות ⏰")}
@@ -8161,26 +8169,26 @@ function hSim(n,practice){
       <button class="idk" id="hflag">${flag.has(q.id)?"🚩 מסומנת לחזרה – לבטל":"🏳️ סמן לחזרה"}</button>
       <div class="row between"><button class="btn ghost" id="hb" ${i?"":"disabled"}>→ הקודמת</button><button class="btn primary" id="hn">${i<qs.length-1?"הבאה ←":"לסיכום לפני הגשה ←"}</button></div></section>`;
     clock();bindPtabs(a=>{act=a;draw()});
-    root.querySelectorAll("[data-t]").forEach(b=>b.onclick=()=>{ans[q.id]=opts[q.id][+b.dataset.t];draw()});
-    const ta=document.getElementById("hsta");if(ta)ta.oninput=()=>{ans[q.id]=ta.value};
-    document.getElementById("hflag").onclick=()=>{flag.has(q.id)?flag.delete(q.id):flag.add(q.id);draw()};
-    root.querySelectorAll("[data-go]").forEach(b=>b.onclick=()=>{i=+b.dataset.go;act=null;draw()});
-    document.getElementById("hb").onclick=()=>{i--;act=null;draw()};
-    document.getElementById("hn").onclick=()=>{if(i<qs.length-1){i++;act=null;scrollTo(0,0);draw()}else review()}};
+    root.querySelectorAll("[data-t]").forEach(b=>b.onclick=()=>{ans[q.id]=opts[q.id][+b.dataset.t];keep();draw()});
+    const ta=document.getElementById("hsta");if(ta){let tt;ta.oninput=()=>{ans[q.id]=ta.value;clearTimeout(tt);tt=setTimeout(keep,800)};ta.onblur=keep}
+    document.getElementById("hflag").onclick=()=>{flag.has(q.id)?flag.delete(q.id):flag.add(q.id);keep();draw()};
+    root.querySelectorAll("[data-go]").forEach(b=>b.onclick=()=>{i=+b.dataset.go;act=null;keep();draw()});
+    document.getElementById("hb").onclick=()=>{i--;act=null;keep();draw()};
+    document.getElementById("hn").onclick=()=>{if(i<qs.length-1){i++;act=null;keep();scrollTo(0,0);draw()}else review()}};
   const review=()=>{const un=qs.map((q,k)=>[q,k]).filter(([q])=>ans[q.id]==null||String(ans[q.id]).trim()===""),fl=qs.map((q,k)=>[q,k]).filter(([q])=>flag.has(q.id));
     root.innerHTML=`${topbar()}<section class="panel stack"><div class="row between"><h2>לפני ההגשה</h2><span class="pill xp" id="hsclock"></span></div>
       ${un.length?`<div class="fb bad"><b>שאלות בלי תשובה:</b> ${un.map(([,k])=>`<button class="pill" data-go="${k}" style="border:none;cursor:pointer">${k+1}</button>`).join(" ")}</div>`:`<div class="fb good">ענית על כל השאלות ✓</div>`}
       ${fl.length?`<div class="fb" style="background:var(--bg2)"><b>🚩 מסומנות לחזרה:</b> ${fl.map(([,k])=>`<button class="pill" data-go="${k}" style="border:none;cursor:pointer">${k+1}</button>`).join(" ")}</div>`:""}
       <div class="row between"><button class="btn ghost" id="hback">→ חזרה לשאלות</button><button class="btn xp" id="hsub">הגשה ✓</button></div></section>`;
     clock();root.querySelectorAll("[data-go]").forEach(b=>b.onclick=()=>{i=+b.dataset.go;draw()});
-    document.getElementById("hback").onclick=draw;document.getElementById("hsub").onclick=grade};
-  const grade=()=>{clearInterval(hTimer);const open=qs.filter(q=>q.type==="open"),ticks={};open.forEach(q=>ticks[q.id]=[false,false,false]);
+    document.getElementById("hback").onclick=draw;document.getElementById("hsub").onclick=()=>{dr.submitted=true;keep();grade()}};
+  const grade=()=>{clearInterval(hTimer);const open=qs.filter(q=>q.type==="open"),ticks=dr.ticks||(dr.ticks={});open.forEach(q=>{if(!ticks[q.id])ticks[q.id]=[false,false,false]});
     const g=()=>{root.innerHTML=`${topbar()}<section class="panel stack"><h2>בדיקה עצמית של השאלות הפתוחות</h2><p class="muted small">לכל שאלה: השוו לתשובה לדוגמה, וסמנו מה יש בתשובה שלכם. כל סימון = נקודה.</p>
       ${open.map(q=>`<div class="stack" style="border:1px solid var(--line);border-radius:14px;padding:10px"><b>${qs.indexOf(q)+1}. ${esc(q.q)}</b>
         <div class="fb" style="background:var(--bg2)"><b>התשובה שלך:</b><br>${esc(ans[q.id]||"(ללא תשובה)")}</div><div class="fb good"><b>תשובה לדוגמה:</b><br>${esc(q.model)}</div>
         ${q.rubric.map((r,k)=>`<label class="row" style="flex-wrap:nowrap;gap:8px;align-items:flex-start"><input type="checkbox" data-q="${q.id}" data-k="${k}" ${ticks[q.id][k]?"checked":""} ${ans[q.id]?"":"disabled"} style="width:22px;height:22px;flex:none"><span>${esc(r)}</span></label>`).join("")}</div>`).join("")}
       <button class="btn primary block" id="hdone">לתוצאות ←</button></section>`;
-      root.querySelectorAll("[data-q]").forEach(c=>c.onchange=()=>{ticks[c.dataset.q][+c.dataset.k]=c.checked});
+      root.querySelectorAll("[data-q]").forEach(c=>c.onchange=()=>{ticks[c.dataset.q][+c.dataset.k]=c.checked;keep()});
       document.getElementById("hdone").onclick=results};
     if(open.length)g();else results();
     function results(){
@@ -8191,7 +8199,7 @@ function hSim(n,practice){
         pts[q.dim]+=p;P1+=p});
       const byDim=Object.fromEntries(Object.keys(HD.dims).map(k=>[k,max[k]?Math.round(pts[k]/max[k]*100):0])),total=Math.round(P1/M1*100);
       if(!practice){const a={};qs.forEach(q=>a[q.id]=q.type==="mc"?ans[q.id]??null:{text:ans[q.id]||"",ticks:ticks[q.id]});
-        HP().sims[d.sim]={at:new Date().toISOString(),overtime,total,byDim,answers:a,right};hMarkDone(n)}
+        HP().sims[d.sim]={at:new Date().toISOString(),overtime:overtime||Date.now()>end,total,byDim,answers:a,right};delete drafts[d.sim];hMarkDone(n)}
       const rec={total,byDim};
       root.innerHTML=`${topbar("home")}<section class="panel stack" style="text-align:center"><span class="pill xp" style="align-self:center">${esc(d.title)}${practice?" · תרגול (לא נשמר)":""}</span>
         <div class="score num">${total}%</div>${overtime?`<p class="small muted">הוגש אחרי שנגמר הזמן</p>`:""}
@@ -8200,7 +8208,7 @@ function hSim(n,practice){
       bindNav();if(!practice)confetti();
     }
   };
-  draw();
+  if(dr.submitted)grade();else draw();
 }
 
 /* ============================================================
