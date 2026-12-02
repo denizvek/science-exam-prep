@@ -15903,7 +15903,7 @@ function hLearn(n,step,arg){
       if(others.length<3)others=others.concat(shuffle(pool.filter(x=>same(x)&&!others.some(o=>o.w===x.w))).slice(0,3-others.length));
       const opts=shuffle([q,...others]);let tried=new Set(),ok=false;
       const paint=()=>{root.innerHTML=hShell(n,"words",`<span class="pill primary" style="align-self:flex-start">✏️ בדיקה קצרה · ${i+1} מתוך ${all.length}${q.old?" · 🔁 מילה מיום קודם":""}</span>
-        <p class="qtext">${isX(q)?"איזה ביטוי":"איזו מילה"} מתאים${isX(q)?"":"ה"} להסבר: ״${esc(q.m)}״?</p>
+        <p class="qtext">${isX(q)?"איזה ביטוי מתאים":"איזו מילה מתאימה"} להסבר: ״${esc(q.m)}״?</p>
         <div class="opts">${opts.map((o,k)=>`<button class="opt${ok&&o===q?" right":tried.has(k)?" wrong":""}" data-k="${k}" ${ok||tried.has(k)?"disabled":""}><span class="k">${"אבגד"[k]}</span>${esc(o.w)}</button>`).join("")}</div>
         ${ok?`<div class="fb good">✓ נכון!<span class="ex">${esc(q.ex)}</span></div>`:tried.size?`<div class="fb bad">לא זו. נסו שוב.</div>`:""}
         <div class="row between"><button class="btn ghost" id="hb">→ לכרטיסיות</button><button class="btn primary" id="hn" ${ok?"":"disabled"}>${i<all.length-1?"הבאה ←":"לטקסט של היום ←"}</button></div>`);
