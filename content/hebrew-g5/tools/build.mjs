@@ -3,6 +3,7 @@ import fs from "node:fs"; import path from "node:path";
 const root = path.resolve(path.dirname(new URL(import.meta.url).pathname), "..");
 const src = p => JSON.parse(fs.readFileSync(path.join(root, "src", p), "utf8"));
 const plan = src("plan.json");
+const srcRaw = day => { const f = path.join(root, "src", "extra", `day${String(day).padStart(2, "0")}.json`); return fs.existsSync(f) ? JSON.parse(fs.readFileSync(f, "utf8")) : {}; };
 const DIMS = Object.keys(plan.dims);
 const errs = []; const err = m => errs.push(m);
 const ids = new Set();
@@ -69,6 +70,7 @@ for (const d of plan.days) {
     const x = src(xf); const xp = new Set(x.passages.map(p => p.id));
     x.questions.forEach(q => { checkQ(q, xp, xf); if (q.type !== "mc") err(`${q.id}: extra questions are mc`); });
     c.extra = { passages: x.passages, questions: x.questions };
+    if (x.review && !Array.isArray(x.review)) err(`${xf}: review is a list of earlier words`);
     if (x.words) { if (x.words.some(w => !w.w || !w.m || !w.ex)) err(`${xf}: words need w, m, ex`); c.extra.words = x.words; }
   }
   days[d.day] = c;
@@ -82,6 +84,31 @@ for (const f of dirOf("exams")) { const e = src("exams/" + f); const pids = new 
 for (const f of dirOf("lashon")) { const l = src("lashon/" + f);
   l.questions.forEach(q => { checkQ(q, new Set(), "lashon/" + f); if (q.type !== "mc") err(`${q.id}: grammar questions are mc`); }); lashon[l.id] = l; }
 Object.keys(KEYS).filter(k => k !== "_doc" && !keyUsed.has(k)).forEach(k => err(`keys.json: unknown open question ${k}`));
+// the day text (the extra file): the day's 5 words + words of earlier days appear in it, highlighted; vocabulary questions from its sentences
+const NQ = t => String(t).replace(/[\u0591-\u05C7]/g, "");
+const LEX = {};   // word -> {w, m, day}
+for (const [d, c] of Object.entries(days)) for (const w of [...c.words, ...(c.extra?.words || [])]) if (!LEX[NQ(w.w)]) LEX[NQ(w.w)] = { ...w, day: +d };
+const allMeanings = Object.values(LEX).map(w => w.m);
+let seed = 7; const rnd = () => (seed = (seed * 9301 + 49297) % 233280) / 233280;
+for (const [d, c] of Object.entries(days)) {
+  const x = c.extra; if (!x) continue;
+  const raw = srcRaw(+d), text = x.passages.flatMap(p => p.paras.filter(z => typeof z === "string")).join(" ");
+  const own = [...c.words, ...(x.words || [])], rev = (raw.review || []).map(k => LEX[k] || (err(`day ${d}: review word ${k} is not a word of an earlier day`), null)).filter(Boolean);
+  if (own.length !== 5) err(`day ${d}: needs 5 words (3 + 2 in the extra file)`);
+  rev.forEach(w => { if (w.day >= +d) err(`day ${d}: review word ${w.w} is not from an earlier day`); });
+  const forms = raw.forms || {}, hl = [];
+  for (const w of [...own, ...rev]) { const f = forms[NQ(w.w)] || NQ(w.w);
+    if (!text.includes(f)) err(`day ${d}: the word ${NQ(w.w)} (as ״${f}״) is not in the day text`); else hl.push({ f, w: NQ(w.w), m: w.m.replace(/\s*\(כאן:[^)]*\)/, ""), old: rev.includes(w) }); }
+  x.hl = hl; x.review = rev.map(w => ({ w: w.w, m: w.m, ex: w.ex, day: w.day }));
+  const sentences = text.split(/(?<=[.!?])\s+/);
+  const pick = [own[0], own[3], rev[0]].filter(Boolean);
+  x.vocab = pick.map((w, k) => { const h = hl.find(z => z.w === NQ(w.w)); if (!h) return null;
+    const sen = sentences.find(z => z.includes(h.f)) || "";
+    const wrong = []; while (wrong.length < 3) { const m = allMeanings[Math.floor(rnd() * allMeanings.length)]; if (m !== w.m && !wrong.includes(m)) wrong.push(m); }
+    return { id: `v${String(d).padStart(2, "0")}-${k + 1}`, dim: "implied", type: "mc", p: [x.passages[0].id], vocab: true,
+      q: `בטקסט כתוב: ״${sen.trim().replace(/[.]$/, "")}״. מה פירוש ״${h.f}״ במשפט הזה?`, o: [w.m.replace(/\s*\(כאן:[^)]*\)/, ""), ...wrong], e: `״${NQ(w.w)}״ = ${w.m}.` }; }).filter(Boolean);
+  x.vocab.forEach(q => { if (ids.has(q.id)) err(`duplicate ${q.id}`); ids.add(q.id); });
+}
 if (errs.length) { console.error("ERRORS:\n" + errs.join("\n")); process.exit(1); }
 const out = { version: 1, ...plan, content: days, sims, exams, lashon };
 fs.mkdirSync(path.join(root, "dist"), { recursive: true });
