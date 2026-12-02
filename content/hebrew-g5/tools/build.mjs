@@ -94,14 +94,14 @@ for (const [d, c] of Object.entries(days)) {
   const x = c.extra; if (!x) continue;
   const raw = srcRaw(+d), text = x.passages.flatMap(p => p.paras.filter(z => typeof z === "string")).join(" ");
   const own = [...c.words, ...(x.words || [])], rev = (raw.review || []).map(k => LEX[k] || (err(`day ${d}: review word ${k} is not a word of an earlier day`), null)).filter(Boolean);
-  if (own.length !== 5) err(`day ${d}: needs 5 words (3 + 2 in the extra file)`);
+  if (own.length !== 10) err(`day ${d}: needs 10 words and expressions (3 + 7 in the extra file)`);
   rev.forEach(w => { if (w.day >= +d) err(`day ${d}: review word ${w.w} is not from an earlier day`); });
   const forms = raw.forms || {}, hl = [];
   for (const w of [...own, ...rev]) { const f = forms[NQ(w.w)] || NQ(w.w);
-    if (!text.includes(f)) err(`day ${d}: the word ${NQ(w.w)} (as ״${f}״) is not in the day text`); else hl.push({ f, w: NQ(w.w), m: w.m.replace(/\s*\(כאן:[^)]*\)/, ""), old: rev.includes(w) }); }
+    if (!text.includes(f)) err(`day ${d}: the word ${NQ(w.w)} (as ״${f}״) is not in the day text`); else hl.push({ f, w: NQ(w.w), d: w.w, m: w.m.replace(/\s*\(כאן:[^)]*\)/, ""), old: rev.includes(w) }); }
   x.hl = hl; x.review = rev.map(w => ({ w: w.w, m: w.m, ex: w.ex, day: w.day }));
   const sentences = text.split(/(?<=[.!?])\s+/);
-  const pick = [own[0], own[3], rev[0]].filter(Boolean);
+  const pick = [own[0], own[3], own[8], rev[0]].filter(Boolean);
   x.vocab = pick.map((w, k) => { const h = hl.find(z => z.w === NQ(w.w)); if (!h) return null;
     const sen = sentences.find(z => z.includes(h.f)) || "";
     const wrong = []; while (wrong.length < 3) { const m = allMeanings[Math.floor(rnd() * allMeanings.length)]; if (m !== w.m && !wrong.includes(m)) wrong.push(m); }
