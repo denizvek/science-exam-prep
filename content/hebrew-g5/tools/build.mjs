@@ -30,10 +30,12 @@ for (const d of plan.days.filter(d => d.type === "sim")) {
   sims[d.sim] = s;
 }
 const days = {};
-let prev = null;
+let prev = null; const perDate = {};
 for (const d of plan.days) {
   const dt = new Date(d.date + "T00:00:00Z");
-  if (prev && (dt - prev) / 864e5 !== 1) err(`day ${d.day}: dates not consecutive`); prev = dt;
+  // the plan moves forward one calendar day at a time; two plan days may share a date (a compressed plan)
+  if (prev && ![0, 1].includes((dt - prev) / 864e5)) err(`day ${d.day}: dates not consecutive`); prev = dt;
+  perDate[d.date] = (perDate[d.date] || 0) + 1; if (perDate[d.date] > 2) err(`${d.date}: more than 2 plan days`);
   if (d.type !== "learn") continue;
   const f = `days/day${String(d.day).padStart(2, "0")}.json`;
   if (!fs.existsSync(path.join(root, "src", f))) { err(`missing ${f}`); continue; }

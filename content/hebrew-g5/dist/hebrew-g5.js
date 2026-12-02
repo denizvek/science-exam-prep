@@ -5,7 +5,7 @@ const HEBREW_G5 = {
  "version": 1,
  "course": "ה:hebrew",
  "title": "הכנה למבחן הארצי בשפה – כיתה ה׳",
- "testDate": "2026-12-30",
+ "testDate": "2026-12-16",
  "dims": {
   "explicit": "משמעות גלויה",
   "implied": "משמעות משתמעת",
@@ -22,42 +22,42 @@ const HEBREW_G5 = {
   },
   {
    "day": 2,
-   "date": "2026-12-03",
+   "date": "2026-12-02",
    "type": "learn",
    "dim": "explicit",
    "title": "איך קוראים טקסט במבחן"
   },
   {
    "day": 3,
-   "date": "2026-12-04",
+   "date": "2026-12-03",
    "type": "learn",
    "dim": "explicit",
    "title": "איתור פרט מפורש"
   },
   {
    "day": 4,
-   "date": "2026-12-05",
+   "date": "2026-12-03",
    "type": "learn",
    "dim": "explicit",
    "title": "מי, מה, מתי, איפה בסיפור"
   },
   {
    "day": 5,
-   "date": "2026-12-06",
+   "date": "2026-12-04",
    "type": "learn",
    "dim": "explicit",
    "title": "סידור מידע מחדש"
   },
   {
    "day": 6,
-   "date": "2026-12-07",
+   "date": "2026-12-04",
    "type": "learn",
    "dim": "explicit",
    "title": "מילות קישור וקשרים מפורשים"
   },
   {
    "day": 7,
-   "date": "2026-12-08",
+   "date": "2026-12-05",
    "type": "review",
    "dims": [
     "explicit"
@@ -66,49 +66,49 @@ const HEBREW_G5 = {
   },
   {
    "day": 8,
-   "date": "2026-12-09",
+   "date": "2026-12-05",
    "type": "learn",
    "dim": "implied",
    "title": "מילה לא מוכרת מתוך ההקשר"
   },
   {
    "day": 9,
-   "date": "2026-12-10",
+   "date": "2026-12-06",
    "type": "learn",
    "dim": "implied",
    "title": "סיבה ותוצאה שלא כתובות במפורש"
   },
   {
    "day": 10,
-   "date": "2026-12-11",
+   "date": "2026-12-06",
    "type": "learn",
    "dim": "implied",
    "title": "קריאה בלי ניקוד ומילים דו־משמעיות"
   },
   {
    "day": 11,
-   "date": "2026-12-12",
+   "date": "2026-12-07",
    "type": "learn",
    "dim": "implied",
    "title": "רגשות ומניעים של דמויות"
   },
   {
    "day": 12,
-   "date": "2026-12-13",
+   "date": "2026-12-07",
    "type": "learn",
    "dim": "implied",
    "title": "בעיה, פתרון והסקת מסקנות"
   },
   {
    "day": 13,
-   "date": "2026-12-14",
+   "date": "2026-12-08",
    "type": "learn",
    "dim": "interpret",
    "title": "רעיון מרכזי וכותרת"
   },
   {
    "day": 14,
-   "date": "2026-12-15",
+   "date": "2026-12-08",
    "type": "review",
    "dims": [
     "explicit",
@@ -119,97 +119,97 @@ const HEBREW_G5 = {
   },
   {
    "day": 15,
-   "date": "2026-12-16",
+   "date": "2026-12-09",
    "type": "sim",
    "sim": "sim2",
    "title": "סימולציה 2: אמצע הדרך"
   },
   {
    "day": 16,
-   "date": "2026-12-17",
+   "date": "2026-12-09",
    "type": "weak",
    "after": "sim2",
    "title": "מחזקים את הממד החלש"
   },
   {
    "day": 17,
-   "date": "2026-12-18",
+   "date": "2026-12-10",
    "type": "learn",
    "dim": "interpret",
    "title": "המסר של סיפור או משל"
   },
   {
    "day": 18,
-   "date": "2026-12-19",
+   "date": "2026-12-10",
    "type": "learn",
    "dim": "interpret",
    "title": "טקסט לא רציף: טבלה ותרשים"
   },
   {
    "day": 19,
-   "date": "2026-12-20",
+   "date": "2026-12-11",
    "type": "learn",
    "dim": "interpret",
    "title": "אפיון דמות"
   },
   {
    "day": 20,
-   "date": "2026-12-21",
+   "date": "2026-12-11",
    "type": "learn",
    "dim": "interpret",
    "title": "השוואה בין שני טקסטים"
   },
   {
    "day": 21,
-   "date": "2026-12-22",
+   "date": "2026-12-12",
    "type": "learn",
    "dim": "interpret",
    "title": "עמדה מנומקת"
   },
   {
    "day": 22,
-   "date": "2026-12-23",
+   "date": "2026-12-12",
    "type": "learn",
    "dim": "evaluate",
    "title": "מטרת הטקסט והסוגה"
   },
   {
    "day": 23,
-   "date": "2026-12-24",
+   "date": "2026-12-13",
    "type": "learn",
    "dim": "evaluate",
    "title": "עמדת הכותב: עובדה או דעה"
   },
   {
    "day": 24,
-   "date": "2026-12-25",
+   "date": "2026-12-13",
    "type": "learn",
    "dim": "evaluate",
    "title": "לשון וסגנון"
   },
   {
    "day": 25,
-   "date": "2026-12-26",
+   "date": "2026-12-14",
    "type": "sim",
    "sim": "sim3",
    "title": "סימולציה 3: לפני המבחן"
   },
   {
    "day": 26,
-   "date": "2026-12-27",
+   "date": "2026-12-14",
    "type": "weak",
    "after": "sim3",
    "title": "תיקון טעויות מסימולציה 3"
   },
   {
    "day": 27,
-   "date": "2026-12-28",
+   "date": "2026-12-15",
    "type": "open",
    "title": "משפרים תשובות פתוחות"
   },
   {
    "day": 28,
-   "date": "2026-12-29",
+   "date": "2026-12-15",
    "type": "final",
    "title": "חזרה קלה ויום לפני המבחן"
   }
