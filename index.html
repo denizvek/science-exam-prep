@@ -2261,6 +2261,7 @@ const HEBREW_G5 = {
       "w": "כְּחוֹל הַיָּם",
       "m": "הרבה מאוד, בלי סוף",
       "ex": "בחוף היו צדפים כחול הים.",
+      "note": "כְּ + חוֹל = כמו חול הים",
       "kind": "expr"
      }
     ],
@@ -15884,7 +15885,7 @@ function hLearn(n,step,arg){
   const c=HD.content[n];
   if(step==="words"){let k=0;const W=hDayWords(c),L=W.length;const draw=()=>{const w=W[k];
       root.innerHTML=hShell(n,"words",`<span class="small muted">${k+1} מתוך ${L}${w.kind==="expr"?` · <b style="color:var(--primary)">💬 ביטוי / מטפורה</b>`:w.star?` · <b style="color:var(--xp)">⭐ מילה ברמת המבחן</b>`:""}</span>
-        <button class="flash" id="fl"><div class="flash-in"><div class="face"><div class="big">${esc(w.w)}</div><div class="hint">הקישו כדי להפוך</div></div><div class="face back"><div class="big">${esc(w.m)}</div><div class="hint">${esc(w.ex)}</div></div></div></button>
+        <button class="flash" id="fl"><div class="flash-in"><div class="face"><div class="big">${esc(w.w)}</div><div class="hint">הקישו כדי להפוך</div></div><div class="face back"><div class="big">${esc(w.m)}</div>${w.note?`<div class="hint" style="color:var(--primary);font-weight:600">${esc(w.note)}</div>`:""}<div class="hint">${esc(w.ex)}</div></div></div></button>
         <div class="row between"><button class="btn ghost" id="hb" ${k?"":"disabled"}>→ הקודמת</button><button class="btn primary" id="hn">${k<L-1?"הבאה ←":"לבדיקה קצרה ←"}</button></div>`);
       bindNav();hTick();document.getElementById("fl").onclick=()=>document.getElementById("fl").classList.toggle("flip");
       document.getElementById("hb").onclick=()=>{k--;draw()};document.getElementById("hn").onclick=()=>{if(k<L-1){k++;draw()}else hLearn(n,"wcheck")}};
