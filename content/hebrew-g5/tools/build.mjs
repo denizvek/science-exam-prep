@@ -6,6 +6,8 @@ const plan = src("plan.json");
 const DIMS = Object.keys(plan.dims);
 const errs = []; const err = m => errs.push(m);
 const ids = new Set();
+// automatic keyword check of open answers (src/keys.json), kept apart from the questions
+const KEYS = fs.existsSync(path.join(root, "src", "keys.json")) ? src("keys.json") : {}; const keyUsed = new Set();
 function checkQ(q, passIds, where) {
   if (ids.has(q.id)) err(`${where}: duplicate id ${q.id}`); ids.add(q.id);
   if (!DIMS.includes(q.dim)) err(`${q.id}: bad dim ${q.dim}`);
@@ -18,6 +20,10 @@ function checkQ(q, passIds, where) {
     q.a = 0; // the correct option is written first; the app shuffles
   } else if (q.type === "open") {
     if (!q.model || !Array.isArray(q.rubric) || q.rubric.length !== 3) err(`${q.id}: open needs model + 3 rubric items`);
+    const k = KEYS[q.id];
+    if (!k) err(`${q.id}: open question has no keywords in keys.json`);
+    else if (!Array.isArray(k) || k.length !== 3 || k.some(c => !(c.n >= 1) || !Array.isArray(c.g) || c.g.length < c.n)) err(`${q.id}: keys need 3 checks {n, g[>=n]}`);
+    else { q.keys = k; keyUsed.add(q.id); }
   } else err(`${q.id}: bad type ${q.type}`);
   if (!q.q) err(`${q.id}: missing question text`);
 }
@@ -56,6 +62,7 @@ for (const d of plan.days) {
   }
   days[d.day] = c;
 }
+Object.keys(KEYS).filter(k => k !== "_doc" && !keyUsed.has(k)).forEach(k => err(`keys.json: unknown open question ${k}`));
 if (errs.length) { console.error("ERRORS:\n" + errs.join("\n")); process.exit(1); }
 const out = { version: 1, ...plan, content: days, sims };
 fs.mkdirSync(path.join(root, "dist"), { recursive: true });
