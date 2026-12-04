@@ -86,6 +86,9 @@ for (const f of dirOf("lashon")) { const l = src("lashon/" + f);
 Object.keys(KEYS).filter(k => k !== "_doc" && !keyUsed.has(k)).forEach(k => err(`keys.json: unknown open question ${k}`));
 // the day text (the extra file): the day's 5 words + words of earlier days appear in it, highlighted; vocabulary questions from its sentences
 const NQ = t => String(t).replace(/[\u0591-\u05C7]/g, "");
+const SYN = fs.existsSync(path.join(root, "src", "syn.json")) ? src("syn.json") : {};   // word -> {syn: short meaning, alt: 3 close but less fitting}
+for (const c of Object.values(days)) for (const w of [...c.words, ...(c.extra?.words || [])]) { const s = SYN[NQ(w.w)];
+  if (!s) err(`syn.json: no close options for ${NQ(w.w)}`); else { w.syn = s.syn; w.alt = s.alt; if (new Set([s.syn, ...s.alt]).size !== 4) err(`syn.json: repeated option for ${NQ(w.w)}`); } }
 const LEX = {};   // word -> {w, m, day}
 for (const [d, c] of Object.entries(days)) for (const w of [...c.words, ...(c.extra?.words || [])]) if (!LEX[NQ(w.w)]) LEX[NQ(w.w)] = { ...w, day: +d };
 const allMeanings = Object.values(LEX).map(w => w.m);
@@ -99,14 +102,15 @@ for (const [d, c] of Object.entries(days)) {
   const forms = raw.forms || {}, hl = [];
   for (const w of [...own, ...rev]) { const f = forms[NQ(w.w)] || NQ(w.w);
     if (!text.includes(f)) err(`day ${d}: the word ${NQ(w.w)} (as ״${f}״) is not in the day text`); else hl.push({ f, w: NQ(w.w), d: w.w, m: w.m.replace(/\s*\(כאן:[^)]*\)/, ""), old: rev.includes(w) }); }
-  x.hl = hl; x.review = rev.map(w => ({ w: w.w, m: w.m, ex: w.ex, day: w.day }));
+  x.hl = hl; x.review = rev.map(w => ({ w: w.w, m: w.m, ex: w.ex, day: w.day, syn: w.syn, alt: w.alt, kind: w.kind }));
   const sentences = text.split(/(?<=[.!?])\s+/);
   const pick = [own[0], own[3], own[8], rev[0]].filter(Boolean);
   x.vocab = pick.map((w, k) => { const h = hl.find(z => z.w === NQ(w.w)); if (!h) return null;
     const sen = sentences.find(z => z.includes(h.f)) || "";
-    const wrong = []; while (wrong.length < 3) { const m = allMeanings[Math.floor(rnd() * allMeanings.length)]; if (m !== w.m && !wrong.includes(m)) wrong.push(m); }
+    const X = w.kind === "expr";
     return { id: `v${String(d).padStart(2, "0")}-${k + 1}`, dim: "implied", type: "mc", p: [x.passages[0].id], vocab: true,
-      q: `בטקסט כתוב: ״${sen.trim().replace(/[.]$/, "")}״. מה פירוש ״${h.f}״ במשפט הזה?`, o: [w.m.replace(/\s*\(כאן:[^)]*\)/, ""), ...wrong], e: `״${NQ(w.w)}״ = ${w.m}.` }; }).filter(Boolean);
+      q: `בטקסט כתוב: ״${sen.trim().replace(/[.]$/, "")}״. ${X ? `מה הכוונה ב״${h.f}״` : `מה הכי קרוב במשמעותו ל״${h.f}״`} במשפט הזה?`,
+      o: [w.syn, ...w.alt], e: `״${NQ(w.w)}״ = ${w.m.replace(/\s*\(כאן:[^)]*\)/, "")}` }; }).filter(Boolean);
   x.vocab.forEach(q => { if (ids.has(q.id)) err(`duplicate ${q.id}`); ids.add(q.id); });
 }
 if (errs.length) { console.error("ERRORS:\n" + errs.join("\n")); process.exit(1); }
