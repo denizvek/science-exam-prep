@@ -17422,8 +17422,9 @@ function hSimIntro(n,X){const d=X?{title:X.title,sim:X.key}:hDay(n),s=X?X.s:HD.s
     ${rec?`<div class="fb good">כבר עשית את הסימולציה: <b>${rec.total}%</b>. אפשר לעשות תרגול חוזר – הציון השמור לא ישתנה.</div>${hDims(rec)}`:""}
     ${!rec&&HP().simDraft&&HP().simDraft[d.sim]?(()=>{const dr=HP().simDraft[d.sim],done=s.questions.filter(q=>hAnswered(q,dr.ans[q.id])).length,left=Math.round((dr.start+s.minutes*60000-Date.now())/60000);
       return `<div class="fb good">📌 התחלת את הסימולציה, והתשובות שלך נשמרו: <b>${done} מתוך ${s.questions.length}</b> שאלות. ${dr.submitted?"נשאר רק לבדוק את השאלות הפתוחות ולראות את הציון.":left>0?`נשארו ${left} דקות.`:"הזמן כבר נגמר, אבל אפשר לסיים ולהגיש."}</div>`})():""}
-    <button class="btn xp block" id="hgo">${rec?"↺ תרגול חוזר":HP().simDraft&&HP().simDraft[d.sim]?"להמשיך מאיפה שעצרתי ←":"להתחיל את הסימולציה ←"}</button>`);
-  bindNav();document.getElementById("hgo").onclick=()=>hSim(n,!!rec,X);
+    ${rec?hRevButtons(s,rec):""}
+    <button class="btn ${rec?"ghost":"xp"} block" id="hgo">${rec?"↺ תרגול חוזר של כל המבחן":HP().simDraft&&HP().simDraft[d.sim]?"להמשיך מאיפה שעצרתי ←":"להתחיל את הסימולציה ←"}</button>`);
+  bindNav();document.getElementById("hgo").onclick=()=>hSim(n,!!rec,X);if(rec)hRevBind(n,X,s,rec);
 }
 /* the question types beyond mc/open: choose k, put in order, fill blanks from a list, fill a form */
 function hAnswered(q,a){if(a==null)return false;
@@ -17446,8 +17447,44 @@ function hTypeUI(q,a,ord){
   if(q.type==="cloze")return `<div class="fb" style="background:var(--bg2);line-height:2.6;display:block">${esc(q.text).replace(/\{(\d+)\}/g,(_,b)=>`<select class="input" data-c="${b}" style="display:inline-block;width:auto;min-height:0;padding:2px 6px;margin:0 2px">${["",...ord[b]].map(t=>`<option value="${esc(t)}" ${t&&a&&a[b]===t?"selected":""}>${t?esc(t):"בחרו…"}</option>`).join("")}</select>`)}</div>`;
   if(q.type==="fill")return `<div class="stack" style="gap:8px">${q.fields.map((f,k)=>`<label class="row" style="flex-wrap:nowrap;gap:8px;align-items:center"><span style="flex:0 0 45%">${esc(f.l)}</span><input class="input" data-f="${k}" value="${esc(a&&a[k]||"")}" autocomplete="off"></label>`).join("")}</div>`;
   return ""}
-function hSim(n,practice,X){
-  const d=X?{title:X.title,sim:X.key}:hDay(n),s=X?X.s:HD.sims[d.sim],qs=s.questions;
+/* after a simulation: see every answer next to the right one, and practise again only what was missed (the saved score does not change) */
+function hRecPts(q,a){if(q.type==="open"){const t=a&&a.ticks||[];return [t.filter(Boolean).length,3]}return hScore(q,a)}
+const hMissed=(s,rec)=>s.questions.filter(q=>{const [p,m]=hRecPts(q,(rec.answers||{})[q.id]);return p<m});
+function hRevButtons(s,rec){const miss=hMissed(s,rec).length;
+  return `<button class="btn primary block" id="hrev">📋 לראות את התשובות שלי</button>${miss?`<button class="btn xp block" id="hfix">✏️ לתקן טעויות (${miss} שאלות)</button>`:""}`}
+function hRevBind(n,X,s,rec){const r=document.getElementById("hrev");if(r)r.onclick=()=>{scrollTo(0,0);hSimReview(n,X)};
+  const f=document.getElementById("hfix");if(f)f.onclick=()=>{scrollTo(0,0);hSim(n,true,X,new Set(hMissed(s,rec).map(q=>q.id)))}}
+function hShowAns(q,a){const L=t=>`<li>${esc(t)}</li>`;
+  if(a==null||a===""||(typeof a==="object"&&!Object.keys(a).length))return `<i class="muted">לא ענית</i>`;
+  if(q.type==="mc")return esc(a);
+  if(q.type==="multi")return `<ul>${a.map(L).join("")}</ul>`;
+  if(q.type==="order")return `<ol>${q.items.slice().sort((x,y)=>(+a[x]||99)-(+a[y]||99)).map(t=>`<li>${a[t]?"":"(בלי מספר) "}${esc(t)}</li>`).join("")}</ol>`;
+  if(q.type==="cloze")return esc(q.text).replace(/\{(\d+)\}/g,(_,b)=>`<b>[${esc(a[b]||"…")}]</b>`);
+  if(q.type==="fill")return `<ul>${q.fields.map((f,k)=>`<li>${esc(f.l)}: <b>${esc(a[k]||"…")}</b></li>`).join("")}</ul>`;
+  return esc(a.text||a).replace(/\n/g,"<br>")}
+function hShowRight(q){
+  if(q.type==="mc")return `<b>${esc(q.o[0])}</b>`;
+  if(q.type==="multi")return `<ul>${q.o.slice(0,q.k).map(t=>`<li><b>${esc(t)}</b></li>`).join("")}</ul>`;
+  if(q.type==="order")return `<ol>${q.items.map(t=>`<li>${esc(t)}</li>`).join("")}</ol>`;
+  if(q.type==="cloze")return esc(q.text).replace(/\{(\d+)\}/g,(_,b)=>`<b>[${esc(q.blanks[b][0])}]</b>`);
+  if(q.type==="fill")return `<ul>${q.fields.map(f=>`<li>${esc(f.l)}: <b>${esc(f.a[0])}</b></li>`).join("")}</ul>`;
+  return esc(q.model).replace(/\n/g,"<br>")}
+function hSimReview(n,X){const d=X?{title:X.title,sim:X.key}:hDay(n),s=X?X.s:HD.sims[d.sim],rec=HP().sims[d.sim],A=rec.answers||{};
+  root.innerHTML=`${topbar("home")}<section class="panel stack"><span class="pill xp" style="align-self:flex-start">📋 התשובות שלי · ${esc(d.title)}</span>
+    <div class="row between"><b>הציון שנשמר: ${rec.total}%</b><span class="small muted">✓ מלא · ◐ חלקי · ✗ לא נכון</span></div>
+    <details class="fold"><summary><b>📖 הטקסטים</b></summary>${s.passages.map(p=>hPassage(p.id,false)).join("")}</details>
+    ${s.questions.map((q,k)=>{const a=A[q.id],[p,m]=hRecPts(q,a),st=p===m?"good":p?"":"bad";
+      return `<div class="stack" style="gap:6px;border:1px solid var(--line);border-radius:14px;padding:10px">
+        <div class="row between"><b>${k+1}. ${p===m?"✓":p?"◐":"✗"}</b><span class="pill">${p}/${m} נק׳</span></div>
+        <p style="margin:0;font-weight:700">${esc(q.q)}</p>
+        <div class="fb ${st}" style="${st?"":"background:var(--bg2)"};display:block"><b>התשובה שלך:</b><div>${hShowAns(q,a)}</div></div>
+        ${p===m&&q.type!=="open"?"":`<div class="fb good" style="display:block"><b>${q.type==="open"?"תשובה לדוגמה":"התשובה הנכונה"}:</b><div>${hShowRight(q)}</div>${q.e?`<span class="ex">${esc(q.e)}</span>`:""}</div>`}
+        ${q.type==="open"?`<div class="small">${q.rubric.map((r,j)=>`${a&&a.ticks&&a.ticks[j]?"✅":"⬜"} ${esc(r)}`).join("<br>")}</div>`:""}</div>`}).join("")}
+    ${hRevButtons(s,rec).replace('<button class="btn primary block" id="hrev">📋 לראות את התשובות שלי</button>',"")}
+    <button class="btn ghost block" data-nav="home">למפה ←</button></section>`;
+  bindNav();hRevBind(n,X,s,rec)}
+function hSim(n,practice,X,only){
+  const d=X?{title:X.title,sim:X.key}:hDay(n),s=X?X.s:HD.sims[d.sim],qs=only?s.questions.filter(q=>only.has(q.id)):s.questions;
   const drafts=HP().simDraft||(HP().simDraft={});let dr=!practice&&drafts[d.sim];
   if(!dr){dr={start:Date.now(),ans:{},flag:[],opts:{},i:0};qs.forEach(q=>{const o=hShuffleFor(q);if(o)dr.opts[q.id]=o});if(!practice){drafts[d.sim]=dr;save()}}
   const end=dr.start+s.minutes*60000,ans=dr.ans,opts=dr.opts,flag=new Set(dr.flag);
@@ -17505,12 +17542,13 @@ function hSim(n,practice,X){
       if(!practice){const a={};qs.forEach(q=>a[q.id]=q.type!=="open"?ans[q.id]??null:{text:ans[q.id]||"",ticks:ticks[q.id]});
         HP().sims[d.sim]={at:new Date().toISOString(),overtime:overtime||Date.now()>end,total,byDim,answers:a,right};delete drafts[d.sim];if(!X)hMarkDone(n);else save()}
       const rec={total,byDim};
-      root.innerHTML=`${topbar("home")}<section class="panel stack" style="text-align:center"><span class="pill xp" style="align-self:center">${esc(d.title)}${practice?" · תרגול (לא נשמר)":""}</span>
+      root.innerHTML=`${topbar("home")}<section class="panel stack" style="text-align:center"><span class="pill xp" style="align-self:center">${esc(d.title)}${only?" · תיקון טעויות (לא נשמר)":practice?" · תרגול (לא נשמר)":""}</span>
         <div class="score num">${total}%</div>${overtime?`<p class="small muted">הוגש אחרי שנגמר הזמן</p>`:""}
         <div class="stack" style="text-align:start">${hDims(rec)}</div>
         ${X?`<div class="stack" style="text-align:start;gap:4px"><b>שאלה אחרי שאלה</b><div class="row" style="gap:6px">${qs.map((q,k)=>{const [p,m]=q.type==="open"?[ticks[q.id].filter(Boolean).length,3]:hScore(q,ans[q.id]);return `<span class="pill" style="background:${p===m?"var(--good-soft)":p?"var(--bg2)":"color-mix(in srgb,var(--bad) 15%,var(--surface))"}">${k+1}: ${p}/${m}</span>`}).join("")}</div><p class="small muted">שאלות שלא קיבלו את מלוא הנקודות נכנסו למאגר הטעויות.</p></div>`:""}</section>${practice||X?"":hProgressCard()}
-        <button class="btn primary block" data-nav="home">למפה ←</button>`;
-      bindNav();if(!practice)confetti();
+        ${practice?"":`<div class="stack">${hRevButtons(s,HP().sims[d.sim])}</div>`}
+        <button class="btn ${practice?"primary":"ghost"} block" data-nav="home">למפה ←</button>`;
+      bindNav();if(!practice){hRevBind(n,X,s,HP().sims[d.sim]);confetti()}
     }
   };
   if(dr.submitted)grade();else draw();
