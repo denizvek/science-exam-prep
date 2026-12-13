@@ -137,7 +137,7 @@ const ENGLISH_G5=(()=>{
    {id:"e5g4",title:"my, your, his, her, our, their – של מי?",img:"en5Pron",pts:["I → <b>my</b> (שלי)","you → <b>your</b> (שלך / שלכם)","he → <b>his</b> (שלו)","she → <b>her</b> (שלה)","it → <b>its</b> (שלו / שלה – לחפץ או לחיה)","we → <b>our</b> (שלנו)","they → <b>their</b> (שלהם / שלהן)","המילה באה לפני הדבר: <b>her</b> bag = התיק שלה","Mia and Ella have a cat. <b>Their</b> cat is white."],
     check:{q:"Dana has a guitar. ___ guitar is blue.",o:["Her","His","Their","My"],a:0}}
    ]},
-  {id:"tobe",name:"To be · am / is / are",tag:"עולם 4",art:"en5Tobe",blurb:"חיובי ושלילי, צורות מקוצרות, שמות תואר, בניית משפטים ותיקון טעויות",
+  {id:"tobe",sheet:true,name:"To be · am / is / are",tag:"עולם 4",art:"en5Tobe",blurb:"חיובי ושלילי, צורות מקוצרות, שמות תואר, בניית משפטים ותיקון טעויות · 📝 דף עבודה",
    lessons:[
    {id:"e5g3",title:"to be – positive: am / is / are",img:"en5Tobe",pts:["I <b>am</b> → I'm","he / she / it <b>is</b> → he's, she's, it's","we / you / they <b>are</b> → we're, you're, they're","I am tired. – אני עייף/ה.","She is cold. – קר לה.","They are funny. – הם מצחיקים.","בעברית אין מילה כזו, אבל באנגלית חייבים:","I <b>am</b> hungry. = אני רעב/ה.","שלילה: I'm not · he isn't · they aren't"],
     check:{q:"We ___ wet.",o:["are","is","am","be"],a:0}},
@@ -428,9 +428,15 @@ const ENGLISH_G5=(()=>{
   );
 
 
+  /* word cards: a picture and the example sentence in English and Hebrew, the word in bold */
+  const PIC={"a lot of":["🍬🍬🍬","הרבה"],"goal":["🥅","שער"],"kick":["🦵⚽","תבעטו"],"song":["🎵","שיר"],"also":["➕","גם"],"hobby":["🎨","התחביב"],"piano":["🎹","בפסנתר"],"subject":["📚","המקצוע"],"far":["🏝️","רחוק"],"Israel":["🇮🇱","בישראל"],"play":["⚽","משחקים"],"age":["🎂","גיל"],"flat":["🏢","בדירה"],"like":["👩‍👧","כמו"],"soon":["⏳","בקרוב"],"bathroom":["🛁","חדר האמבטיה"],"guitar":["🎸","בגיטרה"],"same":["👯","באותה"],"teach":["👩‍🏫","מלמדת"],"building":["🏬","הבניין"],"her":["👜","שלה"],"sofa":["🛋️","הספה"],"toilet":["🚽","השירותים"],"about":["🐶📖","על"],"every":["📅","כל"],"special":["⭐","מיוחד"],"their":["🏠","שלהם"],"classroom":["🏫","הכיתה"],"forty":["4️⃣0️⃣","ארבעים"],"student":["🧑‍🎓","תלמידה"],"trip":["🚌","לטיול"],"dining room":["🍽️","בחדר האוכל"],"other":["✏️✏️","אחרים"],"study":["📖","לומד/ת"],"wait":["⏰","חכו"],"candy":["🍭","ממתקים"],"everyone":["👨‍👩‍👧‍👦","כולם"],"July":["☀️","ביולי"],"sweet":["🍰","מתוקה"],"date":["📆","התאריך"],"flour":["🌾","קמח"],"outside":["🌳","בחוץ"],"then":["➡️","אחר כך"],"do":["✍️","עושה"],"give":["🤲","תנו"],"ready":["✅","מוכנים"],"throw":["🤾","זרקו"],"color":["🎨","הצבע"],"ask":["🙋","שואל/ת"],"alphabet":["🔤","באלפבית"],"ruler":["📏","סרגל"],"count":["🔢","סופרים"],"answer":["💡","התשובה"],"page":["📄","בעמוד"],"letter":["🅱️","האות"],"question":["❓","שאלה"],"sentence":["📝","משפט"],"word":["💬","מילה"],"notebook":["📓","המחברת"],"pencil":["✏️","עיפרון"],"school":["🏫","בית הספר"],"teacher":["👩‍🏫","המורה"],"book":["📕","הספר"],"girl":["👧","הילדה"],"boy":["👦","לילד"],"woman":["👩","האישה"],"man":["👨","האיש"],"kids":["🧒🧒","הילדים"],"grandmother":["👵","סבתא"],"grandfather":["👴","לסבא"],"brother":["👦","אחי"],"sister":["👧","אחותי"],"Mom":["👩","אמא"],"Dad":["👨","אבא"],"friend":["🤝","החבר"],"family":["👨‍👩‍👧","משפחה"],"baby":["👶","התינוק"],"car":["🚗","המכונית"],"bird":["🐦","הציפור"],"dog":["🐕","הכלב"],"cat":["🐈","החתול"],"house":["🏠","לבית"],"computer":["💻","המחשב"],"sandwich":["🥪","כריך"],"garden":["🌷","בגינה"],"funny":["😂","מצחיק"],"cold":["🥶","קר"],"hungry":["😋","רעב/ה"],"wet":["💦","רטוב"],"happy":["😊","שמחים"],"sad":["😢","עצוב/ה"],"tired":["😴","עייפים"],"warm":["♨️","חמימים"],"big":["🐘","גדול"],"small":["🐭","קטן"]};
+  const escH=t=>String(t).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+  const bold=(t,w,re)=>escH(t).replace(re||w,m=>`<b>${m}</b>`);
+  const cardOf=([en,he,,sen,tr])=>{const x=PIC[en];if(!x)return [en,he];
+    return [en,he,{pic:x[0],en:bold(sen,null,new RegExp("\\b"+en+"\\w*","i")),he:bold(tr,x[1])}]};
   const CARDS={
-   vocab:UNITS.map(([en,he])=>[en,he]),
-   basic:BASIC.map(([en,he])=>[en,he]),
+   vocab:UNITS.map(cardOf),
+   basic:BASIC.map(cardOf),
    grammar:[...PRON.map(([en,he])=>[en,he]),["I ___ (to be)","am"],["he / she / it ___","is"],["we / you / they ___","are"],["Mom and I","we"],["the kids","they"],["the computer","it"],["my brother","he"],["the girl","she"],["you and Dad","you"],["she → ___ bag","her bag"],["they → ___ sofa","their sofa"],["we → ___ flat","our flat"],["he → ___ guitar","his guitar"]],
    tobe:[["I ___","am"],["he / she / it ___","is"],["we / you / they ___","are"],["I am not","I'm not"],["He is not","He isn't"],["They are not","They aren't"],["I am","I'm"],["She is","She's"],["We are","We're"],...ADJ.map(([en,he])=>[en,he])],
    spell:[["bath + room","bathroom"],["class + room","classroom"],["every + one","everyone"],["out + side","outside"],["ui","building, guitar"],["ou","flour, about"],["y בסוף","hobby, candy, study, every, forty, ready, July"],["note + book","notebook"],["grand + mother","grandmother"],["grand + father","grandfather"],["sand + wich","sandwich"],["ph = f","alphabet"],["w שקטה","answer"],["qu…","question"],["sch…","school"],["אותיות כפולות","funny, happy, letter"],["sen-ten-ce","sentence"],["com-pu-ter","computer"],["co-lor","color"]],
@@ -483,8 +489,48 @@ const ENGLISH_G5=(()=>{
     return h.replace(RUN,m=>{if(!/<[bi]>/.test(m))return m;const a=m.match(/^\s*/)[0],z=m.match(/\s*$/)[0];return `${a}<span dir="ltr">${m.trim()}</span>${z}`})};
   WORLDS.forEach(w=>w.lessons.forEach(l=>{l.pts=l.pts.map(fixDir);l.check.q=fixDir(l.check.q)}));
   [...QB,...QB2].forEach(q=>{q.q=fixDir(q.q)});
+
+  /* worksheet "Pronouns + am / is / are + Adjectives" (parts A–F like the class worksheet); a new random sheet every time */
+  const SADJ=[["happy","שמח","שמחה","שמחים","שמחות"],["tired","עייף","עייפה","עייפים","עייפות"],["hungry","רעב","רעבה","רעבים","רעבות"],["tall","גבוה","גבוהה","גבוהים","גבוהות"],
+    ["short","נמוך","נמוכה","נמוכים","נמוכות"],["sad","עצוב","עצובה","עצובים","עצובות"],["funny","מצחיק","מצחיקה","מצחיקים","מצחיקות"],["strong","חזק","חזקה","חזקים","חזקות"],
+    ["smart","חכם","חכמה","חכמים","חכמות"],["cute","חמוד","חמודה","חמודים","חמודות"],["small","קטן","קטנה","קטנים","קטנות"],["big","גדול","גדולה","גדולים","גדולות"],
+    ["thirsty","צמא","צמאה","צמאים","צמאות"],["angry","כועס","כועסת","כועסים","כועסות"],["kind","נחמד","נחמדה","נחמדים","נחמדות"],["young","צעיר","צעירה","צעירים","צעירות"],
+    ["beautiful","יפה","יפה","יפים","יפות"],["ready","מוכן","מוכנה","מוכנים","מוכנות"],["excited","נרגש","נרגשת","נרגשים","נרגשות"],["scared","מפחד","מפחדת","מפחדים","מפחדות"],
+    ["wet","רטוב","רטובה","רטובים","רטובות"],["dirty","מלוכלך","מלוכלכת","מלוכלכים","מלוכלכות"],["clever","חכם","חכמה","חכמים","חכמות"],["great","נהדר","נהדרת","נהדרים","נהדרות"]];
+  /* [english subject, verb, hebrew, form 1 m / 2 f / 3 m pl / 4 f pl] */
+  const SSUB=[["I","am","אני",1],["I","am","אני",2],["You","are","אתה",1],["You","are","את",2],["He","is","הוא",1],["She","is","היא",2],["We","are","אנחנו",3],["They","are","הם",3],["They","are","הן",4],
+    ["The dog","is","הכלב",1],["The cat","is","החתול",1],["My mother","is","אמא שלי",2],["My father","is","אבא שלי",1],["The boys","are","הבנים",3],["The girls","are","הבנות",4],
+    ["Tom and Dan","are","תום ודן",3],["My friends","are","החברים שלי",3],["The baby","is","התינוק",1],["My sister","is","אחותי",2],["The cats","are","החתולים",3],["It","is","זה",1]];
+  const rnd=a=>a[Math.floor(Math.random()*a.length)];
+  const mix=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+  const VERBS=["am","is","are"];
+  const sheetItems=n=>{const out=[],seen=new Set();let guard=0;
+    while(out.length<n&&guard++<500){const sb=rnd(SSUB),ad=rnd(SADJ);if(sb[0]==="It"&&!["small","big","cute","wet","dirty","beautiful","great","ready"].includes(ad[0]))continue;
+      const k=sb[0]+ad[0];if(seen.has(k)||seen.has(sb[0]))continue;seen.add(k);seen.add(sb[0]);out.push({s:sb[0],v:sb[1],he:sb[2],g:sb[3],adj:ad[0],hadj:ad[sb[3]]})}return out};
+  const SHEET=()=>{
+    const A=sheetItems(10).map(x=>({q:`${x.s} ___ ${x.adj}.`,a:[x.v]}));
+    const B=sheetItems(8).map(x=>({q:`${x.s} ( am / is / are ) ${x.adj}.`,o:VERBS,a:x.v}));
+    const SUBALT={"My mother":["My mother","My mom","Mom"],"My father":["My father","My dad","Dad"],"It":["It","This"]},ADJALT={smart:["smart","clever"],clever:["clever","smart"]};
+    const C=sheetItems(6).map(x=>({q:`${x.he} ${x.hadj}.`,a:(SUBALT[x.s]||[x.s]).flatMap(sb=>(ADJALT[x.adj]||[x.adj]).flatMap(ad=>variants(`${sb} ${x.v} ${ad}.`).split("|")))}));
+    const D=sheetItems(6).map(x=>{const w=[x.s,x.v,x.adj];let m;do m=mix(w);while(m.join()===w.join());return {q:m.join(" / "),w:m,a:[`${x.s} ${x.v} ${x.adj}.`]}});
+    const E=sheetItems(6).map(x=>({q:`${x.s} ${rnd(VERBS.filter(v=>v!==x.v))} ${x.adj}.`,a:variants(`${x.s} ${x.v} ${x.adj}.`).split("|")}));
+    return {A,B,C,D,E}};
+  /* part F – free writing: subject + am / is / are (+ not) + adjective */
+  const ADJ_OK=new Set([...SADJ.map(a=>a[0]),...ADJ.map(a=>a[0]),"cold","hot","warm","good","bad","nice","new","old","sick","busy","late","fine","fat","thin","clean","quiet","sweet","special","ready","far","lazy","shy","brave","bored","busy","sleepy","pretty","fast","slow","rich","poor","sorry","proud","lucky","free"]);
+  const checkFree=raw=>{const t=String(raw).trim().replace(/[’]/g,"'");if(!t)return null;
+    if(!/^[A-Z]/.test(t))return "משפט מתחיל באות גדולה.";
+    if(!/[.!]$/.test(t))return "בסוף המשפט שמים נקודה.";
+    let x=t.replace(/[.!]+$/,"").replace(/\b(I)'m\b/,"$1 am").replace(/\b(\w+)'re\b/,"$1 are").replace(/\b(\w+)'s\b/,"$1 is").replace(/\bisn't\b/,"is not").replace(/\baren't\b/,"are not");
+    const m=x.match(/^(.+?)\s+(am|is|are)\s+(not\s+)?(very\s+|so\s+|too\s+)?([A-Za-z]+)$/i);
+    if(!m)return /\b(am|is|are)\b/i.test(x)?"המבנה: מי + am / is / are + איך (מילה אחת), למשל: I am happy.":"חסר am / is / are.";
+    const sub=m[1],v=m[2].toLowerCase(),adj=m[5].toLowerCase(),low=sub.toLowerCase();
+    if(/\b(am|is|are)\b/i.test(sub))return "יש יותר מדי am / is / are במשפט.";
+    const need=low==="i"?"am":["you","we","they"].includes(low)||/\band\b/.test(low)||low.includes(" ")&&/s$/.test(low)?"are":"is";
+    if(v!==need)return `עם ${sub} צריך ${need}, לא ${v}.`;
+    if(!ADJ_OK.has(adj))return `✓? בדקו שהמילה ${adj} היא תואר (איך?), כמו happy או tall.`;
+    return "ok"};
   for(const k in PASSAGES)PASSAGES[k].audio="audio/en5/"+k+".mp3";   // recorded with a natural voice (inworld-tts-2 "Ashley")
-  return {EXAM_Q:32,WORDS,WORLDS,CARDS,QB,QB2,PASSAGES,FILL,MATCH,MISTAKES,SPELL};
+  return {EXAM_Q:32,SHEET,checkFree,WORDS,WORLDS,CARDS,QB,QB2,PASSAGES,FILL,MATCH,MISTAKES,SPELL};
 })();
 Object.assign(ILL,{
 en5New:()=>TILES([["🎸","guitar"],["🎹","piano"],["⚽","goal"],["🏢","building"],["🚌","trip"],["🍬","candy"]],"#e7f0ff"),
