@@ -171,11 +171,8 @@ const ENGLISH_G5=(()=>{
    {id:"e5r2",title:"True or False · Who is it?",img:"en5Read",pts:["True – נכון · False – לא נכון","בודקים כל פרט: מספר, שם, צבע.","Emma is ten. ≠ Emma is seven. → False","he / she / they בטקסט – על מי מדובר? מחפשים את השם במשפט הקודם.","Lily has a dog. It is funny. → it = the dog"],
     check:{q:"Text: <i>Gil is nine.</i> Sentence: <i>Gil is ten.</i>",o:["False","True"],a:0}}
    ]},
-  {id:"listen",name:"Listening · האזנה 🎧",tag:"עולם 8",art:"en5Listen",blurb:"האפליקציה משמיעה סיפור – ואחר כך עונים על שאלות",
-   lessons:[
-   {id:"e5l1",title:"How to listen – איך מתרגלים האזנה",img:"en5Listen",pts:["בכל שאלה יש כפתור ▶️ להשמיע את הסיפור. הטקסט לא מופיע – רק מקשיבים!","קודם קוראים את השאלה, ואז מקשיבים בדיוק לפרט הזה.","התשובות נפתחות רק אחרי ששומעים את הסיפור עד הסוף.","אפשר להקשיב שוב כמה פעמים שרוצים, וגם לאט 🐢.","כל השאלות על אותו סיפור באות ברצף – כבר שמעתם? אפשר לענות מיד.","מקשיבים למילות מפתח: שמות, מספרים, צבעים, ימים ומקומות.","אחרי שעונים נכון אפשר לפתוח את הטקסט ולבדוק מה שמעתם.","הקול באנגלית אמריקאית. אם אין קול – בודקים שהשמע בטלפון פתוח ולא על שקט."],
-    check:{q:`לחצו 🔊 והקשיבו: ${sayBtn("Tom is nine years old.")}<br><b>How old is Tom?</b>`,o:["9","19","10","5"],a:0}}
-   ]}
+  {id:"listen",name:"Listening · האזנה 🎧",tag:"עולם 8",art:"en5Listen",blurb:"האפליקציה משמיעה סיפור – ואחר כך עונים על שאלות",practiceOnly:true,
+   lessons:[]}
   ];
 
   /* ---------- original reading texts ---------- */
@@ -388,8 +385,8 @@ const ENGLISH_G5=(()=>{
    mc("spell","e5w3","כתבו באנגלית: <b>אלפבית</b>",["alphabet","x"],"אלפבית = alphabet",{typed:"text"})
   );
   /* world 8: listening – the story is played, the text is hidden */
-  const ls=(ctx,q,o,e)=>mc("listen","e5l1",q,o,e,{ctx,listen:true});
-  const lt=(ctx,q,isTrue,e)=>({...tf(ctx,"e5l1",q,isTrue,e),w:"listen",listen:true});
+  const ls=(ctx,q,o,e)=>mc("listen",null,q,o,e,{ctx,listen:true});
+  const lt=(ctx,q,isTrue,e)=>({...tf(ctx,null,q,isTrue,e),w:"listen",listen:true});
   QB.push(
    ls("l_friend","How old is Itay?",["10","11","7","12"],"I'm ten years old."),
    ls("l_friend","Where is Omri from?",["Eilat","Haifa","Tel Aviv","Italy"],"Omri is from Eilat."),
@@ -438,8 +435,7 @@ const ENGLISH_G5=(()=>{
    tobe:[["I ___","am"],["he / she / it ___","is"],["we / you / they ___","are"],["I am not","I'm not"],["He is not","He isn't"],["They are not","They aren't"],["I am","I'm"],["She is","She's"],["We are","We're"],...ADJ.map(([en,he])=>[en,he])],
    spell:[["bath + room","bathroom"],["class + room","classroom"],["every + one","everyone"],["out + side","outside"],["ui","building, guitar"],["ou","flour, about"],["y בסוף","hobby, candy, study, every, forty, ready, July"],["note + book","notebook"],["grand + mother","grandmother"],["grand + father","grandfather"],["sand + wich","sandwich"],["ph = f","alphabet"],["w שקטה","answer"],["qu…","question"],["sch…","school"],["אותיות כפולות","funny, happy, letter"],["sen-ten-ce","sentence"],["com-pu-ter","computer"],["co-lor","color"]],
    writing:[["letter","אות"],["word","מילה"],["sentence","משפט"],["question","שאלה"],["אני עייף/ה","I am tired."],["a red car","מכונית אדומה"],["יש לי…","I have …"],["יש לו / לה…","He / She has …"]],
-   reading:[["Who?","מי"],["What?","מה"],["Where?","איפה"],["How old?","בן/בת כמה"],["How many?","כמה"],["Why?","למה"],["True / False","נכון / לא נכון"],["Love, Yoav","מי כתב את המייל? יואב"]],
-   listen:[["listen","להקשיב"],["story","סיפור"],["When?","מתי"],["What color?","איזה צבע"],["What day?","איזה יום"],["o'clock","השעה (בדיוק)"],["Friday","יום שישי"],["Tuesday","יום שלישי"]]
+   reading:[["Who?","מי"],["What?","מה"],["Where?","איפה"],["How old?","בן/בת כמה"],["How many?","כמה"],["Why?","למה"],["True / False","נכון / לא נכון"],["Love, Yoav","מי כתב את המייל? יואב"]]
   };
   const FILL={
    vocab:{bank:["hobby","goal","piano","building","bathroom","trip","flour","outside"],items:[
@@ -458,9 +454,7 @@ const ENGLISH_G5=(()=>{
    spell:{bank:["notebook","question","grandmother","alphabet","school","answer"],items:[
     ["I write my homework in a ","notebook","."],["Can I ask a ","question","?"],["My ","grandmother"," is Mom's mother."],["A, B, C … Z – the English ","alphabet","."],["We learn English at ","school","."],["Who knows the ","answer","?"]]},
    reading:{bank:["eleven","guitar","Lily","Sam","forty","July"],items:[
-    ["Noa is ","eleven"," years old."],["Noa plays the ","guitar","."],["","Lily"," has a big brown dog."],["","Sam"," plays the piano every day."],["There are ","forty"," students in the class."],["Grandma's cookies: it is ","July","."]]},
-   listen:{bank:["Friday","bananas","eleven","guitar","blue","Tuesday"],items:[
-    ["Shira's family goes to the zoo on ","Friday","."],["The monkeys throw ","bananas","!"],["Maya is ","eleven"," today."],["Grandpa gives Maya a new ","guitar","."],["Dan paints the box ","blue","."],["Ron's class goes to the library every ","Tuesday","."]]}
+    ["Noa is ","eleven"," years old."],["Noa plays the ","guitar","."],["","Lily"," has a big brown dog."],["","Sam"," plays the piano every day."],["There are ","forty"," students in the class."],["Grandma's cookies: it is ","July","."]]}
   };
   const MATCH=[
    {t:"👤 Pronoun → כינוי גוף",pairs:[["I","אני"],["he","הוא"],["she","היא"],["it","זה / זאת"],["we","אנחנו"],["they","הם / הן"]]},
@@ -489,6 +483,7 @@ const ENGLISH_G5=(()=>{
     return h.replace(RUN,m=>{if(!/<[bi]>/.test(m))return m;const a=m.match(/^\s*/)[0],z=m.match(/\s*$/)[0];return `${a}<span dir="ltr">${m.trim()}</span>${z}`})};
   WORLDS.forEach(w=>w.lessons.forEach(l=>{l.pts=l.pts.map(fixDir);l.check.q=fixDir(l.check.q)}));
   [...QB,...QB2].forEach(q=>{q.q=fixDir(q.q)});
+  for(const k in PASSAGES)PASSAGES[k].audio="audio/en5/"+k+".mp3";   // recorded with a natural voice (inworld-tts-2 "Ashley")
   return {EXAM_Q:32,WORDS,WORLDS,CARDS,QB,QB2,PASSAGES,FILL,MATCH,MISTAKES,SPELL};
 })();
 Object.assign(ILL,{

@@ -1863,11 +1863,8 @@ const ENGLISH_G5=(()=>{
    {id:"e5r2",title:"True or False · Who is it?",img:"en5Read",pts:["True – נכון · False – לא נכון","בודקים כל פרט: מספר, שם, צבע.","Emma is ten. ≠ Emma is seven. → False","he / she / they בטקסט – על מי מדובר? מחפשים את השם במשפט הקודם.","Lily has a dog. It is funny. → it = the dog"],
     check:{q:"Text: <i>Gil is nine.</i> Sentence: <i>Gil is ten.</i>",o:["False","True"],a:0}}
    ]},
-  {id:"listen",name:"Listening · האזנה 🎧",tag:"עולם 8",art:"en5Listen",blurb:"האפליקציה משמיעה סיפור – ואחר כך עונים על שאלות",
-   lessons:[
-   {id:"e5l1",title:"How to listen – איך מתרגלים האזנה",img:"en5Listen",pts:["בכל שאלה יש כפתור ▶️ להשמיע את הסיפור. הטקסט לא מופיע – רק מקשיבים!","קודם קוראים את השאלה, ואז מקשיבים בדיוק לפרט הזה.","התשובות נפתחות רק אחרי ששומעים את הסיפור עד הסוף.","אפשר להקשיב שוב כמה פעמים שרוצים, וגם לאט 🐢.","כל השאלות על אותו סיפור באות ברצף – כבר שמעתם? אפשר לענות מיד.","מקשיבים למילות מפתח: שמות, מספרים, צבעים, ימים ומקומות.","אחרי שעונים נכון אפשר לפתוח את הטקסט ולבדוק מה שמעתם.","הקול באנגלית אמריקאית. אם אין קול – בודקים שהשמע בטלפון פתוח ולא על שקט."],
-    check:{q:`לחצו 🔊 והקשיבו: ${sayBtn("Tom is nine years old.")}<br><b>How old is Tom?</b>`,o:["9","19","10","5"],a:0}}
-   ]}
+  {id:"listen",name:"Listening · האזנה 🎧",tag:"עולם 8",art:"en5Listen",blurb:"האפליקציה משמיעה סיפור – ואחר כך עונים על שאלות",practiceOnly:true,
+   lessons:[]}
   ];
 
   /* ---------- original reading texts ---------- */
@@ -2080,8 +2077,8 @@ const ENGLISH_G5=(()=>{
    mc("spell","e5w3","כתבו באנגלית: <b>אלפבית</b>",["alphabet","x"],"אלפבית = alphabet",{typed:"text"})
   );
   /* world 8: listening – the story is played, the text is hidden */
-  const ls=(ctx,q,o,e)=>mc("listen","e5l1",q,o,e,{ctx,listen:true});
-  const lt=(ctx,q,isTrue,e)=>({...tf(ctx,"e5l1",q,isTrue,e),w:"listen",listen:true});
+  const ls=(ctx,q,o,e)=>mc("listen",null,q,o,e,{ctx,listen:true});
+  const lt=(ctx,q,isTrue,e)=>({...tf(ctx,null,q,isTrue,e),w:"listen",listen:true});
   QB.push(
    ls("l_friend","How old is Itay?",["10","11","7","12"],"I'm ten years old."),
    ls("l_friend","Where is Omri from?",["Eilat","Haifa","Tel Aviv","Italy"],"Omri is from Eilat."),
@@ -2130,8 +2127,7 @@ const ENGLISH_G5=(()=>{
    tobe:[["I ___","am"],["he / she / it ___","is"],["we / you / they ___","are"],["I am not","I'm not"],["He is not","He isn't"],["They are not","They aren't"],["I am","I'm"],["She is","She's"],["We are","We're"],...ADJ.map(([en,he])=>[en,he])],
    spell:[["bath + room","bathroom"],["class + room","classroom"],["every + one","everyone"],["out + side","outside"],["ui","building, guitar"],["ou","flour, about"],["y בסוף","hobby, candy, study, every, forty, ready, July"],["note + book","notebook"],["grand + mother","grandmother"],["grand + father","grandfather"],["sand + wich","sandwich"],["ph = f","alphabet"],["w שקטה","answer"],["qu…","question"],["sch…","school"],["אותיות כפולות","funny, happy, letter"],["sen-ten-ce","sentence"],["com-pu-ter","computer"],["co-lor","color"]],
    writing:[["letter","אות"],["word","מילה"],["sentence","משפט"],["question","שאלה"],["אני עייף/ה","I am tired."],["a red car","מכונית אדומה"],["יש לי…","I have …"],["יש לו / לה…","He / She has …"]],
-   reading:[["Who?","מי"],["What?","מה"],["Where?","איפה"],["How old?","בן/בת כמה"],["How many?","כמה"],["Why?","למה"],["True / False","נכון / לא נכון"],["Love, Yoav","מי כתב את המייל? יואב"]],
-   listen:[["listen","להקשיב"],["story","סיפור"],["When?","מתי"],["What color?","איזה צבע"],["What day?","איזה יום"],["o'clock","השעה (בדיוק)"],["Friday","יום שישי"],["Tuesday","יום שלישי"]]
+   reading:[["Who?","מי"],["What?","מה"],["Where?","איפה"],["How old?","בן/בת כמה"],["How many?","כמה"],["Why?","למה"],["True / False","נכון / לא נכון"],["Love, Yoav","מי כתב את המייל? יואב"]]
   };
   const FILL={
    vocab:{bank:["hobby","goal","piano","building","bathroom","trip","flour","outside"],items:[
@@ -2150,9 +2146,7 @@ const ENGLISH_G5=(()=>{
    spell:{bank:["notebook","question","grandmother","alphabet","school","answer"],items:[
     ["I write my homework in a ","notebook","."],["Can I ask a ","question","?"],["My ","grandmother"," is Mom's mother."],["A, B, C … Z – the English ","alphabet","."],["We learn English at ","school","."],["Who knows the ","answer","?"]]},
    reading:{bank:["eleven","guitar","Lily","Sam","forty","July"],items:[
-    ["Noa is ","eleven"," years old."],["Noa plays the ","guitar","."],["","Lily"," has a big brown dog."],["","Sam"," plays the piano every day."],["There are ","forty"," students in the class."],["Grandma's cookies: it is ","July","."]]},
-   listen:{bank:["Friday","bananas","eleven","guitar","blue","Tuesday"],items:[
-    ["Shira's family goes to the zoo on ","Friday","."],["The monkeys throw ","bananas","!"],["Maya is ","eleven"," today."],["Grandpa gives Maya a new ","guitar","."],["Dan paints the box ","blue","."],["Ron's class goes to the library every ","Tuesday","."]]}
+    ["Noa is ","eleven"," years old."],["Noa plays the ","guitar","."],["","Lily"," has a big brown dog."],["","Sam"," plays the piano every day."],["There are ","forty"," students in the class."],["Grandma's cookies: it is ","July","."]]}
   };
   const MATCH=[
    {t:"👤 Pronoun → כינוי גוף",pairs:[["I","אני"],["he","הוא"],["she","היא"],["it","זה / זאת"],["we","אנחנו"],["they","הם / הן"]]},
@@ -2181,6 +2175,7 @@ const ENGLISH_G5=(()=>{
     return h.replace(RUN,m=>{if(!/<[bi]>/.test(m))return m;const a=m.match(/^\s*/)[0],z=m.match(/\s*$/)[0];return `${a}<span dir="ltr">${m.trim()}</span>${z}`})};
   WORLDS.forEach(w=>w.lessons.forEach(l=>{l.pts=l.pts.map(fixDir);l.check.q=fixDir(l.check.q)}));
   [...QB,...QB2].forEach(q=>{q.q=fixDir(q.q)});
+  for(const k in PASSAGES)PASSAGES[k].audio="audio/en5/"+k+".mp3";   // recorded with a natural voice (inworld-tts-2 "Ashley")
   return {EXAM_Q:32,WORDS,WORLDS,CARDS,QB,QB2,PASSAGES,FILL,MATCH,MISTAKES,SPELL};
 })();
 Object.assign(ILL,{
@@ -17781,7 +17776,8 @@ const roundsOf=wid=>Math.ceil(worldQs(wid).length/ROUND_MAX);
 const roundSize=wid=>Math.ceil(worldQs(wid).length/roundsOf(wid));
 const masteredIn=wid=>worldQs(wid).filter(q=>M()[q.id]).length;
 function worldMeter(wid){
-  const w=W[wid];const L=w.lessons.filter(l=>lessonDone(l.id)).length/w.lessons.length;
+  const w=W[wid];if(w.practiceOnly)return Math.floor(100*masteredIn(wid)/worldQs(wid).length+1e-9);
+  const L=w.lessons.filter(l=>lessonDone(l.id)).length/w.lessons.length;
   const C=CARDS[wid].filter((_,i)=>P.cards[wid+i]).length/CARDS[wid].length;
   const Pr=masteredIn(wid)/worldQs(wid).length;
   return Math.floor(100*(.5*L+.3*C+.2*Pr)+1e-9);
@@ -18224,7 +18220,7 @@ function home(){
     <div class="profiles">${st.map(x=>`<button data-redo="${x.w.id}:${x.i}">📖 ${x.l.title}</button>`).join("")}</div></section>`:""})()}
   ${DAILY?hPlanHTML():""}<div class="worlds${WORLDS.length===4?" four":""}" ${DAILY?"hidden":""}>${WORLDS.map(w=>{const wm=worldMeter(w.id),d=w.lessons.filter(l=>lessonDone(l.id)).length;return `<button class="world w-${w.id}" data-nav="world:${w.id}">
     <div class="art">${ILL[w.art]()}</div>
-    <div class="body"><span class="tag">${w.tag} · ${d}/${w.lessons.length} שיעורים</span><h3>${w.name}</h3><span class="small muted">${w.blurb}</span>
+    <div class="body"><span class="tag">${w.tag} · ${w.practiceOnly?"תרגול בלבד":`${d}/${w.lessons.length} שיעורים`}</span><h3>${w.name}</h3><span class="small muted">${w.blurb}</span>
     <div class="row between"><div class="bar" style="flex:1"><i style="width:${wm}%"></i></div><b class="num small">${wm}%</b></div></div></button>`}).join("")}</div>
   <section class="exam" ${DAILY?"hidden":""}>
     <div class="stack"><span class="pill ${open?"xp":""}" style="align-self:flex-start">${open?"פתוח":"נעול"}</span><h2>המבחן המסכם</h2>
@@ -18330,11 +18326,11 @@ function boardTable(rows,compact,from=0){
 
 /* ---------- world ---------- */
 function world(wid,tab){
-  const w=W[wid];tab=tab||"lessons";
+  const w=W[wid];tab=w.practiceOnly?"practice":tab||"lessons";
   root.innerHTML=`${topbar("home")}
   <section class="whead w-${wid}"><div class="txt"><span class="tag">${w.tag}</span><h1>${w.name}</h1><p class="muted">${w.blurb}</p>
     <div class="row"><div class="bar" style="flex:1"><i style="width:${worldMeter(wid)}%"></i></div><b class="num">${worldMeter(wid)}%</b></div></div>${ILL[w.art]()}</section>
-  <div class="tabs w-${wid}" role="tablist">${[["lessons","📖 שיעורים"],["cards","🃏 כרטיסיות"],["practice","🎯 תרגול"]].map(([k,n])=>`<button role="tab" aria-selected="${k===tab}" data-tab="${k}">${n}</button>`).join("")}</div>
+  <div class="tabs w-${wid}" role="tablist" ${w.practiceOnly?"hidden":""}>${[["lessons","📖 שיעורים"],["cards","🃏 כרטיסיות"],["practice","🎯 תרגול"]].map(([k,n])=>`<button role="tab" aria-selected="${k===tab}" data-tab="${k}">${n}</button>`).join("")}</div>
   <div id="wbody" class="w-${wid}"></div>`;
   bindNav();
   root.querySelectorAll("[data-tab]").forEach(b=>b.onclick=()=>world(wid,b.dataset.tab));
@@ -18430,16 +18426,34 @@ function passageBox(k){const ps=PASSAGES[k],lis=COURSE.EN5&&ps.ltr;
   return `<details class="passage" open data-pk="${k}"><summary>📖 ${ps.t}</summary>${lis?`<div class="listen"><button class="btn xp" data-listen="0">🔊 להאזין לטקסט</button><button class="btn ghost" data-listen="1">🐢 לאט</button><button class="btn ghost" data-listen="stop">⏹ עצירה</button><button class="btn ghost" data-hidetext>🙈 רק להאזין</button></div>`:""}<ol ${ps.ltr?'dir="ltr" style="text-align:left"':""}>${ps.lines.map(l=>`<li>${esc(l)}</li>`).join("")}</ol></details>`}
 /* listening (English, grade ה): the device reads English aloud (speechSynthesis, en-US). Words: a 🔊 with data-say. Texts: line by line, the line being read is marked */
 const HEARD=new Set();   // listening stories heard to the end in this visit
-function listenBox(k,showText){const ps=PASSAGES[k],heard=HEARD.has(k)||!SAY_OK;
+function listenBox(k){const ps=PASSAGES[k],can=SAY_OK||!!ps.audio,heard=HEARD.has(k)||!can;
+  if(STORY.k&&STORY.k!==k)stopStory();
   return `<div class="lisbox" data-pk="${k}"><span class="lt">🎧 האזנה: ${esc(ps.t)}</span>
-    ${SAY_OK?`<button class="btn xp play" data-listen="0">▶️ ${heard?"להשמיע שוב":"להשמיע את הסיפור"}</button>
+    ${can?`<button class="btn xp play" data-listen="0">▶️ ${heard?"להשמיע שוב":"להשמיע את הסיפור"}</button>
     <div class="row2"><button class="btn ghost" data-listen="1">🐢 לאט</button><button class="btn ghost" data-listen="stop">⏹ עצירה</button></div>`:""}
-    <div class="st${heard?" ok":""}">${!SAY_OK?"המכשיר הזה לא יודע להשמיע – קראו את הסיפור:":heard?"✓ שמעתם את הסיפור – עכשיו עונים. אפשר להקשיב שוב.":"קראו את השאלה, לחצו ▶️ והקשיבו עד הסוף – ואז התשובות ייפתחו."}</div>
-    ${!SAY_OK?`<ol dir="ltr" style="text-align:left">${ps.lines.map(l=>`<li>${esc(l)}</li>`).join("")}</ol>`:showText?`<details><summary>📖 להציג את הטקסט</summary><ol dir="ltr" style="text-align:left">${ps.lines.map(l=>`<li>${esc(l)}</li>`).join("")}</ol></details>`:""}</div>`}
+    <div class="st${heard?" ok":""}">${!can?"המכשיר הזה לא יודע להשמיע – קראו את הסיפור:":heard?HEARD_MSG:"קראו את השאלה, לחצו ▶️ והקשיבו עד הסוף – ואז התשובות ייפתחו."}</div>
+    ${!can?`<ol dir="ltr" style="text-align:left">${ps.lines.map(l=>`<li>${esc(l)}</li>`).join("")}</ol>`:`<details data-showtext><summary>📖 להציג את הטקסט</summary><ol dir="ltr" style="text-align:left">${ps.lines.map(l=>`<li>${esc(l)}</li>`).join("")}</ol></details>`}</div>`}
+const HEARD_MSG="✓ שמעתם את הסיפור – עכשיו עונים. אפשר להקשיב שוב.";
 function markHeard(k){if(HEARD.has(k))return;HEARD.add(k);
-  document.querySelectorAll(`.lisbox[data-pk="${k}"] .st`).forEach(x=>{x.classList.add("ok");x.textContent="✓ שמעתם את הסיפור – עכשיו עונים. אפשר להקשיב שוב."});
-  document.querySelectorAll(".opts.locked").forEach(o=>{o.classList.remove("locked");o.querySelectorAll(".opt[data-lock]").forEach(b=>{b.disabled=false;b.removeAttribute("data-lock")})});
-  document.querySelectorAll(".typed[data-lock] input,.typed[data-lock] button").forEach(b=>b.disabled=false)}
+  document.querySelectorAll(`.lisbox[data-pk="${k}"] .st`).forEach(x=>{x.classList.add("ok");x.textContent=HEARD_MSG});
+  document.querySelectorAll(".opts.locked").forEach(o=>{o.classList.remove("locked");o.querySelectorAll(".opt[data-lock]").forEach(b=>{b.disabled=false;b.removeAttribute("data-lock")})})}
+/* recorded stories: one audio element; slow = playbackRate 0.7 (pitch kept), switching speed keeps the place */
+const STORY={a:null,k:null};
+function stopStory(){if(STORY.a){STORY.a.pause()}STORY.k=null;if(SAY_OK)try{speechSynthesis.cancel()}catch(e){}document.querySelectorAll("li.speaking").forEach(x=>x.classList.remove("speaking"))}
+function storyLines(k,j){document.querySelectorAll(`[data-pk="${k}"] li`).forEach((li,x)=>li.classList.toggle("speaking",x===j))}
+function playStory(k,slow,onEnd,restart){const ps=PASSAGES[k];
+  if(!ps.audio){say(ps.lines,slow,j=>{storyLines(k,j);if(j===-1&&onEnd)onEnd()});return true}
+  if(!STORY.a){STORY.a=new Audio();STORY.a.preload="auto"}
+  const a=STORY.a,rate=slow?0.7:1;
+  try{a.preservesPitch=true;a.webkitPreservesPitch=true}catch(e){}
+  const url=new URL(ps.audio,location.href).href;
+  if(a.src!==url)a.src=url;else if(STORY.k!==k||restart||a.ended)a.currentTime=0;
+  STORY.k=k;a.playbackRate=rate;a.defaultPlaybackRate=rate;
+  const total=ps.lines.reduce((s,l)=>s+l.length,0),cum=[];ps.lines.reduce((s,l)=>(cum.push(s+l.length),s+l.length),0);
+  a.ontimeupdate=()=>{if(!a.duration)return;const f=a.currentTime/a.duration*total;storyLines(k,cum.findIndex(c=>c>=f))};
+  a.onended=()=>{storyLines(k,-1);STORY.k=null;onEnd&&onEnd()};
+  a.onerror=()=>{if(STORY.k!==k)return;STORY.k=null;say(ps.lines,slow,j=>{storyLines(k,j);if(j===-1&&onEnd)onEnd()})};   // no file: device voice
+  const p=a.play();if(p&&p.catch)p.catch(()=>{});return true}
 const SAY_OK=typeof window!=="undefined"&&"speechSynthesis" in window&&typeof SpeechSynthesisUtterance!=="undefined";
 function enVoice(){const v=SAY_OK?speechSynthesis.getVoices():[];return v.find(x=>/^en[-_]US/i.test(x.lang)&&/female|samantha|google/i.test(x.name))||v.find(x=>/^en[-_]US/i.test(x.lang))||v.find(x=>/^en/i.test(x.lang))||null}
 function say(lines,slow,onLine){
@@ -18453,19 +18467,16 @@ document.addEventListener("click",e=>{
   const b=e.target.closest("[data-say],[data-listen],[data-hidetext]");if(!b)return;
   e.preventDefault();e.stopPropagation();
   if(b.dataset.say!=null)return say(b.dataset.say,false);
-  const lb=b.closest(".lisbox");
-  if(lb){const k=lb.dataset.pk,lis=[...lb.querySelectorAll("li")];
-    if(b.dataset.listen==="stop"){if(SAY_OK)speechSynthesis.cancel();lis.forEach(x=>x.classList.remove("speaking"));clearTimeout(lb._t);return}
-    const slow=b.dataset.listen==="1",lines=PASSAGES[k].lines,words=lines.join(" ").split(/\s+/).length;
-    clearTimeout(lb._t);lb._t=setTimeout(()=>markHeard(k),(words*(slow?0.55:0.4)+lines.length*0.4+2)*1000);   // fallback when a device never reports the end
-    const st=lb.querySelector(".st");if(st&&!HEARD.has(k))st.textContent="🎧 מקשיבים…";
-    say(lines,slow,j=>{lis.forEach((li,x)=>li.classList.toggle("speaking",x===j));if(j===-1){clearTimeout(lb._t);markHeard(k)}});return}
-  const box=b.closest(".passage");if(!box)return;
-  if(b.hasAttribute("data-hidetext")){box.classList.toggle("hidetext");b.textContent=box.classList.contains("hidetext")?"👀 להציג את הטקסט":"🙈 רק להאזין";return}
-  if(b.dataset.listen==="stop"){if(SAY_OK)speechSynthesis.cancel();box.querySelectorAll("li.speaking").forEach(x=>x.classList.remove("speaking"));return}
-  const lis=[...box.querySelectorAll("li")];
-  say(PASSAGES[box.dataset.pk].lines,b.dataset.listen==="1",k=>lis.forEach((li,j)=>li.classList.toggle("speaking",j===k)));
+  const lb=b.closest(".lisbox,.passage");if(!lb)return;const k=lb.dataset.pk;
+  if(b.hasAttribute("data-hidetext")){lb.classList.toggle("hidetext");b.textContent=lb.classList.contains("hidetext")?"👀 להציג את הטקסט":"🙈 רק להאזין";return}
+  if(b.dataset.listen==="stop"){clearTimeout(lb._t);stopStory();const st=lb.querySelector(".st");if(st&&lb.classList.contains("lisbox")&&!HEARD.has(k))st.textContent="עצרתם באמצע. לחצו ▶️ והקשיבו עד הסוף – ואז התשובות ייפתחו.";return}
+  const slow=b.dataset.listen==="1",isL=lb.classList.contains("lisbox");
+  if(isL){const st=lb.querySelector(".st");if(st&&!HEARD.has(k))st.textContent="🎧 מקשיבים…";
+    if(!PASSAGES[k].audio){const lines=PASSAGES[k].lines,words=lines.join(" ").split(/\s+/).length;clearTimeout(lb._t);lb._t=setTimeout(()=>markHeard(k),(words*(slow?0.55:0.4)+lines.length*0.4+2)*1000)}}   // device voice: a fallback when the end is never reported
+  // ▶️ starts from the beginning; 🐢 while the same story plays only slows it down
+  playStory(k,slow,isL?()=>markHeard(k):null,b.dataset.listen==="0");
 },true);
+document.addEventListener("toggle",e=>{const d=e.target;if(d.matches&&d.matches("details[data-showtext]")&&d.open){const lb=d.closest(".lisbox");if(lb)markHeard(lb.dataset.pk)}},true);
 document.addEventListener("keydown",e=>{const b=e.target.closest&&e.target.closest("[data-say]");if(b&&(e.key==="Enter"||e.key===" ")){e.preventDefault();say(b.dataset.say,false)}},true);
 function buildQ(q){return {...q,opts:q.tf?q.o.map((t,k)=>({t,ok:k===q.a})):shuffle(q.o.map((t,k)=>({t,ok:k===q.a})))}}
 // a round of listening questions keeps the questions of one story together
@@ -18475,16 +18486,16 @@ function pickRound(list,size){
   const out=[];for(const grp of shuffle(Object.values(g))){if(out.length>=size)break;out.push(...shuffle(grp))}return out}
 function practiceIntro(wid,body){
   const all=worldQs(wid),n=all.length,m=masteredIn(wid),R=roundsOf(wid),size=roundSize(wid);
-  const left=all.filter(q=>!M()[q.id]),pct=Math.floor(m/n*100);
+  const left=all.filter(q=>!M()[q.id]),pct=Math.floor(m/n*100),nextQs=pickRound(left,size);
   body.innerHTML=`<div class="panel stack">
     <h2>תרגול: ${W[wid].name}</h2>
     <div class="row between"><span class="small" style="font-weight:800">שלטתם ב-${m} מתוך ${n} שאלות</span><b class="num">${pct}%</b></div>
     <div class="bar"><i style="width:${pct}%"></i></div>
     <p class="muted">כדי לסיים את הנושא צריך לענות נכון על <b>כל ${n} השאלות</b>. התרגול מחולק ל-${R} סבבים של כ-${size} שאלות, וכל סבב מלא בלי טעויות שווה ${Math.round(100/R)}%. שאלה נספרת רק כשעונים עליה נכון בניסיון הראשון. שאלות שטעיתם בהן יחזרו בסבב הבא.</p>
-    ${left.length?`<button class="btn primary" id="go">${m?"לסבב הבא":"להתחיל את הסבב הראשון"} ← (${Math.min(size,left.length)} שאלות)</button>`
+    ${left.length?`<button class="btn primary" id="go">${m?"לסבב הבא":"להתחיל את הסבב הראשון"} ← (${nextQs.length} שאלות)</button>`
       :`<div class="fb good">🎉 שלטתם בכל השאלות של ${W[wid].name}!</div><button class="btn ghost" id="rev">סבב חזרה (לא משנה את המד)</button>`}
   </div>`;
-  if(document.getElementById("go"))document.getElementById("go").onclick=()=>runQuiz({mode:"practice",wid,qs:pickRound(left,size).map(buildQ)});
+  if(document.getElementById("go"))document.getElementById("go").onclick=()=>runQuiz({mode:"practice",wid,qs:nextQs.map(buildQ)});
   if(document.getElementById("rev"))document.getElementById("rev").onclick=()=>runQuiz({mode:"practice",wid,review:true,qs:pickRound(all,size).map(buildQ)});
 }
 function examIntro(){
@@ -18508,6 +18519,7 @@ function runQuiz(st){
   const pfb=()=>{const q=qs[i],ref=lessonRef(q.les);
     if(solved[i])return `<div class="fb good">${ans[i]>=0&&q.opts[ans[i]].ok?"נכון!":"עכשיו זה נכון! 👏"}<span class="ex">${q.e}</span></div>`;
     if(tried[i].size&&q.typed==="text"){const w=q.o[q.a].split("|")[0].replace(/[.?!]$/,""),many=w.includes(" ");return `<div class="fb bad">לא בדיוק – ${many?"בדקו את סדר המילים, am / is / are והאיות":"בדקו את האיות"} ונסו שוב.<br>💡 רמז: ${many?`במשפט יש <b>${w.split(" ").length}</b> מילים, והוא מתחיל ב-<b dir="ltr">${w.split(" ")[0]}</b>.`:`יש במילה <b>${w.replace(/[^A-Za-z]/g,"").length}</b> אותיות, והיא מתחילה באות <b dir="ltr">${w[0]}</b>.`}<div class="actions"><button class="btn ghost" id="toLes">📖 לשיעור: ${ref?ref.l.title:""}</button></div></div>`}
+    if(tried[i].size&&q.listen)return `<div class="fb bad">לא בדיוק – הקשיבו שוב לסיפור (▶️, או 🐢 לאט) ונסו תשובה אחרת.</div>`;
     if(tried[i].size)return `<div class="fb bad">לא בדיוק – נסו תשובה אחרת. לא בטוחים? התשובה נמצאת בשיעור, קראו וחזרו לענות.<div class="actions"><button class="btn ghost" id="toLes">📖 לשיעור: ${ref?ref.l.title:""}</button></div></div>`;
     if(ans[i]===-1)return `<div class="fb good">קראתם את השיעור – עכשיו בחרו תשובה.</div>`;
     return ""};
@@ -18519,13 +18531,13 @@ function runQuiz(st){
     <section class="panel stack w-${q.w}">
       <div class="qhead"><span>${exam?"מבחן מסכם":"תרגול"} · ${W[q.w].name}</span><span class="num">${i+1} / ${qs.length}</span></div>
       ${exam?`<div class="dots">${qs.map((_,k)=>`<i class="${k===i?"cur":ans[k]!=null?"ans":""}"></i>`).join("")}</div>`:`<div class="bar"><i style="width:${i/qs.length*100}%"></i></div>`}
-      ${q.listen&&PASSAGES[q.ctx]?listenBox(q.ctx,!exam&&solved[i]):q.ctx&&PASSAGES[q.ctx]?passageBox(q.ctx):""}<p class="qtext">${q.q}</p>
+      ${q.listen&&PASSAGES[q.ctx]?listenBox(q.ctx):q.ctx&&PASSAGES[q.ctx]?passageBox(q.ctx):""}<p class="qtext">${q.q}</p>
       ${q.img?`<div class="qimg">${ill(q.img)}</div>`:""}
       ${q.typed?`<div class="typed"><input class="input${q.typed==="text"?" en":""}${!exam&&solved[i]?" ok":!exam&&tried[i].size&&typedVal[i]?" no":""}" id="tin" ${q.typed==="text"?'dir="ltr" autocapitalize="off" autocorrect="off" spellcheck="false" lang="en" placeholder="Type in English"':'inputmode="numeric" placeholder="כתבו את התשובה"'} autocomplete="off" value="${esc(typedVal[i])}" ${!exam&&solved[i]?"disabled":""}><button class="btn primary" id="tgo" ${!exam&&solved[i]?"disabled":""}>${exam?"שמירה":"בדיקה ✓"}</button></div>`:""}
       <div class="opts${q.tf?" two":""}${lock?" locked":""}" ${q.typed?"hidden":""}>${q.opts.map((o,k)=>{const cls=exam?(ans[i]===k?" sel":""):solved[i]&&o.ok?" right":tried[i].has(k)?" wrong":"";
         return `<button class="opt${cls}" data-k="${k}" ${!exam&&(solved[i]||tried[i].has(k))?"disabled":lock?"disabled data-lock":""}><span class="k">${q.tf?(k?"✗":"✓"):"אבגד"[k]}</span>${o.t}</button>`}).join("")}</div>
-      ${!exam&&!solved[i]&&!tried[i].size?`<button class="idk" id="idk">🤔 לא יודע/ת – לקרוא בשיעור</button>`:""}
-      ${exam&&!helped?`<button class="idk" id="help">${askHelp===i?"בטוח/ה? השאלה תיחשב כתשובה לא נכונה – לפתוח את החומר 📖":"💡 לא יודע/ת – עזרה: החומר לשאלה (תיחשב כטעות)"}</button>`:""}
+      ${!exam&&!solved[i]&&!tried[i].size&&!q.listen?`<button class="idk" id="idk">🤔 לא יודע/ת – לקרוא בשיעור</button>`:""}
+      ${exam&&!helped&&!q.listen?`<button class="idk" id="help">${askHelp===i?"בטוח/ה? השאלה תיחשב כתשובה לא נכונה – לפתוח את החומר 📖":"💡 לא יודע/ת – עזרה: החומר לשאלה (תיחשב כטעות)"}</button>`:""}
       ${helped?(()=>{const ref=lessonRef(q.les);if(!ref)return "";const l=ref.l;
         return `<div class="fb bad">💡 עזרה: קראו את החומר, ואז בחרו תשובה. השאלה הזו תיחשב כתשובה לא נכונה.</div>
         <div class="check w-${ref.wid}"><span class="lbl">📖 החומר לשאלה: ${W[ref.wid].name} · ${l.title}</span>
@@ -18788,7 +18800,7 @@ function checkSelects(body,doneMsg){
 }
 function clFill(body){
   const f=FILL[CL.w],bank=shuffle(f.bank);
-  body.innerHTML=`<div class="row" style="gap:6px">${WORLDS.map(w=>`<button class="pill ${CL.w===w.id?"primary":""}" data-w="${w.id}" style="border:none">${w.name}</button>`).join("")}</div>
+  body.innerHTML=`<div class="row" style="gap:6px">${WORLDS.filter(w=>FILL[w.id]).map(w=>`<button class="pill ${CL.w===w.id?"primary":""}" data-w="${w.id}" style="border:none">${w.name}</button>`).join("")}</div>
     <p class="muted small">"בפרק ${W[CL.w].name} למדנו ש…" – בחרו לכל משפט את המילה החסרה ממחסן המילים.</p>
     <div class="why" style="background:var(--bg);border-radius:14px;padding:10px 12px"><b>מחסן מילים:</b> ${bank.join(" • ")}</div>
     <ol class="stack" style="padding-inline-start:20px;margin:0">${f.items.map(([a,ans,b])=>`<li style="line-height:2.1">${a}<select class="input" data-a="${ans}" ${selCss}><option value="">______</option>${bank.map(x=>`<option>${x}</option>`).join("")}</select>${b}</li>`).join("")}</ol>
