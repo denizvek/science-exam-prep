@@ -19487,7 +19487,7 @@ function scrGrid(q){const w=q.work,G={cols:10,cells:[],fixed:[],small:[],lines:[
     const extra=w.type==="mul"?b.length+(b.length>1?1:0)+1:2;for(let i=0;i<extra;i++)row("",{});
     if(w.type==="mul"&&b.length>1)G.lines[2+b.length]=true;G.sel=[w.type==="mul"&&b.length>1?3:3,G.cols-2];return G}
   const m=String(q.x||"").replace(/,/g,"").match(/(\d+)\s*÷\s*(\d+)/);
-  if(m){const t=m[1]+":"+m[2];G.cols=Math.max(10,t.length+3);row("",{small:true});row(t,{at:1});for(let i=0;i<7;i++)row("",{});G.sel=[2,1];return G}
+  if(m){const t=m[1]+":"+m[2];G.cols=Math.max(10,t.length+3);row("",{small:true});row(t,{at:1});for(let i=0;i<7;i++)row("",{});G.sel=[2,1];G.dir=1;return G}
   for(let i=0;i<8;i++)row("",{});G.sel=[0,G.cols-2];return G}
 function scratchPad(host,key,q,fs){
   const S=SCR[key]||(SCR[key]=scrNew(q));
@@ -19505,21 +19505,24 @@ function scrFull(key,q,onClose){const ov=document.createElement("div");ov.classN
 function scrGridPad(body,S,fs){const G=S.g;
   body.innerHTML=`<div class="sgwrap"><div class="sg" tabindex="0" dir="ltr"></div></div>
     <div class="sgkeys" dir="ltr">${["7","8","9","+","−","4","5","6","×",":","1","2","3",",","⌫","0","◀","▶","▲","▼"].map(c=>`<button data-k="${c}">${c}</button>`).join("")}
-      <div class="sgwide" dir="rtl"><button data-k="line">קו ___</button><button data-k="row">➕ שורה</button><button data-k="clr">🗑️ ניקוי</button></div></div>
-    <p class="small muted" style="margin:2px 6px 6px">נוגעים במשבצת וכותבים. אחרי כל ספרה עוברים משבצת שמאלה – כמו בחישוב במאונך.</p>`;
+      <div class="sgwide" dir="rtl"><button data-k="dir">${G.dir===1?"כיוון: ימינה →":"כיוון: ← שמאלה"}</button><button data-k="nl">↵ שורה הבאה</button></div><div class="sgwide" dir="rtl"><button data-k="line">קו ___</button><button data-k="row">➕ שורה</button><button data-k="clr">🗑️ ניקוי</button></div></div>
+    <p class="small muted" style="margin:2px 6px 6px">${G.dir===1?"נוגעים במשבצת וכותבים. אחרי כל ספרה עוברים משבצת ימינה, וב־↵ יורדים לשורה הבאה ומשבצת ימינה – כמו בחילוק במאונך.":"נוגעים במשבצת וכותבים. אחרי כל ספרה עוברים משבצת שמאלה – כמו בחישוב במאונך. ↵ יורד לשורה הבאה, לאותה עמודה שבה התחלת."}</p>`;
   const sg=body.querySelector(".sg"),avail=(fs?body.clientWidth:body.clientWidth||300)-4,cell=Math.max(22,Math.min(fs?56:40,Math.floor(avail/G.cols)));
   sg.style.gridTemplateColumns=`repeat(${G.cols},${cell}px)`;sg.style.setProperty("--c",cell+"px");
   const paint=()=>{sg.innerHTML=G.cells.map((r,i)=>r.map((c,j)=>`<div class="sgc${G.fixed[i][j]?" fx":""}${G.small[i]?" sm":""}${G.lines[i]?" ln":""}${G.sel&&G.sel[0]===i&&G.sel[1]===j?" sel":""}" data-i="${i}" data-j="${j}">${esc(c)}</div>`).join("")).join("")};
   const mv=(di,dj)=>{let [i,j]=G.sel||[0,G.cols-1];i=Math.max(0,Math.min(G.cells.length-1,i+di));j=Math.max(0,Math.min(G.cols-1,j+dj));G.sel=[i,j]};
   const addRow=()=>{G.cells.push(Array(G.cols).fill(""));G.fixed.push(Array(G.cols).fill(false));G.small.push(false);G.lines.push(false)};
+  const step=()=>mv(0,G.dir===1?1:-1);if(G.start==null&&G.sel)G.start=G.sel[1];
   const key=k=>{if(!G.sel)G.sel=[0,G.cols-1];const [i,j]=G.sel;
+    if(k==="dir"){G.dir=G.dir===1?-1:1;G.start=j;return scrGridPad(body,S,fs)}
+    if(k==="nl"){if(i===G.cells.length-1)addRow();G.sel=[i+1,Math.max(0,Math.min(G.cols-1,(G.start??j)+(G.dir===1?1:0)))];G.start=G.sel[1];return paint()}
     if(k==="◀")mv(0,-1);else if(k==="▶")mv(0,1);else if(k==="▲")mv(-1,0);else if(k==="▼"){if(i===G.cells.length-1)addRow();mv(1,0)}
     else if(k==="⌫"){if(!G.fixed[i][j]&&G.cells[i][j])G.cells[i][j]="";else{mv(0,1);const [a,b]=G.sel;if(!G.fixed[a][b])G.cells[a][b]=""}}
     else if(k==="line")G.lines[i]=!G.lines[i];else if(k==="row")addRow();
     else if(k==="clr"){if(confirm("לנקות את כל מה שכתבת במשבצות?"))G.cells.forEach((r,a)=>r.forEach((_,b)=>{if(!G.fixed[a][b])r[b]=""}))}
-    else if(!G.fixed[i][j]){G.cells[i][j]=k;mv(0,-1)}else mv(0,-1);
+    else if(!G.fixed[i][j]){G.cells[i][j]=k;step()}else step();
     paint()};
-  sg.onclick=e=>{const c=e.target.closest(".sgc");if(!c)return;G.sel=[+c.dataset.i,+c.dataset.j];paint()};
+  sg.onclick=e=>{const c=e.target.closest(".sgc");if(!c)return;G.sel=[+c.dataset.i,+c.dataset.j];G.start=G.sel[1];paint()};
   body.querySelector(".sgkeys").onclick=e=>{const b=e.target.closest("[data-k]");if(b){e.preventDefault();key(b.dataset.k)}};
   sg.onkeydown=e=>{const m={ArrowLeft:"◀",ArrowRight:"▶",ArrowUp:"▲",ArrowDown:"▼",Backspace:"⌫","*":"×","-":"−","/":":"}[e.key]||(/^[0-9+:,]$/.test(e.key)?e.key:null);if(m){e.preventDefault();key(m)}};
   paint()}
