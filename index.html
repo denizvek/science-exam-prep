@@ -19383,15 +19383,17 @@ function hSim(n,practice,X,only){
     if(t<=600&&!warned&&t>0){warned=true;toast("נשארו 10 דקות ⏰")}
     if(t<=0){overtime=true;el.innerHTML=`<b style="color:var(--bad)">הזמן נגמר – אפשר לסיים</b>`}else el.textContent=`⏱ ${Math.floor(t/60)}:${String(t%60).padStart(2,"0")}`};
   clearInterval(hTimer);hTimer=setInterval(()=>{if(!document.getElementById("hsclock")){clearInterval(hTimer);return}clock()},1000);
-  const draw=()=>{const q=qs[i];
+  const draw=()=>{const q=qs[i],skey=`sim:${d.sim}:${practice?"p":"s"}:${q.id}`;
     root.innerHTML=`${topbar()}<section class="panel stack"><div class="row between"><b>${esc(d.title)}${practice?" · תרגול":""}</b><span class="pill xp" id="hsclock"></span></div>
       <div class="dots">${qs.map((x,k)=>`<i class="${k===i?"cur":hAnswered(x,ans[x.id])?"ans":""}" data-go="${k}" style="cursor:pointer;${flag.has(x.id)?"outline:2px solid var(--bad)":""}"></i>`).join("")}</div>
-      ${hPassages(q.p,act)}<p class="qtext">${i+1}. ${hT(q.q)}</p>${hQPic(q)}
+      ${hPassages(q.p,act)}<p class="qtext">${i+1}. ${hT(q.q)}</p>${hQPic(q)}${HD&&HD.math?`<div class="row" style="justify-content:flex-start"><button class="btn ghost" id="hscr" style="padding:4px 12px;min-height:0;font-size:.9rem">${(SCR[skey]||{}).open?"✖️ לסגור טיוטה":"📝 טיוטה"}</button></div><div id="hscrhost"></div>`:""}
       ${q.type==="mc"?`<div class="opts">${opts[q.id].map((t,k)=>`<button class="opt${ans[q.id]===t?" sel":""}" data-t="${k}"><span class="k">${"אבגד"[k]}</span>${hT(t)}</button>`).join("")}</div>`
         :q.type==="open"?`<textarea class="input" id="hsta" rows="${q.long?10:5}" style="min-height:${q.long?240:120}px" placeholder="${q.long?"כתבו כאן את המכתב":"טענה, ראיה מהטקסט והסבר"}">${esc(ans[q.id]||"")}</textarea>`:hTypeUI(q,ans[q.id],opts[q.id])}
       <button class="idk" id="hflag">${flag.has(q.id)?"🚩 מסומנת לחזרה – לבטל":"🏳️ סמן לחזרה"}</button>
       <div class="row between"><button class="btn ghost" id="hb" ${i?"":"disabled"}>→ הקודמת</button><button class="btn primary" id="hn">${i<qs.length-1?"הבאה ←":"לסיכום לפני הגשה ←"}</button></div></section>`;
     clock();bindPtabs(a=>{act=a;draw()});
+    const hsb=document.getElementById("hscr");if(hsb){if((SCR[skey]||{}).open)scratchPad(document.getElementById("hscrhost"),skey,q);
+      hsb.onclick=()=>{const S=SCR[skey]||(SCR[skey]=scrNew(q));S.open=!S.open;draw()}}
     root.querySelectorAll("[data-t]").forEach(b=>b.onclick=()=>{ans[q.id]=opts[q.id][+b.dataset.t];keep();draw()});
     const ta=document.getElementById("hsta");if(ta){let tt;ta.oninput=()=>{ans[q.id]=ta.value;clearTimeout(tt);tt=setTimeout(keep,800)};ta.onblur=keep}
     root.querySelectorAll("[data-m]").forEach(b=>b.onclick=()=>{const t=opts[q.id][+b.dataset.m];let v=(ans[q.id]||[]).slice();
@@ -19477,7 +19479,7 @@ const SCR={};
       vertical exercises come already written in columns (a carry row on top, the numbers, the line)
    ✏️ drawing – with a finger or a pen (pen / red pen / eraser, undo, more room)
    ⛶ full screen for either mode. Kept per exercise in memory, so a re-drawn card keeps it. It never checks or shows the answer. */
-const scrNew=q=>({strokes:[],h:280,tool:"pen",mode:(q.work||q.topic==="sdiv"||q.topic==="ldiv")?"grid":"draw",g:scrGrid(q),open:false});
+const scrNew=q=>({strokes:[],h:280,tool:"pen",mode:(q.work||["mul","addsub","sdiv","ldiv"].includes(q.topic))?"grid":"draw",g:scrGrid(q),open:false});
 function scrGrid(q){const w=q.work,G={cols:10,cells:[],fixed:[],small:[],lines:[],sel:null};
   const row=(t,o)=>{const r=Array(G.cols).fill(""),f=Array(G.cols).fill(false);if(t){const cs=[...t],st=o.right?G.cols-1-cs.length:o.at;cs.forEach((c,i)=>{if(c!==" "){r[st+i]=c;f[st+i]=true}})}
     G.cells.push(r);G.fixed.push(f);G.small.push(!!o.small);G.lines.push(!!o.line)};
