@@ -1,0 +1,445 @@
+/* ENGLISH_G5: grade-5 English test prep (worlds, like the grade-6 English course).
+   Vocabulary: the class's four "New Words" lists (47 words, world "vocab") and the basic word list (pronouns, classroom words, people, things, feelings), sentence translation,
+   fill-in from a word bank, typed spelling (the kids must be able to write the words) and original reading texts
+   that can be listened to (speechSynthesis, en-US). All sentences and texts are original.
+   Question ids 4000+ (duel_key course 'ה:english': mc questions without a passage and not typed). */
+const ENGLISH_G5=(()=>{
+  let s=20261213;const R=()=>{s=(s*1664525+1013904223)>>>0;return s/4294967296};
+  const sh=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(R()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+  const pickOther=(pool,not,n)=>sh(pool.filter(x=>!not.includes(x))).slice(0,n);
+  const sayBtn=t=>`<span class="say" role="button" tabindex="0" data-say="${t}" aria-label="האזנה">🔊</span>`;
+  /* [english, hebrew, lesson, sentence, its translation]. u1–u4: the class's "New Words" lists (the core of the test); v1–v3: basic words */
+  const UNITS=[
+   ["a lot of","הרבה","u1","I have a lot of friends.","יש לי הרבה חברים."],
+   ["goal","שער (בכדורגל)","u1","Tom scores a goal!","תום מבקיע שער!"],
+   ["kick","לבעוט","u1","Kick the ball to me!","תבעטו אליי את הכדור!"],
+   ["song","שיר","u1","We sing a song in class.","אנחנו שרים שיר בכיתה."],
+   ["also","גם","u1","I also have a cat.","יש לי גם חתול."],
+   ["hobby","תחביב","u1","My hobby is reading.","התחביב שלי הוא קריאה."],
+   ["piano","פסנתר","u1","My sister plays the piano.","אחותי מנגנת בפסנתר."],
+   ["subject","מקצוע לימוד","u1","Math is my favorite subject.","מתמטיקה היא המקצוע האהוב עליי."],
+   ["far","רחוק","u1","The beach is far from my house.","הים רחוק מהבית שלי."],
+   ["Israel","ישראל","u1","We live in Israel.","אנחנו גרים בישראל."],
+   ["play","לשחק / לנגן","u1","The kids play in the park.","הילדים משחקים בפארק."],
+   ["age","גיל","u2","Dan and I are the same age.","דן ואני באותו גיל."],
+   ["flat","דירה","u2","Our flat has three rooms.","בדירה שלנו יש שלושה חדרים."],
+   ["like","כמו (וגם: לאהוב)","u2","She is tall like her mom.","היא גבוהה כמו אמא שלה."],
+   ["soon","בקרוב","u2","See you soon!","נתראה בקרוב!"],
+   ["bathroom","חדר אמבטיה","u2","The bathroom is next to my room.","חדר האמבטיה ליד החדר שלי."],
+   ["guitar","גיטרה","u2","Ben plays the guitar.","בן מנגן בגיטרה."],
+   ["same","אותו הדבר, אותו","u2","We are in the same class.","אנחנו באותה כיתה."],
+   ["teach","ללמד","u2","Mom teaches me to cook.","אמא מלמדת אותי לבשל."],
+   ["building","בניין","u2","The building is very tall.","הבניין גבוה מאוד."],
+   ["her","שלה","u2","This is her bag.","זה התיק שלה."],
+   ["sofa","ספה","u2","Dad sleeps on the sofa.","אבא ישן על הספה."],
+   ["toilet","אסלה, שירותים","u2","Where is the toilet?","איפה השירותים?"],
+   ["about","על (נושא)","u3","This book is about dogs.","הספר הזה הוא על כלבים."],
+   ["every","כל","u3","I go to school every day.","אני הולך/ת לבית הספר כל יום."],
+   ["special","מיוחד","u3","Today is a special day.","היום הוא יום מיוחד."],
+   ["their","שלהם / שלהן","u3","Their house is big.","הבית שלהם גדול."],
+   ["classroom","כיתה (החדר)","u3","Our classroom is on the second floor.","הכיתה שלנו בקומה השנייה."],
+   ["forty","ארבעים","u3","Forty kids go on the trip.","ארבעים ילדים יוצאים לטיול."],
+   ["student","תלמיד / תלמידה","u3","Dana is a good student.","דנה תלמידה טובה."],
+   ["trip","טיול, מסע","u3","We go on a trip to the north.","אנחנו יוצאים לטיול לצפון."],
+   ["dining room","חדר אוכל","u3","We eat in the dining room.","אנחנו אוכלים בחדר האוכל."],
+   ["other","אחר","u3","Do you have other pencils?","יש לך עפרונות אחרים?"],
+   ["study","ללמוד","u3","I study English at school.","אני לומד/ת אנגלית בבית הספר."],
+   ["wait","לחכות","u3","Please wait for me!","בבקשה חכו לי!"],
+   ["candy","ממתק","u4","Don't eat a lot of candy!","אל תאכלו הרבה ממתקים!"],
+   ["everyone","כולם","u4","Everyone is happy today.","כולם שמחים היום."],
+   ["July","יולי","u4","My birthday is in July.","יום ההולדת שלי ביולי."],
+   ["sweet","מתוק","u4","The cake is very sweet.","העוגה מתוקה מאוד."],
+   ["date","תאריך","u4","What is the date today?","מה התאריך היום?"],
+   ["flour","קמח","u4","We need flour for the cake.","אנחנו צריכים קמח בשביל העוגה."],
+   ["outside","בחוץ, החוצה","u4","The kids play outside.","הילדים משחקים בחוץ."],
+   ["then","אז, אחר כך","u4","First I eat, then I play.","קודם אני אוכל/ת, אחר כך אני משחק/ת."],
+   ["do","לעשות","u4","I do my homework every day.","אני עושה שיעורי בית כל יום."],
+   ["give","לתת","u4","Give me the ball, please.","תנו לי את הכדור, בבקשה."],
+   ["ready","מוכן","u4","Are you ready?","אתם מוכנים?"],
+   ["throw","לזרוק","u4","Throw the ball to Dan.","זרקו את הכדור לדן."]
+  ];
+  const BASIC=[
+   ["color","צבע","v1","Blue is my favorite color.","כחול הוא הצבע האהוב עליי."],
+   ["ask","לשאול","v1","I ask my teacher a question.","אני שואל/ת את המורה שאלה."],
+   ["alphabet","אלפבית","v1","The English alphabet has 26 letters.","באלפבית האנגלי יש 26 אותיות."],
+   ["ruler","סרגל","v1","I draw a line with a ruler.","אני מותח/ת קו עם סרגל."],
+   ["count","לספור","v1","We count from one to twenty.","אנחנו סופרים מאחת עד עשרים."],
+   ["answer","תשובה / לענות","v1","She knows the answer.","היא יודעת את התשובה."],
+   ["page","עמוד (בספר)","v1","Open your book to page 8.","פתחו את הספר בעמוד 8."],
+   ["letter","אות (וגם מכתב)","v1","B is the second letter.","B היא האות השנייה."],
+   ["question","שאלה","v1","Can I ask a question?","אפשר לשאול שאלה?"],
+   ["sentence","משפט","v1","Write a sentence in your notebook.","כתבו משפט במחברת."],
+   ["word","מילה","v1","Dog is a short word.","Dog היא מילה קצרה."],
+   ["notebook","מחברת","v1","My notebook is on the table.","המחברת שלי על השולחן."],
+   ["pencil","עיפרון","v1","I have a green pencil.","יש לי עיפרון ירוק."],
+   ["school","בית ספר","v1","Our school is very big.","בית הספר שלנו גדול מאוד."],
+   ["teacher","מורה","v1","The teacher is in the classroom.","המורה בכיתה."],
+   ["book","ספר","v1","This book is funny.","הספר הזה מצחיק."],
+   ["girl","ילדה","v2","The girl is ten years old.","הילדה בת עשר."],
+   ["boy","ילד","v2","The boy has a red bag.","לילד יש תיק אדום."],
+   ["woman","אישה","v2","The woman is a doctor.","האישה היא רופאה."],
+   ["man","איש, גבר","v2","The man is tall.","האיש גבוה."],
+   ["kids","ילדים","v2","The kids are in the garden.","הילדים בגינה."],
+   ["grandmother","סבתא","v2","My grandmother makes good cakes.","סבתא שלי מכינה עוגות טובות."],
+   ["grandfather","סבא","v2","My grandfather has a big car.","לסבא שלי יש מכונית גדולה."],
+   ["brother","אח","v2","My brother is seven.","אחי בן שבע."],
+   ["sister","אחות","v2","My sister is a baby.","אחותי תינוקת."],
+   ["Mom","אמא","v2","Mom is at work.","אמא בעבודה."],
+   ["Dad","אבא","v2","Dad is in the kitchen.","אבא במטבח."],
+   ["friend","חבר / חברה","v2","Yoav is my best friend.","יואב הוא החבר הכי טוב שלי."],
+   ["family","משפחה","v2","We are a big family.","אנחנו משפחה גדולה."],
+   ["baby","תינוק / תינוקת","v2","The baby is hungry.","התינוק רעב."],
+   ["car","מכונית","v3","Our car is white.","המכונית שלנו לבנה."],
+   ["bird","ציפור","v3","The bird is in the tree.","הציפור על העץ."],
+   ["dog","כלב","v3","The dog is black.","הכלב שחור."],
+   ["cat","חתול","v3","The cat is on the sofa.","החתול על הספה."],
+   ["house","בית","v3","My house has a garden.","לבית שלי יש גינה."],
+   ["computer","מחשב","v3","The computer is new.","המחשב חדש."],
+   ["sandwich","כריך, סנדוויץ'","v3","I eat a sandwich at school.","אני אוכל/ת כריך בבית הספר."],
+   ["garden","גינה","v3","There are flowers in the garden.","יש פרחים בגינה."],
+   ["funny","מצחיק","v3","My dad is very funny.","אבא שלי מצחיק מאוד."],
+   ["cold","קר","v3","It is cold today.","קר היום."],
+   ["hungry","רעב","v3","I am hungry.","אני רעב/ה."],
+   ["wet","רטוב","v3","The dog is wet.","הכלב רטוב."],
+   ["happy","שמח","v3","We are happy.","אנחנו שמחים."],
+   ["sad","עצוב","v3","Why are you sad?","למה את/ה עצוב/ה?"],
+   ["tired","עייף","v3","They are tired.","הם עייפים."],
+   ["warm","חם, חמים","v3","The water is warm.","המים חמימים."],
+   ["big","גדול","v3","The elephant is big.","הפיל גדול."],
+   ["small","קטן","v3","The mouse is small.","העכבר קטן."]
+  ];
+  const WORDS=[...UNITS,...BASIC];
+  const enList=l=>WORDS.filter(w=>w[2]===l).map(([en,he])=>`${sayBtn(en)} <b>${en}</b> – ${he}`);
+  const ADJ=[["tall","גבוה"],["short","נמוך / קצר"],["fat","שמן"],["thin","רזה"],["young","צעיר"],["old","זקן / ישן"],["strong","חזק"],["kind","טוב לב, נחמד"],["smart","חכם"],["beautiful","יפה"],
+    ["cute","חמוד"],["thirsty","צמא"],["angry","כועס"],["scared","מפוחד, מפחד"],["excited","נרגש"],["dirty","מלוכלך"],["clean","נקי"],["hot","חם"]];
+  const PRON=[["I","אני"],["you","אתה / את"],["he","הוא"],["she","היא"],["it","זה / זאת (חפץ או חיה)"],["we","אנחנו"],["you","אתם / אתן"],["they","הם / הן"]];
+
+  const WORLDS=[
+  {id:"vocab",name:"New Words · מילים חדשות",tag:"עולם 1",art:"en5New",blurb:"47 המילים של New Words – ארבע רשימות",
+   lessons:[
+   {id:"e5u1",title:"New Words 1: a lot of – play",img:"en5New",pts:["לחצו על 🔊 כדי לשמוע איך אומרים כל מילה.",...enList("u1")],check:{q:"מה הפירוש של <b>hobby</b>?",o:["תחביב","מקצוע לימוד","שיר","שער"],a:0}},
+   {id:"e5u2",title:"New Words 2: age – toilet",img:"en5New",pts:["לחצו על 🔊 כדי לשמוע איך אומרים כל מילה.",...enList("u2")],check:{q:"מה הפירוש של <b>building</b>?",o:["בניין","דירה","ספה","חדר אמבטיה"],a:0}},
+   {id:"e5u3",title:"New Words 3: about – wait",img:"en5New",pts:["לחצו על 🔊 כדי לשמוע איך אומרים כל מילה.",...enList("u3")],check:{q:"מה הפירוש של <b>wait</b>?",o:["לחכות","ללמוד","טיול","מיוחד"],a:0}},
+   {id:"e5u4",title:"New Words 4: candy – throw",img:"en5New",pts:["לחצו על 🔊 כדי לשמוע איך אומרים כל מילה.",...enList("u4"),"do – גם פועל עזר בשאלה: Do you like candy?"],check:{q:"מה הפירוש של <b>throw</b>?",o:["לזרוק","לתת","לבעוט","לעשות"],a:0}}
+   ]},
+  {id:"basic",name:"Basic Words · מילים בסיסיות",tag:"עולם 2",art:"en5Words",blurb:"כיתה, משפחה, דברים, חיות ותחושות",
+   lessons:[
+   {id:"e5v1",title:"In the classroom – בכיתה",img:"en5Words",pts:["לחצו על 🔊 כדי לשמוע איך אומרים כל מילה.",...enList("v1")],check:{q:"מה הפירוש של <b>ruler</b>?",o:["סרגל","עיפרון","מחברת","שאלה"],a:0}},
+   {id:"e5v2",title:"People and family – אנשים ומשפחה",img:"en5Words",pts:["לחצו על 🔊 כדי לשמוע איך אומרים כל מילה.",...enList("v2"),"שימו לב: Mom ו-Dad כותבים באות גדולה כשהם במקום שם."],check:{q:"מה הפירוש של <b>grandmother</b>?",o:["סבתא","סבא","אחות","אישה"],a:0}},
+   {id:"e5v3",title:"Things, animals, feelings – דברים, חיות ותחושות",img:"en5Words",pts:["לחצו על 🔊 כדי לשמוע איך אומרים כל מילה.",...enList("v3")],check:{q:"מה הפירוש של <b>hungry</b>?",o:["רעב","עייף","רטוב","שמח"],a:0}}
+   ]},
+  {id:"grammar",name:"Pronouns · כינויי גוף",tag:"עולם 3",art:"en5Pron",blurb:"I, you, he, she, it, we, they · my, her, their",
+   lessons:[
+   {id:"e5g1",title:"Pronouns – כינויי גוף",img:"en5Pron",pts:[...PRON.map(([en,he])=>`${sayBtn(en)} <b>${en}</b> – ${he}`),"I תמיד באות גדולה, גם באמצע משפט.","you אחד לכולם: אתה, את, אתם ואתן."],
+    check:{q:"מה הפירוש של <b>they</b>?",o:["הם / הן","אנחנו","היא","אתם / אתן"],a:0}},
+   {id:"e5g2",title:"Who is it? – מחליפים שם בכינוי גוף",img:"en5Pron",pts:["ילדה אחת, אישה אחת: <b>she</b>","Maya, the girl, my grandmother → she","ילד אחד, איש אחד: <b>he</b>","Omer, Dad, my brother → he","חפץ אחד או חיה אחת: <b>it</b>","a house, the computer, the bird → it","אני ועוד מישהו: <b>we</b>","Mom and I, my friends and I → we","אתה/את ועוד מישהו: <b>you</b>","you and Dad, Ron and you → you","כמה אנשים, חיות או חפצים (בלי אני ובלי אתה): <b>they</b>","the kids, my mom and dad, dogs → they"],
+    check:{q:"Which pronoun? <b>my friends and I</b>",o:["we","they","I","you"],a:0}},
+   {id:"e5g4",title:"my, your, his, her, our, their – של מי?",img:"en5Pron",pts:["I → <b>my</b> (שלי)","you → <b>your</b> (שלך / שלכם)","he → <b>his</b> (שלו)","she → <b>her</b> (שלה)","it → <b>its</b> (שלו / שלה – לחפץ או לחיה)","we → <b>our</b> (שלנו)","they → <b>their</b> (שלהם / שלהן)","המילה באה לפני הדבר: <b>her</b> bag = התיק שלה","Mia and Ella have a cat. <b>Their</b> cat is white."],
+    check:{q:"Dana has a guitar. ___ guitar is blue.",o:["Her","His","Their","My"],a:0}}
+   ]},
+  {id:"tobe",name:"To be · am / is / are",tag:"עולם 4",art:"en5Tobe",blurb:"חיובי ושלילי, צורות מקוצרות, שמות תואר, בניית משפטים ותיקון טעויות",
+   lessons:[
+   {id:"e5g3",title:"to be – positive: am / is / are",img:"en5Tobe",pts:["I <b>am</b> → I'm","he / she / it <b>is</b> → he's, she's, it's","we / you / they <b>are</b> → we're, you're, they're","I am tired. – אני עייף/ה.","She is cold. – קר לה.","They are funny. – הם מצחיקים.","בעברית אין מילה כזו, אבל באנגלית חייבים:","I <b>am</b> hungry. = אני רעב/ה.","שלילה: I'm not · he isn't · they aren't"],
+    check:{q:"We ___ wet.",o:["are","is","am","be"],a:0}},
+   {id:"e5b2",title:"to be – negative: am not / isn't / aren't",img:"en5Tobe",pts:["כדי לכתוב משפט שלילה מוסיפים <b>not</b> אחרי am / is / are.","I am not = I'm not","שימו לב: amn't – אין צורה כזו!","He is not = He's not = He <b>isn't</b>","She is not = She's not = She <b>isn't</b>","It is not = It's not = It <b>isn't</b>","We are not = We're not = We <b>aren't</b>","You are not = You're not = You <b>aren't</b>","They are not = They're not = They <b>aren't</b>","We are not hungry. – אנחנו לא רעבים.","Bananas aren't blue. · Snow isn't hot."],
+    check:{q:"The students ___ in their classroom. (לא)",o:["aren't","isn't","am not","not"],a:0}},
+   {id:"e5b3",title:"Adjectives – שמות תואר",img:"en5Tobe",pts:["שם תואר מתאר איך מישהו או משהו: tall, happy, dirty …",...ADJ.map(([en,he])=>`${sayBtn(en)} <b>${en}</b> – ${he}`),"אחרי am / is / are: The dog <b>is</b> dirty.","לפני שם העצם: a <b>tall</b> boy · a <b>clean</b> room","שם תואר לא מקבל s: The girls are happy (לא happys)."],
+    check:{q:"What is the opposite of <b>clean</b>?",o:["dirty","wet","cute","cold"],a:0}},
+   {id:"e5b4",title:"Building sentences – בונים ומתקנים משפטים",img:"en5Tobe",pts:["סדר המילים: מי, אחר כך am / is / are, ובסוף איך או איפה.","<b>Who</b> + <b>am / is / are</b> + <b>how / where</b>","I + am + happy → I am happy.","The boys + are + strong → The boys are strong.","Mom and Dad + aren't + at home → Mom and Dad aren't at home.","משפט מתחיל באות גדולה ונגמר בנקודה.","מתקנים טעות: בודקים מי עושה, ובוחרים am / is / are שמתאים:","I is happy ✗ → I am happy ✓","The dogs am cute ✗ → The dogs are cute ✓","בעברית אין מילה כזו, אבל באנגלית חייבים am / is / are.","I am happy. = אני שמח/ה."],
+    check:{q:"Put the words in order: <i>tall / He / is</i>",o:["He is tall.","Is he tall","He tall is.","Tall is he."],a:0}}
+   ]},
+  {id:"writing",name:"Sentences · משפטים ותרגום",tag:"עולם 5",art:"en5Sent",blurb:"אות, מילה, משפט ושאלה – ותרגום משפטים",
+   lessons:[
+   {id:"e5w1",title:"Letter, word, sentence, question",img:"en5Sent",pts:["<b>letter</b> – אות: A, b, W","<b>word</b> – מילה: cat, ask, ruler","<b>sentence</b> – משפט: The cat is small.","משפט מתחיל באות גדולה ונגמר בנקודה.","<b>question</b> – שאלה: Is the cat small?","שאלה נגמרת בסימן שאלה ?","a big dog – זה לא משפט (אין is)","The dog is big. – זה משפט."],
+    check:{q:"Which one is a <b>question</b>?",o:["Are you hungry?","You are hungry.","a hungry boy","hungry"],a:0}},
+   {id:"e5w2",title:"Translating sentences – תרגום משפטים",img:"en5Sent",pts:["מתרגמים את כל המשפט, לא מילה-מילה.","I am tired. = אני עייף/ה.","באנגלית חייבים am / is / are.","תואר בא לפני שם העצם:","a red car = מכונית אדומה","a big house = בית גדול","יש לי = I have · יש לו / לה = he / she has","I have a dog. = יש לי כלב.","It has pages. = יש לו עמודים."],
+    check:{q:"מה הפירוש של <b>She has a small cat.</b>",o:["יש לה חתול קטן.","יש לו חתול קטן.","היא חתולה קטנה.","יש לה חתול גדול."],a:0}},
+   ]},
+  {id:"spell",name:"Spelling · כתיבה ואיות",tag:"עולם 6",art:"en5Spell",blurb:"שומעים או קוראים – וכותבים את המילה באנגלית",
+   lessons:[
+   {id:"e5w3",title:"Spelling – איך כותבים נכון",img:"en5Spell",pts:["מקשיבים למילה (🔊), אומרים אותה לאט, וכותבים אות אחרי אות.","מילים ארוכות מחולקות לחלקים:","bath + room = bathroom · class + room = classroom","every + one = everyone · out + side = outside","note + book = notebook · grand + mother = grandmother","hobby, a lot of, funny, letter – אותיות כפולות","building, guitar – ui · flour, about – ou","alphabet – ph נשמע כמו f","answer – את ה-w לא שומעים","hobby, candy, study, every, forty, ready, July – y בסוף","question – qu · school – sch · sweet – ee · soon – oo"],
+    check:{q:"איך כותבים <b>מחברת</b>?",o:["notebook","notbook","noteboock","nootbook"],a:0}},
+   {id:"e5w4",title:"Words to write – כל המילים להכתבה",img:"en5Spell",pts:["מאזינים 🔊, מסתירים את המילה, כותבים במחברת ובודקים.",...["u1","u2","u3","u4","v1","v2","v3"].map(l=>WORDS.filter(w=>w[2]===l).map(([en,he])=>`${sayBtn(en)} <b>${en}</b> (${he})`).join(" · "))],
+    check:{q:"איך כותבים <b>בניין</b>?",o:["building","bilding","buildin","bulding"],a:0}}
+   ]},
+  {id:"reading",name:"Reading & Listening · קריאה והאזנה",tag:"עולם 7",art:"en5Read",blurb:"בלוג, מייל וסיפורים – קוראים, מאזינים ועונים",
+   lessons:[
+   {id:"e5r1",title:"How to read and listen",img:"en5Read",pts:["לוחצים 🔊 ומאזינים לטקסט פעם אחת.","אפשר ללחוץ 🐢 כדי לשמוע לאט יותר.","קוראים את השאלה ומחפשים בטקסט מילה מהשאלה.","<b>Who?</b> – מי · <b>What?</b> – מה · <b>Where?</b> – איפה","<b>How old?</b> – בן/בת כמה · <b>How many?</b> – כמה","<b>Why?</b> – למה (מחפשים because / so)","במייל, מי כותב? השם בסוף: Love, Yoav","בבלוג, מי כותב? מי שאומר Hi! I'm …"],
+    check:{q:"<b>Where</b> is the cat?",o:["איפה החתול?","מי החתול?","מה החתול?","כמה חתולים?"],a:0}},
+   {id:"e5r3",title:"Fact File · Who could say it?",img:"en5Read",pts:["<b>Fact File</b> – כותבים פרטים מהטקסט: Name, Age, Birthday, Grade, Favorite subject.","מעתיקים את המילה בדיוק כמו בטקסט – גם באיות!","<b>Complete the sentence</b> – מוצאים בטקסט את המשפט וכותבים את המילה החסרה.","<b>Who could say this?</b> – הופכים את המשפט: I sleep in … → מי ישן ב…? מחפשים בטקסט.","both – שניהם · no one – אף אחד"],
+    check:{q:"Text: <i>Dana lives with her mom.</i> Who could say \"I live with my mom.\"?",o:["Dana","no one","both","Dana's mom"],a:0}},
+   {id:"e5r2",title:"True or False · Who is it?",img:"en5Read",pts:["True – נכון · False – לא נכון","בודקים כל פרט: מספר, שם, צבע.","Emma is ten. ≠ Emma is seven. → False","he / she / they בטקסט – על מי מדובר? מחפשים את השם במשפט הקודם.","Lily has a dog. It is funny. → it = the dog"],
+    check:{q:"Text: <i>Gil is nine.</i> Sentence: <i>Gil is ten.</i>",o:["False","True"],a:0}}
+   ]}
+  ];
+
+  /* ---------- original reading texts ---------- */
+  const PASSAGES={
+   blog:{t:"Noa's Blog",ltr:true,lines:["Hi! I'm Noa. I'm eleven years old.","I live in Haifa, in Israel.","I have two brothers. They are very funny.","Ido is eight and Gil is five.","We have a dog. His name is Max. He is big and black.","My favorite subject at school is English.","My hobby is music. I play the guitar, and I know a lot of songs.","Ido's hobby is football. He scores a goal in every game!","On Fridays I visit my grandmother. She makes great sandwiches!"]},
+   street:{t:"Email: Our New Flat",ltr:true,lines:["To: Grandpa","Subject: Our new flat","Hi Grandpa,","How are you? We are in our new flat now.","It's on the fifth floor of a big building.","It's small, but it has a nice bathroom and a sunny dining room.","There are a lot of kids in the building.","Lily is ten, my age. She has a big brown dog. It's very funny.","Sam is nine. He plays the piano every day, and we can hear him!","The twins, Mia and Ella, are seven. They have a white cat.","It sleeps on their sofa all day.","Mr. Cohen lives next to us. He teaches English at my school!","Come and visit us soon,","Love, Yoav"]},
+   trip:{t:"The Class Trip",ltr:true,lines:["Today is a special day. Our class is going on a trip!","There are forty students in our class.","Every student has a bag with a sandwich and water.","We wait for the bus outside the school.","Our teacher, Mr. Dan, asks, \"Is everyone ready?\"","\"Yes!\" we say.","The trip is to a big museum. It is about animals.","We study about birds, fish and other animals.","At twelve o'clock we eat in the museum's dining room.","Then we go back to our classroom. We are tired, but happy."]},
+   cookies:{t:"Grandma's Cookies",ltr:true,lines:["It is July. It's very hot outside, so we stay at Grandma's house.","\"Let's make cookies!\" says Grandma. \"Are you ready?\"","First, we need flour, sugar and eggs.","My brother gives Grandma the flour.","Then I put in a lot of chocolate candy.","Grandma likes sweet things, like me!","Now the cookies are ready. Everyone eats them.","Oops! My brother throws a cookie to the dog.","\"Don't do that!\" says Grandma. But the dog is very happy!"]},
+   classroom:{t:"A Day in Class",ltr:true,lines:["It is Monday morning. The kids are in class.","The teacher, Ms. Levi, says, \"Open your notebooks to page 10.\"","\"Today we write the English alphabet.\"","Omer has a pencil, but he doesn't have a ruler.","Dana gives him her ruler.","Then Ms. Levi asks a question:","\"How many letters are there in the alphabet?\"","The kids count the letters.","Dana knows the answer. \"Twenty-six!\"","\"Very good, Dana!\" says Ms. Levi. Dana is happy."]},
+   garden:{t:"At Grandpa's House",ltr:true,lines:["It is Saturday. Ron and his sister Tamar are at their grandparents' house.","Grandpa is in the garden. \"Come and help me!\" he says.","The kids help Grandpa. They give water to the flowers.","Oh no! Tamar is wet!","Now it is cold and windy.","Grandma calls, \"Come in, kids! Are you hungry?\"","\"Yes, we are!\" says Ron.","Grandma has sandwiches and warm tea for everyone.","After lunch, Grandpa is tired. He sleeps on the sofa.","The cat sleeps there too."]},
+   photo:{t:"My Family Photo",ltr:true,lines:["This is a photo of my family.","This is my dad. He is tall. He is a doctor.","This is my mom. She is a teacher. She is happy in the photo.","The girl with the yellow hat is my sister, Shira. She is six.","The baby is my brother, Yuval. He is one year old.","He is hungry, so he is crying!","And this is me, Adam. I'm ten. I have a ruler in my hand. Why? I don't know!","Grandma and Grandpa aren't in the photo. They live in Eilat."]},
+   penpal:{t:"Email: A New Pen Pal",ltr:true,lines:["Hi,","My name is Marco. I live in Italy.","I'm happy to have a new friend from Israel!","I'm eleven years old. My birthday is July 3.","I'm in grade 5. There are twenty-five students in my class.","My teacher is kind and funny.","We study a lot of subjects, like math, Italian, English and art.","My favorite subject is art. I like to draw and play the guitar.","I have a brother. His name is Luca. He is six.","Please write to me soon. Tell me about your family and your hobbies.","From,","Marco"]},
+   homes:{t:"Two Special Homes",ltr:true,lines:["Tali is eleven. She lives on a farm with her mom, her dad and her grandmother.","The house is old and small, but the garden is very big.","There are cows, a horse and a lot of chickens.","Tali sleeps in a room with her little sister.","Every morning she gives food to the chickens. Then she goes to school by bus.","Her school is far from the farm.","Noam is ten. He lives in a flat on the twentieth floor of a tall building.","He lives with his dad and his brother.","Noam has his own room. From his window he can see the sea!","There isn't a garden, but there is a big park next to the building.","Noam's school is near. He walks there every day."]},
+   kiwi:{t:"Ben's Bird",ltr:true,lines:["Ben has a small bird. Its name is Kiwi.","Kiwi is green and yellow.","Every morning, Ben gives Kiwi water and food.","Kiwi can say three words: \"Hello\", \"Ben\" and \"pizza\"!","Ben's friends think Kiwi is very funny.","One day, Kiwi is not in the house. Ben is sad.","He looks in the garden. Kiwi is in a tree!","Now Ben is happy again."]}
+  };
+
+  let id=4000;const QB=[],QB2=[];
+  const mc=(w,les,q,o,e,extra)=>({id:id++,w,q,o,e,img:null,tf:false,a:0,les,ctx:null,...extra});
+  const tf=(ctx,les,q,isTrue,e)=>({id:id++,w:"reading",q,o:["True – נכון","False – לא נכון"],e,img:null,tf:true,a:isTrue?0:1,les,ctx});
+  const rd=(ctx,les,q,o,e)=>({id:id++,w:"reading",q,o,e,img:null,tf:false,a:0,les,ctx});
+
+  /* worlds 1–2: every word once (meaning or the English word, alternating), plus riddles */
+  const wordQ=(list,w)=>list.forEach(([en,he,l],k)=>{const same=list.filter(x=>x[2]===l&&x[0]!==en);
+    if(k%2===0)QB.push(mc(w,"e5"+l,`מה הפירוש של <b>${en}</b>? ${sayBtn(en)}`,[he,...pickOther(same.map(x=>x[1]),[he],3)],`${en} = ${he}`));
+    else QB.push(mc(w,"e5"+l,`איך אומרים באנגלית: <b>${he}</b>?`,[en,...pickOther(same.map(x=>x[0]),[en],3)],`${he} = ${en}`))});
+  wordQ(UNITS,"vocab");wordQ(BASIC,"basic");
+  const riddle=(w,list)=>list.forEach(([q,r,o,l])=>QB.push(mc(w,"e5"+l,`<b>${q}</b> ${sayBtn(q)}<br>Which word?`,[r,...o],`${q} → ${r}`)));
+  riddle("vocab",[["You play it. It has black and white keys.","piano",["guitar","sofa","goal"],"u1"],["Math, English, art …","subject",["hobby","song","goal"],"u1"],
+   ["You wash your hands in this room.","bathroom",["dining room","classroom","building"],"u2"],["You sit on it in the living room.","sofa",["toilet","flat","guitar"],"u2"],
+   ["You eat in this room.","dining room",["bathroom","classroom","building"],"u3"],["40","forty",["fourteen","four","fourty"],"u3"],
+   ["You need it to make a cake.","flour",["candy","date","July"],"u4"],["Candy is …","sweet",["ready","special","far"],"u4"],
+   ["Dana is 10. Omer is 10. They are the same …","age",["date","subject","flat"],"u2"],["Not inside – …","outside",["about","then","every"],"u4"]]);
+  riddle("basic",[["It has pages.","a notebook",["a sandwich","a bird","a dog"],"v1"],["You draw a straight line with it.","a ruler",["a sandwich","a computer","a cat"],"v1"],
+   ["It can fly.","a bird",["a dog","a car","a house"],"v3"],["She is Mom's mother.","grandmother",["sister","girl","baby"],"v2"],
+   ["You want to eat. You are …","hungry",["wet","cold","funny"],"v3"],["You want to sleep. You are …","tired",["hungry","happy","wet"],"v3"]]);
+  /* in a sentence: choose the new word that fits */
+  [["My favorite ___ is English.","subject",["hobby","song","goal"]],["I have ___ friends in my class.","a lot of",["about","every","far"]],["Please ___ for me outside.","wait",["throw","teach","kick"]],
+   ["The kids go on a ___ to the beach.","trip",["date","flat","goal"]],["Tom and I are in the ___ class.","same",["other","special","far"]],["Mia and Ella love ___ cat.","their",["her","about","every"]],
+   ["Can you ___ me the ball?","give",["wait","study","teach"]],["The cake is ready! ___ eats it.","Everyone",["Every","Other","About"]],["Ms. Levi ___ English at our school.","teaches",["kicks","throws","waits"]],
+   ["I live in a ___ in a big building.","flat",["sofa","toilet","goal"]]
+  ].forEach(([q,r,o])=>QB.push(mc("vocab","e5u"+(["subject","a lot of"].includes(r)?1:["same","teaches","flat"].includes(r)?2:["wait","trip","their"].includes(r)?3:4),`Choose the right word: <b>${q}</b>`,[r,...o],q.replace("___",r))));
+
+  /* world 3: pronouns */
+  PRON.forEach(([en,he],k)=>{if(k===6)return;QB.push(mc("grammar","e5g1",`מה הפירוש של <b>${en}</b>?`,[he,...pickOther(PRON.map(p=>p[1]),[he,"אתה / את","אתם / אתן"],3)],`${en} = ${he}`))});
+  QB.push(mc("grammar","e5g1","איך אומרים באנגלית: <b>אנחנו</b>?",["we","they","you","he"],"אנחנו = we"));
+  QB.push(mc("grammar","e5g1","איך אומרים באנגלית: <b>אתם</b>?",["you","they","we","he"],"אתם / אתן = you"));
+  QB.push(mc("grammar","e5g1","Which one is always written with a capital letter?",["I","you","she","they"],"I – תמיד באות גדולה"));
+  const WHO=[["Maya","she"],["a house","it"],["Omer and I","we"],["Yoni","he"],["my mom and dad","they"],["you and Noa","you"],["the girl","she"],["Dad","he"],["the computer","it"],
+    ["my friends","they"],["Mom and I","we"],["you and Grandpa","you"],["my grandmother","she"],["the kids","they"],["the piano","it"],["a building","it"],
+    ["Gal and I","we"],["my brother","he"],["the woman","she"],["forty students","they"],["the guitar","it"],["Ron and you","you"],["my grandfather","he"]];
+  WHO.forEach(([x,p])=>QB.push(mc("grammar","e5g2",`Which pronoun? <b>${x}</b>`,[p,...pickOther(["he","she","it","we","you","they"],[p],3)],`${x} → ${p}`)));
+  [["I ___ tired.","am"],["She ___ cold.","is"],["They ___ funny.","are"],["We ___ ready.","are"],["He ___ happy.","is"],["It ___ sweet.","is"],["You ___ my friend.","are"],
+   ["The kids ___ outside.","are"],["My sister ___ six.","is"],["Mom and I ___ at home.","are"],["The building ___ tall.","is"],["I ___ ten years old.","am"]
+  ].forEach(([q,r])=>QB.push(mc("grammar","e5g3",q,[r,...["am","is","are","be"].filter(x=>x!==r)],q.replace("___",r))));
+  [["<b>I'm</b> = ?","I am",["I is","I are","I have"]],["<b>They're</b> = ?","They are",["They is","They am","They have"]],["<b>She's</b> = ?","She is",["She are","She am","She has a"]],
+   ["They ___ hungry. (לא)","aren't",["isn't","am not","not"]],["He ___ cold. (לא)","isn't",["aren't","am not","not is"]],["I ___ sad. (לא)","am not",["isn't","aren't","not"]],
+   ["<b>Maya</b> is happy. → ___ is happy.","She",["He","It","They"]],["<b>The bird</b> is small. → ___ is small.","It",["She","He","They"]],["<b>Ron and I</b> are tired. → ___ are tired.","We",["They","You","He"]],
+   ["<b>My parents</b> are funny. → ___ are funny.","They",["We","He","It"]]
+  ].forEach(([q,r,o])=>QB.push(mc("grammar","e5g3",q,[r,...o],q.replace("___",r).replace(/<\/?b>/g,""))));
+  [["Dana has a bag. It is ___ bag.","her",["his","their","my"]],["Ron has a dog. ___ dog is black.","His",["Her","Their","Our"]],["Mia and Ella have a cat. ___ cat is white.","Their",["Her","His","Our"]],
+   ["We have a new flat. ___ flat is small.","Our",["Their","My","His"]],["I have a guitar. ___ guitar is blue.","My",["Your","Her","Our"]],["מה הפירוש של <b>her</b> (her bag)?","שלה",["שלו","שלהם","שלי"]],
+   ["מה הפירוש של <b>their</b>?","שלהם / שלהן",["שלה","שלנו","שם"]],["איך אומרים באנגלית: <b>הספה שלהם</b>?","their sofa",["her sofa","sofa their","they sofa"]]
+  ].forEach(([q,r,o])=>QB.push(mc("grammar","e5g4",q,[r,...o],q.includes("___")?q.replace("___",r):r)));
+
+  /* world 4: to be (positive, negative, short forms) + adjectives, worksheet style. Typed sentences accept long and short forms */
+  const variants=s=>{let set=new Set([s]);const rules=[[/\bI am not\b/g,"I'm not"],[/\bI am\b/g,"I'm"],[/\b(He|She|It|he|she|it) is not\b/g,"$1 isn't"],[/\b(He|She|It|he|she|it) is not\b/g,"$1's not"],
+    [/\b(We|You|They|we|you|they) are not\b/g,"$1 aren't"],[/\b(We|You|They|we|you|they) are not\b/g,"$1're not"],[/\b(He|She|It) is\b/g,"$1's"],[/\b(We|You|They) are\b/g,"$1're"],[/\bis not\b/g,"isn't"],[/\bare not\b/g,"aren't"]];
+    for(const [re,to] of rules)for(const x of [...set]){const y=x.replace(re,to);if(y!==x)set.add(y)}return [...set].join("|")};
+  QB.forEach(q=>{if(q.les==="e5g3")q.w="tobe"});
+  [["My mother ___ kind.","is"],["The puppies ___ cute.","are"],["I ___ excited.","am"],["Tom and Dan ___ strong.","are"],["It ___ hot today.","is"],["You ___ smart.","are"]
+  ].forEach(([q,r])=>QB.push(mc("tobe","e5g3",q,[r,...["am","is","are","be"].filter(x=>x!==r)],q.replace("___",r))));
+  /* negative */
+  [["<b>He is not</b> = ?","He isn't",["He aren't","He amn't","He not"]],["<b>I am not</b> = ?","I'm not",["I amn't","I isn't","I aren't"]],["<b>They are not</b> = ?","They aren't",["They isn't","They amn't","They not"]],
+   ["<b>It is not</b> = ?","It isn't",["It aren't","It amn't","Its not"]]
+  ].forEach(([q,r,o])=>QB.push(mc("tobe","e5b2",q,[r,...o],r)));
+  [["The kids ___ in the garden. (לא)","aren't",["isn't","am not"]],["I ___ at home. (לא)","am not",["aren't","isn't"]],["Gali ___ in the park. (לא)","isn't",["aren't","am not"]],
+   ["You and your brother ___ late. (לא)","aren't",["isn't","am not"]],["The books ___ on the sofa. (לא)","aren't",["isn't","am not"]]
+  ].forEach(([q,r,o])=>QB.push(mc("tobe","e5b2",q,[r,...o],q.replace("___",r).replace(" (לא)",""))));
+  [["Fish ___ birds.","aren't"],["Snow ___ hot.","isn't"],["I'm ten years old. I ___ a teacher.","am not"],["Elephants ___ small.","aren't"],["Haifa ___ in France.","isn't"]
+  ].forEach(([q,r])=>QB.push(mc("tobe","e5b2",`Complete with <b>am not / isn't / aren't</b>:<br>${q}`,[r,...["am not","isn't","aren't"].filter(x=>x!==r)],q.replace("___",r))));
+  [["We are not hungry.","אנחנו לא רעבים.",["אנחנו רעבים.","הם לא רעבים.","אנחנו לא עייפים."]],["She isn't my teacher.","היא לא המורה שלי.",["היא המורה שלי.","הוא לא המורה שלי.","היא לא החברה שלי."]],
+   ["They aren't scared.","הם לא מפחדים.",["הם מפחדים.","אנחנו לא מפחדים.","הם לא כועסים."]],["I'm not at school.","אני לא בבית הספר.",["אני בבית הספר.","אני לא בבית.","הוא לא בבית הספר."]]
+  ].forEach(([q,r,o])=>QB.push(mc("tobe","e5b2",`מה הפירוש של המשפט: <b>${q}</b> ${sayBtn(q)}`,[r,...o],`${q} = ${r}`)));
+  /* adjectives */
+  ADJ.slice(0,14).forEach(([en,he],k)=>{const oth=ADJ.filter(x=>x[0]!==en);
+    if(k%2===0)QB.push(mc("tobe","e5b3",`מה הפירוש של <b>${en}</b>? ${sayBtn(en)}`,[he,...pickOther(oth.map(x=>x[1]),[he],3)],`${en} = ${he}`));
+    else QB.push(mc("tobe","e5b3",`איך אומרים באנגלית: <b>${he}</b>?`,[en,...pickOther(oth.map(x=>x[0]),[en],3)],`${he} = ${en}`))});
+  [["tall","short",["old","fat","kind"]],["clean","dirty",["wet","cold","cute"]],["young","old",["tall","thin","smart"]],["happy","sad",["angry","hungry","excited"]]
+  ].forEach(([a,r,o])=>QB.push(mc("tobe","e5b3",`What is the opposite of <b>${a}</b>?`,[r,...o],`${a} ↔ ${r}`)));
+  QB.push(mc("tobe","e5b3","Which sentence is correct?",["The girls are happy.","The girls are happys.","The girls is happy.","The girls happy are."],"שם תואר לא מקבל s: happy"));
+  /* building and fixing sentences (typed) */
+  [["happy / I / am","I am happy."],["is / Dana / thirsty","Dana is thirsty."],["are / The boys / strong","The boys are strong."],["isn't / The dog / dirty","The dog is not dirty."],
+   ["aren't / at home / Mom and Dad","Mom and Dad are not at home."],["am not / I / scared","I am not scared."]
+  ].forEach(([w,r])=>QB.push(mc("tobe","e5b4",`סדרו את המילים למשפט וכתבו אותו:<br><b>${w}</b>`,[variants(r),"x"],r,{typed:"text"})));
+  [["Which sentence is correct?","She is tall.",["She are tall.","She am tall.","She tall is."]],["Which sentence is correct?","We aren't hungry.",["We isn't hungry.","We amn't hungry.","We not hungry."]],
+   ["Which sentence is correct?","My friends are kind.",["My friends is kind.","My friends am kind.","My friends kinds are."]]
+  ].forEach(([q,r,o])=>QB.push(mc("tobe","e5b4",q,[r,...o],r)));
+  [["I is happy.","I am happy."],["They is tired.","They are tired."],["He am smart.","He is smart."],["The dogs am cute.","The dogs are cute."]
+  ].forEach(([w,r])=>QB.push(mc("tobe","e5b4",`יש טעות אחת במשפט. כתבו אותו נכון:<br><b>${w}</b>`,[variants(r),"x"],r,{typed:"text"})));
+  [["אני שמח/ה.","I am happy."],["היא יפה.","She is beautiful."],["הוא גבוה.","He is tall."],["אנחנו עייפים.","We are tired."],["הם חכמים.","They are smart.|They are clever."],
+   ["הכלב קטן.","The dog is small."],["הילדות שמחות.","The girls are happy."],["אני לא רעב/ה.","I am not hungry."]
+  ].forEach(([he,r])=>QB.push(mc("tobe","e5b4",`תרגמו לאנגלית וכתבו: <b>${he}</b>`,[r.split("|").map(variants).join("|"),"x"],r.split("|")[0],{typed:"text"})));
+  [["Noa is my sister. She / ten years old.","She is ten years old."],["The kids are at school. They / in the classroom.","They are in the classroom."],["I am Yoav. I / from Israel.","I am from Israel."]
+  ].forEach(([q,r])=>QB.push(mc("tobe","e5b4",`כתבו את המשפט השני בצורה מקוצרת (I'm, he's, they're…):<br><b>${q}</b>`,[variants(r),"x"],variants(r).split("|").find(x=>/'/.test(x))||r,{typed:"text"})));
+
+  /* world 5: letter / word / sentence / question, then translation both ways */
+  [["Which one is a <b>letter</b>?","W",["10","cat","?"]],["Which one is a <b>word</b>?","ruler",["rlr","abc","b"]],["Which one is NOT a <b>word</b>?","xbk",["ask","count","color"]],
+   ["Which one is a <b>sentence</b>?","He is a boy.",["a boy","boy","he boy"]],["Which one is NOT a <b>sentence</b>?","a big dog",["The dog is big.","I am happy.","We are wet."]],
+   ["Which one is a <b>question</b>?","Is it cold today?",["It is cold today.","a cold day","cold"]],["Which sentence is written correctly?","I live in Israel.",["i live in Israel.","I live in israel.","i live in israel"]],
+   ["Which one is written correctly?","Is Dad at home?",["is Dad at home?","Is Dad at home.","Is dad at home"]]
+  ].forEach(([q,r,o])=>QB.push(mc("writing","e5w1",q,[r,...o],`${r}`)));
+  const SENT=[...UNITS.filter((w,k)=>k%2===0),...BASIC.filter((w,k)=>k%6===0)];
+  SENT.forEach(([en,he,l,se,sh_],k)=>{const others=WORDS.filter(w=>w[3]!==se);
+    if(k%2===0)QB.push(mc("writing","e5w2",`מה הפירוש של המשפט: <b>${se}</b> ${sayBtn(se)}`,[sh_,...pickOther(others.map(w=>w[4]),[sh_],3)],`${se} = ${sh_}`));
+    else QB.push(mc("writing","e5w2",`איך אומרים באנגלית: <b>${sh_}</b>`,[se,...pickOther(others.map(w=>w[3]),[se],3)],`${sh_} = ${se}`))});
+  [["אני רעב/ה.","I am hungry.",["I hungry.","I is hungry.","I am happy."]],["הם עייפים.","They are tired.",["They tired.","They is tired.","We are tired."]],
+   ["מכונית אדומה","a red car",["a car red","red a car","a red cat"]],["יש לה גיטרה חדשה.","She has a new guitar.",["She have a new guitar.","She has a guitar new.","He has a new guitar."]],
+   ["אנחנו לא מוכנים.","We aren't ready.",["We isn't ready.","We not ready.","We are ready."]],["יש לי אח ואחות.","I have a brother and a sister.",["I has a brother and a sister.","I have a brother and a mother.","I am a brother and a sister."]]
+  ].forEach(([he,r,o])=>QB.push(mc("writing","e5w2",`איך אומרים באנגלית: <b>${he}</b>`,[r,...o],`${he} = ${r}`)));
+
+  /* world 6: spelling, typed. All New Words, the basic classroom words, and a missing word in a sentence */
+  const SPELL=[...WORDS.map(w=>[w[0],w[1]]),...ADJ.filter(a=>!WORDS.some(w=>w[0]===a[0]))];
+  const typeQ=([en,he],k)=>{
+    if(k%3===1)QB.push(mc("spell","e5w3",`האזינו וכתבו באנגלית את המילה ששמעתם: ${sayBtn(en)} <span class="small muted">(${he})</span>`,[en,"x"],`${en} – ${he}`,{typed:"text"}));
+    else QB.push(mc("spell","e5w3",`כתבו באנגלית: <b>${he}</b>`,[en,"x"],`${he} = ${en}`,{typed:"text"}))};
+  UNITS.forEach(typeQ);
+  BASIC.filter(w=>["color","ask","ruler","count","answer","question","sentence","notebook","grandmother","sandwich"].includes(w[0])).forEach(typeQ);
+  [["I write in my ______. (מחברת)","notebook"],["My ______ is music. (תחביב)","hobby"],["We eat in the ______ room. (אוכל)","dining"],["Can I ask a ______? (שאלה)","question"],
+   ["We need ______ for the cake. (קמח)","flour"],["My birthday is in ______. (יולי)","July"],["Ben plays the ______. (גיטרה)","guitar"],["Please ______ for me! (לחכות)","wait"]
+  ].forEach(([q,r])=>QB.push(mc("spell","e5w3",`השלימו את המילה החסרה (כתבו באנגלית):<br><b>${q}</b>`,[r,"x"],q.replace("______",r),{typed:"text"})));
+
+  /* world 7: reading and listening */
+  QB.push(
+   tf("blog","e5r2","Noa is ten years old.",false,"I'm eleven years old."),
+   tf("blog","e5r2","Noa lives in Israel.",true,"I live in Haifa, in Israel."),
+   tf("blog","e5r2","Max is small and white.",false,"He is big and black."),
+   tf("blog","e5r2","Noa's favorite subject is English.",true,"My favorite subject at school is English."),
+   tf("blog","e5r2","Noa plays the piano.",false,"I play the guitar."),
+   tf("blog","e5r2","Ido likes football.",true,"Ido's hobby is football."),
+   tf("blog","e5r2","On Fridays Noa visits her grandfather.",false,"On Fridays I visit my grandmother."),
+   rd("street","e5r1","Who is Yoav writing to?",["Grandpa","Lily","Mr. Cohen","Sam"],"To: Grandpa"),
+   rd("street","e5r1","Where is the new flat?",["on the fifth floor of a big building","next to the beach","in a small house with a garden","at school"],"It's on the fifth floor of a big building."),
+   rd("street","e5r1","Who has a dog?",["Lily","Sam","Mia and Ella","Mr. Cohen"],"Lily … has a big brown dog."),
+   rd("street","e5r1","Who plays the piano every day?",["Sam","Lily","Yoav","Ella"],"Sam … plays the piano every day"),
+   rd("street","e5r2","\"It sleeps on their sofa all day.\" What is <b>it</b>?",["the white cat","the brown dog","the piano","the building"],"They have a white cat. It sleeps on their sofa"),
+   rd("street","e5r2","\"… on <b>their</b> sofa\" – whose sofa is it?",["Mia and Ella's","Lily's","Sam's","Mr. Cohen's"],"The twins, Mia and Ella … their sofa"),
+   rd("street","e5r1","How old is Yoav?",["10","9","7","5"],"Lily is ten, my age."),
+   rd("street","e5r1","What does Mr. Cohen do?",["He teaches English at Yoav's school.","He plays the piano.","He is Yoav's grandpa.","He has a dog."],"He teaches English at my school!"),
+   rd("trip","e5r1","How many students are there in the class?",["40","14","4","12"],"There are forty students in our class."),
+   rd("trip","e5r1","Where do they wait for the bus?",["outside the school","in the classroom","in the dining room","at the museum"],"We wait for the bus outside the school."),
+   rd("trip","e5r1","What is the museum about?",["animals","music","cars","the sea"],"It is about animals."),
+   rd("trip","e5r1","Where do they eat?",["in the museum's dining room","on the bus","outside","in the classroom"],"we eat in the museum's dining room"),
+   rd("trip","e5r1","What does every student have?",["a bag with a sandwich and water","a book about animals","a guitar","candy"],"Every student has a bag with a sandwich and water."),
+   tf("trip","e5r2","At the end of the day, the students are sad.",false,"We are tired, but happy."),
+   rd("cookies","e5r1","What month is it?",["July","June","May","December"],"It is July."),
+   rd("cookies","e5r2","Why do they stay at Grandma's house?",["It's very hot outside.","It's raining.","They are tired.","The dog is sick."],"It's very hot outside, so we stay at Grandma's house."),
+   rd("cookies","e5r1","Who gives Grandma the flour?",["the writer's brother","the writer","the dog","Grandpa"],"My brother gives Grandma the flour."),
+   rd("cookies","e5r1","What does the writer put in the cookies?",["chocolate candy","flour","fruit","salt"],"Then I put in a lot of chocolate candy."),
+   rd("cookies","e5r2","Who throws a cookie to the dog?",["the writer's brother","Grandma","the writer","everyone"],"My brother throws a cookie to the dog."),
+   tf("cookies","e5r2","Grandma likes sweet things.",true,"Grandma likes sweet things, like me!"),
+   rd("penpal","e5r1","Where does Marco live?",["in Italy","in Israel","in Spain","in France"],"I live in Italy."),
+   rd("penpal","e5r1","How many students are there in Marco's class?",["25","20","5","30"],"There are twenty-five students in my class."),
+   rd("penpal","e5r2","Marco wants his new friend to …",["write soon","come to Italy","play the guitar","draw a picture"],"Please write to me soon."),
+   rd("penpal","e5r2","Who is Luca?",["Marco's brother","Marco's teacher","Marco's friend from Israel","Marco's dad"],"I have a brother. His name is Luca."),
+   mc("reading","e5r3","Fact File – <b>Age:</b> (כתבו במספר או במילה)",["11|eleven","x"],"I'm eleven years old.",{typed:"text",ctx:"penpal"}),
+   mc("reading","e5r3","Fact File – <b>Birthday:</b>",["July 3|July third|3 July|July 3rd","x"],"My birthday is July 3.",{typed:"text",ctx:"penpal"}),
+   mc("reading","e5r3","Fact File – <b>Grade:</b> (כתבו במספר או במילה)",["5|five|grade 5","x"],"I'm in grade 5.",{typed:"text",ctx:"penpal"}),
+   mc("reading","e5r3","Fact File – <b>Favorite school subject:</b>",["art","x"],"My favorite subject is art.",{typed:"text",ctx:"penpal"}),
+   rd("homes","e5r3","Who could say this? <b>\"I sleep in a room with one other kid.\"</b>",["Tali","Noam","both","no one"],"Tali sleeps in a room with her little sister."),
+   rd("homes","e5r3","Who could say this? <b>\"I live with two other people.\"</b>",["Noam","Tali","both","no one"],"Noam lives with his dad and his brother."),
+   rd("homes","e5r3","Who could say this? <b>\"I go to school by bus.\"</b>",["Tali","Noam","both","no one"],"Then she goes to school by bus."),
+   rd("homes","e5r3","Who could say this? <b>\"I can see the sea from my window.\"</b>",["Noam","Tali","both","no one"],"From his window he can see the sea!"),
+   rd("homes","e5r3","Who could say this? <b>\"I have a garden next to my house.\"</b>",["Tali","Noam","both","no one"],"the garden is very big · There isn't a garden"),
+   tf("homes","e5r2","Noam's school is far from his home.",false,"Noam's school is near."),
+   mc("reading","e5r3","Complete the sentence (כתבו מילה אחת): <b>Noa is ______ years old.</b>",["eleven|11","x"],"I'm eleven years old.",{typed:"text",ctx:"blog"}),
+   mc("reading","e5r3","Complete the sentence (כתבו מילה אחת): <b>Noa plays the ______.</b>",["guitar","x"],"I play the guitar",{typed:"text",ctx:"blog"}),
+   mc("reading","e5r3","Complete the sentence (כתבו מילה אחת): <b>Ido's hobby is ______.</b>",["football","x"],"Ido's hobby is football.",{typed:"text",ctx:"blog"}),
+   rd("blog","e5r3","Which sentence could Noa say?",["I like music.","I'm ten years old.","I have a sister.","I live in Eilat."],"My hobby is music."),
+   rd("classroom","e5r1","What day is it?",["Monday","Friday","Saturday","Sunday"],"It is Monday morning."),
+   rd("classroom","e5r1","What doesn't Omer have?",["a ruler","a pencil","a notebook","a book"],"he doesn't have a ruler"),
+   rd("classroom","e5r1","Who gives Omer a ruler?",["Dana","Ms. Levi","Omer's brother","nobody"],"Dana gives him her ruler."),
+   rd("classroom","e5r1","How many letters are there in the English alphabet?",["26","10","20","62"],"Twenty-six!"),
+   rd("classroom","e5r2","Why is Dana happy?",["She knows the answer.","She has a new ruler.","It is Monday.","She is hungry."],"Dana knows the answer … Dana is happy."),
+   rd("garden","e5r1","Who is wet?",["Tamar","Ron","Grandpa","the cat"],"Oh no! Tamar is wet!"),
+   rd("garden","e5r1","What does Grandma have for the kids?",["sandwiches and warm tea","cake and juice","pizza","nothing"],"Grandma has sandwiches and warm tea"),
+   rd("garden","e5r2","\"He sleeps on the sofa.\" Who is <b>he</b>?",["Grandpa","Ron","the cat","Dad"],"Grandpa is tired. He sleeps on the sofa."),
+   tf("garden","e5r2","It is warm and sunny in the afternoon.",false,"Now it is cold and windy."),
+   rd("photo","e5r1","What is Adam's mom?",["a teacher","a doctor","a pilot","a cook"],"She is a teacher."),
+   rd("photo","e5r2","Why is the baby crying?",["He is hungry.","He is tired.","He is wet.","He is cold."],"He is hungry, so he is crying!"),
+   rd("photo","e5r2","\"They live in Eilat.\" Who are <b>they</b>?",["Grandma and Grandpa","Mom and Dad","Shira and Yuval","Adam and Shira"],"Grandma and Grandpa … They live in Eilat.")
+  );
+  QB2.push(
+   rd("kiwi","e5r1","What color is Kiwi?",["green and yellow","black and white","red","brown"],"Kiwi is green and yellow."),
+   rd("kiwi","e5r1","How many words can Kiwi say?",["3","2","5","1"],"Kiwi can say three words"),
+   rd("kiwi","e5r2","Why is Ben sad?",["Kiwi is not in the house.","Kiwi is hungry.","Kiwi says pizza.","His friends are not funny."],"One day, Kiwi is not in the house. Ben is sad."),
+   rd("kiwi","e5r1","Where is Kiwi?",["in a tree","on the sofa","at school","in a car"],"Kiwi is in a tree!"),
+   mc("vocab","e5u3","Choose the right word: <b>I go to the park ___ day.</b>",["every","about","other","forty"],"I go to the park every day."),
+   mc("vocab","e5u1","Choose the right word: <b>I play football, and I ___ play the piano.</b>",["also","far","a lot of","play"],"… and I also play the piano."),
+   mc("basic","e5v3","מה הפירוש של <b>sad</b>?",["עצוב","שמח","עייף","רעב"],"sad = עצוב"),
+   mc("basic","e5v1","מה הפירוש של <b>count</b>?",["לספור","לשאול","לענות","לכתוב"],"count = לספור"),
+   mc("grammar","e5g4","Ido and Gil have a dog. ___ dog is big.",["Their","His","Her","Our"],"Their dog is big."),
+   mc("grammar","e5g2","Which pronoun? <b>Dina and I</b>",["we","they","she","you"],"Dina and I → we"),
+   mc("writing","e5w2","מה הפירוש של המשפט: <b>The students are ready.</b>",["התלמידים מוכנים.","התלמידים עייפים.","התלמיד מוכן.","המורים מוכנים."],"The students are ready. = התלמידים מוכנים."),
+   mc("spell","e5w3","כתבו באנגלית: <b>אלפבית</b>",["alphabet","x"],"אלפבית = alphabet",{typed:"text"})
+  );
+
+  const CARDS={
+   vocab:UNITS.map(([en,he])=>[en,he]),
+   basic:BASIC.map(([en,he])=>[en,he]),
+   grammar:[...PRON.map(([en,he])=>[en,he]),["I ___ (to be)","am"],["he / she / it ___","is"],["we / you / they ___","are"],["Mom and I","we"],["the kids","they"],["the computer","it"],["my brother","he"],["the girl","she"],["you and Dad","you"],["she → ___ bag","her bag"],["they → ___ sofa","their sofa"],["we → ___ flat","our flat"],["he → ___ guitar","his guitar"]],
+   tobe:[["I ___","am"],["he / she / it ___","is"],["we / you / they ___","are"],["I am not","I'm not"],["He is not","He isn't"],["They are not","They aren't"],["I am","I'm"],["She is","She's"],["We are","We're"],...ADJ.map(([en,he])=>[en,he])],
+   spell:[["bath + room","bathroom"],["class + room","classroom"],["every + one","everyone"],["out + side","outside"],["ui","building, guitar"],["ou","flour, about"],["y בסוף","hobby, candy, study, every, forty, ready, July"],["note + book","notebook"],["grand + mother","grandmother"],["grand + father","grandfather"],["sand + wich","sandwich"],["ph = f","alphabet"],["w שקטה","answer"],["qu…","question"],["sch…","school"],["אותיות כפולות","funny, happy, letter"],["sen-ten-ce","sentence"],["com-pu-ter","computer"],["co-lor","color"]],
+   writing:[["letter","אות"],["word","מילה"],["sentence","משפט"],["question","שאלה"],["אני עייף/ה","I am tired."],["a red car","מכונית אדומה"],["יש לי…","I have …"],["יש לו / לה…","He / She has …"]],
+   reading:[["Who?","מי"],["What?","מה"],["Where?","איפה"],["How old?","בן/בת כמה"],["How many?","כמה"],["Why?","למה"],["True / False","נכון / לא נכון"],["Love, Yoav","מי כתב את המייל? יואב"]]
+  };
+  const FILL={
+   vocab:{bank:["hobby","goal","piano","building","bathroom","trip","flour","outside"],items:[
+    ["My ","hobby"," is football."],["He kicks the ball and scores a ","goal","!"],["My sister plays the ","piano","."],["Our flat is in a tall ","building","."],
+    ["I wash my hands in the ","bathroom","."],["Tomorrow our class goes on a ","trip","."],["Grandma needs ","flour"," for the cake."],["It's sunny. Let's play ","outside","!"]]},
+   basic:{bank:["ruler","notebook","sandwich","bird","grandfather","hungry","tired","alphabet"],items:[
+    ["I draw a straight line with a ","ruler","."],["Please write the words in your ","notebook","."],["I'm hungry. Can I have a ","sandwich","?"],["Look! A ","bird"," is in the tree."],
+    ["My ","grandfather"," is Dad's father."],["The baby is ","hungry",". Give him milk."],["We go to bed early because we are ","tired","."],["There are 26 letters in the English ","alphabet","."]]},
+   grammar:{bank:["she","he","it","we","they","am","is","are"],items:[
+    ["Noa is my friend. ","she"," is eleven."],["Dad is in the car. ","he"," is tired."],["The computer is new. ","it"," is fast."],["Mom and I are at home. ","we"," are happy."],
+    ["My brothers are funny. ","they"," are five and eight."],["I ","am"," ten years old."],["The dog ","is"," wet."],["The kids ","are"," in the garden."]]},
+   tobe:{bank:["am","is","are","am not","isn't","aren't"],items:[
+    ["I ","am"," excited about the trip."],["My grandmother ","is"," very kind."],["The kids ","are"," thirsty."],["I'm ten. I ","am not"," a teacher."],["Snow ","isn't"," hot."],["Lemons ","aren't"," sweet."]]},
+   writing:{bank:["question","sentence","letter","word","page","answer"],items:[
+    ["\"Are you hungry?\" is a ","question","."],["\"The cat is small.\" is a ","sentence","."],["B is a ","letter","."],["\"pencil\" is a ","word","."],["Open your book to ","page"," 12."],["I know the ","answer","!"]]},
+   spell:{bank:["notebook","question","grandmother","alphabet","school","answer"],items:[
+    ["I write my homework in a ","notebook","."],["Can I ask a ","question","?"],["My ","grandmother"," is Mom's mother."],["A, B, C … Z – the English ","alphabet","."],["We learn English at ","school","."],["Who knows the ","answer","?"]]},
+   reading:{bank:["eleven","guitar","Lily","Sam","forty","July"],items:[
+    ["Noa is ","eleven"," years old."],["Noa plays the ","guitar","."],["","Lily"," has a big brown dog."],["","Sam"," plays the piano every day."],["There are ","forty"," students in the class."],["Grandma's cookies: it is ","July","."]]}
+  };
+  const MATCH=[
+   {t:"👤 Pronoun → כינוי גוף",pairs:[["I","אני"],["he","הוא"],["she","היא"],["it","זה / זאת"],["we","אנחנו"],["they","הם / הן"]]},
+   {t:"🔗 Who is it? → pronoun",pairs:[["my grandmother","she"],["Omer","he"],["the car","it"],["Mom and I","we"],["you and Dan","you"],["the dogs","they"]]},
+   {t:"🔤 New Words → מילה",pairs:[["hobby","תחביב"],["subject","מקצוע לימוד"],["building","בניין"],["wait","לחכות"],["throw","לזרוק"],["sweet","מתוק"]]},
+   {t:"🔤 Basic Words → מילה",pairs:[["notebook","מחברת"],["question","שאלה"],["sentence","משפט"],["count","לספור"],["wet","רטוב"],["tired","עייף"]]}
+  ];
+  const MISTAKES=[
+   ["She are cold.",["are ← is (she)","אין טעות","are ← am"]],
+   ["i am ten years old.",["i ← I (תמיד באות גדולה)","אין טעות","ten ← Ten"]],
+   ["My mom and dad is happy.",["is ← are (they)","אין טעות","is ← am"]],
+   ["The dog he is big.",["מוחקים את he: The dog is big.","אין טעות","he ← she"]],
+   ["We hungry.",["חסר are: We are hungry.","אין טעות","hungry ← hungrys"]],
+   ["I have a notbook.",["notbook ← notebook","אין טעות","have ← has"]],
+   ["Is the cat small.",["בסוף שאלה בא ? ולא נקודה","אין טעות","Is ← Are"]],
+   ["Mia and Ella love her cat.",["her ← their (שתיים)","אין טעות","her ← his"]],
+   ["He am smart.",["am ← is (he)","אין טעות","am ← are"]],
+   ["The girls are happys.",["happys ← happy (לשם תואר אין s)","אין טעות","are ← is"]],
+   ["We isn't hungry.",["isn't ← aren't (we)","אין טעות","isn't ← am not"]],
+   ["My birthday is in july.",["july ← July (חודש – אות גדולה)","אין טעות","birthday ← Birthday"]]
+  ];
+  /* English inside Hebrew: an English run that holds <b>/<i> is isolated left to right, an English-only line is left to right as a whole */
+  const HEB=/[\u0590-\u05FF]/,RUN=/((?:<\/?[bi]>|[A-Za-z0-9'’.,!?=+→←…:;"\/ _-])*[A-Za-z](?:<\/?[bi]>|[A-Za-z0-9'’.,!?=+→←…:;"\/ _-])*)/g;
+  const fixDir=h=>{if(typeof h!=="string")return h;const plain=h.replace(/<[^>]+>/g,"");
+    if(!HEB.test(plain))return /[A-Za-z]/.test(plain)?`<span dir="ltr">${h}</span>`:h;
+    return h.replace(RUN,m=>{if(!/<[bi]>/.test(m))return m;const a=m.match(/^\s*/)[0],z=m.match(/\s*$/)[0];return `${a}<span dir="ltr">${m.trim()}</span>${z}`})};
+  WORLDS.forEach(w=>w.lessons.forEach(l=>{l.pts=l.pts.map(fixDir);l.check.q=fixDir(l.check.q)}));
+  [...QB,...QB2].forEach(q=>{q.q=fixDir(q.q)});
+  return {EXAM_Q:28,WORDS,WORLDS,CARDS,QB,QB2,PASSAGES,FILL,MATCH,MISTAKES,SPELL};
+})();
+Object.assign(ILL,{
+en5New:()=>TILES([["🎸","guitar"],["🎹","piano"],["⚽","goal"],["🏢","building"],["🚌","trip"],["🍬","candy"]],"#e7f0ff"),
+en5Words:()=>TILES([["✏️","pencil"],["📏","ruler"],["📓","notebook"],["👵","grandmother"],["🐦","bird"],["🥪","sandwich"]],"#e9f2ff"),
+en5Pron:()=>TILES([["🙋","I"],["👦","he"],["👧","she"],["🐶","it"],["👨‍👩‍👧","we"],["👫","they"]],"#efe7ff"),
+en5Sent:()=>TILES([["🔤","letter"],["📝","word"],["✍️","sentence"],["❓","question"]],"#e4f6e7"),
+en5Spell:()=>TILES([["👂","listen"],["⌨️","type"],["🔤","a b c"],["✅","check"]],"#ffe9ec"),
+en5Tobe:()=>TILES([["🙂","I am happy"],["😠","He is angry"],["🥤","She is thirsty"],["🙅","They aren't scared"]],"#d5f5f0"),
+en5Read:()=>TILES([["💻","blog"],["📧","email"],["🚌","trip"],["🔊","listen"]],"#fff3d6")
+});
