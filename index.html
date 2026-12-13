@@ -142,6 +142,10 @@ button{cursor:pointer}
 .mx{font:800 1.6rem/1.5 var(--display);text-align:center;direction:ltr;margin:4px 0}
 .mvert{font:800 1.6rem/1.45 ui-monospace,Menlo,Consolas,monospace;direction:ltr;text-align:right;width:max-content;margin:6px auto;padding:4px 10px}
 .mvert>div:last-child{border-bottom:3px solid currentColor}
+.mcol{display:flex;flex-direction:column;align-items:flex-start;width:max-content;margin:8px auto;font:800 1.55rem/1.35 ui-monospace,Menlo,Consolas,monospace}
+.mrow{display:flex;align-items:stretch}.mrow>span{display:inline-flex;align-items:center;justify-content:center;width:1.05em;height:1.4em;box-sizing:border-box}.mrow em{align-self:center}
+.mrow.mline>span{border-bottom:3px solid currentColor}.mrow.msmall{font-size:.8rem;line-height:1;color:var(--primary)}.mrow.msmall>span{width:calc(1.05em*1.94);height:1.3em}
+.mrow em{font:600 .8rem/1.2 var(--body,inherit);font-style:normal;color:var(--muted);margin-inline-start:12px;white-space:nowrap}
 .fr{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;line-height:1.1;font-size:.82em;margin:0 .12em}
 .fr b{border-bottom:2px solid currentColor;padding:0 .18em}.fr i{font-style:normal;padding:0 .18em}.mfr{white-space:nowrap;direction:ltr;unicode-bidi:isolate}
 .msvg{width:100%;max-width:420px;display:block;margin:6px auto;color:var(--ink)}
@@ -1703,9 +1707,9 @@ const MATH_G5=(()=>{
   /* ---------- question generators: g(level) → question; level 1 = practice, 2 = hard ---------- */
   const q=(o)=>Object.assign({type:"num"},o);
   const G={
-  mul(l){if(l===1){const a=ri(124,879),b=ri(13,89);return q({q:"חשבו בכפל במאונך:",vert:[N(a),N(b),"×"],a:a*b,hint:"כופלים קודם בספרת האחדות, אחר כך בספרת העשרות (ושמים 0 בסוף השורה), ומחברים את שתי השורות.",e:`${N(a)} × ${N(b)} = ${N(a*b)}`})}
+  mul(l){if(l===1){const a=ri(124,879),b=ri(13,89);return q({q:"חשבו בכפל במאונך:",vert:[N(a),N(b),"×"],work:{type:"mul",a,b},a:a*b,hint:"כופלים קודם בספרת האחדות, אחר כך בספרת העשרות (ושמים 0 בסוף השורה), ומחברים את שתי השורות.",e:`${N(a)} × ${N(b)} = ${N(a*b)}`})}
     const t=ri(1,3);
-    if(t===1){const a=ri(1203,4987),b=ri(23,68);return q({q:"חשבו בכפל במאונך:",vert:[N(a),N(b),"×"],a:a*b,hint:"שימו לב לשארית שעוברת בכל שלב, ולאפס בשורה השנייה.",e:`${N(a)} × ${N(b)} = ${N(a*b)}`})}
+    if(t===1){const a=ri(1203,4987),b=ri(23,68);return q({q:"חשבו בכפל במאונך:",vert:[N(a),N(b),"×"],work:{type:"mul",a,b},a:a*b,hint:"שימו לב לשארית שעוברת בכל שלב, ולאפס בשורה השנייה.",e:`${N(a)} × ${N(b)} = ${N(a*b)}`})}
     if(t===2){const d=ri(1,9),a=300+d*10+7,b=ri(4,9);return q({q:`בתרגיל חסרה ספרה. איזו ספרה צריכה להיות במקום ה־? כדי שהתרגיל יהיה נכון?`,x:`3?7 × ${b} = ${N(a*b)}`,a:d,hint:"נסו לחלק את התוצאה במספר הקטן, או לבדוק אילו ספרות מתאימות לסוף התוצאה.",e:`${a} × ${b} = ${N(a*b)}, ולכן הספרה החסרה היא ${d}.`})}
     const r=ri(24,38),c=ri(32,48),sold=ri(Math.floor(r*c*0.6/10)*10,Math.floor(r*c*0.9/10)*10);
     return q({q:`באולם הופעות יש ${r} שורות, ובכל שורה ${c} כיסאות. לפני ההצגה נמכרו ${N(sold)} כרטיסים. כמה כיסאות נשארו ריקים?`,a:r*c-sold,hint:"שני שלבים: קודם מחשבים כמה כיסאות יש בכל האולם (כפל), ואז מחסרים את מספר הכרטיסים.",e:`${r} × ${c} = ${N(r*c)} כיסאות. ${N(r*c)} − ${N(sold)} = ${N(r*c-sold)}.`})},
@@ -1725,10 +1729,10 @@ const MATH_G5=(()=>{
     if(t===1){const d=ri(14,32),qq=ri(1,9)*100+ri(1,9),n=d*qq;return q({q:"חשבו בחילוק ארוך (שימו לב לאפס במנה!):",x:`${N(n)} ÷ ${d} = ?`,a:qq,hint:`אחרי שהורדתם ספרה, אם המספר קטן מ־${d}, כותבים 0 במנה ומורידים עוד ספרה.`,e:`${d} × ${N(qq)} = ${N(n)}`})}
     if(t===2){const seats=pick([45,48,52,55]),kids=ri(9,19)*seats+ri(5,seats-5);const bus=Math.ceil(kids/seats);return q({q:`${N(kids)} ילדים יוצאים לטיול. בכל אוטובוס יש ${seats} מקומות. כמה אוטובוסים צריך להזמין לפחות, כדי שכל הילדים ייסעו?`,a:bus,hint:"אחרי החילוק יש שארית – ילדים שעוד לא קיבלו מקום. מה עושים איתם?",e:`${N(kids)} ÷ ${seats} = ${Math.floor(kids/seats)} שארית ${kids%seats}. צריך עוד אוטובוס לשארית: ${bus}.`})}
     const d=ri(15,29),qq=ri(104,389),r=ri(2,d-1),n=d*qq+r;return q({type:"fill",q:"חשבו בחילוק ארוך. כתבו את המנה ואת השארית.",x:`${N(n)} ÷ ${d} = ?`,fields:[{l:"מנה",a:[String(qq)],num:true},{l:"שארית",a:[String(r)],num:true}],hint:"בדקו: מנה × מחלק + שארית = המספר המחולק. השארית תמיד קטנה מהמחלק.",e:`${d} × ${qq} + ${r} = ${N(n)}`})},
-  addsub(l){if(l===1){if(R()<.5){const a=ri(120000,580000),b=ri(110000,399999);return q({q:"חשבו:",vert:[N(a),N(b),"+"],a:a+b,hint:"מחברים במאונך, מהאחדות שמאלה, ולא שוכחים את ההעברה.",e:`${N(a)} + ${N(b)} = ${N(a+b)}`})}
-      const a=ri(400000,950000),b=ri(150000,a-50000);return q({q:"חשבו:",vert:[N(a),N(b),"−"],a:a-b,hint:"מחסרים במאונך. אם הספרה למעלה קטנה – פורטים מהספרה הבאה.",e:`${N(a)} − ${N(b)} = ${N(a-b)}`})}
+  addsub(l){if(l===1){if(R()<.5){const a=ri(120000,580000),b=ri(110000,399999);return q({q:"חשבו:",vert:[N(a),N(b),"+"],work:{type:"add",a,b},a:a+b,hint:"מחברים במאונך, מהאחדות שמאלה, ולא שוכחים את ההעברה.",e:`${N(a)} + ${N(b)} = ${N(a+b)}`})}
+      const a=ri(400000,950000),b=ri(150000,a-50000);return q({q:"חשבו:",vert:[N(a),N(b),"−"],work:{type:"sub",a,b},a:a-b,hint:"מחסרים במאונך. אם הספרה למעלה קטנה – פורטים מהספרה הבאה.",e:`${N(a)} − ${N(b)} = ${N(a-b)}`})}
     const t=ri(1,3);
-    if(t===1){const a=ri(3,9)*100000,b=ri(123456,a-12345);return q({q:"חשבו (שימו לב לפריטה דרך אפסים):",vert:[N(a),N(b),"−"],a:a-b,hint:"כשיש הרבה אפסים, פורטים מהספרה הראשונה שאינה אפס, וכל אפס בדרך הופך ל־9.",e:`${N(a)} − ${N(b)} = ${N(a-b)}`})}
+    if(t===1){const a=ri(3,9)*100000,b=ri(123456,a-12345);return q({q:"חשבו (שימו לב לפריטה דרך אפסים):",vert:[N(a),N(b),"−"],work:{type:"sub",a,b},a:a-b,hint:"כשיש הרבה אפסים, פורטים מהספרה הראשונה שאינה אפס, וכל אפס בדרך הופך ל־9.",e:`${N(a)} − ${N(b)} = ${N(a-b)}`})}
     if(t===2){const b=ri(123456,876543);return q({q:"איזה מספר חסר?",x:`? + ${N(b)} = 1,000,000`,a:1000000-b,hint:"מחפשים כמה חסר עד מיליון: מחסרים.",e:`1,000,000 − ${N(b)} = ${N(1000000-b)}`})}
     const s=ri(250000,480000),x=ri(45000,99000),y=ri(30000,88000);return q({q:`בתחילת השנה היו בספרייה הלאומית הדיגיטלית ${N(s)} ספרים. במהלך השנה הוסיפו ${N(x)} ספרים והוציאו ${N(y)} ספרים ישנים. כמה ספרים היו בסוף השנה?`,a:s+x-y,hint:"מחברים את מה שנוסף, ומחסרים את מה שהוצא.",e:`${N(s)} + ${N(x)} − ${N(y)} = ${N(s+x-y)}`})},
   order(l){const forms1=[()=>{const a=ri(10,40),b=ri(2,9),c=ri(2,9);return [`${a} + ${b} × ${c}`,a+b*c,"כפל לפני חיבור."]},()=>{const a=ri(2,9),b=ri(3,12),c=ri(2,9);return [`(${a} + ${b}) × ${c}`,(a+b)*c,"קודם מה שבסוגריים."]},()=>{const c=ri(2,9),b=c*ri(2,9),a=ri(b/c+5,60);return [`${a} − ${b} ÷ ${c}`,a-b/c,"חילוק לפני חיסור."]},()=>{const b=ri(2,9),c=ri(2,6),d=ri(2,9),a=ri(b*c+2,b*c+40);return [`${a} − ${b} × ${c} + ${d}`,a-b*c+d,"קודם כפל, ואחר כך חיבור וחיסור משמאל לימין (לפי סדר הכתיבה)."]}];
@@ -1802,11 +1806,11 @@ const MATH_G5=(()=>{
   };
   /* ---------- lessons ---------- */
   const L={
-  mul:{pts:["בכפל במאונך כותבים את המספרים זה מעל זה, אחדות מתחת לאחדות.","שורה 1: כופלים את המספר העליון בספרת האחדות של המספר התחתון.","שורה 2: כופלים בספרת העשרות – ומתחילים באפס בצד ימין (כי זה כפל בעשרות).","מחברים את שתי השורות. בדיקה מהירה: אומדן – מעגלים ובודקים שהתוצאה הגיונית."],ex:{x:"347 × 58",steps:["347 × 8 = 2,776","347 × 50 = 17,350 (כותבים 0 ואז 347 × 5)","2,776 + 17,350 = 20,126","אומדן: 350 × 60 = 21,000 – קרוב ✓"],a:"20,126"}},
+  mul:{pts:["בכפל במאונך כותבים את המספרים זה מעל זה: אחדות מתחת לאחדות, עשרות מתחת לעשרות.","שורה ראשונה: כופלים את ספרת האחדות של המספר התחתון בכל ספרה של המספר העליון, מימין לשמאל. את ספרת העשרות של כל מכפלה כותבים קטן למעלה, ומוסיפים אותה בצעד הבא.","שורה שנייה: כותבים 0 בעמודת האחדות (כי עכשיו כופלים בעשרות), ואז כופלים בספרת העשרות של המספר התחתון.","מחברים את שתי השורות. בדיקה: אומדן – מעגלים ובודקים שהתוצאה הגיונית."],ex:{x:"347 × 58",work:{type:"mul",a:347,b:58},steps:["7 × 8 = 56: כותבים 6, ו־5 עולה למעלה. 4 × 8 = 32, ועוד 5 = 37: כותבים 7, ו־3 עולה. 3 × 8 = 24, ועוד 3 = 27. השורה הראשונה: 2,776","כותבים 0 בעמודת האחדות. 7 × 5 = 35: כותבים 5, ו־3 עולה. 4 × 5 = 20, ועוד 3 = 23: כותבים 3, ו־2 עולה. 3 × 5 = 15, ועוד 2 = 17. השורה השנייה: 17,350","מחברים את שתי השורות: 2,776 + 17,350 = 20,126","אומדן: 350 × 60 = 21,000 – קרוב ✓"],a:"20,126"}},
   dist:{pts:["חוק הפילוג: a × (b + c) = a × b + a × c.","מפרקים מספר ״קשה״ לחלקים נוחים: 7 × 46 = 7 × 40 + 7 × 6.","אפשר גם בחיסור: 9 × 98 = 9 × 100 − 9 × 2.","ולהפך: 37 × 25 + 63 × 25 = (37 + 63) × 25 = 100 × 25."],ex:{x:"99 × 24",steps:["99 = 100 − 1","100 × 24 = 2,400","1 × 24 = 24","2,400 − 24 = 2,376"],a:"2,376"}},
   sdiv:{pts:["בחילוק קצר מחלקים ספרה אחרי ספרה, משמאל לימין.","השארית של כל שלב ״עוברת״ לספרה הבאה (כותבים אותה קטן לפני הספרה).","אם הספרה קטנה מהמחלק – כותבים 0 במנה, ומצרפים את הספרה הבאה.","בדיקה: מנה × מחלק + שארית = המספר המחולק."],ex:{x:"7,218 ÷ 6",steps:["7 ÷ 6 = 1, שארית 1 → 12","12 ÷ 6 = 2, שארית 0 → 1","1 ÷ 6 = 0 (כותבים 0!) → 18","18 ÷ 6 = 3"],a:"1,203"}},
   ldiv:{pts:["בחילוק ארוך (מחלק דו־ספרתי) חוזרים על 4 צעדים: חילוק (אומדן) ← כפל ← חיסור ← הורדת הספרה הבאה.","אומדן: מעגלים את המחלק לעשרת הקרובה (23 ≈ 20) כדי לנחש כמה פעמים הוא נכנס.","אם אחרי הורדת ספרה המספר קטן מהמחלק – כותבים 0 במנה ומורידים עוד ספרה.","בבעיה מילולית שואלים: מה עושים עם השארית? (למשל: עוד אוטובוס לילדים שנשארו)."],ex:{x:"9,522 ÷ 23",steps:["95 ÷ 23 ≈ 4 → 4 × 23 = 92, 95 − 92 = 3, מורידים 2 → 32","32 ÷ 23 = 1 → 32 − 23 = 9, מורידים 2 → 92","92 ÷ 23 = 4 → 92 − 92 = 0","המנה: 414"],a:"414"}},
-  addsub:{pts:["מספרים עד מיליון: יחידות, עשרות, מאות, אלפים, עשרות אלפים, מאות אלפים.","מחברים ומחסרים במאונך, ספרה מתחת לספרה – מתחילים מהאחדות.","בחיסור מאפסים (כמו 600,000 − …): פורטים מהספרה הראשונה שאינה אפס, וכל אפס בדרך הופך ל־9.","בדיקה: התוצאה + המחוסר = המספר הגדול."],ex:{x:"600,000 − 247,386",steps:["פורטים: 600,000 = 599,99(10)","10 − 6 = 4, 9 − 8 = 1, 9 − 3 = 6, 9 − 7 = 2, 9 − 4 = 5, 5 − 2 = 3","התוצאה: 352,614","בדיקה: 352,614 + 247,386 = 600,000 ✓"],a:"352,614"}},
+  addsub:{pts:["מספרים עד מיליון: יחידות, עשרות, מאות, אלפים, עשרות אלפים, מאות אלפים.","מחברים ומחסרים במאונך, ספרה מתחת לספרה – מתחילים מהאחדות.","בחיסור מאפסים (כמו 600,000 − …): פורטים מהספרה הראשונה שאינה אפס, וכל אפס בדרך הופך ל־9.","בדיקה: התוצאה + המחוסר = המספר הגדול."],ex:{x:"600,000 − 247,386",work:{type:"sub",a:600000,b:247386},steps:["פורטים: 600,000 = 599,99(10)","10 − 6 = 4, 9 − 8 = 1, 9 − 3 = 6, 9 − 7 = 2, 9 − 4 = 5, 5 − 2 = 3","התוצאה: 352,614","בדיקה: 352,614 + 247,386 = 600,000 ✓"],a:"352,614"}},
   order:{pts:["1. קודם מה שבתוך הסוגריים.","2. אחר כך כפל וחילוק – לפי הסדר משמאל לימין (כפי שכתוב בתרגיל).","3. בסוף חיבור וחיסור – לפי הסדר משמאל לימין.","בבעיה מילולית: כותבים תרגיל אחד עם סוגריים, למשל 100 − (3 × 12 + 2 × 8)."],ex:{x:"48 − 6 × (3 + 4) ÷ 2",steps:["סוגריים: 3 + 4 = 7","כפל: 6 × 7 = 42","חילוק: 42 ÷ 2 = 21","חיסור: 48 − 21 = 27"],a:"27"}},
   fracvis:{pts:["שבר = חלק משלם. המכנה (למטה) – לכמה חלקים שווים חילקו. המונה (למעלה) – כמה חלקים לקחו.","על ישר המספרים: סופרים לכמה חלקים מחולק כל שלם, ובאיזה חלק נמצאת הנקודה.","השוואת שברים: מביאים למכנה משותף, או משווים לחצי / לשלם.","צמצום: מחלקים מונה ומכנה באותו מספר – השבר לא משתנה (6/8 = 3/4)."],ex:{x:"[3/4] ? [5/8]",steps:["מכנה משותף 8: [3/4] = [6/8]","[6/8] > [5/8]"],a:"[3/4] גדול יותר"}},
   fraccomp:{pts:["שלם = שבר שהמונה והמכנה שלו שווים: 1 = [4/4] = [8/8].","השלמה לשלם: 1 − [3/8] = [5/8].","מספר מעורב = שלמים ושבר: [2 3/4]. שבר מדומה ([11/4]) הופכים למעורב: 11 ÷ 4 = 2 שארית 3.","חיסור מספר שלם: 3 − [1 2/5] → משלימים: [1 2/5] + [3/5] = 2, ועוד 1 = 3, ולכן התשובה [1 3/5]."],ex:{x:"3 − [1 2/5]",steps:["3 = [2 5/5]","[2 5/5] − [1 2/5] = [1 3/5]"],a:"[1 3/5]"}},
@@ -18679,6 +18683,20 @@ function mFmt(t){return esc(t).replace(/[\d(\[][\d,.\s×÷+−=()\[\]\/≈<>?:]*
     while(m.endsWith(")")&&c(m,")")>c(m,"(")){post=")"+post;m=m.slice(0,-1).trimEnd()}while(m.startsWith("(")&&c(m,"(")>c(m,")")){pre+="(";m=m.slice(1)}
     return `${pre}<bdi dir="ltr">${m}</bdi>${post}`}).replace(/\[(\d+) (\d+)\/(\d+)\]/g,(_,w,n,d)=>`<span class="mfr">${w}<span class="fr"><b>${n}</b><i>${d}</i></span></span>`).replace(/\[(\d+)\/(\d+)\]/g,(_,n,d)=>`<span class="fr"><b>${n}</b><i>${d}</i></span>`)}
 function mPic(q){return `${q.svg||""}${q.vert?`<div class="mvert"><div>${esc(q.vert[0])}</div><div>${esc(q.vert[2])} ${esc(q.vert[1])}</div></div>`:""}${q.x?`<div class="mx">${mFmt(q.x)}</div>`:""}`}
+/* column work (כפל במאונך / חיבור וחיסור במאונך): rows of digits aligned to the right, carries small above, revealed step by step */
+function mColumns(rows,width){return `<div class="mcol" dir="ltr">${rows.map(r=>`<div class="mrow${r.line?" mline":""}${r.small?" msmall":""}${r.dim?" mdim":""}">${Array.from({length:width},(_,k)=>{const c=(r.t||"").padStart(width," ")[k];return `<span>${c===" "?"":esc(c)}</span>`}).join("")}${r.note?`<em dir="rtl">${mFmt(r.note)}</em>`:""}</div>`).join("")}</div>`}
+function mWork(w,shown){
+  if(w.type==="mul"){const a=String(w.a),bs=String(w.b),prod=w.a*w.b,width=String(prod).length+1,rows=[];
+    const parts=[...bs].reverse().map((d,k)=>({d:+d,k,v:w.a*+d*10**k}));
+    const carries=d=>{let c=0,out=[];for(let i=a.length-1;i>=0;i--){const v=+a[i]*d+c;c=Math.floor(v/10);out.unshift(i>0&&c?String(c):" ")}return out.slice(1).join("")+" "};
+    if(shown>=1)rows.push({t:carries(parts[0].d),small:true});
+    rows.push({t:a},{t:"×"+bs.padStart(width-1," "),line:true});
+    parts.forEach((p,k)=>{if(shown>k)rows.push({t:String(p.v),note:k===0?`${a} × ${p.d}`:`${a} × ${p.d}${"0".repeat(k)} (מתחילים ב־0)`})});
+    if(shown>parts.length&&parts.length>1){rows[rows.length-1].line=true;rows.push({t:String(prod),note:"מחברים"})}
+    return mColumns(rows,width)}
+  const a=String(w.a),b=String(w.b),r=String(w.type==="add"?w.a+w.b:w.a-w.b),width=Math.max(a.length,b.length,r.length)+1;
+  const rows=[{t:a},{t:(w.type==="add"?"+":"−")+b.padStart(width-1," "),line:true}];if(shown>=2)rows.push({t:r,note:"התוצאה"});
+  return mColumns(rows,width)}
 const mMistake=topic=>{const h=HP();h.mt[topic]=(h.mt[topic]||0)+1};
 /* the answer box of one question; read(): the child's answer */
 function mAnswerUI(q,id){
@@ -18695,7 +18713,7 @@ function mBindAnswer(q,id,onAnswer,autoSubmitMc){
 /* lesson: points + a worked example, step by step */
 function mLesson(n,topic,back){const L=HD.L[topic];let shown=0;
   const draw=()=>{root.innerHTML=hShell(n,back?null:"lesson",`${back?`<span class="pill primary" style="align-self:flex-start">📖 הסבר: ${esc(HD.TITLES[topic])}</span>`:""}<ul class="points">${L.pts.map(t=>`<li><span>${mFmt(t)}</span></li>`).join("")}</ul>
-      <div class="check"><span class="lbl">דוגמה פתורה</span><div class="mx">${mFmt(L.ex.x)}</div>
+      <div class="check"><span class="lbl">דוגמה פתורה</span>${L.ex.work?mWork(L.ex.work,shown):`<div class="mx">${mFmt(L.ex.x)}</div>`}
         <ol class="msteps">${L.ex.steps.slice(0,shown).map(t=>`<li>${mFmt(t)}</li>`).join("")}</ol>
         ${shown<L.ex.steps.length?`<button class="btn ghost" id="mstep">${shown?"השלב הבא ←":"להראות את הפתרון שלב אחרי שלב ←"}</button>`:`<div class="fb good"><b>התשובה: ${mFmt(L.ex.a)}</b></div>`}</div>
       <div class="row between"><span></span><button class="btn primary" id="hn">${back?"חזרה לשאלה ←":"לתרגול ←"}</button></div>`);
@@ -18719,7 +18737,7 @@ function mPractice(n,topics,count,stepName,onEnd){
       document.getElementById("hn").onclick=()=>{i++;scrollTo(0,0);if(i>=qs.length){save();return onEnd()}draw()};
       const ag=document.getElementById("magain");if(ag)ag.onclick=()=>{qs[i]=HD.gen(q.topic,i<Math.ceil(count*.6)?1:2);draw()};
       if(!solved)mBindAnswer(q,"mans",(v)=>{
-        if(mCorrect(q,v)){solved=true;paint(`<div class="fb good">✓ נכון!<span class="ex">${mFmt(q.e||"")}</span></div>`);return}
+        if(mCorrect(q,v)){solved=true;paint(`<div class="fb good" style="display:block">✓ נכון!<span class="ex">${mFmt(q.e||"")}</span>${q.work?`<div style="margin-top:6px">${mWork(q.work,9)}</div>`:""}</div>`);return}
         if(tries===0)mMistake(q.topic);tries++;if(q.type==="mc")wrongOpts.add(q.o.indexOf(v));save();
         paint(`<div class="fb bad">לא מדויק – נסו שוב.<span class="ex">💡 ${mFmt(q.hint||"")}</span>${tries>=2?`<div class="actions"><button class="btn ghost" id="magain">🔄 תרגיל אחר מאותו סוג</button></div>`:""}</div>`)})};
     paint()};
