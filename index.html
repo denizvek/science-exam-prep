@@ -160,6 +160,11 @@ button{cursor:pointer}
 .hpar{display:flex;gap:8px;align-items:flex-start}.hpn{flex:none;min-width:22px;height:22px;border-radius:999px;background:var(--bg2);color:var(--muted);font-size:.75rem;font-weight:800;display:grid;place-items:center;margin-top:5px}
 .hph{font-size:1rem;margin:6px 0 0}
 .mx{font:800 1.6rem/1.5 var(--display);text-align:center;direction:ltr;margin:4px 0}
+.scr{border:1.5px solid var(--line);border-radius:14px;overflow:hidden;margin:6px 0}
+.scrbar{display:flex;gap:4px;padding:4px 6px;background:var(--bg2);direction:rtl}
+.scrbar button{border:none;background:transparent;font-size:1.15rem;padding:4px 8px;border-radius:10px;cursor:pointer;min-height:0}
+.scrbar button.on{background:var(--surface);box-shadow:0 0 0 2px var(--primary) inset}
+.scr canvas{display:block;width:100%;touch-action:none;cursor:crosshair}
 .mvert{font:800 1.6rem/1.45 ui-monospace,Menlo,Consolas,monospace;direction:ltr;text-align:right;width:max-content;margin:6px auto;padding:4px 10px}
 .mvert>div:last-child{border-bottom:3px solid currentColor}
 .mcol{display:flex;flex-direction:column;align-items:flex-start;width:max-content;margin:8px auto;font:800 1.55rem/1.35 ui-monospace,Menlo,Consolas,monospace}
@@ -19443,6 +19448,37 @@ function mWork(w,shown){
   return mColumns(rows,width)}
 const mMistake=topic=>{const h=HP();h.mt[topic]=(h.mt[topic]||0)+1};
 function mCorrect(q,v){if(q.type==="mc")return v===q.right;if(q.type==="fill")return q.fields.every((f,k)=>HD.fill(f,(v||{})[k]));return HD.eq(q,v)}
+/* scratch paper (טיוטה): a squared page under an exercise to work on with a finger or a pen; strokes are kept per exercise
+   (in memory, so a re-drawn card keeps them), pen / red pen / eraser, undo, clear and "more room" */
+const SCR={};
+function scratchPad(host,key){
+  const S=SCR[key]||(SCR[key]={strokes:[],h:280,tool:"pen"});
+  host.innerHTML=`<div class="scr"><div class="scrbar">
+      <button data-t="pen" title="עט">✏️</button><button data-t="red" title="עט אדום">🖍️</button><button data-t="er" title="מחק">🧽</button>
+      <span style="flex:1"></span><button data-a="undo" title="ביטול">↶</button><button data-a="more" title="עוד מקום">➕</button><button data-a="clear" title="ניקוי">🗑️</button></div>
+    <canvas></canvas></div>`;
+  const cv=host.querySelector("canvas"),bar=host.querySelector(".scrbar"),dpr=window.devicePixelRatio||1,ink=document.createElement("canvas");let W=0,cur=null;
+  const css=v=>getComputedStyle(document.documentElement).getPropertyValue(v).trim();
+  const seg=(c,st,p)=>{c.save();c.lineCap=c.lineJoin="round";
+    if(st.t==="er"){c.globalCompositeOperation="destination-out";c.lineWidth=24;c.strokeStyle="#000"}
+    else{c.strokeStyle=st.t==="red"?"#e5484d":(css("--ink")||"#131a33");c.lineWidth=2.6}
+    c.beginPath();c.moveTo(p[0][0],p[0][1]);if(p.length===1)c.lineTo(p[0][0]+.1,p[0][1]);for(const [x,y] of p.slice(1))c.lineTo(x,y);c.stroke();c.restore()};
+  const ctx=x=>{const c=x.getContext("2d");c.setTransform(dpr,0,0,dpr,0,0);return c};
+  const show=()=>{const c=ctx(cv);c.fillStyle=css("--surface")||"#fff";c.fillRect(0,0,W,S.h);c.strokeStyle=css("--line")||"#d5dcec";c.lineWidth=1;c.beginPath();
+    for(let x=0.5;x<W;x+=22){c.moveTo(x,0);c.lineTo(x,S.h)}for(let y=0.5;y<S.h;y+=22){c.moveTo(0,y);c.lineTo(W,y)}c.stroke();
+    c.setTransform(1,0,0,1,0,0);c.drawImage(ink,0,0)};
+  const paint=()=>{W=cv.clientWidth;for(const x of [cv,ink]){x.width=W*dpr;x.height=S.h*dpr}cv.style.height=S.h+"px";
+    const c=ctx(ink);for(const st of S.strokes)seg(c,st,st.p);show()};
+  const sel=()=>bar.querySelectorAll("[data-t]").forEach(b=>b.classList.toggle("on",b.dataset.t===S.tool));
+  const pt=e=>{const r=cv.getBoundingClientRect();return [e.clientX-r.left,e.clientY-r.top]};
+  cv.onpointerdown=e=>{e.preventDefault();try{cv.setPointerCapture(e.pointerId)}catch(_){}cur={t:S.tool,p:[pt(e)]};S.strokes.push(cur);seg(ctx(ink),cur,cur.p);show()};
+  cv.onpointermove=e=>{if(!cur)return;e.preventDefault();const a=cur.p[cur.p.length-1],b=pt(e);cur.p.push(b);seg(ctx(ink),cur,[a,b]);show()};
+  cv.onpointerup=cv.onpointercancel=()=>{cur=null};
+  bar.onclick=e=>{const b=e.target.closest("button");if(!b)return;
+    if(b.dataset.t){S.tool=b.dataset.t;sel();return}
+    if(b.dataset.a==="undo")S.strokes.pop();if(b.dataset.a==="clear"&&S.strokes.length&&confirm("לנקות את הטיוטה?"))S.strokes=[];if(b.dataset.a==="more")S.h+=220;paint()};
+  sel();requestAnimationFrame(paint);
+}
 /* lesson: points + a worked example, step by step */
 function mLesson(n,topic,back){const L=HD.L[topic];let shown=0;
   const draw=()=>{root.innerHTML=hShell(n,null,`<span class="pill primary" style="align-self:flex-start">📖 הסבר: ${esc(HD.TITLES[topic])}</span><ul class="points">${L.pts.map(t=>`<li><span>${mFmt(t)}</span></li>`).join("")}</ul>
@@ -19460,7 +19496,7 @@ function mSheet(n,list,intro,scrollTo_){
   const idh=[...String(me&&me.id||"x")].reduce((a,c)=>(a*31+c.charCodeAt(0))>>>0,7);
   const qOf=k=>HD.genSeeded(list[k].topic,list[k].level,(idh^(n*100003+k*977+((ws[k]&&ws[k].v)||0)*7919))>>>0);
   const qs=list.map((_,k)=>qOf(k));window.__ms=qs;const solved=()=>list.filter((_,k)=>ws[k]&&ws[k].st).length,first=()=>list.filter((_,k)=>ws[k]&&ws[k].st===1).length;
-  const topics=[...new Set(list.map(x=>x.topic))];
+  const topics=[...new Set(list.map(x=>x.topic))],skey=k=>`${n}:${k}:${(ws[k]&&ws[k].v)||0}:${qs[k].q}`;
   root.innerHTML=hShell(n,null,`${intro||`<p class="small muted" style="margin:0">כל החומר כבר נלמד בכיתה. פותרים את כל התרגילים בדף. לא בטוחים איך? לוחצים על <b>📖 הסבר</b> ליד התרגיל.</p>`}
     <div class="row between"><span class="pill good" id="msc"></span><details class="fold" style="padding:0 12px"><summary class="small"><b>📚 כל ההסברים</b></summary><div class="stack" style="gap:6px;padding-bottom:10px">${topics.map(t=>`<button class="btn ghost" data-lt="${t}">${esc(HD.TITLES[t])}</button>`).join("")}</div></details></div>
     <div class="bar"><i id="mbar"></i></div>
@@ -19474,14 +19510,17 @@ function mSheet(n,list,intro,scrollTo_){
   const lesson=(t,k)=>{scrollTo(0,0);mLesson(n,t,()=>mSheet(n,list,intro,k))};
   root.querySelectorAll("[data-lt]").forEach(b=>b.onclick=()=>lesson(b.dataset.lt,null));
   const card=k=>{const el=document.getElementById("mc"+k),q=qs[k],st=ws[k]&&ws[k].st,t=tries[k]||0;
-    el.innerHTML=`<div class="row between" style="flex-wrap:nowrap"><span class="small" style="font-weight:800;color:var(--primary)">${k+1}. ${esc(HD.TITLES[q.topic])}${list[k].level===2?" · ⭐ אתגר":""}</span><button class="btn ghost" data-les style="padding:4px 10px;min-height:0;font-size:.85rem">📖 הסבר</button></div>
-      <p class="qtext" style="margin:6px 0">${mFmt(q.q)}</p>${mPic(q)}
+    el.innerHTML=`<div class="row between" style="flex-wrap:nowrap"><span class="small" style="font-weight:800;color:var(--primary)">${k+1}. ${esc(HD.TITLES[q.topic])}${list[k].level===2?" · ⭐ אתגר":""}</span><span class="row" style="gap:6px;flex-wrap:nowrap">${st?"":`<button class="btn ghost" data-scr style="padding:4px 10px;min-height:0;font-size:.85rem">${SCR[skey(k)]&&SCR[skey(k)].open?"✖️ לסגור טיוטה":"📝 טיוטה"}</button>`}<button class="btn ghost" data-les style="padding:4px 10px;min-height:0;font-size:.85rem">📖 הסבר</button></span></div>
+      <p class="qtext" style="margin:6px 0">${mFmt(q.q)}</p>${mPic(q)}<div data-scrhost></div>
       ${st?`<div class="fb good" style="display:block">✓ ${st===1?"נכון!":"נכון – אחרי תיקון"}<span class="ex">${mFmt(q.e||"")}</span>${q.work?`<div style="margin-top:6px">${mWork(q.work,9)}</div>`:""}</div>`
         :`${q.type==="mc"?`<div class="opts">${q.o.map((o,j)=>`<button class="opt${(el._wrong||new Set()).has(j)?" wrong":""}" data-mo="${j}" ${(el._wrong||new Set()).has(j)?"disabled":""}><span class="k">${"אבגד"[j]}</span>${mFmt(o)}</button>`).join("")}</div>`
           :q.type==="fill"?`<div class="stack" style="gap:8px">${q.fields.map((f,j)=>`<label class="row" style="flex-wrap:nowrap;gap:8px;align-items:center"><span style="flex:0 0 40%">${esc(f.l)}</span><input class="input" data-mf="${j}" dir="ltr" autocomplete="off" inputmode="numeric" style="text-align:center"></label>`).join("")}</div><button class="btn primary block" data-chk>בדיקה ✓</button>`
           :`<div class="row" style="flex-wrap:nowrap;gap:8px"><input class="input" data-mi dir="ltr" autocomplete="off" inputmode="text" placeholder="התשובה" style="font-size:1.25rem;text-align:center;flex:1"><button class="btn primary" data-chk>בדיקה</button></div>${typeof q.a==="object"?`<p class="small muted" style="margin:4px 0 0">שבר: 3/4 · מספר מעורב: 2 3/4</p>`:""}`}
         ${t?`<div class="fb bad" style="display:block">לא מדויק – נסו שוב.<span class="ex">💡 ${mFmt(q.hint||"")}</span>${t>=2?`<div class="actions"><button class="btn ghost" data-again>🔄 תרגיל אחר מאותו סוג</button><button class="btn ghost" data-les2>📖 להסבר</button></div>`:""}</div>`:""}`}`;
-    el.querySelector("[data-les]").onclick=()=>lesson(q.topic,k);const l2=el.querySelector("[data-les2]");if(l2)l2.onclick=()=>lesson(q.topic,k);
+    el.querySelector("[data-les]").onclick=()=>lesson(q.topic,k);
+    const sk=skey(k),sb=el.querySelector("[data-scr]"),sh=el.querySelector("[data-scrhost]");if(!st&&SCR[sk]&&SCR[sk].open)scratchPad(sh,sk);
+    if(sb)sb.onclick=()=>{const o=!(SCR[sk]&&SCR[sk].open);(SCR[sk]||(SCR[sk]={strokes:[],h:280,tool:"pen"})).open=o;card(k)};
+    const l2=el.querySelector("[data-les2]");if(l2)l2.onclick=()=>lesson(q.topic,k);
     if(st)return;
     const answer=v=>{const missed=(ws[k]&&ws[k].m)||t>0;if(mCorrect(q,v)){ws[k]={v:(ws[k]&&ws[k].v)||0,st:missed?2:1,m:missed?1:0};save();card(k);score();return}
       if(t===0&&!(ws[k]&&ws[k].m))mMistake(q.topic);ws[k]={...(ws[k]||{v:0}),m:1};tries[k]=t+1;if(q.type==="mc"){el._wrong=el._wrong||new Set();el._wrong.add(q.o.indexOf(v))}save();card(k);el.querySelector("[data-mi],[data-mf]")?.focus({preventScroll:true})};
