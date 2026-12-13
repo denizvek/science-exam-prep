@@ -164,12 +164,17 @@ const ENGLISH_G5=(()=>{
    ]},
   {id:"reading",name:"Reading & Listening · קריאה והאזנה",tag:"עולם 7",art:"en5Read",blurb:"בלוג, מייל וסיפורים – קוראים, מאזינים ועונים",
    lessons:[
-   {id:"e5r1",title:"How to read and listen",img:"en5Read",pts:["לוחצים 🔊 ומאזינים לטקסט פעם אחת.","אפשר ללחוץ 🐢 כדי לשמוע לאט יותר.","קוראים את השאלה ומחפשים בטקסט מילה מהשאלה.","<b>Who?</b> – מי · <b>What?</b> – מה · <b>Where?</b> – איפה","<b>How old?</b> – בן/בת כמה · <b>How many?</b> – כמה","<b>Why?</b> – למה (מחפשים because / so)","במייל, מי כותב? השם בסוף: Love, Yoav","בבלוג, מי כותב? מי שאומר Hi! I'm …"],
+   {id:"e5r1",title:"How to read and listen",img:"en5Read",pts:["בעולם הזה הטקסט מופיע על המסך: קוראים, ואפשר גם ללחוץ 🔊 כדי לשמוע אותו (🐢 – לאט).","רוצים לתרגל האזנה בלי לראות את הטקסט? זה בעולם 8: 🎧 Listening.","קוראים את השאלה ומחפשים בטקסט מילה מהשאלה.","מילות שאלה:","<b>Who?</b> – מי","<b>What?</b> – מה","<b>Where?</b> – איפה","<b>How old?</b> – בן/בת כמה","<b>How many?</b> – כמה","<b>Why?</b> – למה (בטקסט מחפשים because או so)","מי כתב את המייל? השם שבסוף: Love, Yoav","מי כותב את הבלוג? מי שאומר: Hi! I'm …"],
     check:{q:"<b>Where</b> is the cat?",o:["איפה החתול?","מי החתול?","מה החתול?","כמה חתולים?"],a:0}},
    {id:"e5r3",title:"Fact File · Who could say it?",img:"en5Read",pts:["<b>Fact File</b> – כותבים פרטים מהטקסט: Name, Age, Birthday, Grade, Favorite subject.","מעתיקים את המילה בדיוק כמו בטקסט – גם באיות!","<b>Complete the sentence</b> – מוצאים בטקסט את המשפט וכותבים את המילה החסרה.","<b>Who could say this?</b> – הופכים את המשפט: I sleep in … → מי ישן ב…? מחפשים בטקסט.","both – שניהם · no one – אף אחד"],
     check:{q:"Text: <i>Dana lives with her mom.</i> Who could say \"I live with my mom.\"?",o:["Dana","no one","both","Dana's mom"],a:0}},
    {id:"e5r2",title:"True or False · Who is it?",img:"en5Read",pts:["True – נכון · False – לא נכון","בודקים כל פרט: מספר, שם, צבע.","Emma is ten. ≠ Emma is seven. → False","he / she / they בטקסט – על מי מדובר? מחפשים את השם במשפט הקודם.","Lily has a dog. It is funny. → it = the dog"],
     check:{q:"Text: <i>Gil is nine.</i> Sentence: <i>Gil is ten.</i>",o:["False","True"],a:0}}
+   ]},
+  {id:"listen",name:"Listening · האזנה 🎧",tag:"עולם 8",art:"en5Listen",blurb:"האפליקציה משמיעה סיפור – ואחר כך עונים על שאלות",
+   lessons:[
+   {id:"e5l1",title:"How to listen – איך מתרגלים האזנה",img:"en5Listen",pts:["בכל שאלה יש כפתור ▶️ להשמיע את הסיפור. הטקסט לא מופיע – רק מקשיבים!","קודם קוראים את השאלה, ואז מקשיבים בדיוק לפרט הזה.","התשובות נפתחות רק אחרי ששומעים את הסיפור עד הסוף.","אפשר להקשיב שוב כמה פעמים שרוצים, וגם לאט 🐢.","כל השאלות על אותו סיפור באות ברצף – כבר שמעתם? אפשר לענות מיד.","מקשיבים למילות מפתח: שמות, מספרים, צבעים, ימים ומקומות.","אחרי שעונים נכון אפשר לפתוח את הטקסט ולבדוק מה שמעתם.","הקול באנגלית אמריקאית. אם אין קול – בודקים שהשמע בטלפון פתוח ולא על שקט."],
+    check:{q:`לחצו 🔊 והקשיבו: ${sayBtn("Tom is nine years old.")}<br><b>How old is Tom?</b>`,o:["9","19","10","5"],a:0}}
    ]}
   ];
 
@@ -184,6 +189,12 @@ const ENGLISH_G5=(()=>{
    photo:{t:"My Family Photo",ltr:true,lines:["This is a photo of my family.","This is my dad. He is tall. He is a doctor.","This is my mom. She is a teacher. She is happy in the photo.","The girl with the yellow hat is my sister, Shira. She is six.","The baby is my brother, Yuval. He is one year old.","He is hungry, so he is crying!","And this is me, Adam. I'm ten. I have a ruler in my hand. Why? I don't know!","Grandma and Grandpa aren't in the photo. They live in Eilat."]},
    penpal:{t:"Email: A New Pen Pal",ltr:true,lines:["Hi,","My name is Marco. I live in Italy.","I'm happy to have a new friend from Israel!","I'm eleven years old. My birthday is July 3.","I'm in grade 5. There are twenty-five students in my class.","My teacher is kind and funny.","We study a lot of subjects, like math, Italian, English and art.","My favorite subject is art. I like to draw and play the guitar.","I have a brother. His name is Luca. He is six.","Please write to me soon. Tell me about your family and your hobbies.","From,","Marco"]},
    homes:{t:"Two Special Homes",ltr:true,lines:["Tali is eleven. She lives on a farm with her mom, her dad and her grandmother.","The house is old and small, but the garden is very big.","There are cows, a horse and a lot of chickens.","Tali sleeps in a room with her little sister.","Every morning she gives food to the chickens. Then she goes to school by bus.","Her school is far from the farm.","Noam is ten. He lives in a flat on the twentieth floor of a tall building.","He lives with his dad and his brother.","Noam has his own room. From his window he can see the sea!","There isn't a garden, but there is a big park next to the building.","Noam's school is near. He walks there every day."]},
+   l_friend:{t:"My New Friend",ltr:true,listen:true,lines:["Hello! My name is Itay. I'm ten years old.","I have a new friend at school. His name is Omri.","Omri is from Eilat. He is very tall and funny.","We sit together in the classroom.","Omri's favorite subject is math. My favorite subject is English.","After school we play football outside.","Omri can kick the ball very far!","On Saturday he comes to my house. We play the guitar and sing songs."]},
+   l_zoo:{t:"At the Zoo",ltr:true,listen:true,lines:["Today is Friday. Shira and her family are at the zoo.","First they see the elephants. They are very big!","Then they see the monkeys. The monkeys are funny. They throw bananas!","Shira's little brother, Eli, is scared of the lions.","At one o'clock they are hungry. They eat sandwiches under a tree.","Shira's favorite animal is the giraffe. It is tall and beautiful.","At four o'clock they go home. Everyone is tired, but happy."]},
+   l_party:{t:"Maya's Birthday",ltr:true,listen:true,lines:["Hi! I'm Maya. Today is my birthday. I'm eleven!","My party is in the garden, at five o'clock.","Twenty kids from my class come to the party.","Mom makes a big chocolate cake. It is very sweet.","My best friend, Noga, gives me a book about horses.","Grandpa gives me a new guitar!","We play games and dance to songs.","At eight o'clock everyone goes home. I'm tired, but very happy."]},
+   l_rain:{t:"A Rainy Day",ltr:true,listen:true,lines:["It is Sunday. It is cold and rainy outside.","Gal and her brother Dan can't play in the park.","\"I'm bored,\" says Dan.","\"Let's make a house for the cat!\" says Gal.","They take a big box, paper and colors.","Gal draws a window and a door. Dan paints the box blue.","Then the cat goes into the box and sleeps.","\"She likes her new house!\" says Dan."]},
+   l_library:{t:"The School Library",ltr:true,listen:true,lines:["My name is Ron. I'm in grade 5.","Every Tuesday our class goes to the school library.","The library is big and quiet.","There are a lot of books in English and in Hebrew.","Ms. Tal works in the library. She helps us find books.","I like books about the sea. My friend Lior likes books about football.","We can take two books home.","We give them back after two weeks."]},
+   l_pizza:{t:"Pizza Night",ltr:true,listen:true,lines:["On Thursday it is pizza night at our house.","Dad makes the pizza with flour, water and salt.","I put tomatoes and cheese on it.","My sister doesn't like tomatoes, so her pizza has only cheese.","We wait for the pizza. It is in the oven for fifteen minutes.","Then we eat in the dining room. It's great!"]},
    kiwi:{t:"Ben's Bird",ltr:true,lines:["Ben has a small bird. Its name is Kiwi.","Kiwi is green and yellow.","Every morning, Ben gives Kiwi water and food.","Kiwi can say three words: \"Hello\", \"Ben\" and \"pizza\"!","Ben's friends think Kiwi is very funny.","One day, Kiwi is not in the house. Ben is sad.","He looks in the garden. Kiwi is in a tree!","Now Ben is happy again."]}
   };
 
@@ -376,6 +387,49 @@ const ENGLISH_G5=(()=>{
    mc("writing","e5w2","מה הפירוש של המשפט: <b>The students are ready.</b>",["התלמידים מוכנים.","התלמידים עייפים.","התלמיד מוכן.","המורים מוכנים."],"The students are ready. = התלמידים מוכנים."),
    mc("spell","e5w3","כתבו באנגלית: <b>אלפבית</b>",["alphabet","x"],"אלפבית = alphabet",{typed:"text"})
   );
+  /* world 8: listening – the story is played, the text is hidden */
+  const ls=(ctx,q,o,e)=>mc("listen","e5l1",q,o,e,{ctx,listen:true});
+  const lt=(ctx,q,isTrue,e)=>({...tf(ctx,"e5l1",q,isTrue,e),w:"listen",listen:true});
+  QB.push(
+   ls("l_friend","How old is Itay?",["10","11","7","12"],"I'm ten years old."),
+   ls("l_friend","Where is Omri from?",["Eilat","Haifa","Tel Aviv","Italy"],"Omri is from Eilat."),
+   ls("l_friend","What is Omri like?",["tall and funny","short and sad","tall and angry","small and tired"],"He is very tall and funny."),
+   ls("l_friend","What is Omri's favorite subject?",["math","English","art","music"],"Omri's favorite subject is math."),
+   ls("l_friend","Where do they play football?",["outside","in the classroom","in the dining room","at the zoo"],"After school we play football outside."),
+   lt("l_friend","On Saturday they play the piano.",false,"We play the guitar and sing songs."),
+   ls("l_zoo","What day is it?",["Friday","Monday","Saturday","Sunday"],"Today is Friday."),
+   ls("l_zoo","What do the monkeys throw?",["bananas","balls","sandwiches","candy"],"They throw bananas!"),
+   ls("l_zoo","Who is scared of the lions?",["Eli","Shira","Mom","everyone"],"Shira's little brother, Eli, is scared of the lions."),
+   ls("l_zoo","What do they eat?",["sandwiches","pizza","cookies","bananas"],"They eat sandwiches under a tree."),
+   ls("l_zoo","What is Shira's favorite animal?",["the giraffe","the lion","the monkey","the elephant"],"Shira's favorite animal is the giraffe."),
+   lt("l_zoo","At the end of the day they are sad.",false,"Everyone is tired, but happy."),
+   ls("l_party","How old is Maya today?",["11","10","12","8"],"I'm eleven!"),
+   ls("l_party","Where is the party?",["in the garden","in the classroom","at the zoo","at Noga's house"],"My party is in the garden"),
+   ls("l_party","How many kids come to the party?",["20","12","2","5"],"Twenty kids from my class come"),
+   ls("l_party","What does Noga give Maya?",["a book about horses","a guitar","a cake","candy"],"Noga gives me a book about horses."),
+   ls("l_party","Who gives Maya a guitar?",["Grandpa","Noga","Mom","Dad"],"Grandpa gives me a new guitar!"),
+   ls("l_party","איך מאיה מרגישה בסוף היום?",["עייפה, אבל שמחה מאוד","עצובה","כועסת","רעבה"],"I'm tired, but very happy."),
+   ls("l_rain","What is the weather like?",["cold and rainy","hot and sunny","warm and nice","hot and windy"],"It is cold and rainy outside."),
+   ls("l_rain","Who is bored?",["Dan","Gal","the cat","Mom"],"\"I'm bored,\" says Dan."),
+   ls("l_rain","What do Gal and Dan make?",["a house for the cat","a cake","a car","a book"],"Let's make a house for the cat!"),
+   ls("l_rain","What color is the box?",["blue","red","green","yellow"],"Dan paints the box blue."),
+   ls("l_rain","מה גל מציירת על הקופסה?",["חלון ודלת","חתול","עץ ופרח","שמש"],"Gal draws a window and a door."),
+   lt("l_rain","The cat sleeps in the box.",true,"Then the cat goes into the box and sleeps."),
+   ls("l_library","What grade is Ron in?",["5","4","6","2"],"I'm in grade 5."),
+   ls("l_library","When does the class go to the library?",["every Tuesday","every day","on Friday","on Sunday"],"Every Tuesday our class goes to the school library."),
+   ls("l_library","What is the library like?",["big and quiet","small and noisy","old and dirty","small and cold"],"The library is big and quiet."),
+   ls("l_library","What books does Ron like?",["books about the sea","books about football","books about horses","books about cars"],"I like books about the sea."),
+   ls("l_library","How many books can they take home?",["2","10","1","20"],"We can take two books home."),
+   lt("l_library","Lior likes books about football.",true,"My friend Lior likes books about football.")
+  );
+  QB2.push(
+   ls("l_pizza","What day is pizza night?",["Thursday","Friday","Tuesday","Sunday"],"On Thursday it is pizza night"),
+   ls("l_pizza","Who makes the pizza?",["Dad","Mom","the sister","Grandma"],"Dad makes the pizza"),
+   ls("l_pizza","What doesn't the sister like?",["tomatoes","cheese","pizza","salt"],"My sister doesn't like tomatoes"),
+   ls("l_pizza","How long is the pizza in the oven?",["15 minutes","50 minutes","5 minutes","an hour"],"It is in the oven for fifteen minutes."),
+   ls("l_pizza","Where do they eat?",["in the dining room","in the garden","in the kitchen","outside"],"Then we eat in the dining room.")
+  );
+
 
   const CARDS={
    vocab:UNITS.map(([en,he])=>[en,he]),
@@ -384,7 +438,8 @@ const ENGLISH_G5=(()=>{
    tobe:[["I ___","am"],["he / she / it ___","is"],["we / you / they ___","are"],["I am not","I'm not"],["He is not","He isn't"],["They are not","They aren't"],["I am","I'm"],["She is","She's"],["We are","We're"],...ADJ.map(([en,he])=>[en,he])],
    spell:[["bath + room","bathroom"],["class + room","classroom"],["every + one","everyone"],["out + side","outside"],["ui","building, guitar"],["ou","flour, about"],["y בסוף","hobby, candy, study, every, forty, ready, July"],["note + book","notebook"],["grand + mother","grandmother"],["grand + father","grandfather"],["sand + wich","sandwich"],["ph = f","alphabet"],["w שקטה","answer"],["qu…","question"],["sch…","school"],["אותיות כפולות","funny, happy, letter"],["sen-ten-ce","sentence"],["com-pu-ter","computer"],["co-lor","color"]],
    writing:[["letter","אות"],["word","מילה"],["sentence","משפט"],["question","שאלה"],["אני עייף/ה","I am tired."],["a red car","מכונית אדומה"],["יש לי…","I have …"],["יש לו / לה…","He / She has …"]],
-   reading:[["Who?","מי"],["What?","מה"],["Where?","איפה"],["How old?","בן/בת כמה"],["How many?","כמה"],["Why?","למה"],["True / False","נכון / לא נכון"],["Love, Yoav","מי כתב את המייל? יואב"]]
+   reading:[["Who?","מי"],["What?","מה"],["Where?","איפה"],["How old?","בן/בת כמה"],["How many?","כמה"],["Why?","למה"],["True / False","נכון / לא נכון"],["Love, Yoav","מי כתב את המייל? יואב"]],
+   listen:[["listen","להקשיב"],["story","סיפור"],["When?","מתי"],["What color?","איזה צבע"],["What day?","איזה יום"],["o'clock","השעה (בדיוק)"],["Friday","יום שישי"],["Tuesday","יום שלישי"]]
   };
   const FILL={
    vocab:{bank:["hobby","goal","piano","building","bathroom","trip","flour","outside"],items:[
@@ -403,7 +458,9 @@ const ENGLISH_G5=(()=>{
    spell:{bank:["notebook","question","grandmother","alphabet","school","answer"],items:[
     ["I write my homework in a ","notebook","."],["Can I ask a ","question","?"],["My ","grandmother"," is Mom's mother."],["A, B, C … Z – the English ","alphabet","."],["We learn English at ","school","."],["Who knows the ","answer","?"]]},
    reading:{bank:["eleven","guitar","Lily","Sam","forty","July"],items:[
-    ["Noa is ","eleven"," years old."],["Noa plays the ","guitar","."],["","Lily"," has a big brown dog."],["","Sam"," plays the piano every day."],["There are ","forty"," students in the class."],["Grandma's cookies: it is ","July","."]]}
+    ["Noa is ","eleven"," years old."],["Noa plays the ","guitar","."],["","Lily"," has a big brown dog."],["","Sam"," plays the piano every day."],["There are ","forty"," students in the class."],["Grandma's cookies: it is ","July","."]]},
+   listen:{bank:["Friday","bananas","eleven","guitar","blue","Tuesday"],items:[
+    ["Shira's family goes to the zoo on ","Friday","."],["The monkeys throw ","bananas","!"],["Maya is ","eleven"," today."],["Grandpa gives Maya a new ","guitar","."],["Dan paints the box ","blue","."],["Ron's class goes to the library every ","Tuesday","."]]}
   };
   const MATCH=[
    {t:"👤 Pronoun → כינוי גוף",pairs:[["I","אני"],["he","הוא"],["she","היא"],["it","זה / זאת"],["we","אנחנו"],["they","הם / הן"]]},
@@ -432,7 +489,7 @@ const ENGLISH_G5=(()=>{
     return h.replace(RUN,m=>{if(!/<[bi]>/.test(m))return m;const a=m.match(/^\s*/)[0],z=m.match(/\s*$/)[0];return `${a}<span dir="ltr">${m.trim()}</span>${z}`})};
   WORLDS.forEach(w=>w.lessons.forEach(l=>{l.pts=l.pts.map(fixDir);l.check.q=fixDir(l.check.q)}));
   [...QB,...QB2].forEach(q=>{q.q=fixDir(q.q)});
-  return {EXAM_Q:28,WORDS,WORLDS,CARDS,QB,QB2,PASSAGES,FILL,MATCH,MISTAKES,SPELL};
+  return {EXAM_Q:32,WORDS,WORLDS,CARDS,QB,QB2,PASSAGES,FILL,MATCH,MISTAKES,SPELL};
 })();
 Object.assign(ILL,{
 en5New:()=>TILES([["🎸","guitar"],["🎹","piano"],["⚽","goal"],["🏢","building"],["🚌","trip"],["🍬","candy"]],"#e7f0ff"),
@@ -441,5 +498,6 @@ en5Pron:()=>TILES([["🙋","I"],["👦","he"],["👧","she"],["🐶","it"],["�
 en5Sent:()=>TILES([["🔤","letter"],["📝","word"],["✍️","sentence"],["❓","question"]],"#e4f6e7"),
 en5Spell:()=>TILES([["👂","listen"],["⌨️","type"],["🔤","a b c"],["✅","check"]],"#ffe9ec"),
 en5Tobe:()=>TILES([["🙂","I am happy"],["😠","He is angry"],["🥤","She is thirsty"],["🙅","They aren't scared"]],"#d5f5f0"),
-en5Read:()=>TILES([["💻","blog"],["📧","email"],["🚌","trip"],["🔊","listen"]],"#fff3d6")
+en5Read:()=>TILES([["💻","blog"],["📧","email"],["🚌","trip"],["📖","read"]],"#fff3d6"),
+en5Listen:()=>TILES([["▶️","play"],["🎧","listen"],["❓","question"],["✅","answer"]],"#efe7ff")
 });
