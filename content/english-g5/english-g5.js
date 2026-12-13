@@ -175,6 +175,9 @@ const ENGLISH_G5=(()=>{
    lessons:[]}
   ];
 
+  /* a word lesson leads to the cards of its own words (card index = place in UNITS / BASIC) */
+  WORLDS.forEach(w=>w.lessons.forEach(l=>{const m=l.id.match(/^e5([uv]\d)$/);if(!m)return;const list=m[1][0]==="u"?UNITS:BASIC;
+    l.cardIdx=list.map((x,i)=>x[2]===m[1]?i:-1).filter(i=>i>=0)}));
   /* ---------- original reading texts ---------- */
   const PASSAGES={
    blog:{t:"Noa's Blog",ltr:true,lines:["Hi! I'm Noa. I'm eleven years old.","I live in Haifa, in Israel.","I have two brothers. They are very funny.","Ido is eight and Gil is five.","We have a dog. His name is Max. He is big and black.","My favorite subject at school is English.","My hobby is music. I play the guitar, and I know a lot of songs.","Ido's hobby is football. He scores a goal in every game!","On Fridays I visit my grandmother. She makes great sandwiches!"]},
