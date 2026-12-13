@@ -1,4 +1,4 @@
-# Science exam-prep app (5th grade, Hebrew)
+# הכנה למבחנים במקצועות הליבה – exam-prep app (grades 2, 5, 6, Hebrew)
 
 Single-file app: `index.html`. Live site: https://denizvek.github.io/science-exam-prep/
 A copy is also published as a Claude artifact: https://claude.ai/artifact/DpNcqm6Bx3hXWG96hd3n1u

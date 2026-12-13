@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>מתכות, סלעים ומלחים</title>
+<title>הכנה למבחנים במקצועות הליבה</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Assistant:wght@400;600;700;800&display=swap">
 </head>
@@ -17792,7 +17792,8 @@ const {WORLDS,LESSON_VER,CARDS,QB,QB2}=COURSE;
 const PASSAGES=COURSE.PASSAGES||{};
 const W=Object.fromEntries(WORLDS.map(w=>[w.id,w]));
 const EXAM_BANK=[...QB,...QB2];
-document.title=COURSE.title;
+const APP_NAME="הכנה למבחנים במקצועות הליבה",APP_SHORT="הכנה למבחנים";
+document.title=APP_NAME;
 
 /* ============================================================
    STATE — progress lives on this device, per child profile
@@ -17985,7 +17986,7 @@ const WA_SVG='<svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"
 const LOGO='<svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 2h6v2h-1v5.2l5.6 9.4A2.2 2.2 0 0 1 17.7 22H6.3a2.2 2.2 0 0 1-1.9-3.4L10 9.2V4H9z" fill="#ffbe1a"/><circle cx="10" cy="17" r="1.6" fill="#3150f5"/><circle cx="14" cy="15" r="1.1" fill="#3150f5"/></svg>';
 
 function topbar(back){
-  return `<div class="top">${back?`<button class="back" data-nav="${back}">→ חזרה</button>`:`<div class="brand"><span class="logo">${LOGO}</span><span class="btxt">${COURSE.brand||"מבחן במדעים"}<span class="bsub"> · כיתה ${GRADE}׳${VISITING()?" 👀":""}</span></span></div>`}
+  return `<div class="top">${back?`<button class="back" data-nav="${back}">→ חזרה</button>`:`<div class="brand"><span class="logo">${LOGO}</span><span class="btxt">${me?COURSE.brand||"מבחן ב"+COURSE.subject:APP_SHORT}<span class="bsub">${me?` · כיתה ${GRADE}׳${VISITING()?" 👀":""}`:" · מקצועות הליבה"}</span></span></div>`}
   ${me?`<div class="who"><span class="small"><b>${esc(me.name)}</b> · ${isParent()?"👨‍👩‍👧 הורה":esc(me.cls)}</span><span class="av">${me.av}</span></div>`:""}</div>`;
 }
 function bindNav(){root.querySelectorAll("[data-nav]").forEach(b=>b.onclick=()=>nav(b.dataset.nav))}
@@ -19655,7 +19656,7 @@ const findHandle=o=>{const r=(LIVE||[]).find(x=>x.name===o.name&&x.cls===o.cls);
 /* ---------- sharing to the parent ---------- */
 function shareText(){
   const tok=makeToken(),m=meter(),b=P.exam.best;
-  return `🔬 ${me.name} (${me.cls}) · ${COURSE.brand||"הכנה למבחן במדעים"}\n📈 מד למידה: ${m}%\n${b!=null?`📝 ציון במבחן: ${b} (ניסיונות: ${P.exam.attempts})`:"📝 עוד לא נגשתי למבחן"}\n\n✅ התוצאה המאומתת:\n${APP_URL}#${tok}`;
+  return `🔬 ${me.name} (${me.cls}) · ${COURSE.brand||"מבחן ב"+COURSE.subject}\n📈 מד למידה: ${m}%\n${b!=null?`📝 ציון במבחן: ${b} (ניסיונות: ${P.exam.attempts})`:"📝 עוד לא נגשתי למבחן"}\n\n✅ התוצאה המאומתת:\n${APP_URL}#${tok}`;
 }
 function shareSheet(){
   const m=meter(),b=P.exam.best,t=shareText();
@@ -19718,7 +19719,7 @@ let IS_OWNER=false,ART=null;
 const pending=()=>ls.get("pending",[]).filter(t=>!BOARD.rows.includes(t));
 function addPending(toks){const cur=pending();toks.forEach(t=>{if(!cur.includes(t))cur.push(t)});ls.set("pending",cur)}
 const SKEL='<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>';
-const HEAD='<title>מתכות, סלעים ומלחים</title>\n<meta name="claude:viewport-fit-sides" content="cover">\n<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Assistant:wght@400;600;700;800&display=swap">\n';
+const HEAD='<title>הכנה למבחנים במקצועות הליבה</title>\n<meta name="claude:viewport-fit-sides" content="cover">\n<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Assistant:wght@400;600;700;800&display=swap">\n';
 function pageSource(state){
   const SC="script",css=document.getElementById("css").textContent,code=document.getElementById("app").textContent;
   const json=JSON.stringify(state).replace(/</g,"\\u003c");
