@@ -2367,7 +2367,10 @@ const MATH_G5=(()=>{
       return q({type:"mc",q:"איזה שבר גדול יותר?",o:sh([`[${a}/${b}]`,`[${c}/${dd}]`,"הם שווים","אי אפשר לדעת"]),right:big,hint:"מביאים את שני השברים למכנה משותף, או משווים כמה חסר לכל אחד עד שלם.",e:`[${a}/${b}] = [${a*dd}/${b*dd}], [${c}/${dd}] = [${c*b}/${b*dd}], ולכן ${big} גדול יותר.`})}
     const d=pick([6,8,10,12]),k=pick([2,3,4].filter(x=>d%x===0)),num=d/k*ri(1,k-1);return q({q:"איזה חלק מהפס צבוע? כתבו את השבר בצורה המצומצמת ביותר.",svg:bars(d,num),a:F(num,d),strict:true,hint:"כתבו את השבר, ואז חלקו את המונה ואת המכנה באותו מספר.",e:`[${num}/${d}] = ${ft(F(num,d))}.`})},
   fraccomp(l){if(l===1){const t=ri(1,2);if(t===1){const d=pick([3,4,5,6,7,8,9,10,12]),k=ri(1,d-1);return q({q:"כמה חסר כדי להשלים לשלם?",x:`[${k}/${d}] + ? = 1`,a:F(d-k,d),hint:`שלם = [${d}/${d}].`,e:`1 = [${d}/${d}], ולכן חסר [${d-k}/${d}].`})}
-      const d=pick([3,4,5,6,8]),w=ri(1,4),k=ri(1,d-1),n=w*d+k;return q({type:"mc",q:`איזה מספר מעורב שווה ל־[${n}/${d}]?`,o:sh(opts(`[${w} ${k}/${d}]`,[`[${w+1} ${k}/${d}]`,`[${k} ${w}/${d}]`,`[${w} ${d-k}/${d}]`,`[${w-1||w+2} ${k}/${d}]`])),right:`[${w} ${k}/${d}]`,hint:`כמה פעמים ${d} נכנס ב־${n}? זה מספר השלמים. השארית היא המונה.`,e:`${n} ÷ ${d} = ${w} שארית ${k}: [${w} ${k}/${d}].`})}
+      const d=pick([4,6,8,9,10,12]),w=ri(1,4),ks=[...Array(d-1)].map((_,x)=>x+1),red=ks.filter(x=>gcd(x,d)>1),k=red.length&&R()<.7?pick(red):pick(ks),n=w*d+k,g=gcd(k,d);
+      /* a reducible answer also appears reduced (e.g. 1 2/6 and 1 1/3) – both are right, and the question does not say so */
+      const right=`[${w} ${k}/${d}]`,alt=g>1?[`[${w} ${k/g}/${d/g}]`]:[];
+      return q({type:"mc",q:`איזה מספר מעורב שווה ל־[${n}/${d}]?`,o:sh(opts(right,[...alt,`[${w+1} ${k}/${d}]`,`[${k} ${w}/${d}]`,`[${w} ${d-k}/${d}]`,`[${w-1||w+2} ${k}/${d}]`,`[${w+1} ${k/g}/${d/g}]`])),right,alt,hint:`כמה פעמים ${d} נכנס ב־${n}? זה מספר השלמים. השארית היא המונה. ואולי אפשר לצמצם?`,e:`${n} ÷ ${d} = ${w} שארית ${k}: [${w} ${k}/${d}].${g>1?` ואחרי צמצום ב־${g}: [${w} ${k/g}/${d/g}] – גם זו תשובה נכונה, זה אותו מספר.`:""}`})}
     const t=ri(1,3);
     if(t===1){const w=ri(2,5),d=pick([4,5,6,8]),a=ri(1,w-1),k=ri(1,d-1);return q({q:"חשבו:",x:`${w} − [${a} ${k}/${d}] = ?`,a:fsub(F(w,1),M(a,k,d)),hint:`מחסרים קודם את השלמים, ואז משלימים לשלם: 1 − [${k}/${d}].`,e:`${w} − [${a} ${k}/${d}] = ${ft(fsub(F(w,1),M(a,k,d)))}.`})}
     if(t===2){const d=pick([4,6,8,10]),k=ri(1,d-2),m=ri(1,d-k-1);return q({q:`דני אכל [${k}/${d}] מהפיצה, ואחותו אכלה [${m}/${d}] מהפיצה. איזה חלק מהפיצה נשאר?`,a:F(d-k-m,d),hint:"מחברים את מה שאכלו, ומשלימים לשלם.",e:`[${k}/${d}] + [${m}/${d}] = [${k+m}/${d}]; 1 − [${k+m}/${d}] = [${d-k-m}/${d}].`})}
@@ -19319,7 +19322,7 @@ function hAnswered(q,a){if(a==null)return false;
 function hShuffleFor(q){return q.type==="mc"||q.type==="multi"?shuffle(q.o.slice()):q.type==="order"?shuffle(q.items.slice()):q.type==="cloze"?q.blanks.map(b=>shuffle(b.slice())):null}
 function hScore(q,a){const N=x=>hNorm(x).replace(/["'\s.,-]/g,""),part=(r,n)=>r===n?2:r>=Math.ceil(n/2)?1:0;
   if(q.type==="num")return [a!=null&&HD.eq(q,a)?1:0,1];
-  if(q.type==="mc")return [a===(q.right??q.o[0])?1:0,1];
+  if(q.type==="mc")return [a===(q.right??q.o[0])||(q.alt||[]).includes(a)?1:0,1];
   if(q.type==="multi")return [Array.isArray(a)&&a.length===q.k&&q.o.slice(0,q.k).every(t=>a.includes(t))?1:0,1];
   if(q.type==="order")return [part(q.items.filter((t,j)=>a&&+a[t]===j+1).length,q.items.length),2];
   if(q.type==="cloze")return [part(q.blanks.filter((b,j)=>a&&a[j]===b[0]).length,q.blanks.length),2];
@@ -19350,7 +19353,7 @@ function hShowAns(q,a){const L=t=>`<li>${hT(t)}</li>`;
   return esc(a.text||a).replace(/\n/g,"<br>")}
 function hShowRight(q){
   if(q.type==="num")return `<b>${mFmt(HD.answerText(q))}</b>`;
-  if(q.type==="mc")return `<b>${hT(q.right??q.o[0])}</b>`;
+  if(q.type==="mc")return `<b>${[q.right??q.o[0],...(q.alt||[])].map(hT).join(" או ")}</b>`;
   if(q.type==="multi")return `<ul>${q.o.slice(0,q.k).map(t=>`<li><b>${esc(t)}</b></li>`).join("")}</ul>`;
   if(q.type==="order")return `<ol>${q.items.map(t=>`<li>${esc(t)}</li>`).join("")}</ol>`;
   if(q.type==="cloze")return esc(q.text).replace(/\{(\d+)\}/g,(_,b)=>`<b>[${esc(q.blanks[b][0])}]</b>`);
@@ -19470,7 +19473,7 @@ function mWork(w,shown){
   const rows=[{t:a},{t:(w.type==="add"?"+":"−")+b.padStart(width-1," "),line:true}];if(shown>=2)rows.push({t:r,note:"התוצאה"});
   return mColumns(rows,width)}
 const mMistake=topic=>{const h=HP();h.mt[topic]=(h.mt[topic]||0)+1};
-function mCorrect(q,v){if(q.type==="mc")return v===q.right;if(q.type==="fill")return q.fields.every((f,k)=>HD.fill(f,(v||{})[k]));return HD.eq(q,v)}
+function mCorrect(q,v){if(q.type==="mc")return v===q.right||(q.alt||[]).includes(v);if(q.type==="fill")return q.fields.every((f,k)=>HD.fill(f,(v||{})[k]));return HD.eq(q,v)}
 /* scratch paper (טיוטה): a squared page under an exercise to work on with a finger or a pen; strokes are kept per exercise
    (in memory, so a re-drawn card keeps them), pen / red pen / eraser, undo, clear and "more room" */
 const SCR={};
