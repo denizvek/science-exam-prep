@@ -1948,7 +1948,7 @@ const ENGLISH_G5=(()=>{
   [["I ___ tired.","am"],["She ___ cold.","is"],["They ___ funny.","are"],["We ___ ready.","are"],["He ___ happy.","is"],["It ___ sweet.","is"],["You ___ my friend.","are"],
    ["The kids ___ outside.","are"],["My sister ___ six.","is"],["Mom and I ___ at home.","are"],["The building ___ tall.","is"],["I ___ ten years old.","am"]
   ].forEach(([q,r])=>QB.push(mc("grammar","e5g3",q,[r,...["am","is","are","be"].filter(x=>x!==r)],q.replace("___",r))));
-  [["<b>I'm</b> = ?","I am",["I is","I are","I have"]],["<b>They're</b> = ?","They are",["They is","They am","They have"]],["<b>She's</b> = ?","She is",["She are","She am","She has a"]],
+  [["<b>I'm</b> = ?","I am",["I is","I are","I have"]],["<b>They're</b> = ?","They are",["They is","They am","They have"]],["<b>She's</b> = ?","She is",["She are","She am","Her is"]],
    ["They ___ hungry. (לא)","aren't",["isn't","am not","not"]],["He ___ cold. (לא)","isn't",["aren't","am not","not is"]],["I ___ sad. (לא)","am not",["isn't","aren't","not"]],
    ["<b>Maya</b> is happy. → ___ is happy.","She",["He","It","They"]],["<b>The bird</b> is small. → ___ is small.","It",["She","He","They"]],["<b>Ron and I</b> are tired. → ___ are tired.","We",["They","You","He"]],
    ["<b>My parents</b> are funny. → ___ are funny.","They",["We","He","It"]]
@@ -2050,9 +2050,9 @@ const ENGLISH_G5=(()=>{
    tf("trip","e5r2","At the end of the day, the students are sad.",false,"We are tired, but happy."),
    rd("cookies","e5r1","What month is it?",["July","June","May","December"],"It is July."),
    rd("cookies","e5r2","Why do they stay at Grandma's house?",["It's very hot outside.","It's raining.","They are tired.","The dog is sick."],"It's very hot outside, so we stay at Grandma's house."),
-   rd("cookies","e5r1","Who gives Grandma the flour?",["the writer's brother","the writer","the dog","Grandpa"],"My brother gives Grandma the flour."),
-   rd("cookies","e5r1","What does the writer put in the cookies?",["chocolate candy","flour","fruit","salt"],"Then I put in a lot of chocolate candy."),
-   rd("cookies","e5r2","Who throws a cookie to the dog?",["the writer's brother","Grandma","the writer","everyone"],"My brother throws a cookie to the dog."),
+   rd("cookies","e5r1","Who gives Grandma the flour?",["the brother","the writer (I)","the dog","Grandpa"],"My brother gives Grandma the flour."),
+   rd("cookies","e5r1","What does the writer put in the cookies?",["chocolate candy","bananas","cheese","salt"],"Then I put in a lot of chocolate candy."),
+   rd("cookies","e5r2","Who throws a cookie to the dog?",["the brother","Grandma","the writer (I)","everyone"],"My brother throws a cookie to the dog."),
    tf("cookies","e5r2","Grandma likes sweet things.",true,"Grandma likes sweet things, like me!"),
    rd("penpal","e5r1","Where does Marco live?",["in Italy","in Israel","in Spain","in France"],"I live in Italy."),
    rd("penpal","e5r1","How many students are there in Marco's class?",["25","20","5","30"],"There are twenty-five students in my class."),
@@ -2079,9 +2079,9 @@ const ENGLISH_G5=(()=>{
    rd("classroom","e5r2","Why is Dana happy?",["She knows the answer.","She has a new ruler.","It is Monday.","She is hungry."],"Dana knows the answer … Dana is happy."),
    rd("garden","e5r1","Who is wet?",["Tamar","Ron","Grandpa","the cat"],"Oh no! Tamar is wet!"),
    rd("garden","e5r1","What does Grandma have for the kids?",["sandwiches and warm tea","cake and juice","pizza","nothing"],"Grandma has sandwiches and warm tea"),
-   rd("garden","e5r2","\"He sleeps on the sofa.\" Who is <b>he</b>?",["Grandpa","Ron","the cat","Dad"],"Grandpa is tired. He sleeps on the sofa."),
-   tf("garden","e5r2","It is warm and sunny in the afternoon.",false,"Now it is cold and windy."),
-   rd("photo","e5r1","What is Adam's mom?",["a teacher","a doctor","a pilot","a cook"],"She is a teacher."),
+   rd("garden","e5r2","\"He sleeps on the sofa.\" Who is <b>he</b>?",["Grandpa","Ron","Grandma","Dad"],"Grandpa is tired. He sleeps on the sofa."),
+   tf("garden","e5r2","It is warm and sunny in the garden now.",false,"Now it is cold and windy."),
+   rd("photo","e5r1","Adam's mom is a ______.",["a teacher","a doctor","a pilot","a cook"],"She is a teacher."),
    rd("photo","e5r2","Why is the baby crying?",["He is hungry.","He is tired.","He is wet.","He is cold."],"He is hungry, so he is crying!"),
    rd("photo","e5r2","\"They live in Eilat.\" Who are <b>they</b>?",["Grandma and Grandpa","Mom and Dad","Shira and Yuval","Adam and Shira"],"Grandma and Grandpa … They live in Eilat.")
   );
@@ -2105,14 +2105,14 @@ const ENGLISH_G5=(()=>{
   QB.push(
    ls("l_friend","How old is Itay?",["10","11","7","12"],"I'm ten years old."),
    ls("l_friend","Where is Omri from?",["Eilat","Haifa","Tel Aviv","Italy"],"Omri is from Eilat."),
-   ls("l_friend","What is Omri like?",["tall and funny","short and sad","tall and angry","small and tired"],"He is very tall and funny."),
+   ls("l_friend","Omri is very ______.",["tall and funny","short and sad","tall and angry","small and tired"],"He is very tall and funny."),
    ls("l_friend","What is Omri's favorite subject?",["math","English","art","music"],"Omri's favorite subject is math."),
    ls("l_friend","Where do they play football?",["outside","in the classroom","in the dining room","at the zoo"],"After school we play football outside."),
    lt("l_friend","On Saturday they play the piano.",false,"We play the guitar and sing songs."),
    ls("l_zoo","What day is it?",["Friday","Monday","Saturday","Sunday"],"Today is Friday."),
    ls("l_zoo","What do the monkeys throw?",["bananas","balls","sandwiches","candy"],"They throw bananas!"),
    ls("l_zoo","Who is scared of the lions?",["Eli","Shira","Mom","everyone"],"Shira's little brother, Eli, is scared of the lions."),
-   ls("l_zoo","What do they eat?",["sandwiches","pizza","cookies","bananas"],"They eat sandwiches under a tree."),
+   ls("l_zoo","What does the family eat?",["sandwiches","pizza","cookies","bananas"],"They eat sandwiches under a tree."),
    ls("l_zoo","What is Shira's favorite animal?",["the giraffe","the lion","the monkey","the elephant"],"Shira's favorite animal is the giraffe."),
    lt("l_zoo","At the end of the day they are sad.",false,"Everyone is tired, but happy."),
    ls("l_party","How old is Maya today?",["11","10","12","8"],"I'm eleven!"),
@@ -2121,7 +2121,7 @@ const ENGLISH_G5=(()=>{
    ls("l_party","What does Noga give Maya?",["a book about horses","a guitar","a cake","candy"],"Noga gives me a book about horses."),
    ls("l_party","Who gives Maya a guitar?",["Grandpa","Noga","Mom","Dad"],"Grandpa gives me a new guitar!"),
    ls("l_party","איך מאיה מרגישה בסוף היום?",["עייפה, אבל שמחה מאוד","עצובה","כועסת","רעבה"],"I'm tired, but very happy."),
-   ls("l_rain","What is the weather like?",["cold and rainy","hot and sunny","warm and nice","hot and windy"],"It is cold and rainy outside."),
+   ls("l_rain","The weather is ______.",["cold and rainy","hot and sunny","warm and nice","hot and windy"],"It is cold and rainy outside."),
    ls("l_rain","Who is bored?",["Dan","Gal","the cat","Mom"],"\"I'm bored,\" says Dan."),
    ls("l_rain","What do Gal and Dan make?",["a house for the cat","a cake","a car","a book"],"Let's make a house for the cat!"),
    ls("l_rain","What color is the box?",["blue","red","green","yellow"],"Dan paints the box blue."),
@@ -2129,7 +2129,7 @@ const ENGLISH_G5=(()=>{
    lt("l_rain","The cat sleeps in the box.",true,"Then the cat goes into the box and sleeps."),
    ls("l_library","What grade is Ron in?",["5","4","6","2"],"I'm in grade 5."),
    ls("l_library","When does the class go to the library?",["every Tuesday","every day","on Friday","on Sunday"],"Every Tuesday our class goes to the school library."),
-   ls("l_library","What is the library like?",["big and quiet","small and noisy","old and dirty","small and cold"],"The library is big and quiet."),
+   ls("l_library","The library is ______.",["big and quiet","small and noisy","old and dirty","small and cold"],"The library is big and quiet."),
    ls("l_library","What books does Ron like?",["books about the sea","books about football","books about horses","books about cars"],"I like books about the sea."),
    ls("l_library","How many books can they take home?",["2","10","1","20"],"We can take two books home."),
    lt("l_library","Lior likes books about football.",true,"My friend Lior likes books about football.")
@@ -2165,9 +2165,9 @@ const ENGLISH_G5=(()=>{
    basic:{bank:["ruler","notebook","sandwich","bird","grandfather","hungry","tired","alphabet"],items:[
     ["I draw a straight line with a ","ruler","."],["Please write the words in your ","notebook","."],["I'm hungry. Can I have a ","sandwich","?"],["Look! A ","bird"," is in the tree."],
     ["My ","grandfather"," is Dad's father."],["The baby is ","hungry",". Give him milk."],["We go to bed early because we are ","tired","."],["There are 26 letters in the English ","alphabet","."]]},
-   grammar:{bank:["she","he","it","we","they","am","is","are"],items:[
-    ["Noa is my friend. ","she"," is eleven."],["Dad is in the car. ","he"," is tired."],["The computer is new. ","it"," is fast."],["Mom and I are at home. ","we"," are happy."],
-    ["My brothers are funny. ","they"," are five and eight."],["I ","am"," ten years old."],["The dog ","is"," wet."],["The kids ","are"," in the garden."]]},
+   grammar:{bank:["She","He","It","We","They","am","is","are"],items:[
+    ["Noa is my friend. ","She"," is eleven."],["Dad is in the car. ","He"," is tired."],["The computer is new. ","It"," is fast."],["Mom and I are at home. ","We"," are happy."],
+    ["My brothers are funny. ","They"," are five and eight."],["I ","am"," ten years old."],["The dog ","is"," wet."],["The kids ","are"," in the garden."]]},
    tobe:{bank:["am","is","are","am not","isn't","aren't"],items:[
     ["I ","am"," excited about the trip."],["My grandmother ","is"," very kind."],["The kids ","are"," thirsty."],["I'm ten. I ","am not"," a teacher."],["Snow ","isn't"," hot."],["Lemons ","aren't"," sweet."]]},
    writing:{bank:["question","sentence","letter","word","page","answer"],items:[
@@ -2175,7 +2175,7 @@ const ENGLISH_G5=(()=>{
    spell:{bank:["notebook","question","grandmother","alphabet","school","answer"],items:[
     ["I write my homework in a ","notebook","."],["Can I ask a ","question","?"],["My ","grandmother"," is Mom's mother."],["A, B, C … Z – the English ","alphabet","."],["We learn English at ","school","."],["Who knows the ","answer","?"]]},
    reading:{bank:["eleven","guitar","Lily","Sam","forty","July"],items:[
-    ["Noa is ","eleven"," years old."],["Noa plays the ","guitar","."],["","Lily"," has a big brown dog."],["","Sam"," plays the piano every day."],["There are ","forty"," students in the class."],["Grandma's cookies: it is ","July","."]]}
+    ["Noa is ","eleven"," years old."],["Noa plays the ","guitar","."],["","Lily"," has a big brown dog."],["","Sam"," plays the piano every day."],["There are ","forty"," students in the class."],["In the story \"Grandma's Cookies\", it is ","July","."]]}
   };
   const MATCH=[
    {t:"👤 Pronoun → כינוי גוף",pairs:[["I","אני"],["he","הוא"],["she","היא"],["it","זה / זאת"],["we","אנחנו"],["they","הם / הן"]]},
