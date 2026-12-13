@@ -22,18 +22,18 @@ const MATH_G5=(()=>{
     labels.forEach((l,i)=>{const x=55+i*(260/labels.length),h=(vals[i]/max)*(H-30);s+=`<rect x="${x}" y="${H-h}" width="${bw}" height="${h}" fill="${C}" fill-opacity=".75"/><text x="${x+bw/2}" y="${H+16}" text-anchor="middle" font-size="12" fill="${T}">${l}</text>`});
     return s+`<text x="12" y="${H/2}" font-size="11" fill="${T}" transform="rotate(-90 12 ${H/2})" text-anchor="middle">${unit}</text></svg>`}
   /* a quadrilateral with Hebrew vertex names (א top-right, ב top-left… counter-clockwise for RTL reading) */
-  const SH={square:[[230,20],[90,20],[90,160],[230,160]],rect:[[270,30],[50,30],[50,150],[270,150]],rhombus:[[160,10],[60,90],[160,170],[260,90]],para:[[290,30],[110,30],[30,150],[210,150]],trap:[[220,30],[100,30],[40,150],[280,150]],rtrap:[[250,30],[60,30],[60,150],[290,150]],kite:[[160,15],[90,70],[160,175],[230,70]],quad:[[270,40],[90,20],[40,160],[250,140]]};
+  const SH={square:[[230,20],[90,20],[90,160],[230,160]],rect:[[270,30],[50,30],[50,150],[270,150]],rhombus:[[160,25],[65,95],[160,165],[255,95]],para:[[290,30],[110,30],[30,150],[210,150]],trap:[[220,30],[100,30],[40,150],[280,150]],rtrap:[[250,30],[60,30],[60,150],[290,150]],kite:[[160,25],[95,75],[160,168],[225,75]],quad:[[270,40],[90,20],[40,160],[250,140]]};
   function quad(kind,names=["א","ב","ג","ד"],sideLabels){const p=SH[kind];let s=`<svg viewBox="0 0 320 190" class="msvg" role="img" aria-label="מרובע"><polygon points="${p.map(q=>q.join(",")).join(" ")}" fill="${C}" fill-opacity=".12" stroke="${T}" stroke-width="2"/>`;
     const cx=p.reduce((a,q)=>a+q[0],0)/4,cy=p.reduce((a,q)=>a+q[1],0)/4;
     p.forEach((q,i)=>{const dx=q[0]-cx,dy=q[1]-cy,L=Math.hypot(dx,dy)||1;s+=`<text x="${q[0]+dx/L*16}" y="${q[1]+dy/L*16+5}" text-anchor="middle" font-size="16" font-weight="700" fill="${T}">${names[i]}</text>`});
     if(sideLabels)p.forEach((q,i)=>{const r=p[(i+1)%4],mx=(q[0]+r[0])/2,my=(q[1]+r[1])/2,dx=mx-cx,dy=my-cy,L=Math.hypot(dx,dy)||1;if(sideLabels[i])s+=`<text x="${mx+dx/L*18}" y="${my+dy/L*18+5}" text-anchor="middle" font-size="14" fill="${C}" font-weight="700">${sideLabels[i]}</text>`});
     return s+`</svg>`}
   function rectPic(w,h,lw,lh){const W=Math.min(260,40+w*14),Hh=Math.min(130,30+h*14);return `<svg viewBox="0 0 320 ${Hh+40}" class="msvg" role="img" aria-label="מלבן"><rect x="${(320-W)/2}" y="10" width="${W}" height="${Hh}" fill="${C}" fill-opacity=".12" stroke="${T}" stroke-width="2"/><text x="160" y="${Hh+32}" text-anchor="middle" font-size="14" fill="${T}">${lw}</text><text x="${(320-W)/2-8}" y="${10+Hh/2+5}" text-anchor="end" font-size="14" fill="${T}">${lh}</text></svg>`}
-  function lshape(a,b,c,d){/* outer a×b, a corner c×d cut away (top-right) */const k=8,W=a*k,H=b*k,x0=(320-W)/2,y0=10,cw=c*k,ch=d*k;
+  function lshape(a,b,c,d){/* outer a×b, a corner c×d cut away (top-right) */const k=Math.min(13,Math.floor(220/a)),W=a*k,H=b*k,x0=(320-W)/2,y0=26,cw=c*k,ch=d*k;
     const pts=[[x0,y0],[x0+W-cw,y0],[x0+W-cw,y0+ch],[x0+W,y0+ch],[x0+W,y0+H],[x0,y0+H]];
-    return `<svg viewBox="0 0 320 ${H+50}" class="msvg" role="img" aria-label="צורה מורכבת"><polygon points="${pts.map(q=>q.join(",")).join(" ")}" fill="${C}" fill-opacity=".12" stroke="${T}" stroke-width="2"/>
-      <text x="${x0+W/2}" y="${y0+H+20}" text-anchor="middle" font-size="13" fill="${T}">${a} ס״מ</text><text x="${x0-6}" y="${y0+H/2}" text-anchor="end" font-size="13" fill="${T}">${b} ס״מ</text>
-      <text x="${x0+(W-cw)/2}" y="${y0-2+14}" text-anchor="middle" font-size="13" fill="${T}">${a-c} ס״מ</text><text x="${x0+W+6}" y="${y0+ch+(H-ch)/2}" font-size="13" fill="${T}">${b-d} ס״מ</text></svg>`}
+    return `<svg viewBox="0 0 320 ${H+60}" class="msvg" role="img" aria-label="צורה מורכבת"><polygon points="${pts.map(q=>q.join(",")).join(" ")}" fill="${C}" fill-opacity=".12" stroke="${T}" stroke-width="2"/>
+      <text x="${x0+W/2}" y="${y0+H+22}" text-anchor="middle" font-size="15" fill="${T}">${a} ס״מ</text><text x="${x0-8}" y="${y0+H/2+5}" text-anchor="end" font-size="15" fill="${T}">${b} ס״מ</text>
+      <text x="${x0+(W-cw)/2}" y="${y0-6}" text-anchor="middle" font-size="15" fill="${T}">${a-c} ס״מ</text><text x="${x0+W+8}" y="${y0+ch+(H-ch)/2+5}" font-size="15" fill="${T}">${b-d} ס״מ</text></svg>`}
   /* ---------- question generators: g(level) → question; level 1 = practice, 2 = hard ---------- */
   const q=(o)=>Object.assign({type:"num"},o);
   const G={
@@ -116,7 +116,7 @@ const MATH_G5=(()=>{
       ["במלבן הצלעות הנגדיות שוות, וכל הזוויות ישרות.",["במלבן כל הצלעות שוות.","במלבן אין צלעות מאונכות.","במלבן רק זווית אחת ישרה."]],
       ["מעוין שיש לו זווית ישרה אחת הוא ריבוע.",["מלבן שיש לו זווית ישרה אחת הוא ריבוע.","מעוין שיש לו זווית ישרה אחת הוא טרפז.","אין מעוין עם זווית ישרה."]]];
     if(l===1||R()<.5){const [r,w]=pick(S);return q({type:"mc",q:"איזה משפט נכון?",o:sh([r,...w]),right:r,hint:"חשבו על התכונות: אורכי הצלעות, הזוויות, והצלעות המקבילות.",e:r})}
-    const t=ri(1,2);if(t===1){const kind=pick([["square","ריבוע"],["rhombus","מעוין"],["rect","מלבן"]]);return q({type:"mc",q:"איזה מרובע מופיע בציור? (הסימנים על הצלעות לא מופיעים – הסתמכו על הצורה)",svg:quad(kind[0]),o:sh(["ריבוע","מעוין","מלבן","טרפז"]),right:kind[1],hint:"בדקו: האם יש זוויות ישרות? האם כל הצלעות שוות?",e:`זה ${kind[1]}.`})}
+    const t=ri(1,2);if(t===1){const kind=pick([["square","ריבוע"],["rhombus","מעוין"],["rect","מלבן"]]);return q({type:"mc",q:"איזה מרובע מופיע בציור? הסתכלו על הזוויות ועל אורכי הצלעות.",svg:quad(kind[0]),o:sh(["ריבוע","מעוין","מלבן","טרפז"]),right:kind[1],hint:"בדקו: האם יש זוויות ישרות? האם כל הצלעות שוות?",e:`זה ${kind[1]}.`})}
     return q({q:"היקף של מעוין הוא 36 ס״מ. מה אורך כל צלע שלו (בס״מ)?",a:9,hint:"במעוין ארבע צלעות שוות.",e:"36 ÷ 4 = 9 ס״מ."})},
   area(l){if(l===1){const w=ri(4,15),h=ri(3,12),t=ri(1,2);if(t===1)return q({q:`מה השטח של המלבן (בסמ״ר)?`,svg:rectPic(w,h,`${w} ס״מ`,`${h} ס״מ`),a:w*h,hint:"שטח מלבן = אורך × רוחב.",e:`${w} × ${h} = ${w*h} סמ״ר.`});return q({q:`מה ההיקף של המלבן (בס״מ)?`,svg:rectPic(w,h,`${w} ס״מ`,`${h} ס״מ`),a:2*(w+h),hint:"היקף = סכום כל הצלעות: אורך + רוחב + אורך + רוחב.",e:`${w} + ${h} + ${w} + ${h} = ${2*(w+h)} ס״מ.`})}
     const t=ri(1,4);
@@ -154,10 +154,17 @@ const MATH_G5=(()=>{
   /* ---------- the plan ---------- */
   const TITLES={mul:"כפל במאונך",dist:"חוק הפילוג",sdiv:"חילוק קצר (צרפתי)",ldiv:"חילוק ארוך",addsub:"חיבור וחיסור עד מיליון",order:"סדר פעולות חשבון",fracvis:"שברים: ישר המספרים וייצוג ציורי",fraccomp:"השלמה לשלם ומספרים מעורבים",fracadd:"חיבור וחיסור שברים ומספרים מעורבים",fracunlike:"שברים במכנה לא משותף",word:"בעיות מילוליות ואומדן",geo1:"צלעות מקבילות, מאונכות וסמוכות",diagram:"דיאגרמות",quads:"ריבוע, מלבן ומעוין",area:"שטח והיקף"};
   const DIM={mul:"arith",dist:"arith",sdiv:"arith",ldiv:"arith",addsub:"arith",order:"arith",fracvis:"frac",fraccomp:"frac",fracadd:"frac",fracunlike:"frac",word:"data",diagram:"data",geo1:"geo",quads:"geo",area:"geo"};
-  const plan=[["2026-12-14","learn","mul"],["2026-12-15","learn","dist"],["2026-12-16","learn","sdiv"],["2026-12-17","learn","ldiv"],["2026-12-18","learn","addsub"],["2026-12-18","learn","order"],["2026-12-19","learn","fracvis"],["2026-12-20","learn","fraccomp"],["2026-12-21","learn","fracadd"],
-    ["2026-12-22","sim","sim1"],["2026-12-22","weak",null],["2026-12-23","learn","fracunlike"],["2026-12-24","learn","word"],["2026-12-25","learn","geo1"],["2026-12-25","learn","diagram"],["2026-12-26","learn","quads"],["2026-12-26","learn","area"],["2026-12-27","sim","sim2"],["2026-12-28","final",null]];
-  const days=plan.map(([date,type,x],i)=>({day:i+1,date,type,
-    ...(type==="learn"?{topic:x,title:TITLES[x],dim:DIM[x]}:type==="sim"?{sim:x,title:x==="sim1"?"סימולציה 1: אמצע הדרך (60 דקות)":"סימולציה 2: לפני המבחן (60 דקות)"}:type==="weak"?{title:"מחזקים את הנושאים החלשים",after:"sim1"}:{title:"חזרה אחרונה לפני המבחן"})}));
+  /* the plan (owner, Dec 2026): the material was already taught – every day is one practice sheet with an exercise from every topic,
+     harder from sheet to sheet; the explanation of a topic is one tap away from each exercise */
+  const ALL=Object.keys(TITLES);
+  const plan=[["2026-12-14","ws"],["2026-12-15","ws"],["2026-12-16","ws"],["2026-12-17","ws"],["2026-12-18","ws"],["2026-12-19","ws"],["2026-12-20","ws"],["2026-12-21","ws"],
+    ["2026-12-22","sim","sim1"],["2026-12-22","weak"],["2026-12-23","ws"],["2026-12-24","ws"],["2026-12-25","ws"],["2026-12-26","ws"],["2026-12-27","sim","sim2"],["2026-12-28","final"]];
+  let sheet=0;
+  const days=plan.map(([date,type,x],i)=>{const d={day:i+1,date,type:type==="ws"?"learn":type};
+    if(type==="ws"){sheet++;const k=sheet;Object.assign(d,{sheet:k,title:`דף תרגול ${k}`,list:ALL.map((t,ti)=>({topic:t,level:k<=3?1:k<=7?(ti%2?2:1):2}))})}
+    else if(type==="sim")Object.assign(d,{sim:x,title:x==="sim1"?"סימולציה 1: אמצע הדרך (60 דקות)":"סימולציה 2: לפני המבחן (60 דקות)"});
+    else Object.assign(d,type==="weak"?{title:"מחזקים את הנושאים החלשים",after:"sim1"}:{title:"חזרה אחרונה לפני המבחן"});
+    return d});
   /* simulations: generated once with a fixed seed, so a draft survives a reload */
   function makeSim(id,seed,topics,count){const old=R;R=seeded(seed);const qs=[];let k=0;while(qs.length<count){const t=topics[k%topics.length];k++;const g=G[t](2);g.topic=t;g.dim=DIM[t];g.id=`${id}-${String(qs.length+1).padStart(2,"0")}`;qs.push(g)}R=old;
     return {id,title:id==="msim1"?"סימולציה 1":"סימולציה 2",minutes:60,intro:"סימולציה של מבחן במתמטיקה: תרגילים ובעיות מכל הנושאים שלמדת. כתבו את התשובות בלי מחשבון. אפשר לדלג ולחזור לשאלה.",passages:[],questions:qs}}
@@ -172,10 +179,11 @@ const MATH_G5=(()=>{
   const val=a=>typeof a==="number"?{n:a,d:1}:a;
   function eq(qq,input){const p=parse(input);if(!p)return false;const a=val(qq.a);if(p.n*a.d!==a.n*p.d)return false;if(qq.strict){const g=gcd(p.n,p.d);if(g!==1&&p.d!==1)return false}return true}
   const answerText=qq=>typeof qq.a==="number"?N(qq.a):ft(qq.a);
+  const genSeeded=(topic,level,seed)=>{const old=R;R=seeded(seed);try{const g=G[topic](level);g.topic=topic;g.dim=DIM[topic];g.id="s"+seed;return g}finally{R=old}};
   const gen=(topic,level)=>{const g=G[topic](level);g.topic=topic;g.dim=DIM[topic];g.id="g"+Math.random().toString(36).slice(2,9);return g};
   return {math:true,testDate:"2026-12-29",dims:{arith:"ארבע פעולות חשבון",frac:"שברים",geo:"גאומטריה",data:"בעיות ודיאגרמות"},days,content:{},sims,
-    steps:[["lesson","הסבר"],["practice","תרגול"],["challenge","אתגר"]],specialDays:{},
-    TITLES,DIM,L,gen,eq,parse,answerText,ft,fa,
+    specialDays:{},
+    TITLES,DIM,L,gen,genSeeded,eq,parse,answerText,ft,fa,
     fill:(f,v)=>f.num?f.a.some(x=>{const p=parse(v),y=parse(x);return p&&y&&p.n*y.d===y.n*p.d}):null}
 })();
 if(typeof module!=="undefined")module.exports=MATH_G5;
