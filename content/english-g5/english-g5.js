@@ -166,14 +166,16 @@ const ENGLISH_G5=(()=>{
    ]},
   {id:"reading",name:"Reading & Listening · קריאה והאזנה",tag:"עולם 8",art:"en5Read",blurb:"בלוג, מייל וסיפורים – קוראים, מאזינים ועונים",
    lessons:[
-   {id:"e5r1",title:"How to read and listen",img:"en5Read",pts:["בעולם הזה הטקסט מופיע על המסך: קוראים, ואפשר גם ללחוץ 🔊 כדי לשמוע אותו (🐢 – לאט).","רוצים לתרגל האזנה בלי לראות את הטקסט? זה בעולם 8: 🎧 Listening.","קוראים את השאלה ומחפשים בטקסט מילה מהשאלה.","מילות שאלה:","<b>Who?</b> – מי","<b>What?</b> – מה","<b>Where?</b> – איפה","<b>How old?</b> – בן/בת כמה","<b>How many?</b> – כמה","<b>Why?</b> – למה (בטקסט מחפשים because או so)","מי כתב את המייל? השם שבסוף: Love, Yoav","מי כותב את הבלוג? מי שאומר: Hi! I'm …"],
+   {id:"e5r1",title:"How to read and listen",img:"en5Read",pts:["בעולם הזה הטקסט מופיע על המסך: קוראים, ואפשר גם ללחוץ 🔊 כדי לשמוע אותו (🐢 – לאט).","רוצים לתרגל האזנה בלי לראות את הטקסט? זה בעולם האחרון: 🎧 Listening.","קוראים את השאלה ומחפשים בטקסט מילה מהשאלה.","מילות שאלה:","<b>Who?</b> – מי","<b>What?</b> – מה","<b>Where?</b> – איפה","<b>How old?</b> – בן/בת כמה","<b>How many?</b> – כמה","<b>Why?</b> – למה (בטקסט מחפשים because או so)","מי כתב את המייל? השם שבסוף: Love, Yoav","מי כותב את הבלוג? מי שאומר: Hi! I'm …"],
     check:{q:"<b>Where</b> is the cat?",o:["איפה החתול?","מי החתול?","מה החתול?","כמה חתולים?"],a:0}},
    {id:"e5r3",title:"Fact File · Who could say it?",img:"en5Read",pts:["<b>Fact File</b> – כותבים פרטים מהטקסט: Name, Age, Birthday, Grade, Favorite subject.","מעתיקים את המילה בדיוק כמו בטקסט – גם באיות!","<b>Complete the sentence</b> – מוצאים בטקסט את המשפט וכותבים את המילה החסרה.","<b>Who could say this?</b> – הופכים את המשפט: I sleep in … → מי ישן ב…? מחפשים בטקסט.","both – שניהם · no one – אף אחד"],
     check:{q:"Text: <i>Dana lives with her mom.</i> Who could say \"I live with my mom.\"?",o:["Dana","no one","both","Dana's mom"],a:0}},
    {id:"e5r2",title:"True or False · Who is it?",img:"en5Read",pts:["True – נכון · False – לא נכון","בודקים כל פרט: מספר, שם, צבע.","Emma is ten. ≠ Emma is seven. → False","he / she / they בטקסט – על מי מדובר? מחפשים את השם במשפט הקודם.","Lily has a dog. It is funny. → it = the dog"],
     check:{q:"Text: <i>Gil is nine.</i> Sentence: <i>Gil is ten.</i>",o:["False","True"],a:0}}
    ]},
-  {id:"listen",name:"Listening · האזנה 🎧",tag:"עולם 9",art:"en5Listen",blurb:"האפליקציה משמיעה סיפור – ואחר כך עונים על שאלות",practiceOnly:true,
+  {id:"texts",name:"Class Texts · טקסטים מהכיתה",tag:"עולם 9",art:"en5Read",practiceOnly:true,blurb:"שני טקסטים מספר הלימוד: המייל של קלרה ובתים מיוחדים – קוראים ועונים על שאלון",
+   lessons:[]},
+  {id:"listen",name:"Listening · האזנה 🎧",tag:"עולם 10",art:"en5Listen",blurb:"האפליקציה משמיעה סיפור – ואחר כך עונים על שאלות",practiceOnly:true,
    lessons:[]}
   ];
 
@@ -197,6 +199,9 @@ const ENGLISH_G5=(()=>{
    l_rain:{t:"A Rainy Day",ltr:true,listen:true,lines:["It is Sunday. It is cold and rainy outside.","Gal and her brother Dan can't play in the park.","\"I'm bored,\" says Dan.","\"Let's make a house for the cat!\" says Gal.","They take a big box, paper and colors.","Gal draws a window and a door. Dan paints the box blue.","Then the cat goes into the box and sleeps.","\"She likes her new house!\" says Dan."]},
    l_library:{t:"The School Library",ltr:true,listen:true,lines:["My name is Ron. I'm in grade 5.","Every Tuesday our class goes to the school library.","The library is big and quiet.","There are a lot of books in English and in Hebrew.","Ms. Tal works in the library. She helps us find books.","I like books about the sea. My friend Lior likes books about football.","We can take two books home.","We give them back after two weeks."]},
    l_pizza:{t:"Pizza Night",ltr:true,listen:true,lines:["On Thursday it is pizza night at our house.","Dad makes the pizza with flour, water and salt.","I put tomatoes and cheese on it.","My sister doesn't like tomatoes, so her pizza has only cheese.","We wait for the pizza. It is in the oven for fifteen minutes.","Then we eat in the dining room. It's great!"]},
+   /* owner's request (Dec 2026): two texts from the class book, as given by the owner; the questions are our own */
+   clara:{t:"New Message from Clara",ltr:true,gloss:[["France","צרפת"],["French","צרפתית"]],lines:["Hi,","I'm Clara. I live in France. I'm happy to meet a new friend from Israel.","I'm 10 years old. My birthday is February 6.","I'm in grade 5. I like my school. My teacher is nice.","There are thirty students in my class.","We go to school five days a week. Wednesdays are short days.","We study a lot of subjects like math, French, English and sport.","My favorite subject is math.","I like to swim and read books.","Please write to me soon. Tell me about your school and your hobbies.","From,","Clara"]},
+   shomes:{t:"Special Homes",ltr:true,gloss:[["move","לנוע"],["caravan","קראוון"],["shower","מקלחת"]],lines:["Brenda is 10 years old. She lives on a boat with her mother, father and sister.","The boat is old. It can't move.","There is a big living room, a kitchen, one bathroom and one small bedroom.","Brenda and her sister sleep on the sofas in the living room.","They do their homework in the kitchen.","Their mom and dad sleep in the bedroom.","In summer, everyone sleeps outside.","Mike is 11 years old. For 10 months every year, he lives in a flat with his mother and father.","Then, every July and August, they go on a trip in their caravan.","There are two rooms in the caravan – a bedroom and a kitchen.","Mike's mom and dad sleep in the bedroom.","They make food, eat and watch TV in the kitchen.","There's also a special sofa in the kitchen. Mike sleeps on it.","There is also a bathroom with a special toilet.","Where is the shower? It's outside."]},
    kiwi:{t:"Ben's Bird",ltr:true,lines:["Ben has a small bird. Its name is Kiwi.","Kiwi is green and yellow.","Every morning, Ben gives Kiwi water and food.","Kiwi can say three words: \"Hello\", \"Ben\" and \"pizza\"!","Ben's friends think Kiwi is very funny.","One day, Kiwi is not in the house. Ben is sad.","He looks in the garden. Kiwi is in a tree!","Now Ben is happy again."]}
   };
 
@@ -445,6 +450,36 @@ const ENGLISH_G5=(()=>{
   AJ.C.forEach(([he,r])=>QB.push(mc("adjs","e5b4",`תרגמו לאנגלית וכתבו: <b>${he}</b>`,[r.split("|").map(variants).join("|"),"x"],r.split("|")[0],{typed:"text"})));
   AJ.D.forEach(([w,r])=>QB.push(mc("adjs","e5b4",`סדרו את המילים למשפט נכון וכתבו אותו:<br><b>${w}</b>`,[variants(r),"x"],r,{typed:"text"})));
   AJ.E.forEach(([w,r])=>QB.push(mc("adjs","e5b4",`יש טעות אחת במשפט. כתבו אותו נכון:<br><b>${w}</b>`,[variants(r),"x"],r,{typed:"text"})));
+  /* world 9 "Class Texts" (owner, Dec 2026): a questionnaire on each class text; a round takes the questions of one text (grp) */
+  const tx=(ctx,les,q,o,e)=>({id:id++,w:"texts",q,o,e,img:null,tf:false,a:0,les,ctx,grp:true});
+  const txT=(ctx,les,q,isTrue,e)=>({...tf(ctx,les,q,isTrue,e),w:"texts",grp:true});
+  const txW=(ctx,q,r,e)=>({...mc("texts","e5r3",q,[r,"x"],e,{typed:"text",ctx}),grp:true});
+  QB.push(
+   tx("clara","e5r1","Where does Clara live?",["in France","in Israel","in Italy","in Spain"],"I live in France."),
+   tx("clara","e5r1","How many students are there in Clara's class?",["30","10","5","13"],"There are thirty students in my class."),
+   tx("clara","e5r1","How many days a week do they go to school?",["5","6","3","7"],"We go to school five days a week."),
+   tx("clara","e5r1","Which day is a short day at Clara's school?",["Wednesday","Friday","Sunday","Monday"],"Wednesdays are short days."),
+   tx("clara","e5r2","Which subject is <b>not</b> in Clara's email?",["art","math","French","sport"],"We study a lot of subjects like math, French, English and sport."),
+   tx("clara","e5r2","What are Clara's hobbies?",["swimming and reading books","math and sport","drawing and music","football and TV"],"I like to swim and read books."),
+   tx("clara","e5r2","Clara wants her new friend to …",["write to her soon","come to France","swim with her","study French"],"Please write to me soon."),
+   txT("clara","e5r2","Clara's teacher is nice.",true,"My teacher is nice."),
+   txW("clara","Fact File – <b>Age:</b> (כתבו במספר או במילה)","10|ten","I'm 10 years old."),
+   txW("clara","Fact File – <b>Grade:</b> (כתבו במספר או במילה)","5|five|grade 5","I'm in grade 5."),
+   txW("clara","Fact File – <b>Birthday:</b>","February 6|February 6th|February sixth|6 February|Feb 6","My birthday is February 6."),
+   txW("clara","Fact File – <b>Favorite school subject:</b>","math|maths","My favorite subject is math."),
+   tx("shomes","e5r1","Where does Brenda live?",["on a boat","in a caravan","in a flat","on a farm"],"She lives on a boat"),
+   tx("shomes","e5r1","Where do Brenda and her sister sleep?",["on the sofas in the living room","in the small bedroom","in the kitchen","outside, every night"],"Brenda and her sister sleep on the sofas in the living room."),
+   tx("shomes","e5r1","Where do Brenda and her sister do their homework?",["in the kitchen","in the living room","in the bedroom","at school"],"They do their homework in the kitchen."),
+   txT("shomes","e5r2","Brenda's boat can move.",false,"The boat is old. It can't move."),
+   tx("shomes","e5r2","When does everyone in Brenda's family sleep outside?",["in summer","in winter","every night","on the weekend"],"In summer, everyone sleeps outside."),
+   tx("shomes","e5r1","Where does Mike live for 10 months every year?",["in a flat","in a caravan","on a boat","in a big house"],"For 10 months every year, he lives in a flat"),
+   tx("shomes","e5r1","When do Mike and his parents go on a trip?",["every July and August","every June and July","every weekend","every winter"],"Then, every July and August, they go on a trip in their caravan."),
+   tx("shomes","e5r1","How many rooms are there in the caravan?",["2","1","3","4"],"There are two rooms in the caravan – a bedroom and a kitchen."),
+   tx("shomes","e5r2","Where does Mike sleep in the caravan?",["on a special sofa in the kitchen","in the bedroom","outside","in the bathroom"],"There's also a special sofa in the kitchen. Mike sleeps on it."),
+   tx("shomes","e5r1","Where is the shower?",["outside","in the kitchen","in the bedroom","in the bathroom"],"Where is the shower? It's outside."),
+   tx("shomes","e5r3","Who could say this? <b>\"I sleep in the kitchen.\"</b>",["Mike","Brenda","both","no one"],"Mike sleeps on a special sofa in the kitchen."),
+   tx("shomes","e5r3","Who could say this? <b>\"I sleep on a sofa in the living room.\"</b>",["Brenda","Mike","both","no one"],"Brenda and her sister sleep on the sofas in the living room.")
+  );
   const ADJSHEET={title:"📝 דף עבודה: משפטים עם מילות תיאור",intro:"דף התרגול של הכיתה, עם 5 חלקים. בכל חלק לוחצים \"בדיקה ✓\". טעיתם? מתקנים ובודקים שוב.",
    A:AJ.A.map(t=>{const [q,r]=t.split("|");return {q,a:[r]}}),
    B:AJ.B.map(t=>{const [q,r]=t.split("|");return {q,o:["am","is","are"],a:r}}),
