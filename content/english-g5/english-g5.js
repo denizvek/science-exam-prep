@@ -122,13 +122,18 @@ const ENGLISH_G5=(()=>{
    {id:"e5u3",title:"New Words 3: about – wait",img:"en5New",pts:["לחצו על 🔊 כדי לשמוע איך אומרים כל מילה.",...enList("u3")],check:{q:"מה הפירוש של <b>wait</b>?",o:["לחכות","ללמוד","טיול","מיוחד"],a:0}},
    {id:"e5u4",title:"New Words 4: candy – throw",img:"en5New",pts:["לחצו על 🔊 כדי לשמוע איך אומרים כל מילה.",...enList("u4"),"do – גם פועל עזר בשאלה: Do you like candy?"],check:{q:"מה הפירוש של <b>throw</b>?",o:["לזרוק","לתת","לבעוט","לעשות"],a:0}}
    ]},
-  {id:"basic",name:"Basic Words · מילים בסיסיות",tag:"עולם 2",art:"en5Words",blurb:"כיתה, משפחה, דברים, חיות ותחושות",
+  {id:"adjs",sheet:"fixed",name:"Describing sentences · משפטים עם מילות תיאור",tag:"עולם 2",art:"en5Tobe",blurb:"מי + am / is / are + מילת תיאור: I am happy. · השלמה, בחירה, תרגום, סידור ותיקון · 📝 דף עבודה",
+   lessons:[
+   {id:"e5j1",title:"Sentences with describing words – משפטים עם מילות תיאור",img:"en5Tobe",pts:["מילת תיאור (שם תואר) אומרת <b>איך</b> מישהו או משהו: happy, tall, tired, small …","המבנה: <b>מי</b> + <b>am / is / are</b> + <b>איך</b>","I → <b>am</b>: I am happy. – אני שמח/ה.","he / she / it → <b>is</b>: She is beautiful. · It is small.","we / you / they → <b>are</b>: We are hungry. · They are tired.","הרבה אנשים או דברים → <b>are</b>: The boys are strong. · Tom and Dan are funny.","אחד או אחת → <b>is</b>: My mother is kind. · The dog is cute.","בעברית אין מילה כזו, אבל באנגלית חייבים: היא יפה = She <b>is</b> beautiful.","מילת התיאור לא מקבלת s: The girls are happy (לא happys).","משפט מתחיל באות גדולה ונגמר בנקודה."],
+    check:{q:"I ___ happy.",o:["am","is","are","be"],a:0}}
+   ]},
+  {id:"basic",name:"Basic Words · מילים בסיסיות",tag:"עולם 3",art:"en5Words",blurb:"כיתה, משפחה, דברים, חיות ותחושות",
    lessons:[
    {id:"e5v1",title:"In the classroom – בכיתה",img:"en5Words",pts:["לחצו על 🔊 כדי לשמוע איך אומרים כל מילה.",...enList("v1")],check:{q:"מה הפירוש של <b>ruler</b>?",o:["סרגל","עיפרון","מחברת","שאלה"],a:0}},
    {id:"e5v2",title:"People and family – אנשים ומשפחה",img:"en5Words",pts:["לחצו על 🔊 כדי לשמוע איך אומרים כל מילה.",...enList("v2"),"שימו לב: Mom ו-Dad כותבים באות גדולה כשהם במקום שם."],check:{q:"מה הפירוש של <b>grandmother</b>?",o:["סבתא","סבא","אחות","אישה"],a:0}},
    {id:"e5v3",title:"Things, animals, feelings – דברים, חיות ותחושות",img:"en5Words",pts:["לחצו על 🔊 כדי לשמוע איך אומרים כל מילה.",...enList("v3")],check:{q:"מה הפירוש של <b>hungry</b>?",o:["רעב","עייף","רטוב","שמח"],a:0}}
    ]},
-  {id:"grammar",name:"Pronouns · כינויי גוף",tag:"עולם 3",art:"en5Pron",blurb:"I, you, he, she, it, we, they · my, her, their",
+  {id:"grammar",name:"Pronouns · כינויי גוף",tag:"עולם 4",art:"en5Pron",blurb:"I, you, he, she, it, we, they · my, her, their",
    lessons:[
    {id:"e5g1",title:"Pronouns – כינויי גוף",img:"en5Pron",pts:[...PRON.map(([en,he])=>`${sayBtn(en)} <b>${en}</b> – ${he}`),"I תמיד באות גדולה, גם באמצע משפט.","you אחד לכולם: אתה, את, אתם ואתן."],
     check:{q:"מה הפירוש של <b>they</b>?",o:["הם / הן","אנחנו","היא","אתם / אתן"],a:0}},
@@ -137,7 +142,7 @@ const ENGLISH_G5=(()=>{
    {id:"e5g4",title:"my, your, his, her, our, their – של מי?",img:"en5Pron",pts:["I → <b>my</b> (שלי)","you → <b>your</b> (שלך / שלכם)","he → <b>his</b> (שלו)","she → <b>her</b> (שלה)","it → <b>its</b> (שלו / שלה – לחפץ או לחיה)","we → <b>our</b> (שלנו)","they → <b>their</b> (שלהם / שלהן)","המילה באה לפני הדבר: <b>her</b> bag = התיק שלה","Mia and Ella have a cat. <b>Their</b> cat is white."],
     check:{q:"Dana has a guitar. ___ guitar is blue.",o:["Her","His","Their","My"],a:0}}
    ]},
-  {id:"tobe",sheet:true,name:"To be · am / is / are",tag:"עולם 4",art:"en5Tobe",blurb:"חיובי ושלילי, צורות מקוצרות, שמות תואר, בניית משפטים ותיקון טעויות · 📝 דף עבודה",
+  {id:"tobe",sheet:true,name:"To be · am / is / are",tag:"עולם 5",art:"en5Tobe",blurb:"חיובי ושלילי, צורות מקוצרות, שמות תואר, בניית משפטים ותיקון טעויות · 📝 דף עבודה",
    lessons:[
    {id:"e5g3",title:"to be – positive: am / is / are",img:"en5Tobe",pts:["I <b>am</b> → I'm","he / she / it <b>is</b> → he's, she's, it's","we / you / they <b>are</b> → we're, you're, they're","I am tired. – אני עייף/ה.","She is cold. – קר לה.","They are funny. – הם מצחיקים.","בעברית אין מילה כזו, אבל באנגלית חייבים:","I <b>am</b> hungry. = אני רעב/ה.","שלילה: I'm not · he isn't · they aren't"],
     check:{q:"We ___ wet.",o:["are","is","am","be"],a:0}},
@@ -148,21 +153,21 @@ const ENGLISH_G5=(()=>{
    {id:"e5b4",title:"Building sentences – בונים ומתקנים משפטים",img:"en5Tobe",pts:["סדר המילים: מי, אחר כך am / is / are, ובסוף איך או איפה.","<b>Who</b> + <b>am / is / are</b> + <b>how / where</b>","I + am + happy → I am happy.","The boys + are + strong → The boys are strong.","Mom and Dad + aren't + at home → Mom and Dad aren't at home.","משפט מתחיל באות גדולה ונגמר בנקודה.","מתקנים טעות: בודקים מי עושה, ובוחרים am / is / are שמתאים:","I is happy ✗ → I am happy ✓","The dogs am cute ✗ → The dogs are cute ✓","בעברית אין מילה כזו, אבל באנגלית חייבים am / is / are.","I am happy. = אני שמח/ה."],
     check:{q:"Put the words in order: <i>tall / He / is</i>",o:["He is tall.","Is he tall","He tall is.","Tall is he."],a:0}}
    ]},
-  {id:"writing",name:"Sentences · משפטים ותרגום",tag:"עולם 5",art:"en5Sent",blurb:"אות, מילה, משפט ושאלה – ותרגום משפטים",
+  {id:"writing",name:"Sentences · משפטים ותרגום",tag:"עולם 6",art:"en5Sent",blurb:"אות, מילה, משפט ושאלה – ותרגום משפטים",
    lessons:[
    {id:"e5w1",title:"Letter, word, sentence, question",img:"en5Sent",pts:["<b>letter</b> – אות: A, b, W","<b>word</b> – מילה: cat, ask, ruler","<b>sentence</b> – משפט: The cat is small.","משפט מתחיל באות גדולה ונגמר בנקודה.","<b>question</b> – שאלה: Is the cat small?","שאלה נגמרת בסימן שאלה ?","a big dog – זה לא משפט (אין is)","The dog is big. – זה משפט."],
     check:{q:"Which one is a <b>question</b>?",o:["Are you hungry?","You are hungry.","a hungry boy","hungry"],a:0}},
    {id:"e5w2",title:"Translating sentences – תרגום משפטים",img:"en5Sent",pts:["מתרגמים את כל המשפט, לא מילה-מילה.","I am tired. = אני עייף/ה.","באנגלית חייבים am / is / are.","תואר בא לפני שם העצם:","a red car = מכונית אדומה","a big house = בית גדול","יש לי = I have · יש לו / לה = he / she has","I have a dog. = יש לי כלב.","It has pages. = יש לו עמודים."],
     check:{q:"מה הפירוש של <b>She has a small cat.</b>",o:["יש לה חתול קטן.","יש לו חתול קטן.","היא חתולה קטנה.","יש לה חתול גדול."],a:0}},
    ]},
-  {id:"spell",name:"Spelling · כתיבה ואיות",tag:"עולם 6",art:"en5Spell",blurb:"שומעים או קוראים – וכותבים את המילה באנגלית",
+  {id:"spell",name:"Spelling · כתיבה ואיות",tag:"עולם 7",art:"en5Spell",blurb:"שומעים או קוראים – וכותבים את המילה באנגלית",
    lessons:[
    {id:"e5w3",title:"Spelling – איך כותבים נכון",img:"en5Spell",pts:["מקשיבים למילה (🔊), אומרים אותה לאט, וכותבים אות אחרי אות.","מילים ארוכות מחולקות לחלקים:","bath + room = bathroom · class + room = classroom","every + one = everyone · out + side = outside","note + book = notebook · grand + mother = grandmother","hobby, a lot of, funny, letter – אותיות כפולות","building, guitar – ui · flour, about – ou","alphabet – ph נשמע כמו f","answer – את ה-w לא שומעים","hobby, candy, study, every, forty, ready, July – y בסוף","question – qu · school – sch · sweet – ee · soon – oo"],
     check:{q:"איך כותבים <b>מחברת</b>?",o:["notebook","notbook","noteboock","nootbook"],a:0}},
    {id:"e5w4",title:"Words to write – כל המילים להכתבה",img:"en5Spell",pts:["מאזינים 🔊, מסתירים את המילה, כותבים במחברת ובודקים.",...["u1","u2","u3","u4","v1","v2","v3"].map(l=>WORDS.filter(w=>w[2]===l).map(([en,he])=>`${sayBtn(en)} <b>${en}</b> (${he})`).join(" · "))],
     check:{q:"איך כותבים <b>בניין</b>?",o:["building","bilding","buildin","bulding"],a:0}}
    ]},
-  {id:"reading",name:"Reading & Listening · קריאה והאזנה",tag:"עולם 7",art:"en5Read",blurb:"בלוג, מייל וסיפורים – קוראים, מאזינים ועונים",
+  {id:"reading",name:"Reading & Listening · קריאה והאזנה",tag:"עולם 8",art:"en5Read",blurb:"בלוג, מייל וסיפורים – קוראים, מאזינים ועונים",
    lessons:[
    {id:"e5r1",title:"How to read and listen",img:"en5Read",pts:["בעולם הזה הטקסט מופיע על המסך: קוראים, ואפשר גם ללחוץ 🔊 כדי לשמוע אותו (🐢 – לאט).","רוצים לתרגל האזנה בלי לראות את הטקסט? זה בעולם 8: 🎧 Listening.","קוראים את השאלה ומחפשים בטקסט מילה מהשאלה.","מילות שאלה:","<b>Who?</b> – מי","<b>What?</b> – מה","<b>Where?</b> – איפה","<b>How old?</b> – בן/בת כמה","<b>How many?</b> – כמה","<b>Why?</b> – למה (בטקסט מחפשים because או so)","מי כתב את המייל? השם שבסוף: Love, Yoav","מי כותב את הבלוג? מי שאומר: Hi! I'm …"],
     check:{q:"<b>Where</b> is the cat?",o:["איפה החתול?","מי החתול?","מה החתול?","כמה חתולים?"],a:0}},
@@ -171,7 +176,7 @@ const ENGLISH_G5=(()=>{
    {id:"e5r2",title:"True or False · Who is it?",img:"en5Read",pts:["True – נכון · False – לא נכון","בודקים כל פרט: מספר, שם, צבע.","Emma is ten. ≠ Emma is seven. → False","he / she / they בטקסט – על מי מדובר? מחפשים את השם במשפט הקודם.","Lily has a dog. It is funny. → it = the dog"],
     check:{q:"Text: <i>Gil is nine.</i> Sentence: <i>Gil is ten.</i>",o:["False","True"],a:0}}
    ]},
-  {id:"listen",name:"Listening · האזנה 🎧",tag:"עולם 8",art:"en5Listen",blurb:"האפליקציה משמיעה סיפור – ואחר כך עונים על שאלות",practiceOnly:true,
+  {id:"listen",name:"Listening · האזנה 🎧",tag:"עולם 9",art:"en5Listen",blurb:"האפליקציה משמיעה סיפור – ואחר כך עונים על שאלות",practiceOnly:true,
    lessons:[]}
   ];
 
@@ -430,6 +435,26 @@ const ENGLISH_G5=(()=>{
    ls("l_pizza","Where do they eat?",["in the dining room","in the garden","in the kitchen","outside"],"Then we eat in the dining room.")
   );
 
+  /* world 2 (owner, Dec 2026): "משפטים עם מילות תיאור" – the owner's own exercise, parts A–E (also as a fixed worksheet, ADJSHEET) */
+  const AJ={
+   A:["I ___ happy.|am","She ___ beautiful.|is","They ___ tired.|are","He ___ tall.|is","We ___ hungry.|are","You ___ smart.|are","It ___ small.|is","I ___ excited.|am","The boys ___ strong.|are","My mother ___ kind.|is","The dog ___ cute.|is","We ___ ready.|are","Tom and Dan ___ funny.|are","He ___ sad.|is","You ___ great.|are"],
+   B:["I (am / is / are) happy.|am","She (am / is / are) tired.|is","They (am / is / are) clever.|are","He (am / is / are) young.|is","We (am / is / are) hungry.|are","It (am / is / are) cold.|is","You (am / is / are) beautiful.|are","The girls (am / is / are) happy.|are","My father (am / is / are) strong.|is","The cats (am / is / are) small.|are"],
+   C:[["אני שמח.","I am happy."],["היא יפה.","She is beautiful.|She is pretty."],["הוא גבוה.","He is tall."],["אנחנו עייפים.","We are tired."],["הם חכמים.","They are smart.|They are clever."],["אתה מצחיק.","You are funny."],["הכלב קטן.","The dog is small."],["הילדות שמחות.","The girls are happy."],["אני רעב.","I am hungry."],["היא צעירה.","She is young."]],
+   D:[["happy / I / am","I am happy."],["is / She / beautiful","She is beautiful."],["are / They / strong","They are strong."],["tall / He / is","He is tall."],["We / tired / are","We are tired."],["funny / You / are","You are funny."],["small / It / is","It is small."],["clever / The boys / are","The boys are clever."]],
+   E:[["I is happy.","I am happy."],["She are tall.","She is tall."],["They is tired.","They are tired."],["He am smart.","He is smart."],["We is hungry.","We are hungry."],["It are small.","It is small."],["You is funny.","You are funny."],["The dogs am cute.","The dogs are cute."]]};
+  const WHY={am:"I → am",is:"he / she / it, אחד או אחת → is",are:"we / you / they, כמה → are"};
+  AJ.A.forEach(t=>{const [q,r]=t.split("|");QB.push(mc("adjs","e5j1",`השלימו: <b>${q}</b>`,[r,...["am","is","are"].filter(x=>x!==r)],`${q.replace("___",r)} (${WHY[r]})`))});
+  AJ.B.forEach(t=>{const [q,r]=t.split("|");QB.push(mc("adjs","e5j1",`בחרו את התשובה הנכונה: <b>${q}</b>`,[r,...["am","is","are"].filter(x=>x!==r)],`${q.replace(/\(.*\)/,r)} (${WHY[r]})`))});
+  AJ.C.forEach(([he,r])=>QB.push(mc("adjs","e5j1",`תרגמו לאנגלית וכתבו: <b>${he}</b>`,[r.split("|").map(variants).join("|"),"x"],r.split("|")[0],{typed:"text"})));
+  AJ.D.forEach(([w,r])=>QB.push(mc("adjs","e5j1",`סדרו את המילים למשפט נכון וכתבו אותו:<br><b>${w}</b>`,[variants(r),"x"],r,{typed:"text"})));
+  AJ.E.forEach(([w,r])=>QB.push(mc("adjs","e5j1",`יש טעות אחת במשפט. כתבו אותו נכון:<br><b>${w}</b>`,[variants(r),"x"],r,{typed:"text"})));
+  const ADJSHEET={title:"📝 דף עבודה: משפטים עם מילות תיאור",intro:"דף התרגול של הכיתה, עם 5 חלקים. בכל חלק לוחצים \"בדיקה ✓\". טעיתם? מתקנים ובודקים שוב.",
+   A:AJ.A.map(t=>{const [q,r]=t.split("|");return {q,a:[r]}}),
+   B:AJ.B.map(t=>{const [q,r]=t.split("|");return {q,o:["am","is","are"],a:r}}),
+   C:AJ.C.map(([he,r])=>({q:he,a:r.split("|").flatMap(x=>variants(x).split("|"))})),
+   D:AJ.D.map(([w,r])=>({q:w,w:w.split(" / "),a:[r]})),
+   E:AJ.E.map(([w,r])=>({q:w,a:variants(r).split("|")}))};
+
 
   /* word cards: a picture and the example sentence in English and Hebrew, the word in bold */
   const PIC={"a lot of":["🍬🍬🍬","הרבה"],"goal":["🥅","שער"],"kick":["🦵⚽","תבעטו"],"song":["🎵","שיר"],"also":["➕","גם"],"hobby":["🎨","התחביב"],"piano":["🎹","בפסנתר"],"subject":["📚","המקצוע"],"far":["🏝️","רחוק"],"Israel":["🇮🇱","בישראל"],"play":["⚽","משחקים"],"age":["🎂","גיל"],"flat":["🏢","בדירה"],"like":["👩‍👧","כמו"],"soon":["⏳","בקרוב"],"bathroom":["🛁","חדר האמבטיה"],"guitar":["🎸","בגיטרה"],"same":["👯","באותה"],"teach":["👩‍🏫","מלמדת"],"building":["🏬","הבניין"],"her":["👜","שלה"],"sofa":["🛋️","הספה"],"toilet":["🚽","השירותים"],"about":["🐶📖","על"],"every":["📅","כל"],"special":["⭐","מיוחד"],"their":["🏠","שלהם"],"classroom":["🏫","הכיתה"],"forty":["4️⃣0️⃣","ארבעים"],"student":["🧑‍🎓","תלמידה"],"trip":["🚌","לטיול"],"dining room":["🍽️","בחדר האוכל"],"other":["✏️✏️","אחרים"],"study":["📖","לומד/ת"],"wait":["⏰","חכו"],"candy":["🍭","ממתקים"],"everyone":["👨‍👩‍👧‍👦","כולם"],"July":["☀️","ביולי"],"sweet":["🍰","מתוקה"],"date":["📆","התאריך"],"flour":["🌾","קמח"],"outside":["🌳","בחוץ"],"then":["➡️","אחר כך"],"do":["✍️","עושה"],"give":["🤲","תנו"],"ready":["✅","מוכנים"],"throw":["🤾","זרקו"],"color":["🎨","הצבע"],"ask":["🙋","שואל/ת"],"alphabet":["🔤","באלפבית"],"ruler":["📏","סרגל"],"count":["🔢","סופרים"],"answer":["💡","התשובה"],"page":["📄","בעמוד"],"letter":["🅱️","האות"],"question":["❓","שאלה"],"sentence":["📝","משפט"],"word":["💬","מילה"],"notebook":["📓","המחברת"],"pencil":["✏️","עיפרון"],"school":["🏫","בית הספר"],"teacher":["👩‍🏫","המורה"],"book":["📕","הספר"],"girl":["👧","הילדה"],"boy":["👦","לילד"],"woman":["👩","האישה"],"man":["👨","האיש"],"kids":["🧒🧒","הילדים"],"grandmother":["👵","סבתא"],"grandfather":["👴","לסבא"],"brother":["👦","אחי"],"sister":["👧","אחותי"],"Mom":["👩","אמא"],"Dad":["👨","אבא"],"friend":["🤝","החבר"],"family":["👨‍👩‍👧","משפחה"],"baby":["👶","התינוק"],"car":["🚗","המכונית"],"bird":["🐦","הציפור"],"dog":["🐕","הכלב"],"cat":["🐈","החתול"],"house":["🏠","לבית"],"computer":["💻","המחשב"],"sandwich":["🥪","כריך"],"garden":["🌷","בגינה"],"funny":["😂","מצחיק"],"cold":["🥶","קר"],"hungry":["😋","רעב/ה"],"wet":["💦","רטוב"],"happy":["😊","שמחים"],"sad":["😢","עצוב/ה"],"tired":["😴","עייפים"],"warm":["♨️","חמימים"],"big":["🐘","גדול"],"small":["🐭","קטן"]};
@@ -441,6 +466,7 @@ const ENGLISH_G5=(()=>{
    vocab:UNITS.map(cardOf),
    basic:BASIC.map(cardOf),
    grammar:[...PRON.map(([en,he])=>[en,he]),["I ___ (to be)","am"],["he / she / it ___","is"],["we / you / they ___","are"],["Mom and I","we"],["the kids","they"],["the computer","it"],["my brother","he"],["the girl","she"],["you and Dad","you"],["she → ___ bag","her bag"],["they → ___ sofa","their sofa"],["we → ___ flat","our flat"],["he → ___ guitar","his guitar"]],
+   adjs:[["I ___ happy.","am"],["She / He / It ___ tall.","is"],["We / You / They ___ tired.","are"],["The boys ___ strong.","are"],["My mother ___ kind.","is"],["The dog ___ cute.","is"],["Tom and Dan ___ funny.","are"],["אני שמח.","I am happy."],["הכלב קטן.","The dog is small."],["הילדות שמחות.","The girls are happy."],["I is happy. ✗","I am happy. ✓"],["The dogs am cute. ✗","The dogs are cute. ✓"],["happy","שמח"],["beautiful","יפה"],["tired","עייף"],["tall","גבוה"],["hungry","רעב"],["smart / clever","חכם"],["small","קטן"],["excited","נרגש"],["strong","חזק"],["kind","נחמד, טוב לב"],["cute","חמוד"],["ready","מוכן"],["funny","מצחיק"],["sad","עצוב"],["great","נהדר"],["young","צעיר"],["cold","קר"]],
    tobe:[["I ___","am"],["he / she / it ___","is"],["we / you / they ___","are"],["I am not","I'm not"],["He is not","He isn't"],["They are not","They aren't"],["I am","I'm"],["She is","She's"],["We are","We're"],...ADJ.map(([en,he])=>[en,he])],
    spell:[["bath + room","bathroom"],["class + room","classroom"],["every + one","everyone"],["out + side","outside"],["ui","building, guitar"],["ou","flour, about"],["y בסוף","hobby, candy, study, every, forty, ready, July"],["note + book","notebook"],["grand + mother","grandmother"],["grand + father","grandfather"],["sand + wich","sandwich"],["ph = f","alphabet"],["w שקטה","answer"],["qu…","question"],["sch…","school"],["אותיות כפולות","funny, happy, letter"],["sen-ten-ce","sentence"],["com-pu-ter","computer"],["co-lor","color"]],
    writing:[["letter","אות"],["word","מילה"],["sentence","משפט"],["question","שאלה"],["אני עייף/ה","I am tired."],["a red car","מכונית אדומה"],["יש לי…","I have …"],["יש לו / לה…","He / She has …"]],
@@ -533,7 +559,7 @@ const ENGLISH_G5=(()=>{
     if(!ADJ_OK.has(adj))return `✓? בדקו שהמילה ${adj} היא תואר (איך?), כמו happy או tall.`;
     return "ok"};
   for(const k in PASSAGES)PASSAGES[k].audio="audio/en5/"+k+".mp3";   // recorded with a natural voice (inworld-tts-2 "Ashley")
-  return {EXAM_Q:32,SHEET,checkFree,WORDS,WORLDS,CARDS,QB,QB2,PASSAGES,FILL,MATCH,MISTAKES,SPELL};
+  return {EXAM_Q:32,SHEET,ADJSHEET,checkFree,WORDS,WORLDS,CARDS,QB,QB2,PASSAGES,FILL,MATCH,MISTAKES,SPELL};
 })();
 Object.assign(ILL,{
 en5New:()=>TILES([["🎸","guitar"],["🎹","piano"],["⚽","goal"],["🏢","building"],["🚌","trip"],["🍬","candy"]],"#e7f0ff"),
