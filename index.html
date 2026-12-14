@@ -1861,10 +1861,7 @@ const ENGLISH_G5=(()=>{
    {id:"e5u4",title:"New Words 4: candy – throw",img:"en5New",pts:["לחצו על 🔊 כדי לשמוע איך אומרים כל מילה.",...enList("u4"),"do – גם פועל עזר בשאלה: Do you like candy?"],check:{q:"מה הפירוש של <b>throw</b>?",o:["לזרוק","לתת","לבעוט","לעשות"],a:0}}
    ]},
   {id:"adjs",sheet:"fixed",name:"Describing sentences · משפטים עם מילות תיאור",tag:"עולם 2",art:"en5Tobe",blurb:"מי + am / is / are + מילת תיאור: I am happy. · השלמה, בחירה, תרגום, סידור ותיקון · 📝 דף עבודה",
-   lessons:[
-   {id:"e5j1",title:"Sentences with describing words – משפטים עם מילות תיאור",img:"en5Tobe",pts:["מילת תיאור (שם תואר) אומרת <b>איך</b> מישהו או משהו: happy, tall, tired, small …","המבנה: <b>מי</b> + <b>am / is / are</b> + <b>איך</b>","I → <b>am</b>: I am happy. – אני שמח/ה.","he / she / it → <b>is</b>: She is beautiful. · It is small.","we / you / they → <b>are</b>: We are hungry. · They are tired.","הרבה אנשים או דברים → <b>are</b>: The boys are strong. · Tom and Dan are funny.","אחד או אחת → <b>is</b>: My mother is kind. · The dog is cute.","בעברית אין מילה כזו, אבל באנגלית חייבים: היא יפה = She <b>is</b> beautiful.","מילת התיאור לא מקבלת s: The girls are happy (לא happys).","משפט מתחיל באות גדולה ונגמר בנקודה."],
-    check:{q:"I ___ happy.",o:["am","is","are","be"],a:0}}
-   ]},
+   lessons:[]},
   {id:"basic",name:"Basic Words · מילים בסיסיות",tag:"עולם 3",art:"en5Words",blurb:"כיתה, משפחה, דברים, חיות ותחושות",
    lessons:[
    {id:"e5v1",title:"In the classroom – בכיתה",img:"en5Words",pts:["לחצו על 🔊 כדי לשמוע איך אומרים כל מילה.",...enList("v1")],check:{q:"מה הפירוש של <b>ruler</b>?",o:["סרגל","עיפרון","מחברת","שאלה"],a:0}},
@@ -2181,11 +2178,11 @@ const ENGLISH_G5=(()=>{
    D:[["happy / I / am","I am happy."],["is / She / beautiful","She is beautiful."],["are / They / strong","They are strong."],["tall / He / is","He is tall."],["We / tired / are","We are tired."],["funny / You / are","You are funny."],["small / It / is","It is small."],["clever / The boys / are","The boys are clever."]],
    E:[["I is happy.","I am happy."],["She are tall.","She is tall."],["They is tired.","They are tired."],["He am smart.","He is smart."],["We is hungry.","We are hungry."],["It are small.","It is small."],["You is funny.","You are funny."],["The dogs am cute.","The dogs are cute."]]};
   const WHY={am:"I → am",is:"he / she / it, אחד או אחת → is",are:"we / you / they, כמה → are"};
-  AJ.A.forEach(t=>{const [q,r]=t.split("|");QB.push(mc("adjs","e5j1",`השלימו: <b>${q}</b>`,[r,...["am","is","are"].filter(x=>x!==r)],`${q.replace("___",r)} (${WHY[r]})`))});
-  AJ.B.forEach(t=>{const [q,r]=t.split("|");QB.push(mc("adjs","e5j1",`בחרו את התשובה הנכונה: <b>${q}</b>`,[r,...["am","is","are"].filter(x=>x!==r)],`${q.replace(/\(.*\)/,r)} (${WHY[r]})`))});
-  AJ.C.forEach(([he,r])=>QB.push(mc("adjs","e5j1",`תרגמו לאנגלית וכתבו: <b>${he}</b>`,[r.split("|").map(variants).join("|"),"x"],r.split("|")[0],{typed:"text"})));
-  AJ.D.forEach(([w,r])=>QB.push(mc("adjs","e5j1",`סדרו את המילים למשפט נכון וכתבו אותו:<br><b>${w}</b>`,[variants(r),"x"],r,{typed:"text"})));
-  AJ.E.forEach(([w,r])=>QB.push(mc("adjs","e5j1",`יש טעות אחת במשפט. כתבו אותו נכון:<br><b>${w}</b>`,[variants(r),"x"],r,{typed:"text"})));
+  AJ.A.forEach(t=>{const [q,r]=t.split("|");QB.push(mc("adjs","e5b4",`השלימו: <b>${q}</b>`,[r,...["am","is","are"].filter(x=>x!==r)],`${q.replace("___",r)} (${WHY[r]})`))});
+  AJ.B.forEach(t=>{const [q,r]=t.split("|");QB.push(mc("adjs","e5b4",`בחרו את התשובה הנכונה: <b>${q}</b>`,[r,...["am","is","are"].filter(x=>x!==r)],`${q.replace(/\(.*\)/,r)} (${WHY[r]})`))});
+  AJ.C.forEach(([he,r])=>QB.push(mc("adjs","e5b4",`תרגמו לאנגלית וכתבו: <b>${he}</b>`,[r.split("|").map(variants).join("|"),"x"],r.split("|")[0],{typed:"text"})));
+  AJ.D.forEach(([w,r])=>QB.push(mc("adjs","e5b4",`סדרו את המילים למשפט נכון וכתבו אותו:<br><b>${w}</b>`,[variants(r),"x"],r,{typed:"text"})));
+  AJ.E.forEach(([w,r])=>QB.push(mc("adjs","e5b4",`יש טעות אחת במשפט. כתבו אותו נכון:<br><b>${w}</b>`,[variants(r),"x"],r,{typed:"text"})));
   const ADJSHEET={title:"📝 דף עבודה: משפטים עם מילות תיאור",intro:"דף התרגול של הכיתה, עם 5 חלקים. בכל חלק לוחצים \"בדיקה ✓\". טעיתם? מתקנים ובודקים שוב.",
    A:AJ.A.map(t=>{const [q,r]=t.split("|");return {q,a:[r]}}),
    B:AJ.B.map(t=>{const [q,r]=t.split("|");return {q,o:["am","is","are"],a:r}}),
@@ -17945,9 +17942,10 @@ const roundSize=wid=>Math.ceil(worldQs(wid).length/roundsOf(wid));
 const masteredIn=wid=>worldQs(wid).filter(q=>M()[q.id]).length;
 function worldMeter(wid){
   const w=W[wid];if(w.practiceOnly)return Math.floor(100*masteredIn(wid)/worldQs(wid).length+1e-9);
-  const L=w.lessons.filter(l=>lessonDone(l.id)).length/w.lessons.length;
   const C=CARDS[wid].filter((_,i)=>P.cards[wid+i]).length/CARDS[wid].length;
   const Pr=masteredIn(wid)/worldQs(wid).length;
+  if(!w.lessons.length)return Math.floor(100*(.4*C+.6*Pr)+1e-9);   /* a world without lessons: cards and practice only */
+  const L=w.lessons.filter(l=>lessonDone(l.id)).length/w.lessons.length;
   return Math.floor(100*(.5*L+.3*C+.2*Pr)+1e-9);
 }
 const meter=()=>DAILY?Math.floor(hDoneCount()/COURSE.DATA.days.length*100):Math.floor(WORLDS.reduce((s,w)=>s+worldMeter(w.id),0)/WORLDS.length);
@@ -18388,7 +18386,7 @@ function home(){
     <div class="profiles">${st.map(x=>`<button data-redo="${x.w.id}:${x.i}">📖 ${x.l.title}</button>`).join("")}</div></section>`:""})()}
   ${DAILY?hPlanHTML():""}<div class="worlds${WORLDS.length===4?" four":""}" ${DAILY?"hidden":""}>${WORLDS.map(w=>{const wm=worldMeter(w.id),d=w.lessons.filter(l=>lessonDone(l.id)).length;return `<button class="world w-${w.id}" data-nav="world:${w.id}">
     <div class="art">${ILL[w.art]()}</div>
-    <div class="body"><span class="tag">${w.tag} · ${w.practiceOnly?"תרגול בלבד":`${d}/${w.lessons.length} שיעורים`}</span><h3>${w.name}</h3><span class="small muted">${w.blurb}</span>
+    <div class="body"><span class="tag">${w.tag} · ${w.practiceOnly?"תרגול בלבד":w.lessons.length?`${d}/${w.lessons.length} שיעורים`:"כרטיסיות, תרגול ודף עבודה"}</span><h3>${w.name}</h3><span class="small muted">${w.blurb}</span>
     <div class="row between"><div class="bar" style="flex:1"><i style="width:${wm}%"></i></div><b class="num small">${wm}%</b></div></div></button>`}).join("")}</div>
   <section class="exam" ${DAILY?"hidden":""}>
     <div class="stack"><span class="pill ${open?"xp":""}" style="align-self:flex-start">${open?"פתוח":"נעול"}</span><h2>המבחן המסכם</h2>
@@ -18494,11 +18492,11 @@ function boardTable(rows,compact,from=0){
 
 /* ---------- world ---------- */
 function world(wid,tab,opt){
-  const w=W[wid];tab=w.practiceOnly?"practice":tab||"lessons";
+  const w=W[wid];tab=w.practiceOnly?"practice":tab||(w.lessons.length?"lessons":"practice");
   root.innerHTML=`${topbar("home")}
   <section class="whead w-${wid}"><div class="txt"><span class="tag">${w.tag}</span><h1>${w.name}</h1><p class="muted">${w.blurb}</p>
     <div class="row"><div class="bar" style="flex:1"><i style="width:${worldMeter(wid)}%"></i></div><b class="num">${worldMeter(wid)}%</b></div></div>${ILL[w.art]()}</section>
-  <div class="tabs w-${wid}" role="tablist" ${w.practiceOnly?"hidden":""}>${[["lessons","📖 שיעורים"],["cards","🃏 כרטיסיות"],["practice","🎯 תרגול"],...(w.sheet?[["sheet","📝 דף עבודה"]]:[])].map(([k,n])=>`<button role="tab" aria-selected="${k===tab}" data-tab="${k}">${n}</button>`).join("")}</div>
+  <div class="tabs w-${wid}" role="tablist" ${w.practiceOnly?"hidden":""}>${[...(w.lessons.length?[["lessons","📖 שיעורים"]]:[]),["cards","🃏 כרטיסיות"],["practice","🎯 תרגול"],...(w.sheet?[["sheet","📝 דף עבודה"]]:[])].map(([k,n])=>`<button role="tab" aria-selected="${k===tab}" data-tab="${k}">${n}</button>`).join("")}</div>
   <div id="wbody" class="w-${wid}"></div>`;
   bindNav();
   root.querySelectorAll("[data-tab]").forEach(b=>b.onclick=()=>world(wid,b.dataset.tab));

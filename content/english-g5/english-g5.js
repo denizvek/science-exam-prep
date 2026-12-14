@@ -123,10 +123,7 @@ const ENGLISH_G5=(()=>{
    {id:"e5u4",title:"New Words 4: candy – throw",img:"en5New",pts:["לחצו על 🔊 כדי לשמוע איך אומרים כל מילה.",...enList("u4"),"do – גם פועל עזר בשאלה: Do you like candy?"],check:{q:"מה הפירוש של <b>throw</b>?",o:["לזרוק","לתת","לבעוט","לעשות"],a:0}}
    ]},
   {id:"adjs",sheet:"fixed",name:"Describing sentences · משפטים עם מילות תיאור",tag:"עולם 2",art:"en5Tobe",blurb:"מי + am / is / are + מילת תיאור: I am happy. · השלמה, בחירה, תרגום, סידור ותיקון · 📝 דף עבודה",
-   lessons:[
-   {id:"e5j1",title:"Sentences with describing words – משפטים עם מילות תיאור",img:"en5Tobe",pts:["מילת תיאור (שם תואר) אומרת <b>איך</b> מישהו או משהו: happy, tall, tired, small …","המבנה: <b>מי</b> + <b>am / is / are</b> + <b>איך</b>","I → <b>am</b>: I am happy. – אני שמח/ה.","he / she / it → <b>is</b>: She is beautiful. · It is small.","we / you / they → <b>are</b>: We are hungry. · They are tired.","הרבה אנשים או דברים → <b>are</b>: The boys are strong. · Tom and Dan are funny.","אחד או אחת → <b>is</b>: My mother is kind. · The dog is cute.","בעברית אין מילה כזו, אבל באנגלית חייבים: היא יפה = She <b>is</b> beautiful.","מילת התיאור לא מקבלת s: The girls are happy (לא happys).","משפט מתחיל באות גדולה ונגמר בנקודה."],
-    check:{q:"I ___ happy.",o:["am","is","are","be"],a:0}}
-   ]},
+   lessons:[]},
   {id:"basic",name:"Basic Words · מילים בסיסיות",tag:"עולם 3",art:"en5Words",blurb:"כיתה, משפחה, דברים, חיות ותחושות",
    lessons:[
    {id:"e5v1",title:"In the classroom – בכיתה",img:"en5Words",pts:["לחצו על 🔊 כדי לשמוע איך אומרים כל מילה.",...enList("v1")],check:{q:"מה הפירוש של <b>ruler</b>?",o:["סרגל","עיפרון","מחברת","שאלה"],a:0}},
@@ -443,11 +440,11 @@ const ENGLISH_G5=(()=>{
    D:[["happy / I / am","I am happy."],["is / She / beautiful","She is beautiful."],["are / They / strong","They are strong."],["tall / He / is","He is tall."],["We / tired / are","We are tired."],["funny / You / are","You are funny."],["small / It / is","It is small."],["clever / The boys / are","The boys are clever."]],
    E:[["I is happy.","I am happy."],["She are tall.","She is tall."],["They is tired.","They are tired."],["He am smart.","He is smart."],["We is hungry.","We are hungry."],["It are small.","It is small."],["You is funny.","You are funny."],["The dogs am cute.","The dogs are cute."]]};
   const WHY={am:"I → am",is:"he / she / it, אחד או אחת → is",are:"we / you / they, כמה → are"};
-  AJ.A.forEach(t=>{const [q,r]=t.split("|");QB.push(mc("adjs","e5j1",`השלימו: <b>${q}</b>`,[r,...["am","is","are"].filter(x=>x!==r)],`${q.replace("___",r)} (${WHY[r]})`))});
-  AJ.B.forEach(t=>{const [q,r]=t.split("|");QB.push(mc("adjs","e5j1",`בחרו את התשובה הנכונה: <b>${q}</b>`,[r,...["am","is","are"].filter(x=>x!==r)],`${q.replace(/\(.*\)/,r)} (${WHY[r]})`))});
-  AJ.C.forEach(([he,r])=>QB.push(mc("adjs","e5j1",`תרגמו לאנגלית וכתבו: <b>${he}</b>`,[r.split("|").map(variants).join("|"),"x"],r.split("|")[0],{typed:"text"})));
-  AJ.D.forEach(([w,r])=>QB.push(mc("adjs","e5j1",`סדרו את המילים למשפט נכון וכתבו אותו:<br><b>${w}</b>`,[variants(r),"x"],r,{typed:"text"})));
-  AJ.E.forEach(([w,r])=>QB.push(mc("adjs","e5j1",`יש טעות אחת במשפט. כתבו אותו נכון:<br><b>${w}</b>`,[variants(r),"x"],r,{typed:"text"})));
+  AJ.A.forEach(t=>{const [q,r]=t.split("|");QB.push(mc("adjs","e5b4",`השלימו: <b>${q}</b>`,[r,...["am","is","are"].filter(x=>x!==r)],`${q.replace("___",r)} (${WHY[r]})`))});
+  AJ.B.forEach(t=>{const [q,r]=t.split("|");QB.push(mc("adjs","e5b4",`בחרו את התשובה הנכונה: <b>${q}</b>`,[r,...["am","is","are"].filter(x=>x!==r)],`${q.replace(/\(.*\)/,r)} (${WHY[r]})`))});
+  AJ.C.forEach(([he,r])=>QB.push(mc("adjs","e5b4",`תרגמו לאנגלית וכתבו: <b>${he}</b>`,[r.split("|").map(variants).join("|"),"x"],r.split("|")[0],{typed:"text"})));
+  AJ.D.forEach(([w,r])=>QB.push(mc("adjs","e5b4",`סדרו את המילים למשפט נכון וכתבו אותו:<br><b>${w}</b>`,[variants(r),"x"],r,{typed:"text"})));
+  AJ.E.forEach(([w,r])=>QB.push(mc("adjs","e5b4",`יש טעות אחת במשפט. כתבו אותו נכון:<br><b>${w}</b>`,[variants(r),"x"],r,{typed:"text"})));
   const ADJSHEET={title:"📝 דף עבודה: משפטים עם מילות תיאור",intro:"דף התרגול של הכיתה, עם 5 חלקים. בכל חלק לוחצים \"בדיקה ✓\". טעיתם? מתקנים ובודקים שוב.",
    A:AJ.A.map(t=>{const [q,r]=t.split("|");return {q,a:[r]}}),
    B:AJ.B.map(t=>{const [q,r]=t.split("|");return {q,o:["am","is","are"],a:r}}),
