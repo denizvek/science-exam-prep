@@ -580,7 +580,6 @@ const ENGLISH_G5=(()=>{
   const ADJ_OK=new Set([...SADJ.map(a=>a[0]),...ADJ.map(a=>a[0]),"cold","hot","warm","good","bad","nice","new","old","sick","busy","late","fine","fat","thin","clean","quiet","sweet","special","ready","far","lazy","shy","brave","bored","busy","sleepy","pretty","fast","slow","rich","poor","sorry","proud","lucky","free"]);
   const checkFree=raw=>{const t=String(raw).trim().replace(/[’]/g,"'");if(!t)return null;
     if(!/^[A-Z]/.test(t))return "משפט מתחיל באות גדולה.";
-    if(!/[.!]$/.test(t))return "בסוף המשפט שמים נקודה.";
     let x=t.replace(/[.!]+$/,"").replace(/\b(I)'m\b/,"$1 am").replace(/\b(\w+)'re\b/,"$1 are").replace(/\b(\w+)'s\b/,"$1 is").replace(/\bisn't\b/,"is not").replace(/\baren't\b/,"are not");
     const m=x.match(/^(.+?)\s+(am|is|are)\s+(not\s+)?(very\s+|so\s+|too\s+)?([A-Za-z]+)$/i);
     if(!m)return /\b(am|is|are)\b/i.test(x)?"המבנה: מי + am / is / are + איך (מילה אחת), למשל: I am happy.":"חסר am / is / are.";

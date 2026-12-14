@@ -2320,7 +2320,6 @@ const ENGLISH_G5=(()=>{
   const ADJ_OK=new Set([...SADJ.map(a=>a[0]),...ADJ.map(a=>a[0]),"cold","hot","warm","good","bad","nice","new","old","sick","busy","late","fine","fat","thin","clean","quiet","sweet","special","ready","far","lazy","shy","brave","bored","busy","sleepy","pretty","fast","slow","rich","poor","sorry","proud","lucky","free"]);
   const checkFree=raw=>{const t=String(raw).trim().replace(/[’]/g,"'");if(!t)return null;
     if(!/^[A-Z]/.test(t))return "משפט מתחיל באות גדולה.";
-    if(!/[.!]$/.test(t))return "בסוף המשפט שמים נקודה.";
     let x=t.replace(/[.!]+$/,"").replace(/\b(I)'m\b/,"$1 am").replace(/\b(\w+)'re\b/,"$1 are").replace(/\b(\w+)'s\b/,"$1 is").replace(/\bisn't\b/,"is not").replace(/\baren't\b/,"are not");
     const m=x.match(/^(.+?)\s+(am|is|are)\s+(not\s+)?(very\s+|so\s+|too\s+)?([A-Za-z]+)$/i);
     if(!m)return /\b(am|is|are)\b/i.test(x)?"המבנה: מי + am / is / are + איך (מילה אחת), למשל: I am happy.":"חסר am / is / are.";
@@ -18657,7 +18656,7 @@ function en5Sheet(body,X){
     sec.querySelectorAll(".wsrow").forEach(r=>{const i=+r.dataset.i,fb=r.querySelector(".wsfb"),inEl=r.querySelector("input");let res=null,msg="";
       if(p==="A"){const v=inEl.value;if(!norm(v))res=null;else res=okTxt(S.A[i].a,v);if(res===false)msg="לא בדיוק. בדקו: מי במשפט? I – am, he / she / it – is, we / you / they – are."}
       else if(p==="B"){const v=chosen[i];res=v?v===S.B[i].a:null;if(res===false)msg="לא בדיוק – בחרו מילה אחרת."}
-      else if(p==="C"||p==="E"){const v=inEl.value,x=S[p][i];if(!norm(v))res=null;else{res=okTxt(x.a,v);if(res&&!/[.!]\s*$/.test(v.trim())){res=false;msg="כמעט! בסוף המשפט שמים נקודה."}else if(res&&!/^[A-Z]/.test(v.trim())){res=false;msg="כמעט! משפט מתחיל באות גדולה."}else if(!res)msg="לא בדיוק – בדקו את am / is / are ואת האיות. "+hint(x.a[0])}}
+      else if(p==="C"||p==="E"){const v=inEl.value,x=S[p][i];if(!norm(v))res=null;else{res=okTxt(x.a,v);if(res&&!/^[A-Z]/.test(v.trim())){res=false;msg="כמעט! משפט מתחיל באות גדולה."}else if(!res)msg="לא בדיוק – בדקו את am / is / are ואת האיות. "+hint(x.a[0])}}
       else if(p==="D"){const b=built[i]||[],x=S.D[i];if(!b.length)res=null;else if(b.length<x.w.length){res=false;msg="השתמשו בכל המילים."}else{res=okTxt(x.a,b.map(k=>x.w[k]).join(" "));if(!res)msg="הסדר לא נכון – לחצו ↺ ונסו שוב. מי בא קודם?"}}
       else{const v=inEl.value;const c=E5.checkFree(v);if(c===null)res=null;else if(c==="ok")res=true;else{res=c.startsWith("✓?")?true:false;msg=c.replace(/^✓\?\s*/,"")}}
       if(res===null){empty++;r.classList.remove("ok","no");fb.textContent="";return}
