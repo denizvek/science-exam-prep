@@ -122,7 +122,7 @@ const ENGLISH_G5=(()=>{
    {id:"e5u3",title:"New Words 3: about – wait",img:"en5New",pts:["לחצו על 🔊 כדי לשמוע איך אומרים כל מילה.",...enList("u3")],check:{q:"מה הפירוש של <b>wait</b>?",o:["לחכות","ללמוד","טיול","מיוחד"],a:0}},
    {id:"e5u4",title:"New Words 4: candy – throw",img:"en5New",pts:["לחצו על 🔊 כדי לשמוע איך אומרים כל מילה.",...enList("u4"),"do – גם פועל עזר בשאלה: Do you like candy?"],check:{q:"מה הפירוש של <b>throw</b>?",o:["לזרוק","לתת","לבעוט","לעשות"],a:0}}
    ]},
-  {id:"adjs",sheet:"fixed",name:"Describing sentences · משפטים עם מילות תיאור",tag:"עולם 2",art:"en5Tobe",blurb:"מי + am / is / are + מילת תיאור: I am happy. · השלמה, בחירה, תרגום, סידור ותיקון · 📝 דף עבודה",
+  {id:"adjs",sheet:"fixed",name:"Describing sentences · משפטים עם מילות תיאור",tag:"עולם 2",art:"en5Tobe",blurb:"השלמה, בחירה, תרגום, סידור ותיקון של משפטים כמו I am happy. · 📝 דף עבודה",
    lessons:[]},
   {id:"basic",name:"Basic Words · מילים בסיסיות",tag:"עולם 3",art:"en5Words",blurb:"כיתה, משפחה, דברים, חיות ותחושות",
    lessons:[

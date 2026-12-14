@@ -160,6 +160,7 @@ button{cursor:pointer}
 .hpar{display:flex;gap:8px;align-items:flex-start}.hpn{flex:none;min-width:22px;height:22px;border-radius:999px;background:var(--bg2);color:var(--muted);font-size:.75rem;font-weight:800;display:grid;place-items:center;margin-top:5px}
 .hph{font-size:1rem;margin:6px 0 0}
 .mx{font:800 1.6rem/1.5 var(--display);text-align:center;direction:ltr;margin:4px 0}
+.biline{display:block}
 .scr{border:1.5px solid var(--line);border-radius:14px;overflow:hidden;margin:6px 0}
 .scrbar{display:flex;gap:4px;padding:4px 6px;background:var(--bg2);direction:rtl}
 .scrbar button{border:none;background:transparent;font-size:1.15rem;padding:4px 8px;border-radius:10px;cursor:pointer;min-height:0}
@@ -1860,7 +1861,7 @@ const ENGLISH_G5=(()=>{
    {id:"e5u3",title:"New Words 3: about – wait",img:"en5New",pts:["לחצו על 🔊 כדי לשמוע איך אומרים כל מילה.",...enList("u3")],check:{q:"מה הפירוש של <b>wait</b>?",o:["לחכות","ללמוד","טיול","מיוחד"],a:0}},
    {id:"e5u4",title:"New Words 4: candy – throw",img:"en5New",pts:["לחצו על 🔊 כדי לשמוע איך אומרים כל מילה.",...enList("u4"),"do – גם פועל עזר בשאלה: Do you like candy?"],check:{q:"מה הפירוש של <b>throw</b>?",o:["לזרוק","לתת","לבעוט","לעשות"],a:0}}
    ]},
-  {id:"adjs",sheet:"fixed",name:"Describing sentences · משפטים עם מילות תיאור",tag:"עולם 2",art:"en5Tobe",blurb:"מי + am / is / are + מילת תיאור: I am happy. · השלמה, בחירה, תרגום, סידור ותיקון · 📝 דף עבודה",
+  {id:"adjs",sheet:"fixed",name:"Describing sentences · משפטים עם מילות תיאור",tag:"עולם 2",art:"en5Tobe",blurb:"השלמה, בחירה, תרגום, סידור ותיקון של משפטים כמו I am happy. · 📝 דף עבודה",
    lessons:[]},
   {id:"basic",name:"Basic Words · מילים בסיסיות",tag:"עולם 3",art:"en5Words",blurb:"כיתה, משפחה, דברים, חיות ותחושות",
    lessons:[
@@ -18700,6 +18701,65 @@ document.addEventListener("click",e=>{
 },true);
 document.addEventListener("toggle",e=>{const d=e.target;if(d.matches&&d.matches("details[data-showtext]")&&d.open){const lb=d.closest(".lisbox");if(lb)markHeard(lb.dataset.pk)}},true);
 document.addEventListener("keydown",e=>{const b=e.target.closest&&e.target.closest("[data-say]");if(b&&(e.key==="Enter"||e.key===" ")){e.preventDefault();say(b.dataset.say,false)}},true);
+/* ---------- owner (Dec 2026): never mix Hebrew and English on one line. In any text that has an English phrase (two words or more)
+   together with Hebrew, every Hebrew part and every English part gets its own line (dir rtl / ltr). A single English word inside
+   Hebrew stays in place. English-only text is isolated left-to-right, so its punctuation stays at the end. Runs on every render. ---------- */
+const BI_INLINE=new Set(["B","I","EM","STRONG","SPAN","BDI","U","SUB","SUP","SMALL","MARK","BR","KBD","CODE","S","DEL","INS","Q","LABEL"]);
+const BI_ATOM=el=>el.matches(".k,.say,.ok,img,svg,br,.frac,.mfr,[data-noflow]")||!/[A-Za-z֐-׿]/.test(el.textContent);
+const BI_SKIP="script,style,template,input,textarea,select,button,a,details,summary,iframe,canvas,video,audio,table,ul,ol,[contenteditable],.passage,.lisbox,.msvg";
+const isHe=c=>/[֐-׿]/.test(c),isLa=c=>/[A-Za-z]/.test(c);
+function biText(el){let t="";const w=n=>{for(const c of n.childNodes){if(c.nodeType===3)t+=c.nodeValue;else if(c.nodeType===1&&!BI_ATOM(c))w(c)}};w(el);return t}
+function biOk(el){/* a block whose content is only inline text and formatting */
+  if(/^(SCRIPT|STYLE|TEMPLATE|NOSCRIPT|TEXTAREA|OPTION|TITLE)$/.test(el.tagName)||el.closest("script,style,template,svg,.msvg,.passage,.lisbox,[contenteditable],.biline"))return false;
+  if(BI_INLINE.has(el.tagName)&&el.tagName!=="LABEL"&&getComputedStyle(el).display==="inline")return false;
+  for(const d of el.querySelectorAll("*")){if(d.closest("svg")&&d.tagName!=="svg")continue;
+    if(d.matches(BI_SKIP))return false;if(BI_ATOM(d))continue;if(!BI_INLINE.has(d.tagName))return false;
+    if(d.tagName==="SPAN"&&getComputedStyle(d).display!=="inline")return false}
+  return true}
+function biFix(el){
+  const txt=biText(el);if(!isLa(txt))return;
+  if(!isHe(txt)){/* English only: isolate left to right, once */
+    if(el.querySelector(":scope > span[dir=ltr]")||!/\s/.test(txt.trim())&&!/[.?!:]$/.test(txt.trim()))return;
+    el.dataset.bi="1";const s=document.createElement("span");s.dir="ltr";[...el.childNodes].forEach(n=>{if(!(n.nodeType===1&&n.matches(".k")))s.appendChild(n)});el.appendChild(s);return}
+  /* atoms: characters with their inline ancestors, or whole atomic elements */
+  const atoms=[];const walk=(n,path)=>{for(const c of [...n.childNodes]){
+    if(c.nodeType===3){for(const ch of c.nodeValue)atoms.push({ch,path,s:isHe(ch)?"h":isLa(ch)?"l":""})}
+    else if(c.nodeType===1){if(BI_ATOM(c))atoms.push({el:c,path,s:c.matches(".k")?"k":""});else walk(c,[...path,c])}}};
+  walk(el,[]);
+  const lead=atoms.filter(a=>a.s==="k");const body=atoms.filter(a=>a.s!=="k");
+  /* runs by script; neutral characters go to the run before them, except an opening bracket/dash/space before a new run */
+  const runs=[];let cur=null;
+  for(const a of body){if(a.s==="h"||a.s==="l"){if(!cur||cur.s!==a.s){cur={s:a.s,a:[]};runs.push(cur)}}if(!cur){cur={s:"",a:[]};runs.push(cur)}cur.a.push(a)}
+  for(let i=0;i<runs.length-1;i++){const r=runs[i],n=runs[i+1];   // move trailing "(" and spaces of r to n
+    let last=-1;r.a.forEach((a,j)=>{if(a.s===r.s||a.el)last=j});let j=last+1;while(j<r.a.length&&a2c(r.a[j])&&/[.,!?:;)\]"'”’…]/.test(a2c(r.a[j])))j++;
+    const moved=r.a.splice(j);n.a.unshift(...moved)}
+  function a2c(a){return a.el?"":a.ch}
+  const words=r=>r.a.map(a2c).join("").trim().split(/\s+/).filter(w=>/[A-Za-z]/.test(w)).length;
+  if(!runs.some(r=>r.s==="l"&&words(r)>=2))return;   // only single English words inside Hebrew – leave as is
+  /* a single English word between Hebrew parts joins the Hebrew line */
+  const lines=[];for(const r of runs){const prev=lines[lines.length-1];
+    if(prev&&(r.s===""||(r.s==="l"&&words(r)<2&&prev.s==="h")||(r.s==="h"&&prev.s==="h")))prev.a.push(...r.a);
+    else if(prev&&prev.s==="h"&&r.s==="l"&&words(r)<2)prev.a.push(...r.a);
+    else lines.push({s:r.s==="l"?"l":"h",a:[...r.a]})}
+  for(let i=1;i<lines.length;i++)if(lines[i].s==="h"&&lines[i-1].s==="h"){lines[i-1].a.push(...lines[i].a);lines.splice(i--,1)}
+  const ta=getComputedStyle(el).textAlign,al=ta==="center"?"center":ta==="left"?"left":"right";
+  const frag=document.createDocumentFragment();lead.forEach(a=>frag.appendChild(a.el));
+  for(const L of lines){while(L.a.length&&!L.a[0].el&&/[\s–—·•|\-]/.test(L.a[0].ch))L.a.shift();while(L.a.length&&!L.a[L.a.length-1].el&&/\s/.test(L.a[L.a.length-1].ch))L.a.pop();
+    if(L.a.length&&!L.a[L.a.length-1].el&&/[–—·•|\-]/.test(L.a[L.a.length-1].ch)){L.a.pop();while(L.a.length&&!L.a[L.a.length-1].el&&/\s/.test(L.a[L.a.length-1].ch))L.a.pop()}
+    if(!L.a.length)continue;
+    const line=document.createElement("span");line.className="biline";line.dir=L.s==="l"?"ltr":"rtl";line.style.textAlign=al;
+    let stack=[],nodes=[line];   // open inline ancestors as needed
+    for(const a of L.a){let k=0;while(k<stack.length&&k<a.path.length&&stack[k]===a.path[k])k++;stack.length=k;nodes.length=k+1;
+      for(let m=k;m<a.path.length;m++){const c=a.path[m].cloneNode(false);nodes[nodes.length-1].appendChild(c);nodes.push(c);stack.push(a.path[m])}
+      const host=nodes[nodes.length-1];if(a.el)host.appendChild(a.el);else{const t=host.lastChild;if(t&&t.nodeType===3)t.nodeValue+=a.ch;else host.appendChild(document.createTextNode(a.ch))}}
+    frag.appendChild(line)}
+  el.textContent="";el.appendChild(frag);el.dataset.bi="1"}
+function biScan(rootEl){if(!rootEl||rootEl.nodeType!==1)return;const list=[rootEl,...rootEl.querySelectorAll("*")];
+  for(const el of list){if(el.dataset&&el.dataset.bi)continue;const t=el.textContent;if(!t||!/[A-Za-z]/.test(t))continue;if(!biOk(el))continue;try{biFix(el)}catch(e){console.warn("bi",e)}}}
+let biQ=new Set(),biT=0;
+new MutationObserver(ms=>{for(const m of ms){if(m.type==="childList"){biQ.add(m.target);m.addedNodes.forEach(n=>{if(n.nodeType===1)biQ.add(n)})}else if(m.target.parentElement)biQ.add(m.target.parentElement)}
+  if(!biT)biT=requestAnimationFrame(()=>{biT=0;const q=[...biQ];biQ.clear();q.forEach(n=>{if(n.nodeType===1&&n.isConnected){if(n.dataset.bi)delete n.dataset.bi;biScan(n)}})})})
+  .observe(document.body,{childList:true,subtree:true,characterData:true});
 function buildQ(q){return {...q,opts:q.tf?q.o.map((t,k)=>({t,ok:k===q.a})):shuffle(q.o.map((t,k)=>({t,ok:k===q.a})))}}
 // a round of listening questions keeps the questions of one story together
 function pickRound(list,size){
