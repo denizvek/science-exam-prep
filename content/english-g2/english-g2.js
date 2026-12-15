@@ -77,7 +77,7 @@ const E2P=()=>{const e=P.e2||(P.e2={});e.done=e.done||{};e.acc=e.acc||{};e.xp=e.
   e.stars=c.ls.reduce((s,l)=>s+(+e.done[l.id]||0),0);e.stages=c.units.filter((u,ui)=>c.ls.every(l=>l.ui!==ui||e.done[l.id])).length;return e};
 const e2DoneCount=()=>PC().ls.filter(l=>E2P().done[l.id]).length;
 const e2Meter=()=>Math.floor(100*e2DoneCount()/PC().ls.length);
-const e2Open=i=>{const L=PC().ls;return i===0||!!E2P().done[L[i].id]||!!E2P().done[L[i-1].id]||isParent()};
+const e2Open=i=>{const L=PC().ls;return i===0||!!E2P().done[L[i].id]||!!E2P().done[L[i-1].id]};   // owner: a lesson (and so a stage) opens only after the one before it – for every profile
 function e2Streak(){const d=new Set(E2P().days);let n=0,t=new Date();const f=x=>x.getFullYear()+"-"+String(x.getMonth()+1).padStart(2,"0")+"-"+String(x.getDate()).padStart(2,"0");
   if(!d.has(f(t)))t.setDate(t.getDate()-1);while(d.has(f(t))){n++;t.setDate(t.getDate()-1)}return n}
 function e2Merge(a,b){if(!a&&!b)return undefined;a=a||{};b=b||{};const done={...(b.done||{})};for(const [k,v] of Object.entries(a.done||{}))done[k]=Math.max(v,done[k]||0);
@@ -99,14 +99,30 @@ function e2Fx(ok){try{E2_AC=E2_AC||new (window.AudioContext||window.webkitAudioC
     g.gain.setValueAtTime(.0001,t+d);g.gain.exponentialRampToValueAtTime(ok?.25:.08,t+d+.02);g.gain.exponentialRampToValueAtTime(.0001,t+d+.18);o.connect(g).connect(ac.destination);o.start(t+d);o.stop(t+d+.2)})}catch(e){}}
 
 /* ---------- the path (home) ---------- */
-function e2PathHTML(){const e=E2P(),C=PC(),LS=C.ls,cur=LS.findIndex((l,i)=>!e.done[l.id]&&e2Open(i));const zig=[0,52,78,52,0,-52,-78,-52];let g=0;
-  return `<section class="e2top"><div class="e2stats"><span title="ימים ברצף">🔥 <b class="num">${e2Streak()}</b></span><span title="נקודות">⭐ <b class="num">${e.xp}</b></span><span title="שיעורים">📚 <b class="num">${e2DoneCount()}/${LS.length}</b></span>${C.abc?"":`<span title="שלבים שהושלמו">🏁 <b class="num">${e.stages}/${C.units.length}</b></span>`}</div>
+/* line icons for the path (drawn here, white strokes on the stage colour) */
+const E2_SVG={check:'<path d="M5 12.5l4.5 4.5L19 7.5"/>',lock:'<rect x="5" y="11" width="14" height="10" rx="2.5"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/>',
+  words:'<rect x="3" y="7" width="13" height="14" rx="2.5"/><path d="M8 3.5h10.5A2.5 2.5 0 0 1 21 6v11"/><path d="M6.5 17l3-7 3 7M7.6 14.5h3.8"/>',
+  pencil:'<path d="M4 20l1-4.5L16 4.5l3.5 3.5L8.5 19z"/><path d="M13.5 7l3.5 3.5"/>',
+  book:'<path d="M3 5.5h6A3 3 0 0 1 12 8.5V20a2.5 2.5 0 0 0-2.5-2.5H3z"/><path d="M21 5.5h-6a3 3 0 0 0-3 3V20a2.5 2.5 0 0 1 2.5-2.5H21z"/>',
+  headphones:'<path d="M4 15.5V12a8 8 0 0 1 16 0v3.5"/><rect x="3" y="14" width="5" height="7" rx="2"/><rect x="16" y="14" width="5" height="7" rx="2"/>',
+  keyboard:'<rect x="2.5" y="6" width="19" height="12" rx="2.5"/><path d="M6.5 10h.01M10.5 10h.01M14.5 10h.01M18 10h.01M7.5 14h9"/>',
+  file:'<path d="M6 2.5h8.5L19 7v14.5H6z"/><path d="M14 2.5V7.5h5M9 12.5h7M9 16.5h5"/>',
+  trophy:'<path d="M8 3.5h8V9a4 4 0 0 1-8 0z"/><path d="M8 5.5H4.5V7A3.5 3.5 0 0 0 8 10.5M16 5.5h3.5V7a3.5 3.5 0 0 1-3.5 3.5M12 13v4.5M8.5 21h7M9.5 17.5h5V21h-5z"/>',
+  chat:'<path d="M4 5.5h16v10H10l-5 4v-4H4z"/><path d="M8 10.5h8"/>',
+  star:'<path d="M12 3.2l2.6 5.5 6 .8-4.4 4.2 1.1 5.9L12 16.7l-5.3 2.9 1.1-5.9L3.4 9.5l6-.8z"/>'};
+const e2Svg=(k,c)=>`<svg class="e2ico${c?" "+c:""}" viewBox="0 0 24 24" aria-hidden="true">${E2_SVG[k]}</svg>`;
+function e2PathHTML(){const e=E2P(),C=PC(),LS=C.ls,cur=LS.findIndex((l,i)=>!e.done[l.id]&&e2Open(i));const zig=[0,56,84,56,0,-56,-84,-56];let g=0;
+  return `<section class="e2top"><div class="e2stats"><span title="ימים ברצף">🔥 <b class="num">${e2Streak()}</b></span><span title="כוכבים">⭐ <b class="num">${e.stars}</b></span><span title="שיעורים">📚 <b class="num">${e2DoneCount()}/${LS.length}</b></span><span title="שלבים שהושלמו">🏁 <b class="num">${e.stages}/${C.units.length}</b></span></div>
     ${C.abc?`<button class="btn ghost" id="e2abc">🔤 לוח האותיות</button>`:""}</section>
-  ${C.units.map((u,ui)=>`<section class="e2unit" style="--uc:${u.c}"><div class="e2uh"><span class="small">שלב ${ui+1}</span><b>${u.t}</b><span class="small">${u.d}</span></div>
-    <div class="e2nodes">${LS.map((l,i)=>({l,i})).filter(x=>x.l.ui===ui).map(({l,i})=>{const st=e.done[l.id],open=e2Open(i),isC=i===cur,x=zig[g++%zig.length];
-      const ic=l.ic?l.ic:l.k==="R"?"🏆":l.k==="L"?l.n.join(" "):l.k==="S"?"💬":(E2_PIC[l.n[0]].length<3&&/\d/.test(E2_PIC[l.n[0]])?"🔢":E2_PIC[l.n[0]]);
-      return `<div class="e2nw" style="--x:${x}px">${isC?`<span class="e2go">${st?"שוב?":"מתחילים!"}</span>`:""}<button class="e2node${st?" done":""}${isC?" cur":""}${open?"":" lock"}" data-e2l="${i}" ${open?"":"disabled"} aria-label="${l.k==="R"?"חזרה":"שיעור"} ${l.li+1}">${open?`<span dir="ltr">${ic}</span>`:"🔒"}</button>
-        <span class="e2st">${st?"⭐".repeat(st)+"☆".repeat(3-st):l.k==="R"?"חזרה":""}</span></div>`}).join("")}</div></section>`).join("")}
+  ${C.units.map((u,ui)=>{const mine=LS.map((l,i)=>({l,i})).filter(x=>x.l.ui===ui),dn=mine.filter(x=>e.done[x.l.id]).length,locked=!e2Open(mine[0].i),full=dn===mine.length;
+    return `<section class="e2unit${locked?" locked":""}${full?" full":""}" style="--uc:${locked?"#8a94a6":u.c}"><div class="e2uh">
+      <div class="e2uhr"><span class="e2chip">שלב ${ui+1}</span><span class="e2chip">${locked?`${e2Svg("lock")} נפתח אחרי שלב ${ui}`:full?`${e2Svg("check")} הושלם`:`${dn}/${mine.length} שיעורים`}</span></div>
+      <b>${u.t}</b><span class="e2ud" dir="auto">${u.d}</span><div class="e2ubar"><i style="width:${Math.round(100*dn/mine.length)}%"></i></div></div>
+    <div class="e2nodes">${mine.map(({l,i})=>{const st=e.done[l.id],open=e2Open(i),isC=i===cur,x=zig[g++%zig.length];
+      const key=l.svg||(l.k==="R"?"trophy":l.k==="S"?"chat":l.k==="W"?"words":l.k==="L"?null:"pencil");
+      const ic=!open?e2Svg("lock"):key?e2Svg(key):`<span dir="ltr" class="e2lt">${l.n.join(" ")}</span>`;
+      return `<div class="e2nw" style="--x:${x}px">${isC?`<span class="e2go">${st?"שוב?":"מתחילים!"}</span>`:""}<button class="e2node${st?" done":""}${isC?" cur":""}${open?"":" lock"}${l.k==="R"?" rev":""}" data-e2l="${i}" ${open?"":"disabled"} aria-label="${l.k==="R"?"חזרה":"שיעור"} ${l.li+1}">${ic}${st?`<span class="e2badge">${e2Svg("check")}</span>`:""}</button>
+        <span class="e2st">${st?[1,2,3].map(k=>e2Svg("star",k<=st?"on":"")).join(""):l.k==="R"?"חזרה":""}</span></div>`}).join("")}</div></section>`}).join("")}
   <section class="panel stack" style="text-align:center"><div style="font-size:2.4rem">${C.mascot}</div><b>${C.tipT}</b><span class="muted">${C.tip}</span></section>`}
 function e2Bind(){root.querySelectorAll("[data-e2l]").forEach(b=>b.onclick=()=>e2Start(+b.dataset.e2l));const a=document.getElementById("e2abc");if(a)a.onclick=e2Abc}
 function e2Abc(){SCREEN="e2abc";scrollTo(0,0);

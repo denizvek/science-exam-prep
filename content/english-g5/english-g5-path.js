@@ -18,7 +18,7 @@ const ENGLISH_G5_PATH=(()=>{
   /* lesson kinds: W = new words (cards + exercises), Q = questions of the bank, P = a text or a story, R = review of the stage */
   const wordStage=(t,list,les,wsize)=>{const ws=WD.filter(w=>w.l===list);
     U(t,ws.slice(0,4).map(w=>w.en).join(", ")+" …",[...chunks(ws,wsize||4).map(g=>({k:"W",words:g.map(w=>w.en)})),...chunks(qs(null,les).filter(q=>q.w==="vocab"||q.w==="basic"),10).map(g=>({k:"Q",qs:g.map(q=>q.id)})),{k:"R"}])};
-  const bankStage=(t,d,parts,extra)=>{const ls=[];parts.forEach(([w,les,size])=>chunks(qs(w,les),size||9).forEach((g,j)=>ls.push({k:"Q",qs:g.map(q=>q.id),tip:j===0?tipOf(les):null,ic:w==="spell"?"⌨️":"✏️"})));
+  const bankStage=(t,d,parts,extra)=>{const ls=[];parts.forEach(([w,les,size])=>chunks(qs(w,les),size||9).forEach((g,j)=>ls.push({k:"Q",qs:g.map(q=>q.id),tip:j===0?tipOf(les):null,ic:w==="spell"?"keyboard":"pencil"})));
     U(t,d,[...(extra||[]),...ls,{k:"R"}])};
   const passStage=(t,d,keys,ic)=>{const ls=[];keys.forEach(k=>{const p=E.PASSAGES[k],all=QB.filter(q=>q.ctx===k);chunks(all,8).forEach((g,j)=>ls.push({k:"P",pass:k,listen:!!p.listen,qs:g.map(q=>q.id),ic,part:j}))});U(t,d,ls)};
 
@@ -36,18 +36,18 @@ const ENGLISH_G5_PATH=(()=>{
   bankStage("משפטים עם מילות תיאור","I am happy. · We are tired.",[["adjs",null,9]]);
   bankStage("משפטים ותרגום","letter, word, sentence, question",[["writing","e5w1",8],["writing","e5w2",10]]);
   bankStage("כתיבה ואיות","classroom, notebook, everyone …",[["spell","e5w3",10]]);
-  passStage("קריאה 1","blog, email, fact file",["blog","street","trip","cookies","classroom"],"📖");
-  passStage("קריאה 2","stories and true / false",["garden","photo","penpal","homes","kiwi"],"📖");
-  passStage("טקסטים מהכיתה","Clara's email · Special Homes",["clara","shomes"],"📄");
-  passStage("האזנה 1","listen and answer",["l_friend","l_zoo","l_party"],"🎧");
-  passStage("האזנה 2","listen and answer",["l_rain","l_library","l_pizza"],"🎧");
+  passStage("קריאה 1","blog, email, fact file",["blog","street","trip","cookies","classroom"],"book");
+  passStage("קריאה 2","stories and true / false",["garden","photo","penpal","homes","kiwi"],"book");
+  passStage("טקסטים מהכיתה","Clara's email · Special Homes",["clara","shomes"],"file");
+  passStage("האזנה 1","listen and answer",["l_friend","l_zoo","l_party"],"headphones");
+  passStage("האזנה 2","listen and answer",["l_rain","l_library","l_pizza"],"headphones");
   /* the reading tips go with the first text */
   units[units.length-5].ls[0].tip={title:WL.e5r2.title,pts:[...WL.e5r1.pts.slice(2),...WL.e5r2.pts]};
 
   const ls=[];units.forEach((u,ui)=>{const stageQs=[],stageWs=[];u.ls.forEach((l,li)=>{
     if(l.words)stageWs.push(...l.words);if(l.qs)stageQs.push(...l.qs);
-    const ic=l.k==="R"?"🏆":l.k==="W"?(picOf(l.words[0])||"🔤"):l.ic||"✏️";
-    ls.push({id:`e5p${ui+1}l${li+1}`,ui,li,...l,k:l.k==="P"?"Q":l.k,kind:l.k,ic,stW:l.k==="R"?stageWs.slice():null,stQ:l.k==="R"?stageQs.slice():null})})});
+    const svg=l.k==="R"?"trophy":l.k==="W"?"words":l.ic||"pencil";
+    ls.push({id:`e5p${ui+1}l${li+1}`,ui,li,...l,ic:null,svg,k:l.k==="P"?"Q":l.k,kind:l.k,stW:l.k==="R"?stageWs.slice():null,stQ:l.k==="R"?stageQs.slice():null})})});
 
   /* ---------- exercises ---------- */
   const QBY=Object.fromEntries(QB.map(q=>[q.id,q]));
