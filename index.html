@@ -209,6 +209,68 @@ button{cursor:pointer}
 .e2go{position:absolute;top:-34px;background:var(--surface);color:var(--uc);border:2px solid var(--uc);border-radius:10px;padding:1px 10px;font-weight:800;font-size:.85rem;white-space:nowrap;animation:e2bob 1.2s infinite}
 @keyframes e2pulse{0%,100%{outline:0 solid color-mix(in srgb,var(--uc) 40%,transparent);outline-offset:4px}50%{outline:7px solid color-mix(in srgb,var(--uc) 22%,transparent);outline-offset:4px}}
 @keyframes e2bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
+/* the path as an illustrated map: every stage its own world (e2Map) */
+.e2unit{padding-bottom:0}
+.e2map{background:var(--mbg);position:relative}
+.e2mapin{position:relative;width:100%;max-width:480px;margin:0 auto}
+.e2msvg{position:absolute;inset:0;width:100%;height:100%;display:block}
+.e2map.lockd .e2msvg{filter:saturate(.35) brightness(1.04)}
+.e2pw{position:absolute;transform:translate(-50%,-50%);display:flex;flex-direction:column;align-items:center;z-index:2}
+.e2pin{width:62px;height:62px;border-radius:50%;border:4px solid #fff;display:grid;place-items:center;color:#fff;cursor:pointer;padding:0;transition:transform .1s;
+  background:radial-gradient(circle at 38% 28%,var(--n1),var(--n2) 70%);box-shadow:0 6px 0 var(--n3),0 9px 14px rgba(0,0,0,.25)}
+.e2pin:active{transform:translateY(4px);box-shadow:0 2px 0 var(--n3)}
+.e2pn{font:800 1.45rem var(--display);text-shadow:0 2px 0 rgba(0,0,0,.25)}.e2plt{font:800 1.15rem var(--display);text-shadow:0 2px 0 rgba(0,0,0,.25)}
+.e2pin.cur{background:radial-gradient(circle at 38% 28%,#fff3bf,#fab005 70%);box-shadow:0 6px 0 #e8590c,0 9px 14px rgba(0,0,0,.25);color:#7a4100;animation:e2ring 1.6s infinite}
+.e2pin.cur .e2pn{text-shadow:none}
+.e2pin.lock{background:radial-gradient(circle at 38% 28%,#f1f3f5,#adb5bd 75%);box-shadow:0 6px 0 #868e96,0 9px 14px rgba(0,0,0,.2);color:#495057;cursor:default}
+.e2pin.lock .e2ico{width:26px;height:26px}
+.e2pw.chest .e2pin,.e2pw.chest .e2pin:active{background:none;border:0;box-shadow:none;width:84px;height:74px;border-radius:0;animation:none}
+.e2pw.chest .e2pin.cur .e2chs{animation:e2bob 1.4s ease-in-out infinite}
+.e2ps{display:flex;gap:1px;margin-top:4px;background:rgba(255,255,255,.85);border-radius:99px;padding:1px 6px}
+.e2ps .e2ico{width:15px;height:15px;stroke-width:1.8;fill:#dee2e6;stroke:#ced4da}.e2ps .e2ico.on{fill:#fab005;stroke:#e67700}
+.e2me{position:absolute;top:-30px;animation:e2bob 1.3s ease-in-out infinite;filter:drop-shadow(0 3px 2px rgba(0,0,0,.25));pointer-events:none}
+.e2me.r{left:calc(100% - 6px)}.e2me.l{right:calc(100% - 6px)}
+@keyframes e2ring{0%,100%{outline:0 solid rgba(255,255,255,.7);outline-offset:3px}50%{outline:8px solid rgba(255,255,255,.35);outline-offset:3px}}
+/* moving things – only while the map is on screen */
+.e2msvg .an{transform-box:fill-box;transform-origin:50% 100%;animation-play-state:paused}
+.e2map.on .e2msvg .an{animation-play-state:running}
+.e2msvg .sway{animation:e2sway 4s ease-in-out infinite}.e2msvg .sway2{transform-origin:20% 100%;animation:e2sway 3.2s ease-in-out infinite}
+.e2msvg .spin{transform-origin:50% 50%;animation:e2spin 9s linear infinite}
+.e2msvg .flow{animation:e2flow 2.4s linear infinite}.e2msvg .flow.slow{animation-duration:3.6s}
+.e2msvg .swimR,.e2msvg .swim{animation:e2swimR 11s linear infinite}.e2msvg .swimL{animation:e2swimL 11s linear infinite}
+.e2msvg .bob{transform-origin:50% 50%;animation:e2fbob 1.1s ease-in-out infinite}
+.e2msvg .bob2{animation:e2fbob 2.4s ease-in-out infinite}
+.e2msvg .paddle{animation:e2paddle 14s ease-in-out infinite}
+.e2msvg .fly{transform-origin:50% 50%;animation:e2fly 9s ease-in-out infinite}
+.e2msvg .flap{transform-origin:50% 50%;animation:e2flap .35s ease-in-out infinite alternate}
+.e2msvg .flap2{transform-origin:50% 50%;animation:e2flap .5s ease-in-out infinite alternate}
+.e2msvg .glide{animation:e2glide 16s linear infinite}
+.e2msvg .hop{animation:e2hop 3s ease-in-out infinite}
+.e2msvg .waddle{animation:e2waddle 5s ease-in-out infinite}
+.e2msvg .bounce{animation:e2bounce 1.8s cubic-bezier(.3,0,.4,1) infinite}
+.e2msvg .scuttle{animation:e2scut 6s ease-in-out infinite}.e2msvg .pinch{transform-origin:50% 50%;animation:e2fbob .6s ease-in-out infinite}
+.e2msvg .jump{transform-origin:50% 50%;animation:e2jump 4s ease-in-out infinite}
+.e2msvg .wave{transform-origin:0 100%;animation:e2sway 1.4s ease-in-out infinite}
+.e2msvg .flag{transform-origin:0 50%;animation:e2flap .6s ease-in-out infinite alternate}
+.e2msvg .flick{transform-origin:50% 100%;animation:e2flap .3s ease-in-out infinite alternate}
+.e2msvg .fall{transform-box:view-box;animation:e2mfall 10s linear infinite}
+@keyframes e2sway{0%,100%{transform:rotate(-3deg)}50%{transform:rotate(3deg)}}
+@keyframes e2spin{to{transform:rotate(360deg)}}
+@keyframes e2flow{to{stroke-dashoffset:-70}}
+@keyframes e2swimR{0%{transform:translateX(-40px)}100%{transform:translateX(440px)}}
+@keyframes e2swimL{0%{transform:translateX(440px) scaleX(-1)}100%{transform:translateX(-40px) scaleX(-1)}}
+@keyframes e2fbob{0%,100%{transform:translateY(0)}50%{transform:translateY(-3px)}}
+@keyframes e2paddle{0%,100%{transform:translateX(0)}50%{transform:translateX(160px)}49.9%{transform:translateX(160px) scaleX(1)}50.1%,99.9%{transform:translateX(160px) scaleX(-1)}}
+@keyframes e2fly{0%,100%{transform:translate(0,0)}25%{transform:translate(40px,-25px)}50%{transform:translate(70px,10px)}75%{transform:translate(25px,25px)}}
+@keyframes e2flap{from{transform:scaleX(1)}to{transform:scaleX(.35)}}
+@keyframes e2glide{0%{transform:translate(-80px,10px)}50%{transform:translate(220px,-6px)}100%{transform:translate(520px,10px)}}
+@keyframes e2hop{0%,40%,100%{transform:translate(0,0)}50%{transform:translate(8px,-18px)}60%{transform:translate(16px,0)}70%{transform:translate(16px,0)}80%{transform:translate(8px,-14px)}90%{transform:translate(0,0)}}
+@keyframes e2waddle{0%,100%{transform:translateX(0) rotate(0)}12%{transform:translateX(6px) rotate(6deg)}25%{transform:translateX(12px) rotate(-6deg)}37%{transform:translateX(18px) rotate(6deg)}50%{transform:translateX(24px) rotate(0)}62%{transform:translateX(18px) rotate(-6deg)}75%{transform:translateX(12px) rotate(6deg)}87%{transform:translateX(6px) rotate(-6deg)}}
+@keyframes e2bounce{0%,100%{transform:translateY(0) scale(1.08,.92)}30%{transform:translateY(-16px) scale(.95,1.05)}60%{transform:translateY(0) scale(1.05,.95)}}
+@keyframes e2scut{0%,100%{transform:translateX(0)}25%{transform:translateX(22px)}50%{transform:translateX(0)}75%{transform:translateX(-22px)}}
+@keyframes e2jump{0%,55%,100%{transform:translate(0,30px) rotate(0);opacity:0}62%{opacity:1;transform:translate(-20px,0) rotate(-25deg)}75%{transform:translate(0,-26px) rotate(0)}88%{transform:translate(20px,0) rotate(30deg);opacity:1}95%{transform:translate(24px,30px) rotate(40deg);opacity:0}}
+@keyframes e2mfall{0%{transform:translate(0,0)}50%{transform:translate(14px,var(--fh,700px))}100%{transform:translate(-4px,calc(var(--fh,700px) * 2))}}
+@media (prefers-reduced-motion:reduce){.e2msvg .an,.e2me,.e2pin.cur{animation:none!important}}
 .e2abc{display:grid;grid-template-columns:repeat(auto-fill,minmax(78px,1fr));gap:8px}
 .e2abct{border:2px solid var(--line);background:var(--surface);color:var(--ink);border-radius:16px;padding:8px 4px;display:flex;flex-direction:column;align-items:center;cursor:pointer;font-family:var(--display)}
 .e2abct b{font-size:1.5rem}.e2abct span{font-size:1.6rem}
@@ -2587,23 +2649,121 @@ function e2Chest(open,lock){const w=lock?"#8f98aa":"#b5651d",wl=lock?"#a9b1c1":"
 function e2SnowHTML(){if(!E2_WINTER||matchMedia("(prefers-reduced-motion: reduce)").matches)return "";let h="";
   for(let k=0;k<20;k++){const x=(k*37+11)%100,d=7+(k*13)%9,dl=-((k*29)%17),sz=k%3?6+(k%4)*2:14;h+=`<i style="left:${x}%;--d:${d}s;animation-delay:${dl}s;--s:${sz}px"${k%3?"":' class="fl"'}></i>`}
   return `<div class="e2snow" aria-hidden="true">${h}</div>`}
+/* ---------- the path as an illustrated map (owner, Dec 2026): every stage is its own world – meadow, snow, candy land, tropical islands –
+   with a stream that flows, fish that swim and characters that move. All drawings are our own. Animations run only while the map is on screen
+   (e2MapWatch) and never with reduced motion. ---------- */
+const E2_TH=[
+ {k:"meadow",water:["#3fb6ea","#74d3f5"],top:["#a9e36b","#74c947"],rim:"#f2d28b",side:"#c98d43",road:["#f8e7bd","#e2c27e"],plank:"#c8874a",node:["#74c0fc","#1c7ed6","#1257a0"],bg:"#86cf52"},
+ {k:"snow",water:["#8fd0f3","#c9eafb"],top:["#ffffff","#e3eefa"],rim:"#cfe2f6",side:"#7ea7d1",road:["#d5e4f5","#a9c3e0"],plank:"#b98b5e",node:["#91a7ff","#4263eb","#2b3fb0"],bg:"#e6eff9"},
+ {k:"candy",water:["#ff9fca","#ffd1e6"],top:["#c3fae8","#8ce99a"],rim:"#fff3bf",side:"#e599f7",road:["#fff0f6","#fcc2d7"],plank:"#d08bff",node:["#d0bfff","#7950f2","#5235ab"],bg:"#96e6b0"},
+ {k:"tropic",water:["#15aabf","#66d9e8"],top:["#fff3bf","#ffe08a"],rim:"#fff9db",side:"#d9a441",road:["#fffbeb","#f0d68c"],plank:"#c8874a",node:["#66d9e8","#1098ad","#0b6a7a"],bg:"#ffe08a"}];
+const e2Rnd=s=>()=>{s|=0;s=s+0x6D2B79F5|0;let t=Math.imul(s^s>>>15,1|s);t=t+Math.imul(t^t>>>7,61|t)^t;return ((t^t>>>14)>>>0)/4294967296};
+const E2M={   // drawings, each at the origin; p = id prefix of the stage
+  sh:(rx)=>`<ellipse cx="2" cy="2" rx="${rx}" ry="${rx*.3}" fill="#000" opacity=".14"/>`,
+  grad:(id,a,b)=>`<radialGradient id="${id}" cx="35%" cy="30%" r="75%"><stop offset="0" stop-color="${a}"/><stop offset="1" stop-color="${b}"/></radialGradient>`,
+  tree:(id,c)=>`<defs>${E2M.grad(id,c[0],c[1])}</defs>${E2M.sh(26)}<rect x="-5" y="-22" width="10" height="24" rx="4" fill="#9c5f2f"/><g class="an sway"><circle cy="-44" r="28" fill="url(#${id})"/><circle cx="-16" cy="-30" r="16" fill="url(#${id})"/><circle cx="16" cy="-30" r="17" fill="url(#${id})"/><ellipse cx="-9" cy="-58" rx="9" ry="6" fill="#fff" opacity=".35"/></g>`,
+  pine:()=>`${E2M.sh(24)}<rect x="-5" y="-14" width="10" height="16" rx="3" fill="#8a5a33"/><g class="an sway"><path d="M0-92C10-70 26-52 34-34C18-28-18-28-34-34C-26-52-10-70 0-92Z" fill="#2f9e6e"/><path d="M0-70C12-50 30-26 38-10C18-2-18-2-38-10C-30-26-12-50 0-70Z" fill="#23885c"/><path d="M0-92C5-82 10-76 14-70C6-66-6-66-14-70C-10-76-5-82 0-92Z" fill="#fff"/><path d="M-30-34C-14-38 14-38 30-34C22-30-22-30-30-34Z" fill="#fff"/><path d="M-36-10C-16-16 16-16 36-10C26-5-26-5-36-10Z" fill="#fff"/></g>`,
+  palm:()=>`${E2M.sh(24)}<path d="M-4 0C-2-30 6-60 18-80L26-77C14-58 8-30 6 0Z" fill="#b07a45"/><g class="an sway2">${[[-60,"#2f9e44"],[-20,"#40c057"],[20,"#37b24d"],[150,"#2b8a3e"],[200,"#40c057"]].map(([a,c])=>`<path d="M22-80q30-20 60 4q-32-6-60-4z" fill="${c}" transform="rotate(${a} 22 -80)"/>`).join("")}<circle cx="18" cy="-74" r="5" fill="#8d5524"/><circle cx="27" cy="-73" r="5" fill="#8d5524"/></g>`,
+  lolli:c=>`${E2M.sh(16)}<rect x="-3" y="-40" width="6" height="42" rx="3" fill="#fff"/><g class="an spin"><circle cy="-56" r="22" fill="${c}"/><path d="M0-56m-14 0a14 14 0 1 1 14 14a8 8 0 1 1-8-8" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" opacity=".85"/></g>`,
+  cotton:(id,c)=>`<defs>${E2M.grad(id,"#fff",c)}</defs>${E2M.sh(24)}<rect x="-4" y="-20" width="8" height="22" rx="3" fill="#e599f7"/><g class="an sway"><circle cy="-44" r="26" fill="url(#${id})"/><circle cx="-16" cy="-32" r="15" fill="url(#${id})"/><circle cx="17" cy="-31" r="15" fill="url(#${id})"/></g>`,
+  mush:c=>`${E2M.sh(13)}<path d="M-6 0V-12H6V0Z" fill="#fff4e6"/><path d="M-18-10C-18-26 18-26 18-10Z" fill="${c}"/><circle cx="-7" cy="-17" r="3" fill="#fff"/><circle cx="6" cy="-19" r="2.5" fill="#fff"/><circle cx="11" cy="-13" r="2" fill="#fff"/>`,
+  flowers:c=>[[0,0],[14,6],[-12,8]].map(([x,y])=>`<g transform="translate(${x} ${y})">${[0,72,144,216,288].map(a=>`<circle cx="${(5*Math.cos(a*Math.PI/180)).toFixed(1)}" cy="${(5*Math.sin(a*Math.PI/180)).toFixed(1)}" r="4" fill="${c}"/>`).join("")}<circle r="3" fill="#fcc419"/></g>`).join(""),
+  rock:c=>`<path d="M-20 4C-22-8-10-16 0-16C12-16 22-8 20 4Z" fill="${c}"/><path d="M-20 4C-10 9 10 9 20 4V8C10 13-10 13-20 8Z" fill="#000" opacity=".2"/><ellipse cx="-6" cy="-9" rx="6" ry="3" fill="#fff" opacity=".4"/>`,
+  snowman:()=>`${E2M.sh(18)}<circle cy="-14" r="16" fill="#fff"/><circle cy="-40" r="11" fill="#fff"/><circle cx="-4" cy="-42" r="1.8" fill="#222"/><circle cx="4" cy="-42" r="1.8" fill="#222"/><path d="M0-38l10 3-10 1z" fill="#ff922b"/><path d="M-11-31q11 6 22 0v4q-11 6-22 0z" fill="#e03131"/><g class="an wave"><path d="M14-22l18-14" stroke="#8a5a33" stroke-width="3" stroke-linecap="round"/></g><path d="M-14-22l-16-8" stroke="#8a5a33" stroke-width="3" stroke-linecap="round"/>`,
+  gift:c=>`${E2M.sh(13)}<rect x="-11" y="-20" width="22" height="20" rx="3" fill="${c}"/><rect x="-2" y="-20" width="4" height="20" fill="#fff"/><path d="M0-20c-8-10-14-2-6 0M0-20c8-10 14-2 6 0" stroke="#fff" stroke-width="3" fill="none"/>`,
+  igloo:()=>`${E2M.sh(28)}<path d="M-26 2C-26-26 26-26 26 2Z" fill="#fff"/><path d="M-20-8h40M-24-1h48M-12-18h24" stroke="#a5d8ff" stroke-width="2"/><path d="M-8 2V-8a8 8 0 0 1 16 0V2Z" fill="#74c0fc"/>`,
+  cup:()=>`${E2M.sh(16)}<path d="M-14 0L-17-18H17L14 0Z" fill="#74c0fc"/><path d="M-18-18C-22-30-8-40 0-40C8-40 22-30 18-18Z" fill="#fff0f6"/><circle cy="-42" r="5" fill="#fa5252"/><path d="M-9-28h3M3-30h3M-2-23h3" stroke="#fcc419" stroke-width="2.5" stroke-linecap="round"/>`,
+  cake:()=>`${E2M.sh(28)}<path d="M-28 0V-20h56V0Z" fill="#ffd8a8"/><path d="M-30-20C-30-34 30-34 30-20Z" fill="#f783ac"/><circle cx="-12" cy="-28" r="3" fill="#fff"/><circle cx="8" cy="-30" r="3" fill="#fcc419"/><rect x="-2" y="-46" width="4" height="14" fill="#74c0fc"/><path d="M0-52q4 4 0 7q-4-3 0-7z" fill="#ffa94d" class="an flick"/>`,
+  umbrella:c=>`${E2M.sh(18)}<rect x="-1.5" y="-40" width="3" height="40" fill="#fff"/><path d="M-26-38C-22-56 22-56 26-38Z" fill="${c}"/><path d="M-9-50L-8-38H8L9-50C3-53-3-53-9-50Z" fill="#fff"/>`,
+  starfish:c=>`<path transform="scale(.75)" d="M0-14l4 9 10 1-7 7 2 10-9-5-9 5 2-10-7-7 10-1z" fill="${c}"/>`,
+  castle:()=>`${E2M.sh(24)}<path d="M-22 0V-18h44V0Z" fill="#f0c36d"/><path d="M-14-18V-32h28V-18Z" fill="#f5d28a"/><path d="M-22-18v-5h6v5M-6-18v-5h6v5M10-18v-5h6v5" fill="#f0c36d"/><path d="M0-32v-12" stroke="#868e96" stroke-width="2"/><path d="M0-44l10 3-10 3z" fill="#fa5252" class="an flag"/><path d="M-4 0v-8a4 4 0 0 1 8 0v8z" fill="#c9a34f"/>`,
+  /* moving characters */
+  fish:(c,d)=>`<g class="an swim${d<0?"L":""}" style="animation-duration:${9+Math.abs(d)%5}s;animation-delay:${-Math.abs(d)%9}s"><g class="an bob"><path d="M-14 0C-8-9 8-9 14 0C8 9-8 9-14 0Z" fill="${c}"/><path d="M-13 0L-22-7V7Z" fill="${c}"/><circle cx="7" cy="-2" r="2" fill="#fff"/><circle cx="7.5" cy="-2" r="1" fill="#222"/><path d="M-2-6q3 6 0 12" stroke="#fff" stroke-opacity=".5" stroke-width="1.5" fill="none"/></g></g>`,
+  duck:()=>`<g class="an paddle"><g class="an bob"><path d="M-16 0C-16-12 6-12 12-4C16 2 10 8 0 8C-10 8-16 6-16 0Z" fill="#ffe066"/><circle cx="8" cy="-12" r="8" fill="#ffe066"/><path d="M15-12l8 2-8 3z" fill="#ff922b"/><circle cx="10" cy="-14" r="1.6" fill="#222"/><path d="M-8-2q6 4 12 0" stroke="#fab005" stroke-width="2" fill="none"/></g></g>`,
+  butterfly:(c,dl)=>`<g class="an fly" style="animation-delay:${dl}s"><g class="an flap"><ellipse cx="-6" cy="-3" rx="7" ry="9" fill="${c}"/><ellipse cx="6" cy="-3" rx="7" ry="9" fill="${c}"/><ellipse cx="-5" cy="7" rx="4" ry="5" fill="${c}" opacity=".8"/><ellipse cx="5" cy="7" rx="4" ry="5" fill="${c}" opacity=".8"/></g><rect x="-1.2" y="-8" width="2.4" height="18" rx="1.2" fill="#343a40"/></g>`,
+  bunny:()=>`<g class="an hop">${E2M.sh(12)}<ellipse cy="-10" rx="13" ry="11" fill="#fff"/><circle cx="10" cy="-20" r="8" fill="#fff"/><ellipse cx="8" cy="-34" rx="3" ry="9" fill="#fff"/><ellipse cx="14" cy="-33" rx="3" ry="9" fill="#fff"/><ellipse cx="14" cy="-33" rx="1.3" ry="6" fill="#ffc9c9"/><circle cx="13" cy="-21" r="1.5" fill="#222"/><circle cx="-12" cy="-10" r="4" fill="#fff"/><circle cx="17" cy="-18" r="1.4" fill="#ff8787"/></g>`,
+  penguin:()=>`<g class="an waddle">${E2M.sh(12)}<ellipse cy="-16" rx="12" ry="16" fill="#212529"/><ellipse cy="-13" rx="8" ry="12" fill="#fff"/><circle cx="-3.5" cy="-24" r="1.6" fill="#222"/><circle cx="3.5" cy="-24" r="1.6" fill="#222"/><path d="M-3-20h6l-3 4z" fill="#ff922b"/><ellipse cx="-5" cy="0" rx="4" ry="2" fill="#ff922b"/><ellipse cx="5" cy="0" rx="4" ry="2" fill="#ff922b"/><path d="M-9-14q-5 5-6 9" stroke="#212529" stroke-width="4" stroke-linecap="round" fill="none"/><path d="M-12-6q12 3 24 0" stroke="#e03131" stroke-width="3" fill="none"/></g>`,
+  bear:c=>`<g class="an bounce">${E2M.sh(12)}<circle cx="-7" cy="-30" r="5" fill="${c}"/><circle cx="7" cy="-30" r="5" fill="${c}"/><circle cy="-23" r="10" fill="${c}"/><ellipse cy="-6" rx="11" ry="10" fill="${c}"/><circle cx="-3.5" cy="-25" r="1.5" fill="#222"/><circle cx="3.5" cy="-25" r="1.5" fill="#222"/><ellipse cy="-20" rx="3" ry="2" fill="#fff" opacity=".6"/><ellipse cx="-4" cy="-28" rx="4" ry="2" fill="#fff" opacity=".45"/></g>`,
+  crab:()=>`<g class="an scuttle">${E2M.sh(14)}<ellipse cy="-8" rx="14" ry="9" fill="#fa5252"/><circle cx="-5" cy="-18" r="3" fill="#fff"/><circle cx="5" cy="-18" r="3" fill="#fff"/><circle cx="-5" cy="-18" r="1.4" fill="#222"/><circle cx="5" cy="-18" r="1.4" fill="#222"/><path d="M-14-10q-10-8-6-16M14-10q10-8 6-16" stroke="#fa5252" stroke-width="4" fill="none" stroke-linecap="round"/><g class="an pinch"><circle cx="-20" cy="-26" r="5" fill="#ff6b6b"/><circle cx="20" cy="-26" r="5" fill="#ff6b6b"/></g><path d="M-10-2l-6 6M-4 0l-3 6M4 0l3 6M10-2l6 6" stroke="#e03131" stroke-width="2.5" stroke-linecap="round"/></g>`,
+  dolphin:()=>`<g class="an jump"><path d="M-22 4C-16-14 14-16 24-2C14-4 4-2-4 6Z" fill="#4dabf7"/><path d="M0-10l6-10 4 9z" fill="#339af0"/><path d="M-20 4l-10-6 4 10z" fill="#339af0"/><circle cx="16" cy="-5" r="1.6" fill="#222"/><path d="M-6 2q10 4 22-2" stroke="#e7f5ff" stroke-width="3" fill="none"/></g>`,
+  boat:()=>`<g class="an bob2"><path d="M-22-4H22L14 8H-14Z" fill="#e8590c"/><path d="M0-4V-36" stroke="#495057" stroke-width="2.5"/><path d="M2-34L22-8H2Z" fill="#fff"/><path d="M-2-30L-16-8H-2Z" fill="#ffe3e3"/></g>`,
+  gull:dl=>`<g class="an glide" style="animation-delay:${dl}s"><g class="an flap2"><path d="M-14 0q7-9 14 0q7-9 14 0" stroke="#495057" stroke-width="2.6" fill="none" stroke-linecap="round"/></g></g>`,
+  flake:(x,dl,r)=>`<circle class="an fall" cx="${x}" cy="-10" r="${r}" fill="#fff" opacity=".95" style="animation-delay:${dl}s;animation-duration:${9+r*2}s"/>`
+};
+function e2Map(u,ui,mine,e,cur,locked){const T=E2_TH[ui%E2_TH.length],n=mine.length,r=e2Rnd(ui*7919+13),P=`m${ui}`;
+  const mid=Math.max(1,Math.floor(n/2)),zig=[0,62,96,62,0,-62,-96,-62],ph=(ui*3)%8;
+  const pts=mine.map((x,k)=>[200+zig[(k+ph)%8],78+k*112+(k>=mid?84:0)]),H=pts[n-1][1]+130;
+  const y0=pts[mid-1][1]+58,y1=pts[mid][1]-42;
+  const wave=(y,a,x0,x1)=>{let d="";for(let k=1;k<=6;k++){const xa=x0+(x1-x0)*(k-.5)/6,xb=x0+(x1-x0)*k/6;d+=`Q${xa.toFixed(0)},${(y+(r()*2-1)*a*1.8).toFixed(0)} ${xb.toFixed(0)},${(y+(r()*2-1)*a*.6).toFixed(0)}`}return d};
+  const L1=`M-10,-20H410V${y0}${wave(y0,7,410,-10)}Z`,L2=`M-10,${y1}${wave(y1,7,-10,410)}V${H+30}H-10Z`;
+  const lastX=pts[n-1][0],lx=lastX>=200?52:348,ly=H-34;
+  const cv=p=>{let d=`M${p[0][0]},-20L${p[0][0]},${p[0][1]}`;for(let i=0;i<p.length-1;i++){const a=p[i-1]||[p[i][0],p[i][1]-110],b=p[i],c=p[i+1],q=p[i+2]||[c[0],c[1]+110];
+    d+=`C${(b[0]+(c[0]-a[0])/6).toFixed(1)},${(b[1]+(c[1]-a[1])/6).toFixed(1)} ${(c[0]-(q[0]-b[0])/6).toFixed(1)},${(c[1]-(q[1]-b[1])/6).toFixed(1)} ${c[0]},${c[1]}`}return d+`L${p[n-1][0]},${H+30}`};
+  const road=cv(pts);
+  const land=d=>`<path d="${d}" fill="${T.side}" transform="translate(0 15)"/><path d="${d}" fill="${T.rim}" transform="translate(0 7)"/><path d="${d}" fill="url(#${P}t)"/><path d="${d}" fill="none" stroke="#fff" stroke-opacity=".35" stroke-width="3" transform="translate(0 2)"/>`;
+  const at=(x,y,s,svg,cls)=>`<g transform="translate(${x.toFixed(0)} ${y.toFixed(0)}) scale(${s})"${cls?` class="${cls}"`:""}>${svg}</g>`;
+  /* decorations beside the path, never in the stream */
+  const big={meadow:k=>k%3===2?E2M.tree(`${P}b${k}`,["#ffc9c9","#f06595"]):E2M.tree(`${P}b${k}`,[["#8ce99a","#2f9e44"],["#b2f2bb","#37b24d"],["#c0eb75","#5c940d"]][k%3]),
+    snow:k=>k%4===3?E2M.snowman():E2M.pine(),candy:k=>k%2?E2M.cotton(`${P}b${k}`,["#fcc2d7","#d0bfff","#ffdeeb"][k%3]):E2M.lolli(["#ff6b6b","#4dabf7","#ffa94d","#da77f2"][k%4]),tropic:()=>E2M.palm()}[T.k];
+  const small={meadow:k=>[E2M.mush("#f03e3e"),E2M.flowers("#fff"),E2M.rock("#d4a871"),E2M.flowers("#ffdeeb"),E2M.mush("#ff922b")][k%5],
+    snow:k=>[E2M.gift("#e03131"),E2M.rock("#e7f5ff"),E2M.gift("#7048e8"),E2M.gift("#2f9e44")][k%4],candy:k=>[E2M.cup(),E2M.flowers("#ffdeeb"),E2M.cup(),E2M.flowers("#fff")][k%4],
+    tropic:k=>[E2M.umbrella(["#ff6b6b","#4dabf7","#ffa94d"][k%3]),E2M.starfish("#ff8787"),E2M.castle(),E2M.starfish("#ffa94d")][k%4]}[T.k];
+  const deco=[],inRiver=y=>y>y0-30&&y<y1+40,inRiverB=y=>y>y0-30&&y<y1+100;
+  pts.forEach(([x,y],k)=>{const left=x>=200,bx=left?48+r()*30:352-r()*30,by=y+20+r()*30;if(!inRiverB(by))deco.push([by,at(bx,by,.85+r()*.3,big(k))]);
+    const sx=left?bx+42+r()*14:bx-42-r()*14,sy=y-28+r()*20;if(!inRiver(sy)&&Math.abs(sx-x)>48)deco.push([sy,at(sx,sy,.8+r()*.2,small(k))]);
+    const fx=left?350-r()*25:50+r()*25,fy=y-30+r()*40;if(!(k%2?inRiver:inRiverB)(fy)&&!(Math.abs(fy-ly)<70&&Math.abs(fx-lx)<110))deco.push([fy,at(fx,fy,.7,k%2?small(k+1):big(k+5))])});
+  if(T.k==="snow")deco.push([ly-70,at(lx>200?300:100,Math.min(ly-60,H-60),.9,E2M.igloo())]);
+  if(T.k==="candy")deco.push([H-70,at(lx>200?250:150,H-50,.85,E2M.cake())]);
+  /* characters */
+  const ch=[],landSpot=k=>{const [x,y]=pts[Math.min(k,n-1)];return [x>=200?x-74:x+74,y+46]};
+  const sp1=landSpot(0),sp2=landSpot(Math.max(mid,n-2));
+  if(T.k==="meadow"){ch.push(at(sp2[0],sp2[1],1,E2M.bunny()),at(sp1[0],sp1[1]-40,1,E2M.butterfly("#f783ac",0)),at(sp2[0]+30,sp2[1]-90,.9,E2M.butterfly("#ffd43b",-2)))}
+  if(T.k==="snow"){ch.push(at(sp1[0],sp1[1],1,E2M.penguin()),at(sp2[0],sp2[1],.9,E2M.penguin()))}
+  if(T.k==="candy"){ch.push(at(sp1[0],sp1[1],1,E2M.bear("#ff6b6b")),at(sp2[0],sp2[1],1,E2M.bear("#51cf66")),at(sp2[0]-20,sp2[1]-90,.9,E2M.butterfly("#be4bdb",-1)))}
+  if(T.k==="tropic"){ch.push(at(sp1[0],sp1[1],1,E2M.crab()),at(sp2[0],sp2[1],.9,E2M.crab()),at(60,40,1,E2M.gull(0)),at(160,24,.8,E2M.gull(-3)))}
+  /* the stream: flowing lines, fish (and a duck or ice floes) */
+  const ry=(y0+y1)/2,fishC={meadow:["#ff922b","#fcc419","#ff6b6b"],snow:["#748ffc","#ff922b","#20c997"],candy:["#ffd43b","#9775fa","#ff8787"],tropic:["#ffd43b","#ff6b6b","#be4bdb"]}[T.k];
+  const water=`<path d="M-20,${ry-18}q25-8 50,0t50,0t50,0t50,0t50,0t50,0t50,0t50,0t50,0" class="an flow" fill="none" stroke="#fff" stroke-opacity=".55" stroke-width="3" stroke-dasharray="40 30" stroke-linecap="round"/>
+    <path d="M-20,${ry+14}q25-8 50,0t50,0t50,0t50,0t50,0t50,0t50,0t50,0t50,0" class="an flow slow" fill="none" stroke="#fff" stroke-opacity=".4" stroke-width="2.5" stroke-dasharray="24 40" stroke-linecap="round"/>
+    ${fishC.map((c,k)=>at(0,ry-12+k*12,.9,E2M.fish(c,k%2?-(k*3+2):k*4+1))).join("")}
+    ${T.k==="snow"?at(70,ry,1,`<ellipse rx="22" ry="7" fill="#fff" opacity=".9"/>`)+at(330,ry+8,1,`<ellipse rx="16" ry="5" fill="#fff" opacity=".9"/>`):""}
+    ${T.k==="meadow"?at(110,ry+4,1,E2M.duck()):""}`;
+  const lake=`<ellipse cx="${lx}" cy="${ly+8}" rx="96" ry="52" fill="${T.rim}"/><ellipse cx="${lx}" cy="${ly}" rx="92" ry="48" fill="url(#${P}w)"/>
+    <path d="M${lx-50},${ly-14}q12-6 24 0t24 0M${lx-10},${ly+10}q12-6 24 0t24 0" class="an flow" fill="none" stroke="#fff" stroke-opacity=".6" stroke-width="2.5" stroke-dasharray="20 14"/>
+    ${T.k==="tropic"?at(lx-10,ly-4,1,E2M.dolphin())+at(lx+(lx>200?-40:40),ly+18,.8,E2M.boat()):T.k==="snow"?at(lx,ly-10,.9,E2M.fish("#748ffc",3)):T.k==="meadow"?at(lx+(lx>200?-30:30),ly-6,1,E2M.duck()):at(lx,ly,.9,E2M.fish("#ffd43b",-5))}`;
+  const snow=T.k==="snow"?Array.from({length:16},(_,k)=>E2M.flake((k*53+r()*30)%400,-(k*1.3),1.5+k%3)).join(""):"";
+  const svg=`<svg class="e2msvg" style="--fh:${Math.round((H+20)/2)}px" viewBox="0 0 400 ${H}" preserveAspectRatio="xMidYMin slice" aria-hidden="true"><defs>
+    <linearGradient id="${P}t" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${T.top[0]}"/><stop offset="1" stop-color="${T.top[1]}"/></linearGradient>
+    <linearGradient id="${P}w" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${T.water[0]}"/><stop offset="1" stop-color="${T.water[1]}"/></linearGradient>
+    <clipPath id="${P}c"><path d="${L1}"/><path d="${L2}"/></clipPath><clipPath id="${P}r"><rect x="0" y="${y0-10}" width="400" height="${y1-y0+40}"/></clipPath></defs>
+    <rect width="400" height="${H}" fill="url(#${P}w)"/>${water}
+    <g clip-path="url(#${P}r)"><path d="${road}" fill="none" stroke="#000" stroke-opacity=".2" stroke-width="44" transform="translate(0 6)"/><path d="${road}" fill="none" stroke="${T.plank}" stroke-width="40" stroke-dasharray="9 4"/></g>
+    ${land(L1)}${land(L2)}${lake}
+    <g clip-path="url(#${P}c)"><path d="${road}" fill="none" stroke="${T.road[1]}" stroke-width="52" stroke-linecap="round"/><path d="${road}" fill="none" stroke="${T.road[0]}" stroke-width="42" stroke-linecap="round"/>
+    <path d="${road}" fill="none" stroke="#fff" stroke-opacity=".55" stroke-width="5" stroke-dasharray="2 22" stroke-linecap="round"/></g>
+    ${deco.sort((a,b)=>a[0]-b[0]).map(d=>d[1]).join("")}${ch.join("")}${snow}</svg>`;
+  /* the lessons: numbered pins on the map */
+  const pins=mine.map(({l,i},k)=>{const [x,y]=pts[k],st=e.done[l.id],open=e2Open(i),isC=i===cur;
+    const lbl=!open?e2Svg("lock"):l.k==="L"?`<span dir="ltr" class="e2plt">${l.n.join("")}</span>`:`<span class="e2pn">${i+1}</span>`;
+    const pos=`left:${(x/4).toFixed(2)}%;top:${(y/H*100).toFixed(2)}%`;
+    return `<div class="e2pw${l.k==="R"?" chest":""}" style="${pos}">${isC?`<span class="e2me ${x>=200?"r":"l"}">${e2OwlHead()}</span>`:""}
+      <button class="e2pin${st?" done":""}${isC?" cur":""}${open?"":" lock"}" data-e2l="${i}" ${open?"":"disabled"} aria-label="${l.k==="R"?"חזרה":"שיעור"} ${i+1}">${l.k==="R"?e2Chest(!!st,!open):lbl}</button>
+      ${st?`<span class="e2ps">${[1,2,3].map(k=>e2Svg("star",k<=st?"on":"")).join("")}</span>`:""}</div>`}).join("");
+  return `<div class="e2map${locked?" lockd":""}" style="--mbg:${T.bg};--n1:${T.node[0]};--n2:${T.node[1]};--n3:${T.node[2]}"><div class="e2mapin" style="aspect-ratio:400/${H}">${svg}${pins}</div></div>`}
+const e2OwlHead=()=>`<svg viewBox="-24 -26 48 58" width="44" height="54" aria-hidden="true"><path d="M-6 21l6 9 6-9z" fill="#fff"/><circle r="22" fill="#fff"/><path d="M-13-10L-11-24-3-14ZM13-10L11-24 3-14Z" fill="#1864ab"/><circle r="16" fill="#339af0"/><circle cx="-6" cy="-2" r="6" fill="#fff"/><circle cx="6" cy="-2" r="6" fill="#fff"/><circle cx="-5" cy="-1" r="3" fill="#1b1d2e"/><circle cx="7" cy="-1" r="3" fill="#1b1d2e"/><path d="M-3 5h6l-3 5z" fill="#ff922b"/></svg>`;
+/* animations run only for maps on screen */
+function e2MapWatch(){if(!("IntersectionObserver" in window))return;const io=new IntersectionObserver(es=>es.forEach(x=>x.target.classList.toggle("on",x.isIntersecting&&!x.target.classList.contains("lockd"))),{rootMargin:"80px"});
+  root.querySelectorAll(".e2map").forEach(m=>io.observe(m))}
 function e2PathHTML(){const e=E2P(),C=PC(),LS=C.ls,cur=LS.findIndex((l,i)=>!e.done[l.id]&&e2Open(i));const zig=[0,56,84,56,0,-56,-84,-56];let g=0;
-  return `${e2SnowHTML()}<section class="e2top"><div class="e2stats"><span title="ימים ברצף">🔥 <b class="num">${e2Streak()}</b></span><span title="כוכבים">⭐ <b class="num">${e.stars}</b></span><span title="שיעורים">📚 <b class="num">${e2DoneCount()}/${LS.length}</b></span><span title="שלבים שהושלמו">🏁 <b class="num">${e.stages}/${C.units.length}</b></span></div>
+  return `<section class="e2top"><div class="e2stats"><span title="ימים ברצף">🔥 <b class="num">${e2Streak()}</b></span><span title="כוכבים">⭐ <b class="num">${e.stars}</b></span><span title="שיעורים">📚 <b class="num">${e2DoneCount()}/${LS.length}</b></span><span title="שלבים שהושלמו">🏁 <b class="num">${e.stages}/${C.units.length}</b></span></div>
     ${C.abc?`<button class="btn ghost" id="e2abc">🔤 לוח האותיות</button>`:""}</section>
   ${C.units.map((u,ui)=>{const mine=LS.map((l,i)=>({l,i})).filter(x=>x.l.ui===ui),dn=mine.filter(x=>e.done[x.l.id]).length,locked=!e2Open(mine[0].i),full=dn===mine.length;
     return `<section class="e2unit${locked?" locked":""}${full?" full":""}" style="--uc:${locked?"#8a94a6":u.c}"><div class="e2uh">${E2_WINTER?`<svg class="e2cap" viewBox="0 0 400 26" preserveAspectRatio="none" aria-hidden="true"><path d="M0 0H400V9C384 24 366 6 348 13C328 24 306 5 284 12C262 22 244 4 220 11C196 22 176 5 152 12C128 22 108 4 86 11C62 22 40 6 20 14L0 8Z"/></svg>`:""}
       <div class="e2uhr"><span class="e2chip">שלב ${ui+1}</span><span class="e2chip">${locked?`${e2Svg("lock")} נפתח אחרי שלב ${ui}`:full?`${e2Svg("check")} הושלם`:`${dn}/${mine.length} שיעורים`}</span></div>
       <b>${u.t}</b><span class="e2ud" dir="auto">${u.d}</span><div class="e2ubar"><i style="width:${Math.round(100*dn/mine.length)}%"></i></div></div>
-    <div class="e2nodes">${mine.map(({l,i})=>{const st=e.done[l.id],open=e2Open(i),isC=i===cur,x=zig[g++%zig.length];
-      const key=l.svg||(l.k==="R"?"trophy":l.k==="S"?"chat":l.k==="W"?"words":l.k==="L"?null:"pencil");
-      const ic=!open?e2Svg("lock"):key?e2Svg(key):`<span dir="ltr" class="e2lt">${l.n.join(" ")}</span>`;
-      const lab=l.lab||(l.k==="R"?["חזרה על השלב",""]:l.k==="L"?["אותיות חדשות",l.n.map(L=>L+" "+L.toLowerCase()).join(" · ")]:l.k==="S"?["משפטים",E2_SENT[l.n[0]][0]]:["מילים חדשות",l.n.slice(0,3).join(", ")+(l.n.length>3?" …":"")]);
-      const side=x>0||(x===0&&g%8===1)?"l":"r";
-      const deco=mine.length>=4&&l.li===2?`<div class="e2deco" style="--x:${-Math.sign(x||1)*70}px">${e2Owl(l.listen||u.t.includes("האזנה")?"headphones":l.pass||u.t.includes("קריאה")?"book":l.svg==="keyboard"?"pencil":ui%2?"star":"book")}</div>`:"";
-      return `${deco}<div class="e2nw${open?"":" off"}" style="--x:${x}px"><span class="e2lab ${side}"><b>${lab[0]}</b>${lab[1]?`<small dir="ltr">${esc(lab[1])}</small>`:""}</span>${isC?`<span class="e2go">${st?"שוב?":"מתחילים!"}</span>`:""}<button class="e2node${st?" done":""}${isC?" cur":""}${open?"":" lock"}${l.k==="R"?" chest":""}" data-e2l="${i}" ${open?"":"disabled"} aria-label="${l.k==="R"?"חזרה":"שיעור"} ${l.li+1}">${l.k==="R"?e2Chest(!!st,!open):ic}${st?`<span class="e2badge">${e2Svg("check")}</span>`:""}</button>
-        <span class="e2st">${st?[1,2,3].map(k=>e2Svg("star",k<=st?"on":"")).join(""):""}</span></div>`}).join("")}</div></section>`}).join("")}
+    ${e2Map(u,ui,mine,e,cur,locked)}</section>`}).join("")}
   <section class="panel stack" style="text-align:center"><div style="font-size:2.4rem">${C.mascot}</div><b>${C.tipT}</b><span class="muted">${C.tip}</span></section>`}
-function e2Bind(){root.querySelectorAll("[data-e2l]").forEach(b=>b.onclick=()=>e2Start(+b.dataset.e2l));const a=document.getElementById("e2abc");if(a)a.onclick=e2Abc}
+function e2Bind(){e2MapWatch();root.querySelectorAll("[data-e2l]").forEach(b=>b.onclick=()=>e2Start(+b.dataset.e2l));const a=document.getElementById("e2abc");if(a)a.onclick=e2Abc}
 function e2Abc(){SCREEN="e2abc";scrollTo(0,0);
   root.innerHTML=`${topbar("home")}<section class="panel stack"><h2>🔤 לוח האותיות</h2><p class="muted">לוחצים על אות – ושומעים אותה ואת המילה שלה.</p>
   <div class="e2abc" dir="ltr">${E2_LET.map(([L,w,p])=>`<button class="e2abct" data-l="${L}"><b dir="ltr">${L} ${L.toLowerCase()}</b><span>${p}</span></button>`).join("")}</div></section>`;
@@ -19619,7 +19779,7 @@ const BI_SKIP="script,style,template,input,textarea,select,button,a,details,summ
 const isHe=c=>/[֐-׿]/.test(c),isLa=c=>/[A-Za-z]/.test(c);
 function biText(el){let t="";const w=n=>{for(const c of n.childNodes){if(c.nodeType===3)t+=c.nodeValue;else if(c.nodeType===1&&!BI_ATOM(c))w(c)}};w(el);return t}
 function biOk(el){/* a block whose content is only inline text and formatting */
-  if(/^(SCRIPT|STYLE|TEMPLATE|NOSCRIPT|TEXTAREA|OPTION|TITLE)$/.test(el.tagName)||el.closest("script,style,template,svg,.msvg,.passage,.lisbox,[contenteditable],.biline,.e2card:not(.bi),.e2abc,.e2nodes,.e2stats,.e2read,.e2w,.e2tiles,.e2slots,.e2line"))return false;
+  if(/^(SCRIPT|STYLE|TEMPLATE|NOSCRIPT|TEXTAREA|OPTION|TITLE)$/.test(el.tagName)||el.closest("script,style,template,svg,.msvg,.passage,.lisbox,[contenteditable],.biline,.e2card:not(.bi),.e2abc,.e2nodes,.e2map,.e2stats,.e2read,.e2w,.e2tiles,.e2slots,.e2line"))return false;
   if(BI_INLINE.has(el.tagName)&&el.tagName!=="LABEL"&&getComputedStyle(el).display==="inline")return false;
   for(const d of el.querySelectorAll("*")){if(d.closest("svg")&&d.tagName!=="svg")continue;
     if(d.matches(BI_SKIP))return false;if(BI_ATOM(d))continue;if(!BI_INLINE.has(d.tagName))return false;
