@@ -363,3 +363,9 @@ alter table public.results add column if not exists state jsonb;
 create table if not exists public.id_alias (old_id text primary key, new_id text not null, created_at timestamptz not null default now());
 create table if not exists public.login_fail (h text not null, at timestamptz not null default now());
 -- functions: save_state, get_state, resolve_ids, norm_name, find_users, login_user (see migration login_and_state)
+
+-- Added Dec 2026: path courses (grade ב English, grade ה English in stages) – stars and finished stages for the results table.
+-- The page keeps them in the saved progress (state.e2.stars, state.e2.stages); the view reads them from there. Same columns as above, plus:
+--   CASE WHEN jsonb_typeof(state->'e2'->'stars') = 'number' THEN least((state->'e2'->>'stars')::numeric, 9999)::int END AS stars,
+--   CASE WHEN jsonb_typeof(state->'e2'->'stages') = 'number' THEN least((state->'e2'->>'stages')::numeric, 999)::int END AS stages
+-- (migration results_public_path_stars; the full view also has subject_of(id) AS subject, see supabase-duels.sql)

@@ -68,10 +68,16 @@ const E2_LS=(()=>{const out=[];let kL=[],kW=[],kS=[];
     out.push({id:`e2u${ui+1}l${li+1}`,ui,li,k:l.k,kind,n:l.k==="R"?unitItems.slice():l.n,kL:kL.slice(),kW:kW.slice(),kS:kS.slice()})})});return out})();
 const E2_ALLW=Object.keys(E2_PIC).filter(w=>!E2_LET.some(x=>x[1]===w)||E2_LS.some(l=>l.k==="W"&&l.n.includes(w)));
 const e2Key=x=>/^[A-Z]$/.test(x)?"L"+x:typeof x==="number"?"s"+x:"w_"+x.replace(/ /g,"_").replace(/-/g,"");
-const E2P=()=>{const e=P.e2||(P.e2={});e.done=e.done||{};e.acc=e.acc||{};e.xp=e.xp||0;e.days=e.days||[];return e};
-const e2DoneCount=()=>E2_LS.filter(l=>E2P().done[l.id]).length;
-const e2Meter=()=>Math.floor(100*e2DoneCount()/E2_LS.length);
-const e2Open=i=>i===0||!!E2P().done[E2_LS[i].id]||!!E2P().done[E2_LS[i-1].id]||isParent();
+/* the path being studied: grade ב English by default; another course (grade ה "אנגלית בשלבים") sets its own lessons, stages and exercises with setPathC */
+let PATHC=null;
+const PC=()=>PATHC||(PATHC={ls:E2_LS,units:E2_UNITS,build:l=>e2Build(l),abc:true,mascot:"🐝",tipT:"באזי הדבורה אומרת:",tip:"שיעור קטן כל יום – וככה לומדים אנגלית! 💪",play:null,bi:false});
+function setPathC(c){PATHC=Object.assign({},PC(),c)}
+/* stars = sum of the best stars of every lesson; stages = stages whose lessons are all done (both go to the results table) */
+const E2P=()=>{const e=P.e2||(P.e2={});e.done=e.done||{};e.acc=e.acc||{};e.xp=e.xp||0;e.days=e.days||[];const c=PC();
+  e.stars=c.ls.reduce((s,l)=>s+(+e.done[l.id]||0),0);e.stages=c.units.filter((u,ui)=>c.ls.every(l=>l.ui!==ui||e.done[l.id])).length;return e};
+const e2DoneCount=()=>PC().ls.filter(l=>E2P().done[l.id]).length;
+const e2Meter=()=>Math.floor(100*e2DoneCount()/PC().ls.length);
+const e2Open=i=>{const L=PC().ls;return i===0||!!E2P().done[L[i].id]||!!E2P().done[L[i-1].id]||isParent()};
 function e2Streak(){const d=new Set(E2P().days);let n=0,t=new Date();const f=x=>x.getFullYear()+"-"+String(x.getMonth()+1).padStart(2,"0")+"-"+String(x.getDate()).padStart(2,"0");
   if(!d.has(f(t)))t.setDate(t.getDate()-1);while(d.has(f(t))){n++;t.setDate(t.getDate()-1)}return n}
 function e2Merge(a,b){if(!a&&!b)return undefined;a=a||{};b=b||{};const done={...(b.done||{})};for(const [k,v] of Object.entries(a.done||{}))done[k]=Math.max(v,done[k]||0);
@@ -81,7 +87,7 @@ function e2Merge(a,b){if(!a&&!b)return undefined;a=a||{};b=b||{};const done={...
 /* ---------- sounds: recorded clips (fallback: the device voice), and short effects ---------- */
 const E2_AUD={};let E2_NOW=null,E2_SEQ=0;
 function e2Text(x){return typeof x==="number"?E2_SENT[x][0]:x}
-function e2Play(items,done){const seq=++E2_SEQ;const list=[].concat(items);if(E2_NOW){try{E2_NOW.pause()}catch(e){}}if(SAY_OK)try{speechSynthesis.cancel()}catch(e){}
+function e2Play(items,done){if(PC().play)return PC().play(items,done);const seq=++E2_SEQ;const list=[].concat(items);if(E2_NOW){try{E2_NOW.pause()}catch(e){}}if(SAY_OK)try{speechSynthesis.cancel()}catch(e){}
   const next=i=>{if(seq!==E2_SEQ)return;if(i>=list.length){done&&done();return}
     const k=e2Key(list[i]);let a=E2_AUD[k];if(!a){a=E2_AUD[k]=new Audio("audio/en2/"+k+".mp3");a.preload="auto"}
     E2_NOW=a;a.currentTime=0;a.onended=()=>setTimeout(()=>next(i+1),250);
@@ -93,15 +99,15 @@ function e2Fx(ok){try{E2_AC=E2_AC||new (window.AudioContext||window.webkitAudioC
     g.gain.setValueAtTime(.0001,t+d);g.gain.exponentialRampToValueAtTime(ok?.25:.08,t+d+.02);g.gain.exponentialRampToValueAtTime(.0001,t+d+.18);o.connect(g).connect(ac.destination);o.start(t+d);o.stop(t+d+.2)})}catch(e){}}
 
 /* ---------- the path (home) ---------- */
-function e2PathHTML(){const e=E2P(),cur=E2_LS.findIndex((l,i)=>!e.done[l.id]&&e2Open(i));const zig=[0,52,78,52,0,-52,-78,-52];let g=0;
-  return `<section class="e2top"><div class="e2stats"><span title="ימים ברצף">🔥 <b class="num">${e2Streak()}</b></span><span title="נקודות">⭐ <b class="num">${e.xp}</b></span><span title="שיעורים">📚 <b class="num">${e2DoneCount()}/${E2_LS.length}</b></span></div>
-    <button class="btn ghost" id="e2abc">🔤 לוח האותיות</button></section>
-  ${E2_UNITS.map((u,ui)=>`<section class="e2unit" style="--uc:${u.c}"><div class="e2uh"><span class="small">שלב ${ui+1}</span><b>${u.t}</b><span class="small">${u.d}</span></div>
-    <div class="e2nodes">${E2_LS.map((l,i)=>({l,i})).filter(x=>x.l.ui===ui).map(({l,i})=>{const st=e.done[l.id],open=e2Open(i),isC=i===cur,x=zig[g++%zig.length];
-      const ic=l.k==="R"?"🏆":l.k==="L"?l.n.join(" "):l.k==="S"?"💬":(E2_PIC[l.n[0]].length<3&&/\d/.test(E2_PIC[l.n[0]])?"🔢":E2_PIC[l.n[0]]);
+function e2PathHTML(){const e=E2P(),C=PC(),LS=C.ls,cur=LS.findIndex((l,i)=>!e.done[l.id]&&e2Open(i));const zig=[0,52,78,52,0,-52,-78,-52];let g=0;
+  return `<section class="e2top"><div class="e2stats"><span title="ימים ברצף">🔥 <b class="num">${e2Streak()}</b></span><span title="נקודות">⭐ <b class="num">${e.xp}</b></span><span title="שיעורים">📚 <b class="num">${e2DoneCount()}/${LS.length}</b></span>${C.abc?"":`<span title="שלבים שהושלמו">🏁 <b class="num">${e.stages}/${C.units.length}</b></span>`}</div>
+    ${C.abc?`<button class="btn ghost" id="e2abc">🔤 לוח האותיות</button>`:""}</section>
+  ${C.units.map((u,ui)=>`<section class="e2unit" style="--uc:${u.c}"><div class="e2uh"><span class="small">שלב ${ui+1}</span><b>${u.t}</b><span class="small">${u.d}</span></div>
+    <div class="e2nodes">${LS.map((l,i)=>({l,i})).filter(x=>x.l.ui===ui).map(({l,i})=>{const st=e.done[l.id],open=e2Open(i),isC=i===cur,x=zig[g++%zig.length];
+      const ic=l.ic?l.ic:l.k==="R"?"🏆":l.k==="L"?l.n.join(" "):l.k==="S"?"💬":(E2_PIC[l.n[0]].length<3&&/\d/.test(E2_PIC[l.n[0]])?"🔢":E2_PIC[l.n[0]]);
       return `<div class="e2nw" style="--x:${x}px">${isC?`<span class="e2go">${st?"שוב?":"מתחילים!"}</span>`:""}<button class="e2node${st?" done":""}${isC?" cur":""}${open?"":" lock"}" data-e2l="${i}" ${open?"":"disabled"} aria-label="${l.k==="R"?"חזרה":"שיעור"} ${l.li+1}">${open?`<span dir="ltr">${ic}</span>`:"🔒"}</button>
         <span class="e2st">${st?"⭐".repeat(st)+"☆".repeat(3-st):l.k==="R"?"חזרה":""}</span></div>`}).join("")}</div></section>`).join("")}
-  <section class="panel stack" style="text-align:center"><div style="font-size:2.4rem">🐝</div><b>באזי הדבורה אומרת:</b><span class="muted">שיעור קטן כל יום – וככה לומדים אנגלית! 💪</span></section>`}
+  <section class="panel stack" style="text-align:center"><div style="font-size:2.4rem">${C.mascot}</div><b>${C.tipT}</b><span class="muted">${C.tip}</span></section>`}
 function e2Bind(){root.querySelectorAll("[data-e2l]").forEach(b=>b.onclick=()=>e2Start(+b.dataset.e2l));const a=document.getElementById("e2abc");if(a)a.onclick=e2Abc}
 function e2Abc(){SCREEN="e2abc";scrollTo(0,0);
   root.innerHTML=`${topbar("home")}<section class="panel stack"><h2>🔤 לוח האותיות</h2><p class="muted">לוחצים על אות – ושומעים אותה ואת המילה שלה.</p>
@@ -151,7 +157,7 @@ function e2Build(l){const ex=[];
 
 /* ---------- running a lesson ---------- */
 let E2=null;
-function e2Start(i){const l=E2_LS[i];if(!e2Open(i))return;E2={i,l,q:e2Build(l),k:0,wrong:0,right:0,combo:0,again:new Set()};SCREEN="e2";scrollTo(0,0);e2Show()}
+function e2Start(i){const l=PC().ls[i];if(!e2Open(i))return;E2={i,l,q:PC().build(l),k:0,wrong:0,right:0,combo:0,again:new Set()};SCREEN="e2";scrollTo(0,0);e2Show()}
 const E2_PRAISE=["מצוין! 🎉","כל הכבוד! ⭐","יופי! 👏","נהדר! 🌟","אלופים! 🏆","בדיוק! ✨"];
 const e2Pic=w=>{const p=E2_PIC[w];return /^\d+$/.test(p)?`<span class="e2num">${p}<small>${"●".repeat(+p)}</small></span>`:`<span class="e2pic">${p}</span>`};
 const e2Spk=(big)=>`<button class="e2spk${big?" big":""}" data-e2say aria-label="להשמיע שוב">🔊</button>`;
@@ -162,15 +168,26 @@ function e2Show(){const X=E2;if(!X)return;if(X.k>=X.q.length)return e2End();cons
   const letterT=x=>`<b class="e2let" dir="ltr">${x}</b>`;
   switch(q.t){
     case "introL":{const [L,w,p]=e2LW(q.L);sayIt=[L,w];
-      body=`<div class="e2intro"><div class="e2bee">🐝 <span>אות חדשה!</span></div><div class="e2big" dir="ltr">${L}<span>${e2Low(L)}</span></div>
+      body=`<div class="e2intro"><div class="e2bee">${PC().mascot} <span>אות חדשה!</span></div><div class="e2big" dir="ltr">${L}<span>${e2Low(L)}</span></div>
         <div class="e2pic big">${p}</div>${e2Word(w,q.L!=="X")}<div class="small muted">${E2_HE[w]}</div>${e2Spk(true)}
         <p class="muted small">${q.L==="X"?`האות ${L} נמצאת בסוף המילה`:`המילה מתחילה באות ${L}`}</p></div>`;break}
     case "introW":{sayIt=[q.w];
-      body=`<div class="e2intro"><div class="e2bee">🐝 <span>מילה חדשה!</span></div>${e2Pic(q.w)}<div class="e2tiles ro" dir="ltr">${[...q.w].map(c=>`<button class="e2tile" data-sayl="${c.toUpperCase()}">${c}</button>`).join("")}</div>
+      body=`<div class="e2intro"><div class="e2bee">${PC().mascot} <span>מילה חדשה!</span></div>${e2Pic(q.w)}<div class="e2tiles ro" dir="ltr">${[...q.w].map(c=>`<button class="e2tile" data-sayl="${c.toUpperCase()}">${c}</button>`).join("")}</div>
         <div class="small muted">${E2_HE[q.w]}</div>${e2Spk(true)}<p class="muted small">לחצו על כל אות כדי לשמוע אותה, ועל 🔊 כדי לשמוע את המילה.</p></div>`;break}
     case "introS":{sayIt=[q.s];
-      body=`<div class="e2intro"><div class="e2bee">🐝 <span>משפט חדש!</span></div><span class="e2pic big">${E2_SENT[q.s][1]}</span><div class="e2sent" dir="ltr">${esc(E2_SENT[q.s][0])}</div>
+      body=`<div class="e2intro"><div class="e2bee">${PC().mascot} <span>משפט חדש!</span></div><span class="e2pic big">${E2_SENT[q.s][1]}</span><div class="e2sent" dir="ltr">${esc(E2_SENT[q.s][0])}</div>
         <div class="small muted">${E2_SENT[q.s][2]}</div>${e2Spk(true)}</div>`;break}
+    case "introC":{sayIt=[q.en];const sen=q.sen?esc(q.sen).replace(new RegExp("\\b("+q.en.replace(/[.*+?^${}()|[\]\\]/g,"\\$&")+")\\b","i"),"<b>$1</b>"):"";
+      body=`<div class="e2intro"><div class="e2bee">${PC().mascot} <span>מילה חדשה!</span></div>${q.pic?`<span class="e2pic big">${q.pic}</span>`:""}<div class="e2w" dir="ltr">${esc(q.en)}</div>
+        <div class="e2he">${esc(q.he)}</div>${e2Spk(true)}${sen?`<div class="e2ex"><div dir="ltr">${sen} <span class="say" role="button" data-say="${esc(q.sen)}">🔊</span></div>${q.tr?`<div class="small muted">${esc(q.tr)}</div>`:""}</div>`:""}</div>`;break}
+    case "introT":body=`<div class="e2intro e2tipc"><div class="e2bee">${PC().mascot} <span>${q.head||"טיפ לפני שמתחילים"}</span></div><h2 class="e2q">${q.title}</h2><ul class="e2pts">${q.pts.map(x=>`<li>${x}</li>`).join("")}</ul></div>`;break;
+    case "introP":body=`<div class="e2intro e2tipc"><div class="e2bee">${PC().mascot} <span>${q.listen?"הקשיבו לסיפור עד הסוף":"קוראים את הטקסט"}</span></div>${q.listen?listenBox(q.k):passageBox(q.k)}
+      <p class="muted small">${q.listen?"לחצו ▶️ והקשיבו עד הסוף – ואז ממשיכים לשאלות. אפשר להקשיב שוב בכל שאלה.":"קראו בעיון – בכל שאלה אפשר לפתוח את הטקסט שוב."}</p></div>`;break;
+    case "mc":auto=!!q.auto;sayIt=q.say?[q.say]:null;body=`${q.ctx?(q.listen?listenBox(q.ctx):passageBox(q.ctx).replace("<details class=\"passage\" open","<details class=\"passage\"")):""}
+      <h2 class="e2q qtext">${q.q}</h2>${q.say&&!q.ctx?e2Spk(true):""}${opts(q.o,o=>`<span class="e2wo"${/[A-Za-z]/.test(o)&&!/[\u0590-\u05FF]/.test(o)?' dir="ltr"':""}>${o}</span>`,"words")}`;break;
+    case "typed":auto=!!q.auto;sayIt=q.say?[q.say]:null;body=`${q.ctx?(q.listen?listenBox(q.ctx):passageBox(q.ctx).replace("<details class=\"passage\" open","<details class=\"passage\"")):""}
+      <h2 class="e2q qtext">${q.q}</h2>${q.say&&!q.ctx?e2Spk(true):""}<input class="e2in" id="e2in" dir="ltr" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="כתבו באנגלית…">
+      <button class="btn primary block" id="e2chk">בדיקה ✓</button>`;break;
     case "hearL":sayIt=[q.L];body=`<h2 class="e2q">הקשיבו ובחרו את האות</h2>${e2Spk(true)}${opts(q.o,letterT,"let")}`;break;
     case "caseM":auto=false;sayIt=[q.L];body=`<h2 class="e2q">איזו אות קטנה מתאימה?</h2><div class="e2big" dir="ltr">${q.L}</div>${opts(q.o,letterT,"let")}`;break;
     case "letterPic":auto=false;sayIt=[q.L];body=`<h2 class="e2q">מה מתחיל באות הזו?</h2><div class="e2big" dir="ltr">${q.L}<span>${e2Low(q.L)}</span></div>${opts(q.o,w=>e2Pic(w),"pics")}`;
@@ -180,44 +197,55 @@ function e2Show(){const X=E2;if(!X)return;if(X.k>=X.q.length)return e2End();cons
     case "hearW":sayIt=[q.w];body=`<h2 class="e2q">הקשיבו ובחרו את התמונה</h2>${e2Spk(true)}${opts(q.o,w=>e2Pic(w),"pics")}`;break;
     case "readW":auto=false;body=`<h2 class="e2q">קראו את המילה ובחרו את התמונה</h2><div class="e2read" dir="ltr">${esc(q.w)}</div>${opts(q.o,w=>e2Pic(w),"pics")}`;break;
     case "picW":auto=false;body=`<h2 class="e2q">איזו מילה מתאימה לתמונה?</h2><div class="e2pq">${e2Pic(q.w)}</div>${opts(q.o,w=>`<b class="e2wo" dir="ltr">${esc(w)}</b>`,"words")}`;break;
-    case "build":sayIt=[q.w];body=`<h2 class="e2q">בנו את המילה מהאותיות</h2><div class="e2pq">${e2Pic(q.w)}${e2Spk()}</div>
+    case "build":sayIt=[q.w];body=`<h2 class="e2q">בנו את המילה מהאותיות</h2><div class="e2pq">${q.he!=null?`${q.pic?`<span class="e2pic">${q.pic}</span>`:""}<span class="e2he">${esc(q.he)}</span>`:e2Pic(q.w)}${e2Spk()}</div>
       <div class="e2slots" dir="ltr">${[...q.w.replace(/[ -]/g,"")].map(()=>`<span class="e2slot"></span>`).join("")}</div>
       <div class="e2tiles" dir="ltr">${q.tiles.map((c,j)=>`<button class="e2tile" data-t="${j}">${c}</button>`).join("")}</div>`;break;
-    case "pairs":{auto=false;const L=q.set?q.set:q.wset;const left=shuffle(L),right=shuffle(L);
+    case "pairs":{auto=false;if(q.pp){const L=q.pp.map(x=>x[0]),he=Object.fromEntries(q.pp);const left=shuffle(L),right=shuffle(L);
+      body=`<h2 class="e2q">התאימו כל מילה לפירוש שלה</h2><div class="e2pairs"><div>${left.map(x=>`<button class="e2opt pa" data-pa="${esc(x)}"><b class="e2wo" dir="ltr">${esc(x)}</b></button>`).join("")}</div>
+        <div>${right.map(x=>`<button class="e2opt pb" data-pb="${esc(x)}"><span class="e2he">${esc(he[x])}</span></button>`).join("")}</div></div>`;break}
+      const L=q.set?q.set:q.wset;const left=shuffle(L),right=shuffle(L);
       body=`<h2 class="e2q">${q.set?"התאימו כל אות גדולה לאות הקטנה שלה":"התאימו כל מילה לתמונה שלה"}</h2><div class="e2pairs">
         <div>${left.map(x=>`<button class="e2opt pa" data-pa="${esc(x)}">${q.set?letterT(x):`<b class="e2wo" dir="ltr">${esc(x)}</b>`}</button>`).join("")}</div>
         <div>${right.map(x=>`<button class="e2opt pb" data-pb="${esc(x)}">${q.set?letterT(e2Low(x)):e2Pic(x)}</button>`).join("")}</div></div>`;break}
     case "hearS":sayIt=[q.s];body=`<h2 class="e2q">הקשיבו למשפט ובחרו את התמונה</h2>${e2Spk(true)}${opts(q.o,s=>`<span class="e2pic">${E2_SENT[s][1]}</span>`,"pics")}`;break;
     case "readS":auto=false;body=`<h2 class="e2q">קראו את המשפט ובחרו את התמונה</h2><div class="e2sent" dir="ltr">${esc(E2_SENT[q.s][0])}</div>${opts(q.o,s=>`<span class="e2pic">${E2_SENT[s][1]}</span>`,"pics")}`;break;
-    case "order":sayIt=[q.s];body=`<h2 class="e2q">הקשיבו וסדרו את המילים</h2><div class="e2pq"><span class="e2pic">${E2_SENT[q.s][1]}</span>${e2Spk()}</div>
+    case "order":sayIt=[q.txt||q.s];body=`<h2 class="e2q">${q.txt?"סדרו את המילים למשפט":"הקשיבו וסדרו את המילים"}</h2><div class="e2pq">${q.txt?`<span class="e2he">${esc(q.tr||"")}</span>`:`<span class="e2pic">${E2_SENT[q.s][1]}</span>`}${e2Spk()}</div>
       <div class="e2line" dir="ltr">${q.words.map(()=>`<span class="e2slot w"></span>`).join("")}</div>
       <div class="e2tiles" dir="ltr">${q.tiles.map((c,j)=>`<button class="e2tile w" data-t="${j}">${esc(c)}</button>`).join("")}</div>`;break}
-  const intro=q.t.startsWith("intro");
+  const intro=q.t.startsWith("intro");if(q.t==="introP"&&q.listen&&SAY_OK&&!HEARD.has(q.k))auto=false;
   root.innerHTML=`<div class="e2head"><button class="e2x" id="e2x" aria-label="יציאה מהשיעור">✕</button><div class="bar e2bar"><i style="width:${pct}%"></i></div><span class="e2combo" id="e2combo">${X.combo>=3?`🔥 ${X.combo}`:""}</span></div>
-  <section class="e2card u${X.l.ui%9}">${body}</section>
+  <section class="e2card u${X.l.ui%9}${PC().bi?" bi":""}">${body}</section>
   <div class="e2foot" id="e2foot">${intro?`<button class="btn primary block" id="e2next">הבנתי! ←</button>`:""}</div>`;
   document.getElementById("e2x").onclick=()=>{if(X.k===0||confirm("לצאת מהשיעור? ההתקדמות בשיעור הזה לא תישמר.")){E2=null;e2Play([]);home();scrollTo(0,0)}};
   const say=()=>sayIt&&e2Play(sayIt);root.querySelectorAll("[data-e2say]").forEach(b=>b.onclick=say);
   root.querySelectorAll("[data-sayl]").forEach(b=>b.onclick=()=>{b.classList.add("pop");setTimeout(()=>b.classList.remove("pop"),300);e2Play([b.dataset.sayl])});
   if(sayIt&&(auto||intro))setTimeout(say,250);
-  if(intro){document.getElementById("e2next").onclick=()=>{X.k++;e2Show()};return}
-  const good=(after)=>{e2Fx(true);X.combo++;if(!q.miss&&!q.again)X.right++;const f=document.getElementById("e2foot");
+  if(intro){const nb=document.getElementById("e2next");nb.onclick=()=>{X.k++;e2Show()};
+    if(q.t==="introP"&&q.listen&&SAY_OK&&!HEARD.has(q.k)){nb.disabled=true;nb.textContent="קודם מקשיבים לסיפור 🎧";const t=setInterval(()=>{if(!document.body.contains(nb))return clearInterval(t);if(HEARD.has(q.k)){clearInterval(t);nb.disabled=false;nb.textContent="שמעתי! לשאלות ←"}},400)}
+    return}
+  const good=(after,note)=>{e2Fx(true);X.combo++;if(!q.miss&&!q.again)X.right++;const f=document.getElementById("e2foot");
     root.querySelectorAll(".e2opt,.e2tile").forEach(b=>b.disabled=true);
-    f.innerHTML=`<div class="e2fb good"><b>${E2_PRAISE[Math.random()*E2_PRAISE.length|0]}</b><button class="btn primary" id="e2next">המשך ←</button></div>`;
+    f.innerHTML=`<div class="e2fb good"><b>${E2_PRAISE[Math.random()*E2_PRAISE.length|0]}</b>${note?`<span class="small e2note">${note}</span>`:""}<button class="btn primary" id="e2next">המשך ←</button></div>`;
     document.getElementById("e2combo").textContent=X.combo>=3?`🔥 ${X.combo}`:"";
     if(after)e2Play(after);document.getElementById("e2next").onclick=()=>{X.k++;e2Show()};document.getElementById("e2next").focus()};
   const bad=(el,msg)=>{e2Fx(false);X.combo=0;document.getElementById("e2combo").textContent="";if(!q.miss){q.miss=true;X.wrong++;if(!q.again&&!X.again.has(X.k)){X.again.add(X.k);X.q.push({...q,miss:false,again:true})}}
     if(el){if(el.disabled)el.classList.add("no");el.classList.add("shake");setTimeout(()=>el.classList.remove("shake"),450)}
-    const f=document.getElementById("e2foot");f.innerHTML=`<div class="e2fb bad"><b>${msg||"לא בדיוק – נסו שוב 🙂"}</b>${sayIt?`<span class="small">אפשר ללחוץ 🔊 ולהקשיב שוב</span>`:""}</div>`};
+    const f=document.getElementById("e2foot");f.innerHTML=`<div class="e2fb bad"><b>${msg||"לא בדיוק – נסו שוב 🙂"}</b>${q.listen?`<span class="small">הקשיבו שוב לסיפור (▶️, או 🐢 לאט)</span>`:q.ctx?`<span class="small">פתחו את הטקסט וחפשו בו את התשובה 📖</span>`:sayIt?`<span class="small">אפשר ללחוץ 🔊 ולהקשיב שוב</span>`:""}</div>`};
   if(q.o){root.querySelectorAll("[data-o]").forEach(b=>b.onclick=()=>{const v=q.o[+b.dataset.o];
-    if(v===q.a){b.classList.add("ok");const after=q.t==="readW"||q.t==="picW"?[q.w]:q.t==="caseM"||q.t==="nextL"?[q.a.toUpperCase()]:q.t==="letterPic"?[q.a]:q.t==="readS"?[q.s]:null;good(after)}
+    if(v===q.a){b.classList.add("ok");if(q.t==="mc")return good(q.after?[q.after]:null,q.e);const after=q.t==="readW"||q.t==="picW"?[q.w]:q.t==="caseM"||q.t==="nextL"?[q.a.toUpperCase()]:q.t==="letterPic"?[q.a]:q.t==="readS"?[q.s]:null;good(after)}
     else{b.disabled=true;bad(b)}})}
+  if(q.t==="typed"){const inp=document.getElementById("e2in"),norm=t=>String(t).toLowerCase().replace(/[’']/g,"'").replace(/[^a-z0-9' ]/g," ").replace(/\s+/g," ").trim();
+    const chk=()=>{const v=inp.value;if(!norm(v))return inp.focus();
+      if(q.ans.some(x=>norm(x)===norm(v))){inp.classList.add("ok");inp.disabled=true;document.getElementById("e2chk").remove();good(q.after?[q.after]:null,q.e)}
+      else{const w=q.ans[0].replace(/[.?!]$/,""),many=w.includes(" ");inp.classList.add("shake");setTimeout(()=>inp.classList.remove("shake"),450);
+        bad(null,`לא בדיוק – ${many?"בדקו את סדר המילים והאיות":"בדקו את האיות"} ונסו שוב.<br>💡 רמז: ${many?`במשפט יש ${w.split(" ").length} מילים, והוא מתחיל ב-<b dir="ltr">${esc(w.split(" ")[0])}</b>`:`במילה יש ${w.replace(/ /g,"").length} אותיות, והיא מתחילה ב-<b dir="ltr">${esc(w[0])}</b>`}`)}};
+    document.getElementById("e2chk").onclick=chk;inp.onkeydown=e=>{if(e.key==="Enter")chk()};setTimeout(()=>inp.focus(),50)}
   if(q.t==="build"||q.t==="order"){const target=q.t==="build"?[...q.w.replace(/[ -]/g,"")]:q.words;let n=0;const slots=root.querySelectorAll(".e2slot");
     root.querySelectorAll("[data-t]").forEach(b=>b.onclick=()=>{const c=q.tiles[+b.dataset.t];
-      if(c===target[n]){slots[n].textContent=c;slots[n].classList.add("ok");b.disabled=true;b.classList.add("used");n++;if(q.t==="build")e2Play([c.toUpperCase()]);
-        if(n===target.length)good([q.t==="build"?q.w:q.s])}
+      if(c===target[n]){slots[n].textContent=c;slots[n].classList.add("ok");b.disabled=true;b.classList.add("used");n++;if(q.t==="build"&&!PC().play)e2Play([c.toUpperCase()]);
+        if(n===target.length)good([q.t==="build"?q.w:q.txt||q.s])}
       else bad(b,q.t==="build"?"זו לא האות הבאה – הקשיבו שוב למילה 🙂":"זו לא המילה הבאה – הקשיבו שוב 🙂")})}
-  if(q.t==="pairs"){let sel=null,left=(q.set||q.wset).length;
+  if(q.t==="pairs"){let sel=null,left=(q.pp||q.set||q.wset).length;
     root.querySelectorAll(".pa").forEach(b=>b.onclick=()=>{root.querySelectorAll(".pa").forEach(x=>x.classList.remove("sel"));b.classList.add("sel");sel=b.dataset.pa;e2Play([q.set?sel:sel])});
     root.querySelectorAll(".pb").forEach(b=>b.onclick=()=>{if(!sel){root.querySelector(".pa:not([disabled])")?.classList.add("hint");return}
       if(b.dataset.pb===sel){const a=root.querySelector(`.pa[data-pa="${CSS.escape(sel)}"]`);[a,b].forEach(x=>{x.classList.remove("sel");x.classList.add("ok");x.disabled=true});sel=null;left--;e2Fx(true);
@@ -228,8 +256,8 @@ function e2End(){const X=E2;E2=null;const e=E2P(),tot=X.right+X.wrong,acc=tot?Ma
   const stars=X.wrong===0?3:X.wrong<=2?2:1,gain=10+stars*2;const before=e.done[X.l.id]||0;
   e.done[X.l.id]=Math.max(before,stars);e.acc[X.l.id]=Math.max(e.acc[X.l.id]||0,acc);e.xp+=gain;const d=localDay();if(!e.days.includes(d))e.days.push(d);e.days=e.days.slice(-60);
   const vals=Object.values(e.acc);P.exam.best=vals.length?Math.round(vals.reduce((a,b)=>a+b,0)/vals.length):null;P.exam.attempts=e2DoneCount();save();
-  const next=X.i+1<E2_LS.length?X.i+1:null,unitDone=next==null||E2_LS[next].ui!==X.l.ui;
-  root.innerHTML=`<section class="e2card e2done u${X.l.ui%9}"><div style="font-size:3.4rem">${unitDone?"🏆":"🐝"}</div><h1>${unitDone?"סיימתם שלב שלם!":"כל הכבוד!"}</h1>
+  const LS=PC().ls,next=X.i+1<LS.length?X.i+1:null,unitDone=next==null||LS[next].ui!==X.l.ui;
+  root.innerHTML=`<section class="e2card e2done u${X.l.ui%9}"><div style="font-size:3.4rem">${unitDone?"🏆":PC().mascot}</div><h1>${unitDone?"סיימתם שלב שלם!":"כל הכבוד!"}</h1>
     <div class="e2stars">${[1,2,3].map(k=>`<span class="${k<=stars?"on":""}">⭐</span>`).join("")}</div>
     <div class="row" style="justify-content:center;flex-wrap:wrap"><span class="pill xp">+${gain} ⭐ נקודות</span><span class="pill good">🎯 ${acc}% בפעם הראשונה</span><span class="pill">🔥 ${e2Streak()} ${e2Streak()===1?"יום":"ימים"} ברצף</span></div>
     <p class="muted">${stars===3?"בלי אף טעות – מושלם!":stars===2?"כמעט מושלם! אפשר לחזור לשיעור ולהשיג 3 כוכבים.":"כל הכבוד שהתאמצתם! כדאי לעשות את השיעור שוב."}</p>
