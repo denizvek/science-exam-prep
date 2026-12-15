@@ -179,6 +179,19 @@ button{cursor:pointer}
 .e2lab.l{right:calc(100% + 14px)}.e2lab.r{left:calc(100% + 14px)}
 .e2lab b{font-size:.88rem;color:color-mix(in srgb,var(--uc) 75%,var(--ink))}.e2lab small{font-size:.74rem;color:var(--muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .e2nw.off .e2lab{opacity:.55;border-style:dashed}
+.e2deco{transform:translateX(var(--x));margin:-6px 0;pointer-events:none}.e2owl{width:112px;height:125px;display:block;animation:e2bob 3s ease-in-out infinite}
+.e2unit.locked .e2owl{filter:grayscale(.7);opacity:.6}
+.e2node.chest,.e2node.chest:active{background:none!important;box-shadow:none!important;width:88px;height:76px;border-radius:0}.e2chs{width:88px;height:76px;filter:drop-shadow(0 5px 0 rgba(0,0,0,.18))}
+.e2node.chest.cur{animation:none}.e2node.chest.cur .e2chs{animation:e2bob 1.4s ease-in-out infinite}
+.e2uh{position:relative}.e2cap{position:absolute;top:0;left:0;width:100%;height:22px;fill:#fff}
+.e2unit:has(.e2cap) .e2uh{padding-top:26px}
+.e2snow{position:fixed;inset:0;pointer-events:none;z-index:1;overflow:hidden}
+.e2snow i{position:absolute;top:-20px;width:var(--s);height:var(--s);border-radius:50%;background:#a5d8ff;opacity:.6;animation:e2fall var(--d) linear infinite}
+.e2snow i.fl{border-radius:0;background:none;width:auto;height:auto;font-style:normal;opacity:.75}
+.e2snow i.fl::before{content:"";display:block;width:16px;height:16px;background:#a5d8ff;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 2v20M3.3 7l17.4 10M3.3 17L20.7 7' stroke='black' stroke-width='2.6' stroke-linecap='round'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 2v20M3.3 7l17.4 10M3.3 17L20.7 7' stroke='black' stroke-width='2.6' stroke-linecap='round'/%3E%3C/svg%3E") center/contain no-repeat}
+@keyframes e2fall{0%{transform:translate(0,-5vh)}50%{transform:translate(18px,50vh)}100%{transform:translate(-6px,108vh)}}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .e2cap{fill:#dbeafe}}:root[data-theme="dark"] .e2cap{fill:#dbeafe}
+@media (prefers-reduced-motion:reduce){.e2owl,.e2node.chest.cur .e2chs{animation:none}}
 .e2ico{width:34px;height:34px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
 .e2node{position:relative;width:74px;height:68px;border-radius:50%;border:0;display:grid;place-items:center;color:#fff;cursor:pointer;transition:transform .1s;
   background:radial-gradient(circle at 50% 28%,color-mix(in srgb,var(--uc) 70%,#fff),var(--uc) 62%);box-shadow:0 7px 0 color-mix(in srgb,var(--uc) 58%,#000),inset 0 -3px 0 rgba(0,0,0,.08)}
@@ -2544,11 +2557,41 @@ const E2_SVG={check:'<path d="M5 12.5l4.5 4.5L19 7.5"/>',lock:'<rect x="5" y="11
   chat:'<path d="M4 5.5h16v10H10l-5 4v-4H4z"/><path d="M8 10.5h8"/>',
   star:'<path d="M12 3.2l2.6 5.5 6 .8-4.4 4.2 1.1 5.9L12 16.7l-5.3 2.9 1.1-5.9L3.4 9.5l6-.8z"/>'};
 const e2Svg=(k,c)=>`<svg class="e2ico${c?" "+c:""}" viewBox="0 0 24 24" aria-hidden="true">${E2_SVG[k]}</svg>`;
+/* ---------- decorations of the path (our own drawings): an owl beside the path, a treasure chest at the end of each stage,
+   and in winter a snow cap on the stage cards and falling snow ---------- */
+const E2_WINTER=[11,0,1].includes(new Date().getMonth());
+function e2Owl(acc){const dk="fill:color-mix(in srgb,var(--uc) 68%,#000)",lt="fill:color-mix(in srgb,var(--uc) 35%,#fff)";
+  const extra={book:'<g transform="rotate(-8 60 100)"><rect x="36" y="88" width="48" height="30" rx="3" fill="#fff"/><rect x="36" y="88" width="48" height="30" rx="3" fill="none" stroke="#c2255c" stroke-width="4"/><path d="M60 90v26" stroke="#c2255c" stroke-width="3"/><path d="M42 98h12M42 105h12M66 98h12M66 105h10" stroke="#adb5bd" stroke-width="2.4" stroke-linecap="round"/></g>',
+    headphones:'<path d="M22 62a38 38 0 0 1 76 0" fill="none" stroke="#343a40" stroke-width="7" stroke-linecap="round"/><rect x="12" y="56" width="16" height="26" rx="7" fill="#f03e3e"/><rect x="92" y="56" width="16" height="26" rx="7" fill="#f03e3e"/>',
+    star:'<path d="M101 14l5 10 11 2-8 8 2 11-10-5-10 5 2-11-8-8 11-2z" fill="#fcc419" stroke="#f08c00" stroke-width="2" stroke-linejoin="round"/>',
+    pencil:'<g transform="rotate(35 98 70)"><rect x="92" y="40" width="12" height="46" rx="2" fill="#fcc419"/><path d="M92 86h12l-6 12z" fill="#ffd8a8"/><path d="M96.5 94h3L98 98z" fill="#343a40"/><rect x="92" y="36" width="12" height="7" rx="2" fill="#f783ac"/></g>'}[acc]||"";
+  return `<svg class="e2owl" viewBox="0 0 120 134" aria-hidden="true">
+    <ellipse cx="60" cy="128" rx="36" ry="5" fill="rgba(0,0,0,.13)"/>
+    <path d="M27 46 L29 16 L49 36Z" style="${dk}"/><path d="M93 46 L91 16 L71 36Z" style="${dk}"/>
+    <ellipse cx="60" cy="80" rx="42" ry="46" style="fill:var(--uc)"/>
+    <ellipse cx="22" cy="88" rx="11" ry="24" transform="rotate(14 22 88)" style="${dk}"/><ellipse cx="98" cy="88" rx="11" ry="24" transform="rotate(-14 98 88)" style="${dk}"/>
+    <ellipse cx="60" cy="96" rx="27" ry="26" style="${lt}"/>
+    <path d="M46 102q4-3 8 0M58 108q4-3 8 0M66 98q4-3 8 0" fill="none" stroke="rgba(0,0,0,.12)" stroke-width="2.4" stroke-linecap="round"/>
+    <circle cx="43" cy="62" r="16" fill="#fff"/><circle cx="77" cy="62" r="16" fill="#fff"/>
+    <circle cx="45" cy="64" r="8" fill="#1b1d2e"/><circle cx="79" cy="64" r="8" fill="#1b1d2e"/><circle cx="48" cy="61" r="2.8" fill="#fff"/><circle cx="82" cy="61" r="2.8" fill="#fff"/>
+    <path d="M53 76h14l-7 10z" fill="#ff922b"/>
+    ${E2_WINTER?'<path d="M30 108q30 12 60 0v8q-30 12-60 0z" fill="#e03131"/><path d="M80 112l6 18 8-3-5-17z" fill="#c92a2a"/>':""}
+    <ellipse cx="48" cy="126" rx="8" ry="4" fill="#ff922b"/><ellipse cx="72" cy="126" rx="8" ry="4" fill="#ff922b"/>${extra}</svg>`}
+function e2Chest(open,lock){const w=lock?"#8f98aa":"#b5651d",wl=lock?"#a9b1c1":"#d9822b",b=lock?"#6c7486":"#7a3e12",g=lock?"#c4cad6":"#fcc419";
+  return `<svg class="e2chs" viewBox="0 0 84 72" aria-hidden="true">${open?`<path d="M10 30L16 6h52l6 24z" fill="${wl}"/><path d="M14 28l4-16h48l4 16z" fill="${b}" opacity=".35"/>
+    <ellipse cx="42" cy="32" rx="28" ry="6" fill="#ffe066"/><circle cx="32" cy="29" r="5" fill="#fcc419" stroke="#e67700" stroke-width="1.5"/><circle cx="44" cy="27" r="5" fill="#fcc419" stroke="#e67700" stroke-width="1.5"/><circle cx="54" cy="30" r="5" fill="#fcc419" stroke="#e67700" stroke-width="1.5"/>`
+    :`<path d="M8 34V24A14 14 0 0 1 22 10h40a14 14 0 0 1 14 14v10z" fill="${wl}"/><rect x="20" y="10" width="8" height="24" fill="${b}"/><rect x="56" y="10" width="8" height="24" fill="${b}"/>`}
+    <rect x="8" y="32" width="68" height="34" rx="5" fill="${w}"/><rect x="8" y="32" width="68" height="6" fill="${b}" opacity=".5"/>
+    <rect x="20" y="32" width="8" height="34" fill="${b}"/><rect x="56" y="32" width="8" height="34" fill="${b}"/>
+    <rect x="35" y="${open?36:28}" width="14" height="15" rx="3" fill="${g}"/><circle cx="42" cy="${open?42:34}" r="2.4" fill="${b}"/></svg>`}
+function e2SnowHTML(){if(!E2_WINTER||matchMedia("(prefers-reduced-motion: reduce)").matches)return "";let h="";
+  for(let k=0;k<20;k++){const x=(k*37+11)%100,d=7+(k*13)%9,dl=-((k*29)%17),sz=k%3?6+(k%4)*2:14;h+=`<i style="left:${x}%;--d:${d}s;animation-delay:${dl}s;--s:${sz}px"${k%3?"":' class="fl"'}></i>`}
+  return `<div class="e2snow" aria-hidden="true">${h}</div>`}
 function e2PathHTML(){const e=E2P(),C=PC(),LS=C.ls,cur=LS.findIndex((l,i)=>!e.done[l.id]&&e2Open(i));const zig=[0,56,84,56,0,-56,-84,-56];let g=0;
-  return `<section class="e2top"><div class="e2stats"><span title="ימים ברצף">🔥 <b class="num">${e2Streak()}</b></span><span title="כוכבים">⭐ <b class="num">${e.stars}</b></span><span title="שיעורים">📚 <b class="num">${e2DoneCount()}/${LS.length}</b></span><span title="שלבים שהושלמו">🏁 <b class="num">${e.stages}/${C.units.length}</b></span></div>
+  return `${e2SnowHTML()}<section class="e2top"><div class="e2stats"><span title="ימים ברצף">🔥 <b class="num">${e2Streak()}</b></span><span title="כוכבים">⭐ <b class="num">${e.stars}</b></span><span title="שיעורים">📚 <b class="num">${e2DoneCount()}/${LS.length}</b></span><span title="שלבים שהושלמו">🏁 <b class="num">${e.stages}/${C.units.length}</b></span></div>
     ${C.abc?`<button class="btn ghost" id="e2abc">🔤 לוח האותיות</button>`:""}</section>
   ${C.units.map((u,ui)=>{const mine=LS.map((l,i)=>({l,i})).filter(x=>x.l.ui===ui),dn=mine.filter(x=>e.done[x.l.id]).length,locked=!e2Open(mine[0].i),full=dn===mine.length;
-    return `<section class="e2unit${locked?" locked":""}${full?" full":""}" style="--uc:${locked?"#8a94a6":u.c}"><div class="e2uh">
+    return `<section class="e2unit${locked?" locked":""}${full?" full":""}" style="--uc:${locked?"#8a94a6":u.c}"><div class="e2uh">${E2_WINTER?`<svg class="e2cap" viewBox="0 0 400 26" preserveAspectRatio="none" aria-hidden="true"><path d="M0 0H400V9C384 24 366 6 348 13C328 24 306 5 284 12C262 22 244 4 220 11C196 22 176 5 152 12C128 22 108 4 86 11C62 22 40 6 20 14L0 8Z"/></svg>`:""}
       <div class="e2uhr"><span class="e2chip">שלב ${ui+1}</span><span class="e2chip">${locked?`${e2Svg("lock")} נפתח אחרי שלב ${ui}`:full?`${e2Svg("check")} הושלם`:`${dn}/${mine.length} שיעורים`}</span></div>
       <b>${u.t}</b><span class="e2ud" dir="auto">${u.d}</span><div class="e2ubar"><i style="width:${Math.round(100*dn/mine.length)}%"></i></div></div>
     <div class="e2nodes">${mine.map(({l,i})=>{const st=e.done[l.id],open=e2Open(i),isC=i===cur,x=zig[g++%zig.length];
@@ -2556,8 +2599,9 @@ function e2PathHTML(){const e=E2P(),C=PC(),LS=C.ls,cur=LS.findIndex((l,i)=>!e.do
       const ic=!open?e2Svg("lock"):key?e2Svg(key):`<span dir="ltr" class="e2lt">${l.n.join(" ")}</span>`;
       const lab=l.lab||(l.k==="R"?["חזרה על השלב",""]:l.k==="L"?["אותיות חדשות",l.n.map(L=>L+" "+L.toLowerCase()).join(" · ")]:l.k==="S"?["משפטים",E2_SENT[l.n[0]][0]]:["מילים חדשות",l.n.slice(0,3).join(", ")+(l.n.length>3?" …":"")]);
       const side=x>0||(x===0&&g%8===1)?"l":"r";
-      return `<div class="e2nw${open?"":" off"}" style="--x:${x}px"><span class="e2lab ${side}"><b>${lab[0]}</b>${lab[1]?`<small dir="ltr">${esc(lab[1])}</small>`:""}</span>${isC?`<span class="e2go">${st?"שוב?":"מתחילים!"}</span>`:""}<button class="e2node${st?" done":""}${isC?" cur":""}${open?"":" lock"}${l.k==="R"?" rev":""}" data-e2l="${i}" ${open?"":"disabled"} aria-label="${l.k==="R"?"חזרה":"שיעור"} ${l.li+1}">${ic}${st?`<span class="e2badge">${e2Svg("check")}</span>`:""}</button>
-        <span class="e2st">${st?[1,2,3].map(k=>e2Svg("star",k<=st?"on":"")).join(""):l.k==="R"?"חזרה":""}</span></div>`}).join("")}</div></section>`}).join("")}
+      const deco=mine.length>=4&&l.li===2?`<div class="e2deco" style="--x:${-Math.sign(x||1)*70}px">${e2Owl(l.listen||u.t.includes("האזנה")?"headphones":l.pass||u.t.includes("קריאה")?"book":l.svg==="keyboard"?"pencil":ui%2?"star":"book")}</div>`:"";
+      return `${deco}<div class="e2nw${open?"":" off"}" style="--x:${x}px"><span class="e2lab ${side}"><b>${lab[0]}</b>${lab[1]?`<small dir="ltr">${esc(lab[1])}</small>`:""}</span>${isC?`<span class="e2go">${st?"שוב?":"מתחילים!"}</span>`:""}<button class="e2node${st?" done":""}${isC?" cur":""}${open?"":" lock"}${l.k==="R"?" chest":""}" data-e2l="${i}" ${open?"":"disabled"} aria-label="${l.k==="R"?"חזרה":"שיעור"} ${l.li+1}">${l.k==="R"?e2Chest(!!st,!open):ic}${st?`<span class="e2badge">${e2Svg("check")}</span>`:""}</button>
+        <span class="e2st">${st?[1,2,3].map(k=>e2Svg("star",k<=st?"on":"")).join(""):""}</span></div>`}).join("")}</div></section>`}).join("")}
   <section class="panel stack" style="text-align:center"><div style="font-size:2.4rem">${C.mascot}</div><b>${C.tipT}</b><span class="muted">${C.tip}</span></section>`}
 function e2Bind(){root.querySelectorAll("[data-e2l]").forEach(b=>b.onclick=()=>e2Start(+b.dataset.e2l));const a=document.getElementById("e2abc");if(a)a.onclick=e2Abc}
 function e2Abc(){SCREEN="e2abc";scrollTo(0,0);
