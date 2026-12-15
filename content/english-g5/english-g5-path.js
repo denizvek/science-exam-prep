@@ -57,8 +57,14 @@ const ENGLISH_G5_PATH=(()=>{
   const QBY=Object.fromEntries(QB.map(q=>[q.id,q]));
   const pick=(arr,n)=>shuffle(arr).slice(0,n);
   /* wrong options: other words with a different meaning (the lesson's words first) */
-  function others(w,pool,n,key){const seen=new Set([w[key]]),he=new Set([w.he]),out=[];
-    for(const x of [...shuffle(pool.map(e=>WBY[e]).filter(Boolean)),...shuffle(WD)]){if(out.length>=n)break;if(seen.has(x[key])||he.has(x.he)||x.en===w.en)continue;seen.add(x[key]);he.add(x.he);out.push(x)}return out}
+  /* wrong options (owner): never the words of the lesson's other questions and never the same wrong option twice in a lesson –
+     they come from the rest of the word bank; USED is reset for every lesson */
+  let USED=new Set();
+  function others(w,pool,n,key){const skip=new Set(pool),seen=new Set([w[key]]),he=new Set([w.he]),out=[];
+    const pass=x=>!(seen.has(x[key])||he.has(x.he)||x.en===w.en);
+    for(const x of shuffle(WD)){if(out.length>=n)break;if(skip.has(x.en)||USED.has(x.en)||!pass(x))continue;seen.add(x[key]);he.add(x.he);out.push(x)}
+    for(const x of shuffle(WD)){if(out.length>=n)break;if(skip.has(x.en)||!pass(x))continue;seen.add(x[key]);he.add(x.he);out.push(x)}   // the bank ran short
+    out.forEach(x=>USED.add(x.en));return out}
   const big=en=>`<br><span class="e2read" dir="ltr">${esc(en)}</span>`;
   const meanHe=(w,pool)=>({t:"mc",q:"מה הפירוש של המילה?"+big(w.en),say:w.en,auto:true,o:shuffle([w.he,...others(w,pool,2,"he").map(x=>x.he)]),a:w.he});
   const meanEn=(w,pool)=>({t:"mc",q:`איך אומרים באנגלית?<br><b class="e2he">${esc(w.he)}</b>`,o:shuffle([w.en,...others(w,pool,2,"en").map(x=>x.en)]),a:w.en,after:w.en});
@@ -76,7 +82,7 @@ const ENGLISH_G5_PATH=(()=>{
   const fromQ=q=>q.typed?{t:"typed",q:q.q,ans:q.o[q.a].split("|"),e:q.e,ctx:q.ctx,listen:!!q.listen}
     :{t:"mc",q:q.q,o:q.tf?q.o.slice():shuffle(q.o.slice()),a:q.o[q.a],e:q.e,ctx:q.ctx,listen:!!q.listen};
   const tip=t=>t?[{t:"introT",title:t.title,pts:t.pts}]:[];
-  function build(l){const ex=[];
+  function build(l){const ex=[];USED=new Set();
     if(l.kind==="W"){const ws=l.words.map(e=>WBY[e]),pool=l.words;
       ws.forEach(w=>ex.push(card(w),meanHe(w,pool)));
       ex.push(...shuffle([...ws.map(w=>meanEn(w,pool)),...pick(ws,2).map(w=>hearV(w,pool)),...pick(ws.filter(canSpell),2).map(spell),...pick(ws.filter(canFill),2).map(w=>fillS(w,pool))]));
