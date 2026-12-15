@@ -19170,7 +19170,7 @@ const hDoneCount=()=>HD.days.filter(d=>hDone(d.day)).length;
 const hToday=()=>localDay();
 const hDateOf=iso=>{const t=new Date(iso);return t.getFullYear()+"-"+String(t.getMonth()+1).padStart(2,"0")+"-"+String(t.getDate()).padStart(2,"0")};
 function hOpen(n){
-  if(n===1||hDone(n)||isParent())return true;
+  if(n===1||hDone(n)||isParent()||!HD.math)return true;   // owner, Dec 2026: every Hebrew day is open to every child
   const prev=HP().days[n-1];if(!prev||!prev.done)return false;
   return hToday()>=hDay(n).date||hDateOf(prev.doneAt)<hToday();
 }
