@@ -2424,13 +2424,32 @@ const E2_PIC={apple:"🍎",ball:"⚽",cat:"🐱",dog:"🐶",egg:"🥚",fish:"�
   fox:"🦊",pot:"🍲",bus:"🚌",cup:"☕",bug:"🐛",nut:"🥜",red:"🔴",blue:"🔵",green:"🟢",yellow:"🟡",black:"⚫",white:"⚪",purple:"🟣",brown:"🟤",
   one:"1",two:"2",three:"3",four:"4",five:"5",seven:"7",eight:"8",nine:"9"};
 E2_PIC.ten="10";
+/* stages 10–17 (owner, Dec 2026: "more stages with words and sentences") */
+Object.assign(E2_PIC,{cow:"🐄",horse:"🐴",duck:"🦆",sheep:"🐑",frog:"🐸",bird:"🐦",bee:"🐝",monkey:"🐒",mouse:"🐭",elephant:"🐘",
+  mom:"👩",dad:"🧔",baby:"👶",boy:"👦",girl:"👧",grandma:"👵",grandpa:"👴",family:"👪",
+  bread:"🍞",milk:"🥛",cake:"🍰",pizza:"🍕",banana:"🍌",cheese:"🧀",water:"💧",carrot:"🥕",grapes:"🍇",candy:"🍬",
+  eye:"👁️",ear:"👂",hand:"✋",foot:"🦶",leg:"🦵",tooth:"🦷",hair:"💇",arm:"💪",
+  book:"📖",pencil:"✏️",chair:"🪑",door:"🚪",house:"🏠",car:"🚗",clock:"⏰",phone:"📱","teddy bear":"🧸",school:"🏫",
+  happy:"😀",sad:"😢",angry:"😠",tired:"😴",hot:"🥵",cold:"🥶"});
+/* items that look or mean too much alike: never offered as each other's wrong option */
+const E2_SAME=[["boy","kid"],["man","dad","grandpa"],["mouse","rat"],["bug","bee"],["girl","kid"],[2,10],[1,14],[11,16]];
 const E2_HE={apple:"תפוח",ball:"כדור",cat:"חתול",dog:"כלב",egg:"ביצה",fish:"דג",goat:"עז",hat:"כובע","ice cream":"גלידה",juice:"מיץ",kite:"עפיפון",lion:"אריה",moon:"ירח",
   nose:"אף",orange:"תפוז",pig:"חזיר",queen:"מלכה",rabbit:"ארנב",sun:"שמש",tree:"עץ",umbrella:"מטרייה",van:"טנדר",watermelon:"אבטיח",box:"קופסה","yo-yo":"יו-יו",zebra:"זברה",
   bat:"עטלף",rat:"עכברוש",map:"מפה",bag:"תיק",man:"איש",pan:"מחבת",can:"פחית",bed:"מיטה",pen:"עט",hen:"תרנגולת",ten:"עשר",net:"רשת",web:"קורי עכביש",six:"שש",lip:"שפה",
   pin:"נעץ",kid:"ילד",fox:"שועל",pot:"סיר",bus:"אוטובוס",cup:"כוס",bug:"חרק",nut:"אגוז",red:"אדום",blue:"כחול",green:"ירוק",yellow:"צהוב",black:"שחור",white:"לבן",
-  purple:"סגול",brown:"חום",one:"אחת",two:"שתיים",three:"שלוש",four:"ארבע",five:"חמש",seven:"שבע",eight:"שמונה",nine:"תשע"};
+  purple:"סגול",brown:"חום",one:"אחת",two:"שתיים",three:"שלוש",four:"ארבע",five:"חמש",seven:"שבע",eight:"שמונה",nine:"תשע",
+  cow:"פרה",horse:"סוס",duck:"ברווז",sheep:"כבשה",frog:"צפרדע",bird:"ציפור",bee:"דבורה",monkey:"קוף",mouse:"עכבר",elephant:"פיל",
+  mom:"אמא",dad:"אבא",baby:"תינוק",boy:"ילד",girl:"ילדה",grandma:"סבתא",grandpa:"סבא",family:"משפחה",
+  bread:"לחם",milk:"חלב",cake:"עוגה",pizza:"פיצה",banana:"בננה",cheese:"גבינה",water:"מים",carrot:"גזר",grapes:"ענבים",candy:"סוכרייה",
+  eye:"עין",ear:"אוזן",hand:"יד",foot:"כף רגל",leg:"רגל",tooth:"שן",hair:"שיער",arm:"זרוע",
+  book:"ספר",pencil:"עיפרון",chair:"כיסא",door:"דלת",house:"בית",car:"מכונית",clock:"שעון",phone:"טלפון","teddy bear":"דובי",school:"בית ספר",
+  happy:"שמח",sad:"עצוב",angry:"כועס",tired:"עייף",hot:"חם",cold:"קר"};
 const E2_SENT=[null,["I see a cat.","👀🐱","אני רואה חתול."],["It is a big dog.","🐕","זה כלב גדול."],["The sun is yellow.","☀️💛","השמש צהובה."],["I have a red apple.","🍎","יש לי תפוח אדום."],
-  ["This is my bag.","🎒","זה התיק שלי."],["The fish is in the box.","🐟📦","הדג בתוך הקופסה."],["I see two pigs.","🐷🐷","אני רואה שני חזירים."],["The bus is blue.","🚌💙","האוטובוס כחול."]];
+  ["This is my bag.","🎒","זה התיק שלי."],["The fish is in the box.","🐟📦","הדג בתוך הקופסה."],["I see two pigs.","🐷🐷","אני רואה שני חזירים."],["The bus is blue.","🚌💙","האוטובוס כחול."],
+  ["I like pizza.","🍕❤️","אני אוהב/ת פיצה."],["I have a dog.","🙋🐶","יש לי כלב."],["I can swim.","🏊","אני יודע/ת לשחות."],["She is happy.","👧😀","היא שמחה."],
+  ["He is my dad.","🧔","הוא אבא שלי."],["The cat is small.","🐈","החתול קטן."],["I eat a banana.","🍌","אני אוכל/ת בננה."],["The duck can swim.","🦆💧","הברווז יודע לשחות."],
+  ["Where is the ball?","⚽❓","איפה הכדור?"],["The book is on the chair.","📖🪑","הספר על הכיסא."],["The frog is green.","🐸💚","הצפרדע ירוקה."],["My mom is tall.","👩📏","אמא שלי גבוהה."],
+  ["I see three birds.","🐦🐦🐦","אני רואה שלוש ציפורים."],["It is a cow.","🐄","זו פרה."],["The baby is sad.","👶😢","התינוק עצוב."],["I have two hands.","✋✋","יש לי שתי ידיים."]];
 const E2_UNITS=[
   {t:"האותיות A–F",d:"לומדים את האותיות הראשונות – גדולות וקטנות",c:"#f59f00",ls:[{k:"L",n:["A","B"]},{k:"L",n:["C","D"]},{k:"L",n:["E","F"]},{k:"R"}]},
   {t:"האותיות G–L",d:"עוד שש אותיות ומילה לכל אות",c:"#e8590c",ls:[{k:"L",n:["G","H"]},{k:"L",n:["I","J"]},{k:"L",n:["K","L"]},{k:"R"}]},
@@ -2440,7 +2459,15 @@ const E2_UNITS=[
   {t:"קוראים מילים עם e, i, o, u",d:"עוד מילים קצרות לקריאה",c:"#0ca678",ls:[{k:"W",n:["bed","pen","hen","net","web"]},{k:"W",n:["pig","six","lip","pin","kid"]},{k:"W",n:["dog","box","fox","pot"]},{k:"W",n:["sun","bus","cup","bug","nut"]},{k:"R"}]},
   {t:"צבעים",d:"red, blue, green …",c:"#e03131",ls:[{k:"W",n:["red","blue","green","yellow"]},{k:"W",n:["black","white","purple","brown","orange"]},{k:"R"}]},
   {t:"מספרים 1–10",d:"סופרים באנגלית",c:"#2f9e44",ls:[{k:"W",n:["one","two","three","four","five"]},{k:"W",n:["six","seven","eight","nine","ten"]},{k:"R"}]},
-  {t:"משפטים קטנים",d:"מקשיבים, קוראים ומסדרים משפט",c:"#9c36b5",ls:[{k:"S",n:[1,2,3,4]},{k:"S",n:[5,6,7,8]},{k:"R"}]}
+  {t:"משפטים קטנים",d:"מקשיבים, קוראים ומסדרים משפט",c:"#9c36b5",ls:[{k:"S",n:[1,2,3,4]},{k:"S",n:[5,6,7,8]},{k:"R"}]},
+  {t:"בעלי חיים",d:"cow, horse, duck …",c:"#f08c00",ls:[{k:"W",n:["cow","horse","duck","sheep","frog"]},{k:"W",n:["bird","bee","monkey","mouse","elephant"]},{k:"R"}]},
+  {t:"המשפחה שלי",d:"mom, dad, baby …",c:"#e64980",ls:[{k:"W",n:["mom","dad","baby","boy"]},{k:"W",n:["girl","grandma","grandpa","family"]},{k:"R"}]},
+  {t:"אוכל",d:"bread, milk, pizza …",c:"#fd7e14",ls:[{k:"W",n:["bread","milk","cake","pizza","banana"]},{k:"W",n:["cheese","water","carrot","grapes","candy"]},{k:"R"}]},
+  {t:"הגוף שלי",d:"eye, ear, hand …",c:"#1098ad",ls:[{k:"W",n:["eye","ear","hand","foot"]},{k:"W",n:["leg","tooth","hair","arm"]},{k:"R"}]},
+  {t:"בבית ובבית הספר",d:"book, chair, house …",c:"#4c6ef5",ls:[{k:"W",n:["book","pencil","chair","door","school"]},{k:"W",n:["house","car","clock","phone","teddy bear"]},{k:"R"}]},
+  {t:"איך אני מרגיש/ה?",d:"happy, sad, tired …",c:"#ae3ec9",ls:[{k:"W",n:["happy","sad","angry"]},{k:"W",n:["tired","hot","cold"]},{k:"R"}]},
+  {t:"משפטים: I like, I have, I can",d:"משפטים על מה שאני אוהב/ת, מה יש לי ומה אני יודע/ת לעשות",c:"#7950f2",ls:[{k:"S",n:[9,10,11,12]},{k:"S",n:[13,14,15,16]},{k:"R"}]},
+  {t:"משפטים על כל מה שלמדנו",d:"בעלי חיים, משפחה, גוף ועוד",c:"#5f3dc4",ls:[{k:"S",n:[17,18,19,20]},{k:"S",n:[21,22,23,24]},{k:"R"}]}
 ];
 /* flat list of lessons: id, unit, kind, new items, items known so far */
 const E2_LS=(()=>{const out=[];let kL=[],kW=[],kS=[];
@@ -2493,7 +2520,9 @@ function e2Abc(){SCREEN="e2abc";scrollTo(0,0);
 /* ---------- building a lesson ---------- */
 const e2Pick=(arr,n,not)=>shuffle(arr.filter(x=>!(not||[]).includes(x))).slice(0,n);
 const e2Low=L=>L.toLowerCase();
-function e2Distract(pool,right,n,all){const p=pool.filter(x=>x!==right);const extra=all.filter(x=>x!==right&&!p.includes(x));return [...shuffle(p),...shuffle(extra)].slice(0,n)}   /* the known items first, others only when there are too few */
+const e2Short=(N,n)=>{const s=shuffle(N);return [...s.filter(w=>w.replace(/ /g,"").length<=6),...s.filter(w=>w.replace(/ /g,"").length>6)].slice(0,n)};   /* words to build: short ones first */
+const e2Same=(a,b)=>E2_SAME.some(g=>g.includes(a)&&g.includes(b));
+function e2Distract(pool,right,n,all){const p=[...new Set(pool)].filter(x=>x!==right&&!e2Same(x,right));const extra=all.filter(x=>x!==right&&!p.includes(x)&&!e2Same(x,right));return [...shuffle(p),...shuffle(extra)].slice(0,n)}   /* the known items first, others only when there are too few */
 const E2_LETTERS=E2_LET.map(x=>x[0]);
 const e2LW=L=>E2_LET.find(x=>x[0]===L);
 function e2LetterEx(t,L,known){const pool=known.length>=4?known:E2_LETTERS.slice(0,6);
@@ -2506,11 +2535,12 @@ function e2LetterEx(t,L,known){const pool=known.length>=4?known:E2_LETTERS.slice
 function e2WordEx(t,w,known){const pool=known.length>=4?known:[...known,...E2_ALLW.filter(x=>!known.includes(x)&&x.length===w.length)];
   const sim=x=>[...x].filter((c,i)=>w[i]===c).length;
   if(t==="hearW"||t==="readW")return {t,w,o:shuffle([w,...e2Distract(pool,w,2,E2_ALLW)]),a:w};
-  if(t==="picW"){const d=pool.filter(x=>x!==w).sort((a,b)=>sim(b)-sim(a)||Math.random()-.5).slice(0,2);while(d.length<2)d.push(e2Distract(E2_ALLW,w,1,E2_ALLW)[0]);return {t,w,o:shuffle([w,...d]),a:w}}
+  if(t==="picW"){const d=[...new Set(pool)].filter(x=>x!==w&&!e2Same(x,w)).sort((a,b)=>sim(b)-sim(a)||Math.random()-.5).slice(0,2);while(d.length<2)d.push(e2Distract(E2_ALLW,w,1,E2_ALLW)[0]);return {t,w,o:shuffle([w,...d]),a:w}}
   if(t==="build"){const letters=[...w.replace(/[ -]/g,"")];const extra=e2Pick("abcdefghijklmnoprstuvw".split("").filter(c=>!letters.includes(c)),letters.length>4?1:2);return {t,w,tiles:shuffle([...letters,...extra])}}
   if(t==="pairs")return {t,wset:shuffle([w,...e2Distract(pool,w,3,E2_ALLW)]).slice(0,4)}}
-function e2SentEx(t,s,known){const pool=known.length>=3?known:[1,2,3,4];
-  if(t==="hearS"||t==="readS")return {t,s,o:shuffle([s,...e2Distract(pool,s,2,[1,2,3,4,5,6,7,8])]),a:s};
+const E2_SALL=E2_SENT.map((_,i)=>i).filter(i=>i>0);
+function e2SentEx(t,s,known){const pool=known.length>=3?known:E2_SALL.slice(0,4);
+  if(t==="hearS"||t==="readS")return {t,s,o:shuffle([s,...e2Distract(pool,s,2,E2_SALL)]),a:s};
   if(t==="order"){const words=E2_SENT[s][0].replace(/\.$/,"").split(" ");let m;do m=shuffle(words);while(m.join()===words.join());return {t,s,words,tiles:m}}}
 function e2Build(l){const ex=[];
   if(l.kind==="L"){const K=l.kL;
@@ -2521,8 +2551,8 @@ function e2Build(l){const ex=[];
       ...e2Pick(U,2).map(x=>e2LetterEx("picL",x,U)),...e2Pick(U.filter(x=>x!=="Z"),2).map(x=>e2LetterEx("nextL",x,U))]),e2LetterEx("pairs",e2Pick(U,1)[0],U))}}
   else if(l.kind==="W"){const K=l.kW,N=l.n;
     if(l.k==="W"){N.forEach(w=>ex.push({t:"introW",w},e2WordEx("hearW",w,K)));
-      ex.push(...shuffle([...e2Pick(N,2).map(w=>e2WordEx("readW",w,K)),...e2Pick(N,2).map(w=>e2WordEx("build",w,K)),...e2Pick(N,N.length>3?1:2).map(w=>e2WordEx("picW",w,K))]),e2WordEx("pairs",N[0],N.length>=4?N:K))}
-    else ex.push(...shuffle([...e2Pick(N,3).map(w=>e2WordEx("hearW",w,N)),...e2Pick(N,3).map(w=>e2WordEx("readW",w,N)),...e2Pick(N,2).map(w=>e2WordEx("picW",w,N)),...e2Pick(N,2).map(w=>e2WordEx("build",w,N))]),e2WordEx("pairs",N[0],N))}
+      ex.push(...shuffle([...e2Pick(N,2).map(w=>e2WordEx("readW",w,K)),...e2Short(N,2).map(w=>e2WordEx("build",w,K)),...e2Pick(N,N.length>3?1:2).map(w=>e2WordEx("picW",w,K))]),e2WordEx("pairs",N[0],N.length>=4?N:K))}
+    else ex.push(...shuffle([...e2Pick(N,3).map(w=>e2WordEx("hearW",w,N)),...e2Pick(N,3).map(w=>e2WordEx("readW",w,N)),...e2Pick(N,2).map(w=>e2WordEx("picW",w,N)),...e2Short(N,2).map(w=>e2WordEx("build",w,N))]),e2WordEx("pairs",N[0],N))}
   else{const K=l.kS,N=l.n;
     if(l.k==="S"){N.forEach(s=>ex.push({t:"introS",s},e2SentEx("hearS",s,K)));ex.push(...shuffle([...N.map(s=>e2SentEx("order",s,K)),...e2Pick(N,2).map(s=>e2SentEx("readS",s,K))]))}
     else ex.push(...shuffle([...e2Pick(N,3).map(s=>e2SentEx("hearS",s,N)),...e2Pick(N,3).map(s=>e2SentEx("order",s,N)),...e2Pick(N,3).map(s=>e2SentEx("readS",s,N))]))}
