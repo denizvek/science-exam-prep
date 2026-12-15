@@ -172,9 +172,13 @@ button{cursor:pointer}
 .e2chip .e2ico{width:15px;height:15px;stroke-width:2.6}
 .e2ubar{height:8px;border-radius:99px;background:rgba(255,255,255,.25);overflow:hidden;margin-top:8px}.e2ubar i{display:block;height:100%;background:#fff;border-radius:99px}
 .e2unit.locked .e2uh{opacity:.85}
-.e2nodes{display:flex;flex-direction:column;align-items:center;gap:16px;padding-top:30px}
+.e2nodes{display:flex;flex-direction:column;align-items:center;gap:12px;padding-top:26px}
 .e2nw{display:flex;flex-direction:column;align-items:center;transform:translateX(var(--x));position:relative}
 .e2nw:has(.e2go){margin-top:44px}
+.e2lab{position:absolute;top:8px;width:min(150px,32vw);display:flex;flex-direction:column;gap:1px;background:var(--surface);border:2px solid color-mix(in srgb,var(--uc) 30%,var(--line));border-radius:14px;padding:6px 10px;line-height:1.25;text-align:start;pointer-events:none}
+.e2lab.l{right:calc(100% + 14px)}.e2lab.r{left:calc(100% + 14px)}
+.e2lab b{font-size:.88rem;color:color-mix(in srgb,var(--uc) 75%,var(--ink))}.e2lab small{font-size:.74rem;color:var(--muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.e2nw.off .e2lab{opacity:.55;border-style:dashed}
 .e2ico{width:34px;height:34px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
 .e2node{position:relative;width:74px;height:68px;border-radius:50%;border:0;display:grid;place-items:center;color:#fff;cursor:pointer;transition:transform .1s;
   background:radial-gradient(circle at 50% 28%,color-mix(in srgb,var(--uc) 70%,#fff),var(--uc) 62%);box-shadow:0 7px 0 color-mix(in srgb,var(--uc) 58%,#000),inset 0 -3px 0 rgba(0,0,0,.08)}
@@ -2550,7 +2554,9 @@ function e2PathHTML(){const e=E2P(),C=PC(),LS=C.ls,cur=LS.findIndex((l,i)=>!e.do
     <div class="e2nodes">${mine.map(({l,i})=>{const st=e.done[l.id],open=e2Open(i),isC=i===cur,x=zig[g++%zig.length];
       const key=l.svg||(l.k==="R"?"trophy":l.k==="S"?"chat":l.k==="W"?"words":l.k==="L"?null:"pencil");
       const ic=!open?e2Svg("lock"):key?e2Svg(key):`<span dir="ltr" class="e2lt">${l.n.join(" ")}</span>`;
-      return `<div class="e2nw" style="--x:${x}px">${isC?`<span class="e2go">${st?"שוב?":"מתחילים!"}</span>`:""}<button class="e2node${st?" done":""}${isC?" cur":""}${open?"":" lock"}${l.k==="R"?" rev":""}" data-e2l="${i}" ${open?"":"disabled"} aria-label="${l.k==="R"?"חזרה":"שיעור"} ${l.li+1}">${ic}${st?`<span class="e2badge">${e2Svg("check")}</span>`:""}</button>
+      const lab=l.lab||(l.k==="R"?["חזרה על השלב",""]:l.k==="L"?["אותיות חדשות",l.n.map(L=>L+" "+L.toLowerCase()).join(" · ")]:l.k==="S"?["משפטים",E2_SENT[l.n[0]][0]]:["מילים חדשות",l.n.slice(0,3).join(", ")+(l.n.length>3?" …":"")]);
+      const side=x>0||(x===0&&g%8===1)?"l":"r";
+      return `<div class="e2nw${open?"":" off"}" style="--x:${x}px"><span class="e2lab ${side}"><b>${lab[0]}</b>${lab[1]?`<small dir="ltr">${esc(lab[1])}</small>`:""}</span>${isC?`<span class="e2go">${st?"שוב?":"מתחילים!"}</span>`:""}<button class="e2node${st?" done":""}${isC?" cur":""}${open?"":" lock"}${l.k==="R"?" rev":""}" data-e2l="${i}" ${open?"":"disabled"} aria-label="${l.k==="R"?"חזרה":"שיעור"} ${l.li+1}">${ic}${st?`<span class="e2badge">${e2Svg("check")}</span>`:""}</button>
         <span class="e2st">${st?[1,2,3].map(k=>e2Svg("star",k<=st?"on":"")).join(""):l.k==="R"?"חזרה":""}</span></div>`}).join("")}</div></section>`}).join("")}
   <section class="panel stack" style="text-align:center"><div style="font-size:2.4rem">${C.mascot}</div><b>${C.tipT}</b><span class="muted">${C.tip}</span></section>`}
 function e2Bind(){root.querySelectorAll("[data-e2l]").forEach(b=>b.onclick=()=>e2Start(+b.dataset.e2l));const a=document.getElementById("e2abc");if(a)a.onclick=e2Abc}
@@ -2730,10 +2736,13 @@ const ENGLISH_G5_PATH=(()=>{
   const tipOf=les=>{const l=WL[les];return l?{title:l.title,pts:l.pts}:null};
   /* lesson kinds: W = new words (cards + exercises), Q = questions of the bank, P = a text or a story, R = review of the stage */
   const wordStage=(t,list,les,wsize)=>{const ws=WD.filter(w=>w.l===list);
-    U(t,ws.slice(0,4).map(w=>w.en).join(", ")+" …",[...chunks(ws,wsize||4).map(g=>({k:"W",words:g.map(w=>w.en)})),...chunks(qs(null,les).filter(q=>q.w==="vocab"||q.w==="basic"),10).map(g=>({k:"Q",qs:g.map(q=>q.id)})),{k:"R"}])};
-  const bankStage=(t,d,parts,extra)=>{const ls=[];parts.forEach(([w,les,size])=>chunks(qs(w,les),size||9).forEach((g,j)=>ls.push({k:"Q",qs:g.map(q=>q.id),tip:j===0?tipOf(les):null,ic:w==="spell"?"keyboard":"pencil"})));
+    U(t,ws.slice(0,4).map(w=>w.en).join(", ")+" …",[...chunks(ws,wsize||4).map(g=>({k:"W",words:g.map(w=>w.en)})),...chunks(qs(null,les).filter(q=>q.w==="vocab"||q.w==="basic"),10).map((g,j,a)=>({k:"Q",qs:g.map(q=>q.id),lab:["תרגול המילים"+(a.length>1?` · ${j+1}`:""),""]})),{k:"R"}])};
+  /* the label beside each lesson on the path: a Hebrew title and an English example line */
+  const TOPIC={e5g1:["כינויי גוף","I, you, he, she …"],e5g2:["מי זה?","he, she, it, we, they"],e5g4:["של מי?","my, his, her, their"],e5g3:["am / is / are",""],e5b2:["משפט שלילה","isn't · aren't"],
+    e5b3:["שמות תואר","tall, happy, dirty …"],e5b4:["בונים משפטים","He is tall."],adjs:["משפטי תיאור","I am happy."],e5w1:["אות, מילה, משפט","letter, word, sentence"],e5w2:["תרגום משפטים","She has a cat."],e5w3:["איות","notebook, everyone …"]};
+  const bankStage=(t,d,parts,extra)=>{const ls=[];parts.forEach(([w,les,size])=>{const gs=chunks(qs(w,les),size||9);gs.forEach((g,j)=>{const tp=TOPIC[les||w]||["תרגול",""];ls.push({k:"Q",qs:g.map(q=>q.id),tip:j===0?tipOf(les):null,ic:w==="spell"?"keyboard":"pencil",lab:[tp[0]+(gs.length>1?` · ${j+1}`:""),tp[1]]})})});
     U(t,d,[...(extra||[]),...ls,{k:"R"}])};
-  const passStage=(t,d,keys,ic)=>{const ls=[];keys.forEach(k=>{const p=E.PASSAGES[k],all=QB.filter(q=>q.ctx===k);chunks(all,8).forEach((g,j)=>ls.push({k:"P",pass:k,listen:!!p.listen,qs:g.map(q=>q.id),ic,part:j}))});U(t,d,ls)};
+  const passStage=(t,d,keys,ic)=>{const ls=[];keys.forEach(k=>{const p=E.PASSAGES[k],all=QB.filter(q=>q.ctx===k);chunks(all,8).forEach((g,j)=>ls.push({k:"P",pass:k,listen:!!p.listen,qs:g.map(q=>q.id),ic,part:j,lab:[(p.listen?"האזנה":ic==="file"?"טקסט מהכיתה":"קריאה")+(j?" · המשך":""),p.t]}))});U(t,d,ls)};
 
   wordStage("מילים חדשות 1","u1","e5u1");
   wordStage("מילים חדשות 2","u2","e5u2");
@@ -2760,7 +2769,8 @@ const ENGLISH_G5_PATH=(()=>{
   const ls=[];units.forEach((u,ui)=>{const stageQs=[],stageWs=[];u.ls.forEach((l,li)=>{
     if(l.words)stageWs.push(...l.words);if(l.qs)stageQs.push(...l.qs);
     const svg=l.k==="R"?"trophy":l.k==="W"?"words":l.ic||"pencil";
-    ls.push({id:`e5p${ui+1}l${li+1}`,ui,li,...l,ic:null,svg,k:l.k==="P"?"Q":l.k,kind:l.k,stW:l.k==="R"?stageWs.slice():null,stQ:l.k==="R"?stageQs.slice():null})})});
+    const lab=l.lab||(l.k==="W"?[`${l.words.length} מילים חדשות`,l.words.slice(0,3).join(", ")+(l.words.length>3?" …":"")]:l.k==="R"?["חזרה על השלב",""]:["תרגול",""]);
+    ls.push({id:`e5p${ui+1}l${li+1}`,ui,li,...l,lab,ic:null,svg,k:l.k==="P"?"Q":l.k,kind:l.k,stW:l.k==="R"?stageWs.slice():null,stQ:l.k==="R"?stageQs.slice():null})})});
 
   /* ---------- exercises ---------- */
   const QBY=Object.fromEntries(QB.map(q=>[q.id,q]));

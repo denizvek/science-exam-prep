@@ -121,7 +121,9 @@ function e2PathHTML(){const e=E2P(),C=PC(),LS=C.ls,cur=LS.findIndex((l,i)=>!e.do
     <div class="e2nodes">${mine.map(({l,i})=>{const st=e.done[l.id],open=e2Open(i),isC=i===cur,x=zig[g++%zig.length];
       const key=l.svg||(l.k==="R"?"trophy":l.k==="S"?"chat":l.k==="W"?"words":l.k==="L"?null:"pencil");
       const ic=!open?e2Svg("lock"):key?e2Svg(key):`<span dir="ltr" class="e2lt">${l.n.join(" ")}</span>`;
-      return `<div class="e2nw" style="--x:${x}px">${isC?`<span class="e2go">${st?"שוב?":"מתחילים!"}</span>`:""}<button class="e2node${st?" done":""}${isC?" cur":""}${open?"":" lock"}${l.k==="R"?" rev":""}" data-e2l="${i}" ${open?"":"disabled"} aria-label="${l.k==="R"?"חזרה":"שיעור"} ${l.li+1}">${ic}${st?`<span class="e2badge">${e2Svg("check")}</span>`:""}</button>
+      const lab=l.lab||(l.k==="R"?["חזרה על השלב",""]:l.k==="L"?["אותיות חדשות",l.n.map(L=>L+" "+L.toLowerCase()).join(" · ")]:l.k==="S"?["משפטים",E2_SENT[l.n[0]][0]]:["מילים חדשות",l.n.slice(0,3).join(", ")+(l.n.length>3?" …":"")]);
+      const side=x>0||(x===0&&g%8===1)?"l":"r";
+      return `<div class="e2nw${open?"":" off"}" style="--x:${x}px"><span class="e2lab ${side}"><b>${lab[0]}</b>${lab[1]?`<small dir="ltr">${esc(lab[1])}</small>`:""}</span>${isC?`<span class="e2go">${st?"שוב?":"מתחילים!"}</span>`:""}<button class="e2node${st?" done":""}${isC?" cur":""}${open?"":" lock"}${l.k==="R"?" rev":""}" data-e2l="${i}" ${open?"":"disabled"} aria-label="${l.k==="R"?"חזרה":"שיעור"} ${l.li+1}">${ic}${st?`<span class="e2badge">${e2Svg("check")}</span>`:""}</button>
         <span class="e2st">${st?[1,2,3].map(k=>e2Svg("star",k<=st?"on":"")).join(""):l.k==="R"?"חזרה":""}</span></div>`}).join("")}</div></section>`}).join("")}
   <section class="panel stack" style="text-align:center"><div style="font-size:2.4rem">${C.mascot}</div><b>${C.tipT}</b><span class="muted">${C.tip}</span></section>`}
 function e2Bind(){root.querySelectorAll("[data-e2l]").forEach(b=>b.onclick=()=>e2Start(+b.dataset.e2l));const a=document.getElementById("e2abc");if(a)a.onclick=e2Abc}
