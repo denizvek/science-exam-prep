@@ -20889,6 +20889,10 @@ function wgEnd(){const X=WG;clearInterval(X.tick);WG=null;const t=Math.round((Da
 const FB_KINDS=[["idea","💡","רעיון לשיפור"],["bug","🐞","משהו לא עובד"],["question","❓","טעות בשאלה או בתשובה"]];
 const FB_SUBJ={science:"מדעים",english:"אנגלית",enpath:"אנגלית בשלבים",hebrew:"שפה",math:"מתמטיקה",gifted:"מחוננים"};
 const ADM=()=>ls.get("adminCode","");
+/* email alert for every new suggestion (Web3Forms; its access key is public by design – it only sends to the owner's address). Empty = off. */
+const W3F_KEY="";
+function fbMail(kind,t,subj){if(!W3F_KEY)return;const K=Object.fromEntries(FB_KINDS.map(([k,ic,x])=>[k,ic+" "+x]));
+  fetch("https://api.web3forms.com/submit",{method:"POST",headers:{"Content-Type":"application/json",Accept:"application/json"},body:JSON.stringify({access_key:W3F_KEY,subject:`${K[kind]||"הצעה"} – ${me.name} (${me.cls||""})`,from_name:"אפליקציית ההכנה למבחנים",name:me.name,"כיתה":me.cls||"","מקצוע":subj,"סוג":K[kind]||kind,message:t})}).catch(()=>{})}
 function fbOpen(){
   if(document.querySelector(".role"))return;
   let kind="idea";
@@ -20910,7 +20914,7 @@ function fbOpen(){
     if(!LIVE_ON){msg("אין חיבור לשרת – אי אפשר לשלוח כרגע.","bad");return}
     const b=el.querySelector("#fbs");b.disabled=true;b.textContent="שולח…";
     const r=await rpc("send_feedback",{p_id:me.id,p_name:me.name,p_cls:me.cls||"",p_subject:(VISITING()?"צפייה בכיתה "+GRADE+": ":"")+(FB_SUBJ[SUBJECT]||SUBJECT),p_kind:kind,p_text:t,p_screen:SCREEN||""});
-    if(r===true){el.querySelector("div").innerHTML=`<div style="font-size:2.6rem;text-align:center">🙏</div><h2>תודה רבה!</h2><p class="why" style="text-align:center">ההצעה נשלחה. כל רעיון עוזר לשפר את האפליקציה.</p><button class="btn primary block" id="fbok">סגירה</button>`;el.querySelector("#fbok").onclick=()=>el.remove()}
+    if(r===true){fbMail(kind,t,(FB_SUBJ[SUBJECT]||SUBJECT));el.querySelector("div").innerHTML=`<div style="font-size:2.6rem;text-align:center">🙏</div><h2>תודה רבה!</h2><p class="why" style="text-align:center">ההצעה נשלחה. כל רעיון עוזר לשפר את האפליקציה.</p><button class="btn primary block" id="fbok">סגירה</button>`;el.querySelector("#fbok").onclick=()=>el.remove()}
     else{b.disabled=false;b.textContent="שליחה ✉️";msg(r===false?"שלחת כבר 5 הודעות היום – אפשר לשלוח שוב מחר. תודה!":"השליחה לא הצליחה. בדקו שיש אינטרנט ונסו שוב.","bad")}
   };
   setTimeout(()=>el.querySelector("#fbt").focus(),50);
