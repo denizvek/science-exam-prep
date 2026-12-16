@@ -305,6 +305,28 @@ button{cursor:pointer}
 @keyframes e2spout{0%,40%{transform:scaleY(0);opacity:0}55%{transform:scaleY(1);opacity:1}100%{transform:scaleY(1.2);opacity:0}}
 @keyframes e2flowv{to{stroke-dashoffset:-24}}
 @media (prefers-reduced-motion:reduce){.e2msvg .an,.e2me,.e2pin.cur{animation:none!important}}
+/* 🎮 word-match game */
+.wgsets{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+.wgset{border:2px solid var(--line);background:var(--surface);color:var(--ink);border-radius:18px;padding:12px;display:flex;flex-direction:column;gap:4px;align-items:flex-start;text-align:start;cursor:pointer;box-shadow:0 4px 0 var(--line)}
+.wgset:active{transform:translateY(3px);box-shadow:0 1px 0 var(--line)}.wgset b{font-size:1.05rem}
+.wgpanel{background:linear-gradient(135deg,#4c6ef5,#7048e8);color:#fff;border:0}.wgpanel .muted{color:#e5dbff}
+.wgboard{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:14px 0;padding:12px;border-radius:24px;background:linear-gradient(160deg,#4263eb,#5f3dc4);box-shadow:var(--shadow)}
+.wgside{display:grid;grid-template-columns:1fr 1fr;gap:10px;align-content:start}
+.wgt{min-height:62px;border:0;border-radius:16px;padding:6px 4px;font:800 1.06rem/1.15 var(--display);cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;overflow-wrap:break-word;hyphens:none;transition:transform .12s,opacity .3s}
+.wgt.en{background:linear-gradient(#fff,#e7f0ff);color:#1c3d8f;box-shadow:0 4px 0 #9fb4e8}
+.wgt.he{background:linear-gradient(#fff3bf,#ffd43b);color:#5c3c00;box-shadow:0 4px 0 #e0a800}
+.wgt:active{transform:translateY(3px)}.wgt.long{font-size:.84rem}
+.wgt.sel{background:linear-gradient(#ffdeeb,#f783ac);color:#7a1145;box-shadow:0 4px 0 #c2255c;transform:scale(1.05)}
+.wgt.ok{background:linear-gradient(#d3f9d8,#69db7c);color:#0b5d1e;box-shadow:0 4px 0 #2f9e44;animation:wgpop .38s forwards}
+.wgt.no{background:linear-gradient(#ffe3e3,#ff8787);color:#7a0d0d;box-shadow:0 4px 0 #c92a2a;animation:e2shake .45s}
+.wgt.hint{outline:3px solid #fff;outline-offset:2px}
+.wgt.in{animation:wgin .35s ease-out}
+.wgt.empty{background:rgba(255,255,255,.12);border:2px dashed rgba(255,255,255,.3);box-shadow:none;cursor:default}
+.wgpic{font-size:1.25rem;line-height:1}
+.wgclock{font-weight:800;background:var(--surface);border-radius:99px;padding:2px 10px;box-shadow:var(--shadow)}
+@keyframes wgpop{50%{transform:scale(1.12)}100%{transform:scale(.6);opacity:0}}
+@keyframes wgin{from{transform:translateY(16px) scale(.8);opacity:0}to{transform:none;opacity:1}}
+@media (prefers-reduced-motion:reduce){.wgt.ok,.wgt.in{animation:none}}
 .e2abc{display:grid;grid-template-columns:repeat(auto-fill,minmax(78px,1fr));gap:8px}
 .e2abct{border:2px solid var(--line);background:var(--surface);color:var(--ink);border-radius:16px;padding:8px 4px;display:flex;flex-direction:column;align-items:center;cursor:pointer;font-family:var(--display)}
 .e2abct b{font-size:1.5rem}.e2abct span{font-size:1.6rem}
@@ -19601,6 +19623,63 @@ function pickSubject(){
     if(b.dataset.subj===SUBJECT){el.remove();ENTRY_DONE=false;home();return}
     clearTimeout(syncT);setSubj(me.id,b.dataset.subj);location.reload()});
 }
+/* ---------- 🎮 word-match game (owner, Dec 2026): English words on one side, Hebrew on the other; tap a word and then its translation,
+   a matched pair disappears and new words come in. A wrong match only shakes – the answer is never shown. Extra practice: no effect on the meter. ---------- */
+const WG_ON=()=>SUBJECT==="english"||SUBJECT==="enpath";
+function wgSets(){const out=[],add=(k,t,pairs)=>{const seen=new Set(),p=pairs.filter(([en,he])=>en&&he&&!seen.has(en)&&seen.add(en));if(p.length>=6)out.push({k,t,pairs:p})};
+  if(GRADE==="ב"){const all=[];E2_UNITS.forEach(u=>{const w=[...new Set(u.ls.filter(l=>l.k==="W").flatMap(l=>l.n))];if(w.length){const pr=w.map(x=>[x,E2_HE[x],E2_PIC[x]]);add("u"+u.t,u.t,pr);all.push(...pr)}});
+    add("all","🎲 כל המילים",all)}
+  else if(GRADE==="ה"){const E=ENGLISH_G5,names={u1:"New Words 1",u2:"New Words 2",u3:"New Words 3",u4:"New Words 4",v1:"Basic Words 1",v2:"Basic Words 2",v3:"Basic Words 3"};
+    Object.keys(names).forEach(l=>add(l,names[l],E.WORDS.filter(w=>w[2]===l).map(w=>[w[0],w[1]])));add("adj","מילות תיאור",E.ADJ);add("pron","כינויי גוף",E.PRON||[]);
+    add("all","🎲 כל המילים",[...E.WORDS.map(w=>[w[0],w[1]]),...E.ADJ])}
+  else{const W=EN_WORDS.map(w=>[w[0],w[1]]);for(let i=0;i<W.length;i+=20)add("w"+i,`מילים ${i+1}–${Math.min(i+20,W.length)}`,W.slice(i,i+20));add("all","🎲 כל המילים",W)}
+  return out}
+function wgMenu(){SCREEN="wgmenu";scrollTo(0,0);const sets=wgSets(),best=P.wg||{};
+  root.innerHTML=`${topbar("home")}<section class="panel stack wgmenu"><h2>🎮 משחק התאמה</h2>
+  <p class="muted">לוחצים על מילה באנגלית – ואז על הפירוש שלה בעברית. זוג נכון נעלם ומגיעות מילים חדשות. כמה מהר תסיימו?</p>
+  <div class="wgsets">${sets.map(s=>`<button class="wgset" data-wg="${esc(s.k)}"><b>${s.t}</b><span class="small muted">${Math.min(s.pairs.length,wgN(s))} זוגות${best[s.k]?` · 🏅 ${fmtSec(best[s.k].t)}${best[s.k].s?" "+"⭐".repeat(best[s.k].s):""}`:""}</span></button>`).join("")}</div></section>`;
+  bindNav();root.querySelectorAll("[data-wg]").forEach(b=>b.onclick=()=>wgStart(sets.find(s=>s.k===b.dataset.wg)))}
+const wgN=s=>s.k==="all"?(GRADE==="ב"?24:30):s.pairs.length>24?24:s.pairs.length;
+const fmtSec=t=>`${Math.floor(t/60)}:${String(t%60).padStart(2,"0")}`;
+let WG=null;
+function wgStart(set){const pairs=shuffle(set.pairs).slice(0,wgN(set)).map(([en,he,pic],id)=>({id,en,he,pic})),S=GRADE==="ב"?8:10;
+  WG={set,pairs,queue:pairs.slice(S),en:Array(S).fill(null),he:Array(S).fill(null),sel:null,done:0,miss:0,combo:0,t0:Date.now(),lock:false};
+  const first=pairs.slice(0,S),hs=shuffle(first.map((_,i)=>i));first.forEach((p,i)=>{WG.en[i]=p;WG.he[hs[i]]=p});
+  SCREEN="wg";scrollTo(0,0);
+  root.innerHTML=`<div class="e2head"><button class="e2x" id="wgx" aria-label="יציאה מהמשחק">✕</button><div class="bar e2bar"><i id="wgbar" style="width:0%"></i></div><span class="wgclock num" id="wgclock">0:00</span><span class="e2combo" id="wgcombo"></span></div>
+  <div class="wgboard" dir="ltr"><div class="wgside en" id="wgen"></div><div class="wgside he" id="wghe"></div></div>
+  <p class="small muted" style="text-align:center">לוחצים על מילה באנגלית ואחר כך על הפירוש שלה 👆</p>`;
+  document.getElementById("wgx").onclick=()=>{if(WG.done===0||confirm("לצאת מהמשחק?")){clearInterval(WG.tick);WG=null;wgMenu()}};
+  WG.tick=setInterval(()=>{const c=document.getElementById("wgclock");if(!c||!WG)return clearInterval(WG&&WG.tick);c.textContent=fmtSec(Math.floor((Date.now()-WG.t0)/1000))},500);
+  wgDraw()}
+function wgTile(side,i,p,fresh){return p?`<button class="wgt ${side}${fresh?" in":""}${p[side].length>(side==="en"?8:13)?" long":""}" data-s="${side}" data-i="${i}">${side==="he"&&p.pic?`<span class="wgpic">${p.pic}</span>`:""}<span ${side==="en"?'dir="ltr"':'dir="rtl"'}>${esc(p[side])}</span></button>`:`<span class="wgt empty"></span>`}
+function wgDraw(freshEn=[],freshHe=[]){const X=WG;["en","he"].forEach(s=>{document.getElementById("wg"+s).innerHTML=X[s].map((p,i)=>wgTile(s,i,p,(s==="en"?freshEn:freshHe).includes(i))).join("")});
+  document.getElementById("wgbar").style.width=Math.round(100*X.done/X.pairs.length)+"%";
+  root.querySelectorAll(".wgt[data-s]").forEach(b=>b.onclick=()=>wgTap(b))}
+function wgTap(b){const X=WG;if(!X||X.lock)return;const s=b.dataset.s,i=+b.dataset.i,p=X[s][i];if(!p)return;
+  if(s==="en"){root.querySelectorAll(".wgt.en.sel").forEach(x=>x.classList.remove("sel"));b.classList.add("sel");X.sel=i;
+    if(GRADE==="ב")e2Play([p.en]);else if(SAY_OK){speechSynthesis.cancel();say(p.en)}return}
+  if(X.sel==null){const f=root.querySelector(".wgt.en");if(f){f.classList.add("hint");setTimeout(()=>f.classList.remove("hint"),700)}return}
+  const e=X.en[X.sel],eb=root.querySelector(`.wgt.en[data-i="${X.sel}"]`);
+  if(e.he===p.he){X.lock=true;X.combo++;X.done++;e2Fx(true);[eb,b].forEach(x=>{x.classList.remove("sel");x.classList.add("ok")});
+    const ci=X.sel;X.sel=null;const cc=document.getElementById("wgcombo");cc.textContent=X.combo>=3?`🔥 ${X.combo}`:"";
+    setTimeout(()=>{X.en[ci]=null;X.he[i]=null;X.lock=false;wgRefill()},380)}
+  else{X.miss++;X.combo=0;e2Fx(false);document.getElementById("wgcombo").textContent="";[eb,b].forEach(x=>{x.classList.add("no");setTimeout(()=>x.classList.remove("no"),500)});
+    eb.classList.remove("sel");X.sel=null}}
+function wgRefill(){const X=WG;if(!X)return;const eE=X.en.map((p,i)=>p?-1:i).filter(i=>i>=0),eH=X.he.map((p,i)=>p?-1:i).filter(i=>i>=0);
+  /* new words arrive two at a time, so the new English word and its Hebrew partner do not simply appear together */
+  if(X.queue.length&&(eE.length>=2||X.queue.length===1||X.en.every(p=>!p))){const n=Math.min(eE.length,X.queue.length),fr=X.queue.splice(0,n),hs=shuffle(eH).slice(0,n);
+    fr.forEach((p,k)=>{X.en[eE[k]]=p;X.he[hs[k]]=p});wgDraw(eE.slice(0,n),hs)}
+  else wgDraw();
+  if(X.done===X.pairs.length)wgEnd()}
+function wgEnd(){const X=WG;clearInterval(X.tick);WG=null;const t=Math.round((Date.now()-X.t0)/1000),stars=X.miss===0?3:X.miss<=3?2:1;
+  P.wg=P.wg||{};const b=P.wg[X.set.k],rec=!b||t<b.t;P.wg[X.set.k]={t:rec?t:b.t,s:Math.max(stars,b?b.s||0:0),n:((b&&b.n)||0)+1};save();
+  root.innerHTML=`<section class="e2card e2done"><div style="font-size:3.4rem">🎮</div><h1>${rec&&b?"שיא חדש!":"כל הכבוד!"}</h1>
+    <div class="e2stars">${[1,2,3].map(k=>`<span class="${k<=stars?"on":""}">⭐</span>`).join("")}</div>
+    <div class="row" style="justify-content:center;flex-wrap:wrap"><span class="pill xp">⏱ ${fmtSec(t)}</span><span class="pill good">✔ ${X.pairs.length} זוגות</span><span class="pill">${X.miss===1?"✖ טעות אחת":X.miss?`✖ ${X.miss} טעויות`:"בלי אף טעות!"}</span></div>
+    <p class="muted">${b?`השיא שלך בסט הזה: ${fmtSec(P.wg[X.set.k].t)}`:"זה השיא הראשון שלך בסט הזה – נסו לשבור אותו!"}</p>
+    <button class="btn primary block" id="wgagain">עוד סיבוב ←</button><button class="btn ghost block" id="wgsets">בחירת סט אחר</button><button class="btn ghost block" data-nav="home">חזרה לדף הבית</button></section>`;
+  confetti();scrollTo(0,0);bindNav();document.getElementById("wgagain").onclick=()=>wgStart(X.set);document.getElementById("wgsets").onclick=wgMenu}
 function home(){
   if(!me)return onboarding();
   if(newVersion)reloadOnce();
@@ -19654,7 +19733,7 @@ function home(){
     <h2>🆕 נוסף חומר חדש ב-${st.length} שיעורים</h2>
     <p class="muted">הוספנו לשיעורים חומר מדפי המידע, והוא חלק מהמבחן. קראו כל שיעור שוב וענו על שאלת הבדיקה – ומד הלמידה יחזור לעלות.</p>
     <div class="profiles">${st.map(x=>`<button data-redo="${x.w.id}:${x.i}">📖 ${x.l.title}</button>`).join("")}</div></section>`:""})()}
-  ${DAILY?hPlanHTML():PATH?e2PathHTML():""}<div class="worlds${WORLDS.length===4?" four":""}" ${NOEXAM?"hidden":""}>${WORLDS.map(w=>{const wm=worldMeter(w.id),d=w.lessons.filter(l=>lessonDone(l.id)).length;return `<button class="world w-${w.id}" data-nav="world:${w.id}">
+  ${WG_ON()?`<section class="panel stack wgpanel"><div class="row between" style="align-items:center;gap:12px;flex-wrap:wrap"><div class="stack" style="gap:2px"><h2>🎮 משחק התאמה</h2><span class="small muted">מתאימים מילה באנגלית לפירוש שלה – נגד השעון</span></div><button class="btn xp" id="wgGo">לשחק ←</button></div></section>`:""}${DAILY?hPlanHTML():PATH?e2PathHTML():""}<div class="worlds${WORLDS.length===4?" four":""}" ${NOEXAM?"hidden":""}>${WORLDS.map(w=>{const wm=worldMeter(w.id),d=w.lessons.filter(l=>lessonDone(l.id)).length;return `<button class="world w-${w.id}" data-nav="world:${w.id}">
     <div class="art">${ILL[w.art]()}</div>
     <div class="body"><span class="tag">${w.tag} · ${w.practiceOnly?"תרגול בלבד":w.lessons.length?`${d}/${w.lessons.length} שיעורים`:"כרטיסיות, תרגול ודף עבודה"}</span><h3>${w.name}</h3><span class="small muted">${w.blurb}</span>
     <div class="row between"><div class="bar" style="flex:1"><i style="width:${wm}%"></i></div><b class="num small">${wm}%</b></div></div></button>`}).join("")}</div>
@@ -19670,7 +19749,7 @@ function home(){
     <h2>🌙 חזרה לפני המבחן</h2>
     <div class="row" style="flex-wrap:wrap"><button class="btn xp" data-nav="refresh" style="flex:1;min-width:150px">🎯 החזרה האישית שלי</button><button class="btn primary" data-nav="classlike:fill" style="flex:1;min-width:150px">📝 כמו במבחן בכיתה</button></div>
   </section>`;
-  bindNav();if(DAILY)bindPlan();if(PATH)e2Bind();
+  bindNav();if(DAILY)bindPlan();if(PATH)e2Bind();const wgb=document.getElementById("wgGo");if(wgb)wgb.onclick=wgMenu;
   document.getElementById("share").onclick=()=>shareSheet();
   drawDuelList();
   root.querySelectorAll("[data-redo]").forEach(b=>b.onclick=()=>{const [w,i]=b.dataset.redo.split(":");lesson(w,+i);scrollTo(0,0)});
@@ -19983,7 +20062,7 @@ const BI_SKIP="script,style,template,input,textarea,select,button,a,details,summ
 const isHe=c=>/[֐-׿]/.test(c),isLa=c=>/[A-Za-z]/.test(c);
 function biText(el){let t="";const w=n=>{for(const c of n.childNodes){if(c.nodeType===3)t+=c.nodeValue;else if(c.nodeType===1&&!BI_ATOM(c))w(c)}};w(el);return t}
 function biOk(el){/* a block whose content is only inline text and formatting */
-  if(/^(SCRIPT|STYLE|TEMPLATE|NOSCRIPT|TEXTAREA|OPTION|TITLE)$/.test(el.tagName)||el.closest("script,style,template,svg,.msvg,.passage,.lisbox,[contenteditable],.biline,.e2card:not(.bi),.e2abc,.e2nodes,.e2map,.e2stats,.e2read,.e2w,.e2tiles,.e2slots,.e2line"))return false;
+  if(/^(SCRIPT|STYLE|TEMPLATE|NOSCRIPT|TEXTAREA|OPTION|TITLE)$/.test(el.tagName)||el.closest("script,style,template,svg,.msvg,.passage,.lisbox,[contenteditable],.biline,.e2card:not(.bi),.e2abc,.e2nodes,.e2map,.wgboard,.wgsets,.e2stats,.e2read,.e2w,.e2tiles,.e2slots,.e2line"))return false;
   if(BI_INLINE.has(el.tagName)&&el.tagName!=="LABEL"&&getComputedStyle(el).display==="inline")return false;
   for(const d of el.querySelectorAll("*")){if(d.closest("svg")&&d.tagName!=="svg")continue;
     if(d.matches(BI_SKIP))return false;if(BI_ATOM(d))continue;if(!BI_INLINE.has(d.tagName))return false;
