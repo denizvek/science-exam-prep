@@ -378,3 +378,5 @@ create table if not exists public.login_fail (h text not null, at timestamptz no
 --   admin_ok(p_code) (internal; a wrong code is counted in login_fail as 'admin', 10 an hour), admin_check(p_code) → boolean
 --   admin_feedback(p_code) → the last 300 messages (empty for a wrong code); admin_feedback_set(p_code, p_fid, p_done, p_delete)
 -- To change the code: update public.admin_key set h = encode(sha256(convert_to('<new code>','UTF8')),'hex');
+-- Migration feedback_images: table feedback_img (fid → feedback, data = JPEG data URL ≤600KB, max 3 per message);
+--   send_feedback gained p_images jsonb default null; admin_feedback returns imgs (count); admin_feedback_img(p_code, p_fid) → the images.
