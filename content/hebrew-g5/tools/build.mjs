@@ -24,9 +24,9 @@ function checkQ(q, passIds, where) {
     if (!q.e) err(`${q.id}: missing explanation`);
   } else if (q.type === "order") {   // items in the right order
     if (!Array.isArray(q.items) || q.items.length < 4) err(`${q.id}: order needs >=4 items`);
-  } else if (q.type === "cloze") {   // text with {0},{1}…; each blank: [right, wrong…]
+  } else if (q.type === "cloze") {   // text with {0},{1}…; each blank: [right, wrong…] (2+ options, e.g. כן/לא)
     const n = (q.text || "").match(/\{\d+\}/g) || [];
-    if (!Array.isArray(q.blanks) || n.length !== q.blanks.length || q.blanks.some(b => b.length < 3)) err(`${q.id}: cloze blanks do not match the text`);
+    if (!Array.isArray(q.blanks) || n.length !== q.blanks.length || q.blanks.some(b => b.length < 2)) err(`${q.id}: cloze blanks do not match the text`);
   } else if (q.type === "fill") {    // a short form; each field: label + accepted answers
     if (!Array.isArray(q.fields) || q.fields.some(f => !f.l || !f.a?.length)) err(`${q.id}: fill needs fields {l, a[]}`);
   } else if (q.type === "open") {
