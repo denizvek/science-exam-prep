@@ -20865,6 +20865,69 @@ function wgEnd(){const X=WG;clearInterval(X.tick);WG=null;const t=Math.round((Da
     <p class="muted">${b?`השיא שלך בסט הזה: ${fmtSec(P.wg[X.set.k].t)}`:"זה השיא הראשון שלך בסט הזה – נסו לשבור אותו!"}</p>
     <button class="btn primary block" id="wgagain">עוד סיבוב ←</button><button class="btn ghost block" id="wgsets">בחירת סט אחר</button><button class="btn ghost block" data-nav="home">חזרה לדף הבית</button></section>`;
   confetti();scrollTo(0,0);bindNav();document.getElementById("wgagain").onclick=()=>wgStart(X.set);document.getElementById("wgsets").onclick=wgMenu}
+/* ---------- 💡 suggestions to improve the app (owner, Dec 2026): sent to the server, read on the owner's 📬 screen (admin code) ---------- */
+const FB_KINDS=[["idea","💡","רעיון לשיפור"],["bug","🐞","משהו לא עובד"],["question","❓","טעות בשאלה או בתשובה"]];
+const FB_SUBJ={science:"מדעים",english:"אנגלית",enpath:"אנגלית בשלבים",hebrew:"שפה",math:"מתמטיקה",gifted:"מחוננים"};
+const ADM=()=>ls.get("adminCode","");
+function fbOpen(){
+  if(document.querySelector(".role"))return;
+  let kind="idea";
+  const el=document.createElement("div");el.className="role";el.setAttribute("role","dialog");el.setAttribute("aria-modal","true");
+  el.innerHTML=`<div><div style="font-size:2.2rem;text-align:center">💡</div><h2>הצעה לשיפור</h2>
+    <p class="why">יש לך רעיון, מצאת משהו שלא עובד או טעות בשאלה? כתבו כאן – ההודעה מגיעה ישר למי שבונה את האפליקציה.</p>
+    <div class="stack" style="gap:8px">${FB_KINDS.map(([k,ic,t])=>`<button class="pick" data-k="${k}" aria-pressed="${k===kind}" style="align-items:center;padding:8px 12px"><span class="ic" style="font-size:1.5rem">${ic}</span><b style="margin:0">${t}</b></button>`).join("")}</div>
+    <textarea class="input" id="fbt" rows="5" maxlength="1500" placeholder="מה כדאי לשפר? אם מדובר בשאלה – כתבו איזו שאלה ומה לא בסדר בה." style="min-height:120px"></textarea>
+    <div id="fbm"></div>
+    <div class="row" style="gap:8px"><button class="btn primary" id="fbs" style="flex:1">שליחה ✉️</button><button class="btn ghost" id="fbx">ביטול</button></div>
+    <button class="small muted" id="fba" style="background:none;border:none;align-self:center;cursor:pointer">${ADM()?"🔑 מחובר/ת כמנהל/ת":"🔑 כניסת מנהל"}</button></div>`;
+  document.body.appendChild(el);
+  const msg=(t,c)=>{el.querySelector("#fbm").innerHTML=`<div class="fb ${c}">${t}</div>`};
+  el.querySelectorAll("[data-k]").forEach(b=>b.onclick=()=>{kind=b.dataset.k;el.querySelectorAll("[data-k]").forEach(x=>x.setAttribute("aria-pressed",x===b))});
+  el.querySelector("#fbx").onclick=()=>el.remove();
+  el.querySelector("#fba").onclick=()=>{el.remove();adminLogin()};
+  el.querySelector("#fbs").onclick=async()=>{
+    const t=el.querySelector("#fbt").value.trim();if(t.length<3){msg("כתבו כמה מילים לפני השליחה.","bad");return}
+    if(!LIVE_ON){msg("אין חיבור לשרת – אי אפשר לשלוח כרגע.","bad");return}
+    const b=el.querySelector("#fbs");b.disabled=true;b.textContent="שולח…";
+    const r=await rpc("send_feedback",{p_id:me.id,p_name:me.name,p_cls:me.cls||"",p_subject:(VISITING()?"צפייה בכיתה "+GRADE+": ":"")+(FB_SUBJ[SUBJECT]||SUBJECT),p_kind:kind,p_text:t,p_screen:SCREEN||""});
+    if(r===true){el.querySelector("div").innerHTML=`<div style="font-size:2.6rem;text-align:center">🙏</div><h2>תודה רבה!</h2><p class="why" style="text-align:center">ההצעה נשלחה. כל רעיון עוזר לשפר את האפליקציה.</p><button class="btn primary block" id="fbok">סגירה</button>`;el.querySelector("#fbok").onclick=()=>el.remove()}
+    else{b.disabled=false;b.textContent="שליחה ✉️";msg(r===false?"שלחת כבר 5 הודעות היום – אפשר לשלוח שוב מחר. תודה!":"השליחה לא הצליחה. בדקו שיש אינטרנט ונסו שוב.","bad")}
+  };
+  setTimeout(()=>el.querySelector("#fbt").focus(),50);
+}
+function adminLogin(){
+  if(ADM())return fbAdmin();
+  const code=(prompt("קוד מנהל:")||"").trim();if(!code)return;
+  rpc("admin_check",{p_code:code}).then(ok=>{if(ok===true){ls.set("adminCode",code);toast("נכנסת כמנהל/ת ✓");fbAdmin()}else toast(ok===false?"הקוד לא נכון":"אין חיבור לשרת")});
+}
+async function fbAdmin(filter){
+  const code=ADM();if(!code)return home();SCREEN="fbadmin";filter=filter||"new";
+  root.innerHTML=`${topbar("home")}<section class="panel stack"><h1>📬 הצעות לשיפור</h1><p class="muted">טוען…</p></section>`;bindNav();
+  const rows=await rpc("admin_feedback",{p_code:code});
+  if(SCREEN!=="fbadmin")return;
+  if(!Array.isArray(rows)){root.querySelector(".panel p").textContent="אין חיבור לשרת. נסו שוב מאוחר יותר.";return}
+  if(!rows.length&&await rpc("admin_check",{p_code:code})===false){ls.set("adminCode","");toast("קוד המנהל כבר לא תקף");return home()}
+  const nNew=rows.filter(r=>!r.done).length,list=filter==="new"?rows.filter(r=>!r.done):rows;
+  const K=Object.fromEntries(FB_KINDS.map(([k,ic,t])=>[k,ic+" "+t]));
+  const when=s=>new Date(s).toLocaleString("he-IL",{day:"numeric",month:"numeric",hour:"2-digit",minute:"2-digit"});
+  root.innerHTML=`${topbar("home")}<section class="panel stack">
+    <h1>📬 הצעות לשיפור</h1>
+    <p class="muted">רק מי שיש לו את קוד המנהל רואה את המסך הזה. ${nNew?`<b>${nNew} חדשות.</b>`:"אין הודעות חדשות."}</p>
+    <div class="tabs" role="tablist" style="margin:0"><button role="tab" aria-selected="${filter==="new"}" data-f="new">חדשות (${nNew})</button><button role="tab" aria-selected="${filter==="all"}" data-f="all">הכול (${rows.length})</button></div>
+    ${list.length?list.map(r=>`<div class="stack" style="gap:6px;border:1px solid var(--line);border-radius:14px;padding:10px;${r.done?"opacity:.6":""}">
+      <div class="row between" style="flex-wrap:wrap;gap:6px"><b>${esc(K[r.kind]||r.kind||"")}</b><span class="small muted">${when(r.created_at)}</span></div>
+      <span class="small">${esc(r.name||"")} · ${esc(r.cls||"")} · ${esc(r.subject||"")}</span>
+      <div style="white-space:pre-wrap;background:var(--bg);border-radius:10px;padding:8px 10px">${esc(r.body)}</div>
+      <div class="row" style="gap:8px;flex-wrap:wrap"><button class="btn ${r.done?"ghost":"primary"}" data-done="${r.id}" data-v="${!r.done}" style="min-height:0;padding:6px 14px">${r.done?"↺ להחזיר לחדשות":"✓ טופל"}</button><button class="btn ghost" data-del="${r.id}" style="min-height:0;padding:6px 14px">🗑 מחיקה</button></div></div>`).join(""):`<p class="muted">${filter==="new"?"אין הודעות חדשות 🎉":"עוד לא התקבלו הודעות."}</p>`}
+    <button class="btn ghost" id="admout" style="align-self:flex-start">יציאה ממצב מנהל במכשיר הזה</button></section>`;
+  bindNav();
+  root.querySelectorAll("[data-f]").forEach(b=>b.onclick=()=>fbAdmin(b.dataset.f));
+  root.querySelectorAll("[data-done]").forEach(b=>b.onclick=async()=>{b.disabled=true;await rpc("admin_feedback_set",{p_code:code,p_fid:+b.dataset.done,p_done:b.dataset.v==="true",p_delete:false});fbAdmin(filter)});
+  root.querySelectorAll("[data-del]").forEach(b=>b.onclick=async()=>{if(!confirm("למחוק את ההודעה?"))return;b.disabled=true;await rpc("admin_feedback_set",{p_code:code,p_fid:+b.dataset.del,p_done:false,p_delete:true});fbAdmin(filter)});
+  document.getElementById("admout").onclick=()=>{ls.set("adminCode","");toast("יצאת ממצב מנהל");home()};
+}
+function fbCount(){const code=ADM();if(!code||!LIVE_ON)return;rpc("admin_feedback",{p_code:code}).then(rows=>{const el=document.getElementById("fbAdmN");if(el&&Array.isArray(rows)){const n=rows.filter(r=>!r.done).length;el.textContent=n?` · ${n} חדשות`:""}})}
+
 function home(){
   if(!me)return onboarding();
   if(newVersion)reloadOnce();
@@ -20929,12 +20992,13 @@ function home(){
   </section>
   ${IS_OWNER?`<button class="btn primary block" data-nav="admin">🔑 ניהול טבלת התוצאות${pending().length?` · ${pending().length} חדשים`:""}</button>`:""}
   ${profiles.length>1?`<div class="profiles">${profiles.filter(p=>p.id!==me.id).map(p=>`<button data-pid="${p.id}"><span class="av">${p.av}</span>להחליף ל${esc(p.name)}</button>`).join("")}</div>`:""}
-  <div class="row" style="flex-wrap:wrap"><button class="btn ghost" id="addp">+ תלמיד/ה נוסף/ת במכשיר הזה</button></div>
+  ${ADM()?`<button class="btn primary block" id="fbAdm">📬 הצעות לשיפור (מנהל)<span id="fbAdmN"></span></button>`:""}
+  <div class="row" style="flex-wrap:wrap"><button class="btn ghost" id="addp">+ תלמיד/ה נוסף/ת במכשיר הזה</button><button class="btn ghost" id="fbGo">💡 הצעה לשיפור</button></div>
   <section class="panel stack" style="border:2px solid var(--xp)" ${NOEXAM?"hidden":""}>
     <h2>🌙 חזרה לפני המבחן</h2>
     <div class="row" style="flex-wrap:wrap"><button class="btn xp" data-nav="refresh" style="flex:1;min-width:150px">🎯 החזרה האישית שלי</button><button class="btn primary" data-nav="classlike:fill" style="flex:1;min-width:150px">📝 כמו במבחן בכיתה</button></div>
   </section>`;
-  bindNav();if(DAILY)bindPlan();if(PATH)e2Bind();const wgb=document.getElementById("wgGo");if(wgb)wgb.onclick=wgMenu;
+  bindNav();if(DAILY)bindPlan();if(PATH)e2Bind();const wgb=document.getElementById("wgGo");if(wgb)wgb.onclick=wgMenu;{const g=document.getElementById("fbGo");if(g)g.onclick=fbOpen}const fba=document.getElementById("fbAdm");if(fba){fba.onclick=()=>fbAdmin();fbCount()}
   document.getElementById("share").onclick=()=>shareSheet();
   drawDuelList();
   root.querySelectorAll("[data-redo]").forEach(b=>b.onclick=()=>{const [w,i]=b.dataset.redo.split(":");lesson(w,+i);scrollTo(0,0)});

@@ -369,3 +369,12 @@ create table if not exists public.login_fail (h text not null, at timestamptz no
 --   CASE WHEN jsonb_typeof(state->'e2'->'stars') = 'number' THEN least((state->'e2'->>'stars')::numeric, 9999)::int END AS stars,
 --   CASE WHEN jsonb_typeof(state->'e2'->'stages') = 'number' THEN least((state->'e2'->>'stages')::numeric, 999)::int END AS stages
 -- (migration results_public_path_stars; the full view also has subject_of(id) AS subject, see supabase-duels.sql)
+
+-- Added Dec 2026 (owner's request): 💡 suggestions to improve the app, read on the owner's 📬 screen with an admin code.
+-- Migrations feedback_and_admin + feedback_admin_no_raise:
+--   table feedback (id, created_at, sender, name, cls, subject, kind, screen, body, done) – RLS on, no access for anon
+--   table admin_key (h = sha256 hex of the admin code; the code itself is not stored anywhere in the repo)
+--   send_feedback(p_id, p_name, p_cls, p_subject, p_kind, p_text, p_screen) → boolean (max 5 a day per sender, 200 an hour overall)
+--   admin_ok(p_code) (internal; a wrong code is counted in login_fail as 'admin', 10 an hour), admin_check(p_code) → boolean
+--   admin_feedback(p_code) → the last 300 messages (empty for a wrong code); admin_feedback_set(p_code, p_fid, p_done, p_delete)
+-- To change the code: update public.admin_key set h = encode(sha256(convert_to('<new code>','UTF8')),'hex');
