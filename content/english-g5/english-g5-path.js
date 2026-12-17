@@ -37,21 +37,22 @@ const ENGLISH_G5_PATH=(()=>{
   bankStage("שמות תואר","tall, short, happy, dirty …",[["tobe","e5b3",10]],chunks(WD.filter(w=>E.ADJ.some(a=>a[0]===w.en)),6).map(g=>({k:"W",words:g.map(w=>w.en)})));
   bankStage("בונים משפטים","He is tall. · They are happy.",[["tobe","e5b4",8]]);
   bankStage("משפטים עם מילות תיאור","I am happy. · We are tired.",[["adjs",null,9]]);
-  bankStage("משפטים ותרגום","letter, word, sentence, question",[["writing","e5w1",8],["writing","e5w2",10]]);
-  bankStage("כתיבה ואיות","classroom, notebook, everyone …",[["spell","e5w3",10]]);
+  units.push(null);   // removed (owner, Dec 2026) – a gap, so the lesson ids of the later stages stay the same
+  units.push(null);   // removed (owner, Dec 2026) – a gap, so the lesson ids of the later stages stay the same
   passStage("קריאה 1","blog, email, fact file",["blog","street","trip","cookies","classroom"],"book");
   passStage("קריאה 2","stories and true / false",["garden","photo","penpal","homes","kiwi"],"book");
-  passStage("טקסטים מהכיתה","Clara's email · Special Homes",["clara","shomes"],"file");
+  units.push(null);   // removed (owner, Dec 2026) – a gap, so the lesson ids of the later stages stay the same
   passStage("האזנה 1","listen and answer",["l_friend","l_zoo","l_party"],"headphones");
   passStage("האזנה 2","listen and answer",["l_rain","l_library","l_pizza"],"headphones");
   /* the reading tips go with the first text */
-  units[units.length-5].ls[0].tip={title:WL.e5r2.title,pts:[...WL.e5r1.pts.slice(2),...WL.e5r2.pts]};
+  const UNO=units.map((u,i)=>u?i+1:0).filter(Boolean),UN=units.filter(Boolean);units.length=0;units.push(...UN);   // UNO = each stage's original number (for the ids)
+  units.find(u=>u.t==="קריאה 1").ls[0].tip={title:WL.e5r2.title,pts:[...WL.e5r1.pts.slice(2),...WL.e5r2.pts]};
 
   const ls=[];units.forEach((u,ui)=>{const stageQs=[],stageWs=[];u.ls.forEach((l,li)=>{
     if(l.words)stageWs.push(...l.words);if(l.qs)stageQs.push(...l.qs);
     const svg=l.k==="R"?"trophy":l.k==="W"?"words":l.ic||"pencil";
     const lab=l.lab||(l.k==="W"?[`${l.words.length} מילים חדשות`,l.words.slice(0,3).join(", ")+(l.words.length>3?" …":"")]:l.k==="R"?["חזרה על השלב",""]:["תרגול",""]);
-    ls.push({id:`e5p${ui+1}l${li+1}`,ui,li,...l,lab,ic:null,svg,k:l.k==="P"?"Q":l.k,kind:l.k,stW:l.k==="R"?stageWs.slice():null,stQ:l.k==="R"?stageQs.slice():null})})});
+    ls.push({id:`e5p${UNO[ui]}l${li+1}`,ui,li,...l,lab,ic:null,svg,k:l.k==="P"?"Q":l.k,kind:l.k,stW:l.k==="R"?stageWs.slice():null,stQ:l.k==="R"?stageQs.slice():null})})});
 
   /* ---------- exercises ---------- */
   const QBY=Object.fromEntries(QB.map(q=>[q.id,q]));

@@ -590,7 +590,9 @@ const ENGLISH_G5=(()=>{
     if(!ADJ_OK.has(adj))return `✓? בדקו שהמילה ${adj} היא תואר (איך?), כמו happy או tall.`;
     return "ok"};
   for(const k in PASSAGES)PASSAGES[k].audio="audio/en5/"+k+".mp3";   // recorded with a natural voice (inworld-tts-2 "Ashley")
-  return {EXAM_Q:32,SHEET,ADJSHEET,checkFree,WORDS,WORLDS,CARDS,QB,QB2,PASSAGES,FILL,MATCH,MISTAKES,SPELL,PIC,ADJ,PRON};
+  /* owner (Dec 2026): the worlds Sentences, Spelling and Class Texts were removed – their questions leave the bank and the exam (ids of the rest stay) */
+  const DROP=new Set(["writing","spell","texts"]),WK=WORLDS.filter(w=>!DROP.has(w.id));WK.forEach((w,i)=>w.tag="עולם "+(i+1));
+  return {EXAM_Q:32,SHEET,ADJSHEET,checkFree,WORDS,WORLDS:WK,CARDS,QB:QB.filter(q=>!DROP.has(q.w)),QB2:QB2.filter(q=>!DROP.has(q.w)),PASSAGES,FILL,MATCH,MISTAKES,SPELL,PIC,ADJ,PRON};
 })();
 Object.assign(ILL,{
 en5New:()=>TILES([["🎸","guitar"],["🎹","piano"],["⚽","goal"],["🏢","building"],["🚌","trip"],["🍬","candy"]],"#e7f0ff"),
