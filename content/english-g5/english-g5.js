@@ -543,6 +543,35 @@ const ENGLISH_G5=(()=>{
    ["We isn't hungry.",["isn't ← aren't (we)","אין טעות","isn't ← am not"]],
    ["My birthday is in july.",["july ← July (חודש – אות גדולה)","אין טעות","birthday ← Birthday"]]
   ];
+  /* world "Reading Comprehension" (owner, Dec 2026): a test text the owner sent – "Animals and Colors" with ALL its questions 15–20,
+     in the test's wording and order (an exception to "never copy test texts", at the owner's request). Kept in order (keep), one round = the whole text (grp).
+     Types: multi (tick k correct answers, q.ok = the right option indexes), two (write two answers: each must match a different group of key words),
+     kw (a typed answer is right when it contains one of the key words), hint = the help after a wrong try (never the answer). */
+  PASSAGES.colors={t:"Animals and Colors",ltr:true,gloss:[["hunt*","לצוד"],["branches**","ענפים"]],lines:[
+   "Do you know that some animals change color?",
+   "There are animals that change color to hide so other animals can't see them. Animals hide when they are in danger or when they hunt* for food. Sometimes animals change color to look dangerous. They want other animals to be afraid of them and run away.",
+   "Chameleons are animals that change color. Many chameleons are green, but sometimes they change color to hide. For example, when chameleons are on a tree and they feel afraid, they change color to brown to look like the branches**. Some chameleons change color to black when they want to scare other animals away.",
+   "There are different kinds of fish that change color. For example, goby fish change color when they want to hide from dangerous sea animals. Goby fish can be white when they swim near white rocks or they can be red near red rocks.",
+   "There are animals that don't need to change color to hide. For example, some snakes that live in the desert are the same color as sand. This helps the snakes hide and catch small animals."]};
+  const cq=(q,o,a,e,x)=>({id:id++,w:"comp",q,o,e,img:null,tf:false,a,les:"e5r1",ctx:"colors",grp:true,keep:true,...x});
+  QB.push(
+   cq("<b>15.</b> Tick (✓) the <b>two</b> correct answers.<br>סמנו (✓) את <b>שתי</b> התשובות הנכונות.<br><br>Why do animals change color?",
+      ["to hide","to help other animals","to be colorful","to grow","to look dangerous"],0,"…change color to hide… · …change color to look dangerous.",{multi:2,ok:[0,4]}),
+   cq("<b>16.</b> When do animals hide?<br>Write <b>two</b> answers in English according to the text.<br>כתבו באנגלית <b>שתי</b> תשובות לפי הטקסט.",
+      ["when they are in danger · when they hunt for food","x"],0,"Animals hide when they are in danger or when they hunt for food.",
+      {typed:"text",two:[["danger"],["hunt","food"]],hint:"חפשו בפסקה הראשונה את המשפט שמתחיל ב-Animals hide when … – יש בו שתי תשובות."}),
+   cq("<b>17.</b> How do chameleons scare animals away?<br>ענו באנגלית על השאלה.",
+      ["They change color to black.|black","x"],0,"Some chameleons change color to black when they want to scare other animals away.",
+      {typed:"text",kw:true,hint:"קראו שוב את הפסקה על ה-chameleons: מה הם עושים כשהם רוצים להבריח חיות אחרות?"}),
+   cq("<b>18.</b> Snakes in the desert <b>don't</b> need to change color because ____.<br>בחרו את התשובה הנכונה להשלמת המשפט.",
+      ["their color is black","they hide behind rocks","they are dangerous animals","they are the same color as sand"],3,"…some snakes that live in the desert are the same color as sand."),
+   ...[["a. Chameleons can change color to brown when they are afraid.",0,"…when they feel afraid, they change color to brown…"],
+       ["b. Snakes in the desert are colorful animals.",1,"Snakes in the desert are the same color as sand."],
+       ["c. Goby fish change color to look dangerous.",1,"Goby fish change color to hide from dangerous sea animals."]]
+     .map(([t,a,e])=>cq(`<b>19.</b> Tick (✓) <b>Yes</b> or <b>No</b> next to each sentence.<br>סמנו (✓) כן או לא ליד כל משפט.<br><br>${t}`,["Yes","No"],a,e,{tf:true})),
+   cq("<b>20.</b> Which question <b>has</b> an answer in the text?<br>לאיזו שאלה יש תשובה בטקסט?",
+      ["When are snakes dangerous?","When are goby fish white?","What do chameleons eat?","What colors do animals like?"],1,"Goby fish can be white when they swim near white rocks."));
+  WORLDS.push({id:"comp",name:"Reading Comprehension · הבנת הנקרא",tag:"",art:"en5Comp",practiceOnly:true,blurb:"Animals and Colors – הטקסט וכל השאלות (15–20), כמו במבחן",lessons:[]});
   /* English inside Hebrew: an English run that holds <b>/<i> is isolated left to right, an English-only line is left to right as a whole */
   const HEB=/[\u0590-\u05FF]/,RUN=/((?:<\/?[bi]>|[A-Za-z0-9'’.,!?=+→←…:;"\/ _-])*[A-Za-z](?:<\/?[bi]>|[A-Za-z0-9'’.,!?=+→←…:;"\/ _-])*)/g;
   const fixDir=h=>{if(typeof h!=="string")return h;const plain=h.replace(/<[^>]+>/g,"");
@@ -602,5 +631,6 @@ en5Sent:()=>TILES([["🔤","letter"],["📝","word"],["✍️","sentence"],["❓
 en5Spell:()=>TILES([["👂","listen"],["⌨️","type"],["🔤","a b c"],["✅","check"]],"#ffe9ec"),
 en5Tobe:()=>TILES([["🙂","I am happy"],["😠","He is angry"],["🥤","She is thirsty"],["🙅","They aren't scared"]],"#d5f5f0"),
 en5Read:()=>TILES([["💻","blog"],["📧","email"],["🚌","trip"],["📖","read"]],"#fff3d6"),
-en5Listen:()=>TILES([["▶️","play"],["🎧","listen"],["❓","question"],["✅","answer"]],"#efe7ff")
+en5Listen:()=>TILES([["▶️","play"],["🎧","listen"],["❓","question"],["✅","answer"]],"#efe7ff"),
+en5Comp:()=>TILES([["🦎","chameleon"],["🐟","goby fish"],["🐍","snake"],["🎨","colors"]],"#e3f6ea")
 });

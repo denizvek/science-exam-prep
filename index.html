@@ -215,6 +215,7 @@ div.cont{cursor:default}div.cont:active{transform:none}
 .w-basic{--c:var(--en6);--cs:var(--en6-soft)}
 .w-tobe{--c:var(--en5);--cs:var(--en5-soft)}
 .w-listen{--c:var(--en2);--cs:var(--en2-soft)}
+.w-comp{--c:var(--good);--cs:var(--good-soft)}
 .lisbox{border:2px solid var(--c,var(--en2));background:var(--cs,var(--en2-soft));border-radius:18px;padding:14px;display:flex;flex-direction:column;gap:10px;align-items:stretch}
 .lisbox .lt{font-weight:800}
 .lisbox .play{font-size:1.15rem;padding:14px}
@@ -2621,6 +2622,35 @@ const ENGLISH_G5=(()=>{
    ["We isn't hungry.",["isn't ← aren't (we)","אין טעות","isn't ← am not"]],
    ["My birthday is in july.",["july ← July (חודש – אות גדולה)","אין טעות","birthday ← Birthday"]]
   ];
+  /* world "Reading Comprehension" (owner, Dec 2026): a test text the owner sent – "Animals and Colors" with ALL its questions 15–20,
+     in the test's wording and order (an exception to "never copy test texts", at the owner's request). Kept in order (keep), one round = the whole text (grp).
+     Types: multi (tick k correct answers, q.ok = the right option indexes), two (write two answers: each must match a different group of key words),
+     kw (a typed answer is right when it contains one of the key words), hint = the help after a wrong try (never the answer). */
+  PASSAGES.colors={t:"Animals and Colors",ltr:true,gloss:[["hunt*","לצוד"],["branches**","ענפים"]],lines:[
+   "Do you know that some animals change color?",
+   "There are animals that change color to hide so other animals can't see them. Animals hide when they are in danger or when they hunt* for food. Sometimes animals change color to look dangerous. They want other animals to be afraid of them and run away.",
+   "Chameleons are animals that change color. Many chameleons are green, but sometimes they change color to hide. For example, when chameleons are on a tree and they feel afraid, they change color to brown to look like the branches**. Some chameleons change color to black when they want to scare other animals away.",
+   "There are different kinds of fish that change color. For example, goby fish change color when they want to hide from dangerous sea animals. Goby fish can be white when they swim near white rocks or they can be red near red rocks.",
+   "There are animals that don't need to change color to hide. For example, some snakes that live in the desert are the same color as sand. This helps the snakes hide and catch small animals."]};
+  const cq=(q,o,a,e,x)=>({id:id++,w:"comp",q,o,e,img:null,tf:false,a,les:"e5r1",ctx:"colors",grp:true,keep:true,...x});
+  QB.push(
+   cq("<b>15.</b> Tick (✓) the <b>two</b> correct answers.<br>סמנו (✓) את <b>שתי</b> התשובות הנכונות.<br><br>Why do animals change color?",
+      ["to hide","to help other animals","to be colorful","to grow","to look dangerous"],0,"…change color to hide… · …change color to look dangerous.",{multi:2,ok:[0,4]}),
+   cq("<b>16.</b> When do animals hide?<br>Write <b>two</b> answers in English according to the text.<br>כתבו באנגלית <b>שתי</b> תשובות לפי הטקסט.",
+      ["when they are in danger · when they hunt for food","x"],0,"Animals hide when they are in danger or when they hunt for food.",
+      {typed:"text",two:[["danger"],["hunt","food"]],hint:"חפשו בפסקה הראשונה את המשפט שמתחיל ב-Animals hide when … – יש בו שתי תשובות."}),
+   cq("<b>17.</b> How do chameleons scare animals away?<br>ענו באנגלית על השאלה.",
+      ["They change color to black.|black","x"],0,"Some chameleons change color to black when they want to scare other animals away.",
+      {typed:"text",kw:true,hint:"קראו שוב את הפסקה על ה-chameleons: מה הם עושים כשהם רוצים להבריח חיות אחרות?"}),
+   cq("<b>18.</b> Snakes in the desert <b>don't</b> need to change color because ____.<br>בחרו את התשובה הנכונה להשלמת המשפט.",
+      ["their color is black","they hide behind rocks","they are dangerous animals","they are the same color as sand"],3,"…some snakes that live in the desert are the same color as sand."),
+   ...[["a. Chameleons can change color to brown when they are afraid.",0,"…when they feel afraid, they change color to brown…"],
+       ["b. Snakes in the desert are colorful animals.",1,"Snakes in the desert are the same color as sand."],
+       ["c. Goby fish change color to look dangerous.",1,"Goby fish change color to hide from dangerous sea animals."]]
+     .map(([t,a,e])=>cq(`<b>19.</b> Tick (✓) <b>Yes</b> or <b>No</b> next to each sentence.<br>סמנו (✓) כן או לא ליד כל משפט.<br><br>${t}`,["Yes","No"],a,e,{tf:true})),
+   cq("<b>20.</b> Which question <b>has</b> an answer in the text?<br>לאיזו שאלה יש תשובה בטקסט?",
+      ["When are snakes dangerous?","When are goby fish white?","What do chameleons eat?","What colors do animals like?"],1,"Goby fish can be white when they swim near white rocks."));
+  WORLDS.push({id:"comp",name:"Reading Comprehension · הבנת הנקרא",tag:"",art:"en5Comp",practiceOnly:true,blurb:"Animals and Colors – הטקסט וכל השאלות (15–20), כמו במבחן",lessons:[]});
   /* English inside Hebrew: an English run that holds <b>/<i> is isolated left to right, an English-only line is left to right as a whole */
   const HEB=/[\u0590-\u05FF]/,RUN=/((?:<\/?[bi]>|[A-Za-z0-9'’.,!?=+→←…:;"\/ _-])*[A-Za-z](?:<\/?[bi]>|[A-Za-z0-9'’.,!?=+→←…:;"\/ _-])*)/g;
   const fixDir=h=>{if(typeof h!=="string")return h;const plain=h.replace(/<[^>]+>/g,"");
@@ -2680,7 +2710,8 @@ en5Sent:()=>TILES([["🔤","letter"],["📝","word"],["✍️","sentence"],["❓
 en5Spell:()=>TILES([["👂","listen"],["⌨️","type"],["🔤","a b c"],["✅","check"]],"#ffe9ec"),
 en5Tobe:()=>TILES([["🙂","I am happy"],["😠","He is angry"],["🥤","She is thirsty"],["🙅","They aren't scared"]],"#d5f5f0"),
 en5Read:()=>TILES([["💻","blog"],["📧","email"],["🚌","trip"],["📖","read"]],"#fff3d6"),
-en5Listen:()=>TILES([["▶️","play"],["🎧","listen"],["❓","question"],["✅","answer"]],"#efe7ff")
+en5Listen:()=>TILES([["▶️","play"],["🎧","listen"],["❓","question"],["✅","answer"]],"#efe7ff"),
+en5Comp:()=>TILES([["🦎","chameleon"],["🐟","goby fish"],["🐍","snake"],["🎨","colors"]],"#e3f6ea")
 });
 /* ENGLISH_G5:END */
 /* ENGLISH_G2:START */
@@ -21792,12 +21823,12 @@ let biQ=new Set(),biT=0;
 new MutationObserver(ms=>{for(const m of ms){if(m.type==="childList"){biQ.add(m.target);m.addedNodes.forEach(n=>{if(n.nodeType===1)biQ.add(n)})}else if(m.target.parentElement)biQ.add(m.target.parentElement)}
   if(!biT)biT=requestAnimationFrame(()=>{biT=0;const q=[...biQ];biQ.clear();q.forEach(n=>{if(n.nodeType===1&&n.isConnected){if(n.dataset.bi)delete n.dataset.bi;biScan(n)}})})})
   .observe(document.body,{childList:true,subtree:true,characterData:true});
-function buildQ(q){return {...q,opts:q.tf?q.o.map((t,k)=>({t,ok:k===q.a})):shuffle(q.o.map((t,k)=>({t,ok:k===q.a})))}}
+function buildQ(q){const o=q.o.map((t,k)=>({t,ok:q.multi?q.ok.includes(k):k===q.a}));return {...q,opts:q.tf||q.keep?o:shuffle(o)}}   // keep: a test text – options in the test's order
 // a round of listening questions keeps the questions of one story together
 function pickRound(list,size){
   if(!list.some(q=>q.listen||q.grp))return shuffle(list).slice(0,size);
   const g={};list.forEach(q=>{const k=q.listen||q.grp?q.ctx:"#"+q.id;(g[k]=g[k]||[]).push(q)});
-  const out=[];for(const grp of shuffle(Object.values(g))){if(out.length>=size)break;out.push(...shuffle(grp))}return out}
+  const out=[];for(const grp of shuffle(Object.values(g))){if(out.length>=size)break;out.push(...(grp[0].keep?grp:shuffle(grp)))}return out}
 function practiceIntro(wid,body){
   const all=worldQs(wid),n=all.length,m=masteredIn(wid),R=roundsOf(wid),size=roundSize(wid);
   const left=all.filter(q=>!M()[q.id]),pct=Math.floor(m/n*100),nextQs=pickRound(left,size);
@@ -21829,9 +21860,13 @@ function runQuiz(st){
   const typedVal=st.typedVal=qs.map(()=>"");   // questions answered by writing the number
   const normNum=t=>String(t).replace(/[^0-9]/g,"");
   const normTxt=t=>String(t).toLowerCase().replace(/[’']/g,"'").replace(/[^a-z0-9' ]/g," ").replace(/\s+/g," ").trim();
-  const typedOk=(q,v)=>q.typed==="text"?q.o[q.a].split("|").some(x=>normTxt(x)===normTxt(v)):normNum(v)===normNum(q.o[q.a]);
+  const hasKw=(v,g)=>g.some(x=>(" "+normTxt(v)+" ").includes(" "+normTxt(x)));
+  const typedOk=(q,v,v2)=>q.two?(hasKw(v,q.two[0])&&hasKw(v2,q.two[1]))||(hasKw(v,q.two[1])&&hasKw(v2,q.two[0])):q.kw?q.o[q.a].split("|").some(x=>hasKw(v,[x])):q.typed==="text"?q.o[q.a].split("|").some(x=>normTxt(x)===normTxt(v)):normNum(v)===normNum(q.o[q.a]);
+  const msel=qs.map(()=>new Set());   // multi: the options ticked now
   const pfb=()=>{const q=qs[i],ref=lessonRef(q.les);
     if(solved[i])return `<div class="fb good">${ans[i]>=0&&q.opts[ans[i]].ok?"נכון!":"עכשיו זה נכון! 👏"}<span class="ex">${q.e}</span></div>`;
+    if(tried[i].size&&q.hint)return `<div class="fb bad">לא בדיוק – נסו שוב.<br>💡 ${q.hint}</div>`;
+    if(tried[i].size&&q.multi)return `<div class="fb bad">לא בדיוק – צריך לסמן ${q.multi} תשובות נכונות. קראו שוב בטקסט ונסו שוב.</div>`;
     if(tried[i].size&&q.typed==="text"){const w=q.o[q.a].split("|")[0].replace(/[.?!]$/,""),many=w.includes(" ");return `<div class="fb bad">לא בדיוק – ${many?"בדקו את סדר המילים, am / is / are והאיות":"בדקו את האיות"} ונסו שוב.<br>💡 רמז: ${many?`במשפט יש <b>${w.split(" ").length}</b> מילים, והוא מתחיל ב-<b dir="ltr">${w.split(" ")[0]}</b>.`:`יש במילה <b>${w.replace(/[^A-Za-z]/g,"").length}</b> אותיות, והיא מתחילה באות <b dir="ltr">${w[0]}</b>.`}<div class="actions"><button class="btn ghost" id="toLes">📖 לשיעור: ${ref?ref.l.title:""}</button></div></div>`}
     if(tried[i].size&&q.listen)return `<div class="fb bad">לא בדיוק – הקשיבו שוב לסיפור (▶️, או 🐢 לאט) ונסו תשובה אחרת.</div>`;
     if(tried[i].size)return `<div class="fb bad">לא בדיוק – נסו תשובה אחרת. לא בטוחים? התשובה נמצאת בשיעור, קראו וחזרו לענות.<div class="actions"><button class="btn ghost" id="toLes">📖 לשיעור: ${ref?ref.l.title:""}</button></div></div>`;
@@ -21847,9 +21882,11 @@ function runQuiz(st){
       ${exam?`<div class="dots">${qs.map((_,k)=>`<i class="${k===i?"cur":ans[k]!=null?"ans":""}"></i>`).join("")}</div>`:`<div class="bar"><i style="width:${i/qs.length*100}%"></i></div>`}
       ${q.listen&&PASSAGES[q.ctx]?listenBox(q.ctx):q.ctx&&PASSAGES[q.ctx]?passageBox(q.ctx):""}<p class="qtext">${q.q}</p>
       ${q.img?`<div class="qimg">${ill(q.img)}</div>`:""}
-      ${q.typed?`<div class="typed"><input class="input${q.typed==="text"?" en":""}${!exam&&solved[i]?" ok":!exam&&tried[i].size&&typedVal[i]?" no":""}" id="tin" ${q.typed==="text"?'dir="ltr" autocapitalize="off" autocorrect="off" spellcheck="false" lang="en" placeholder="Type in English"':'inputmode="numeric" placeholder="כתבו את התשובה"'} autocomplete="off" value="${esc(typedVal[i])}" ${!exam&&solved[i]?"disabled":""}><button class="btn primary" id="tgo" ${!exam&&solved[i]?"disabled":""}>${exam?"שמירה":"בדיקה ✓"}</button></div>`:""}
-      <div class="opts${q.tf?" two":""}${lock?" locked":""}" ${q.typed?"hidden":""}>${q.opts.map((o,k)=>{const cls=exam?(ans[i]===k?" sel":""):solved[i]&&o.ok?" right":tried[i].has(k)?" wrong":"";
-        return `<button class="opt${cls}" data-k="${k}" ${!exam&&(solved[i]||tried[i].has(k))?"disabled":lock?"disabled data-lock":""}><span class="k">${q.tf?(k?"✗":"✓"):"אבגד"[k]}</span>${o.t}</button>`}).join("")}</div>
+      ${q.two?`<div class="stack" style="gap:8px">${[0,1].map(j=>`<div class="row" style="flex-wrap:nowrap;gap:8px"><b>${j+1}.</b><input class="input en${!exam&&solved[i]?" ok":""}" id="tin${j?2:""}" dir="ltr" autocapitalize="off" autocorrect="off" spellcheck="false" lang="en" placeholder="Type in English" autocomplete="off" value="${esc((typedVal[i]||"").split(" · ")[j]||"")}" ${!exam&&solved[i]?"disabled":""}></div>`).join("")}<button class="btn primary" id="tgo" ${!exam&&solved[i]?"disabled":""}>${exam?"שמירה":"בדיקה ✓"}</button></div>`
+      :q.typed?`<div class="typed"><input class="input${q.typed==="text"?" en":""}${!exam&&solved[i]?" ok":!exam&&tried[i].size&&typedVal[i]?" no":""}" id="tin" ${q.typed==="text"?'dir="ltr" autocapitalize="off" autocorrect="off" spellcheck="false" lang="en" placeholder="Type in English"':'inputmode="numeric" placeholder="כתבו את התשובה"'} autocomplete="off" value="${esc(typedVal[i])}" ${!exam&&solved[i]?"disabled":""}><button class="btn primary" id="tgo" ${!exam&&solved[i]?"disabled":""}>${exam?"שמירה":"בדיקה ✓"}</button></div>`:""}
+      <div class="opts${q.tf?" two":""}${lock?" locked":""}" ${q.typed?"hidden":""}>${q.opts.map((o,k)=>{const cls=q.multi?(solved[i]&&o.ok?" right":msel[i].has(k)?" sel":""):exam?(ans[i]===k?" sel":""):solved[i]&&o.ok?" right":tried[i].has(k)?" wrong":"";
+        return `<button class="opt${cls}" data-k="${k}" ${q.multi?(!exam&&solved[i]?"disabled":`aria-pressed="${msel[i].has(k)}"`):!exam&&(solved[i]||tried[i].has(k))?"disabled":lock?"disabled data-lock":""}><span class="k">${q.multi?(msel[i].has(k)||solved[i]&&o.ok?"✓":"☐"):q.tf?(k?"✗":"✓"):"אבגדה"[k]}</span>${o.t}</button>`}).join("")}</div>
+      ${q.multi&&!(!exam&&solved[i])?`<button class="btn primary" id="mgo" ${msel[i].size===q.multi?"":"disabled"}>${exam?"שמירה":"בדיקה ✓"} (${msel[i].size}/${q.multi})</button>`:""}
       ${!exam&&!solved[i]&&!tried[i].size&&!q.listen?`<button class="idk" id="idk">🤔 לא יודע/ת – לקרוא בשיעור</button>`:""}
       ${exam&&!helped&&!q.listen?`<button class="idk" id="help">${askHelp===i?"בטוח/ה? השאלה תיחשב כתשובה לא נכונה – לפתוח את החומר 📖":"💡 לא יודע/ת – עזרה: החומר לשאלה (תיחשב כטעות)"}</button>`:""}
       ${helped?(()=>{const ref=lessonRef(q.les);if(!ref)return "";const l=ref.l;
@@ -21863,18 +21900,25 @@ function runQuiz(st){
     bindNav();
     root.querySelectorAll(".opt").forEach(b=>b.onclick=()=>{
       const k=+b.dataset.k;
+      if(q.multi){if(!exam&&solved[i])return;const m=msel[i];if(m.has(k))m.delete(k);else if(m.size<q.multi)m.add(k);if(exam)ans[i]=null;draw();return}
       if(exam){ans[i]=k;draw();return}
       if(solved[i]||tried[i].has(k))return;
       if(ans[i]==null)ans[i]=k;                 // the first answer is the one that counts
       if(q.opts[k].ok)solved[i]=true;else tried[i].add(k);
       draw();
     });
-    const tin=document.getElementById("tin");
+    const mg=document.getElementById("mgo");
+    if(mg)mg.onclick=()=>{const m=msel[i];if(m.size!==q.multi)return;const ok=q.opts.every((o,k)=>o.ok===m.has(k)),k=ok?q.opts.findIndex(o=>o.ok):q.opts.findIndex(o=>!o.ok);
+      typedVal[i]=[...m].map(k=>q.opts[k].t).join(" + ");
+      if(exam){ans[i]=k;draw();return}
+      if(ans[i]==null)ans[i]=k;if(ok)solved[i]=true;else{tried[i].add("m"+tried[i].size);m.clear()}draw()};
+    const tin=document.getElementById("tin"),tin2=document.getElementById("tin2");
     if(tin){const submit=()=>{const v=q.typed==="text"?normTxt(tin.value):normNum(tin.value);if(!v){tin.focus();return}
-        const ok=typedOk(q,tin.value),k=ok?q.opts.findIndex(o=>o.ok):q.opts.findIndex(o=>!o.ok);typedVal[i]=tin.value.trim();
+        if(tin2&&!normTxt(tin2.value)){tin2.focus();return}
+        const ok=typedOk(q,tin.value,tin2?tin2.value:""),k=ok?q.opts.findIndex(o=>o.ok):q.opts.findIndex(o=>!o.ok);typedVal[i]=tin2?tin.value.trim()+" · "+tin2.value.trim():tin.value.trim();
         if(exam){ans[i]=k;draw();return}
         if(solved[i])return;if(ans[i]==null)ans[i]=k;if(ok)solved[i]=true;else tried[i].add("t"+tried[i].size);draw()};
-      document.getElementById("tgo").onclick=submit;tin.onkeydown=e=>{if(e.key==="Enter")submit()}}
+      document.getElementById("tgo").onclick=submit;tin.onkeydown=e=>{if(e.key==="Enter"){if(tin2&&!tin2.value)tin2.focus();else submit()}};if(tin2)tin2.onkeydown=e=>{if(e.key==="Enter")submit()}}
     const goLesson=()=>{const ref=lessonRef(q.les);if(!ref)return;if(ans[i]==null)ans[i]=-1;lesson(ref.wid,ref.i,draw)};
     if(document.getElementById("idk"))document.getElementById("idk").onclick=goLesson;
     if(document.getElementById("help"))document.getElementById("help").onclick=()=>{if(askHelp!==i){askHelp=i;draw();return}askHelp=-1;helpSet.add(i);draw()};
@@ -21910,7 +21954,7 @@ function finish(st,ans){
       :`${masteredIn(st.wid)<worldQs(st.wid).length?`<button class="btn primary" id="retry">לסבב הבא ←</button>`:`<button class="btn primary" id="retry">חזרה לנושא</button>`}<button class="btn ghost" data-nav="home">לדף הבית</button>`}
     </div>
   </section>
-  ${wrong.length?(mode==="exam"?`<section class="panel stack"><h2>שאלות לתיקון</h2><div class="review">${wrong.map(x=>`<div><b>${x.q.q}</b><small class="muted">${x.h?"💡 נעזרת בעזרה · ":""}ענית: ${x.q.typed==="text"?`<span dir="ltr">${esc((st.typedVal||[])[x.k]||"")}</span>`:x.q.opts[x.a]?x.q.opts[x.a].t:""}</small><br><span>✓ ${String(x.q.o[x.q.a]).split("|")[0]}</span> <small>${x.q.e}</small></div>`).join("")}</div></section>`
+  ${wrong.length?(mode==="exam"?`<section class="panel stack"><h2>שאלות לתיקון</h2><div class="review">${wrong.map(x=>`<div><b>${x.q.q}</b><small class="muted">${x.h?"💡 נעזרת בעזרה · ":""}ענית: ${x.q.typed==="text"||x.q.multi?`<span dir="ltr">${esc((st.typedVal||[])[x.k]||"")}</span>`:x.q.opts[x.a]?x.q.opts[x.a].t:""}</small><br><span>✓ ${x.q.multi?x.q.ok.map(k=>x.q.o[k]).join(" + "):String(x.q.o[x.q.a]).split("|")[0]}</span> <small>${x.q.e}</small></div>`).join("")}</div></section>`
     :`<section class="panel stack"><h2>כדאי לחזור על השיעורים האלה</h2><p class="muted small">בשאלות האלה לא הצלחתם בניסיון הראשון.</p><div class="lessons">${[...new Set(wrong.map(x=>x.q.les))].map(id=>{const r=lessonRef(id);return r?`<button class="lesson" data-rl="${id}"><div class="thumb">${ILL[r.l.img]()}</div><div><div class="n">${W[r.wid].name}</div><h3>${r.l.title}</h3></div><span class="ok">📖</span></button>`:""}).join("")}</div></section>`):""}`;
   bindNav();
   if(mode==="exam"?score>=75:(gained&&masteredIn(st.wid)===worldQs(st.wid).length)||score===100)confetti();
