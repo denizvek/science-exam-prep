@@ -571,7 +571,7 @@ const ENGLISH_G5=(()=>{
      .map(([t,a,e])=>cq(`<b>19.</b> Tick (✓) <b>Yes</b> or <b>No</b> next to each sentence.<br>סמנו (✓) כן או לא ליד כל משפט.<br><br>${t}`,["Yes","No"],a,e,{tf:true})),
    cq("<b>20.</b> Which question <b>has</b> an answer in the text?<br>לאיזו שאלה יש תשובה בטקסט?",
       ["When are snakes dangerous?","When are goby fish white?","What do chameleons eat?","What colors do animals like?"],1,"Goby fish can be white when they swim near white rocks."));
-  WORLDS.push({id:"comp",name:"Reading Comprehension · הבנת הנקרא",tag:"",art:"en5Comp",practiceOnly:true,blurb:"Animals and Colors – הטקסט וכל השאלות (15–20), כמו במבחן",lessons:[]});
+  WORLDS.push({id:"comp",name:"Reading Comprehension · הבנת הנקרא",tag:"",art:"en5Comp",practiceOnly:true,exams:true,blurb:"כל טקסטי הבנת הנקרא – בוחרים טקסט, קוראים ועונים כמו במבחן",lessons:[]});   // exams: every reading text (comp + reading, not listening) as a practice exam – cxGallery in index.html
   /* English inside Hebrew: an English run that holds <b>/<i> is isolated left to right, an English-only line is left to right as a whole */
   const HEB=/[\u0590-\u05FF]/,RUN=/((?:<\/?[bi]>|[A-Za-z0-9'’.,!?=+→←…:;"\/ _-])*[A-Za-z](?:<\/?[bi]>|[A-Za-z0-9'’.,!?=+→←…:;"\/ _-])*)/g;
   const fixDir=h=>{if(typeof h!=="string")return h;const plain=h.replace(/<[^>]+>/g,"");
