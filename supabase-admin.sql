@@ -100,9 +100,10 @@ alter table public.usage_day enable row level security;
 
 create or replace function public.usage_track() returns trigger
 language plpgsql security definer set search_path = public as $$
+-- (variables are named v_… : a variable called d clashed with the column d in "on conflict (d, id)" and every save failed)
 declare
-  d date := (now() at time zone 'Asia/Jerusalem')::date;
-  h int := extract(hour from now() at time zone 'Asia/Jerusalem')::int;
+  v_day date := (now() at time zone 'Asia/Jerusalem')::date;
+  v_hr int := extract(hour from now() at time zone 'Asia/Jerusalem')::int;
   dm int := 0; dl int := 0; de int := 0; tm int := 0; isnew boolean := tg_op = 'INSERT';
 begin
   if new.is_parent or new.hidden then return new; end if;
@@ -116,16 +117,16 @@ begin
     if dm = 0 and dl = 0 and de = 0 and new.last_seen is not distinct from old.last_seen
        and new.today_minutes is not distinct from old.today_minutes then return new; end if;
   end if;
-  if new.today_date = d then tm := least(coalesce(new.today_minutes, 0), 1440); end if;
+  if new.today_date = v_day then tm := least(coalesce(new.today_minutes, 0), 1440); end if;
   insert into usage_day as u (d, id, cls, minutes, lessons, exams, hrs, is_new)
-  values (d, new.id, new.cls, greatest(dm, tm), dl, de,
-          (select array_agg(case when i = h + 1 then greatest(dm, tm) else 0 end order by i) from generate_series(1, 24) i), isnew)
+  values (v_day, new.id, new.cls, greatest(dm, tm), dl, de,
+          (select array_agg(case when i = v_hr + 1 then greatest(dm, tm) else 0 end order by i) from generate_series(1, 24) i), isnew)
   on conflict (d, id) do update set
     cls = excluded.cls,
     minutes = greatest(u.minutes + dm, tm),
     lessons = u.lessons + dl,
     exams = u.exams + de,
-    hrs = (select array_agg(case when i = h + 1 then u.hrs[i] + greatest(greatest(u.minutes + dm, tm) - u.minutes, 0) else u.hrs[i] end order by i)
+    hrs = (select array_agg(case when i = v_hr + 1 then u.hrs[i] + greatest(greatest(u.minutes + dm, tm) - u.minutes, 0) else u.hrs[i] end order by i)
            from generate_series(1, 24) i),
     is_new = u.is_new or excluded.is_new;
   return new;
