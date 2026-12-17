@@ -92,6 +92,65 @@ button{cursor:pointer}
 .hbadge{position:absolute;top:-6px;inset-inline-start:-6px;min-width:20px;height:20px;padding:0 5px;border-radius:10px;background:var(--bad);color:#fff;font-size:.72rem;font-weight:800;line-height:20px;text-align:center;box-shadow:0 0 0 2px var(--surface)}
 .hbadge:empty{display:none}
 @media (min-width:600px){.hbtn .hbt{display:inline}.hsel{flex:0 1 auto}.hsl,.hsl.hsg{flex:0 1 auto}.hsl select{width:auto;max-width:300px}.hbar>#fbGo{margin-inline-start:auto}}
+/* home (owner, Dec 2026 – UX review): the next step on top, then one row of tiles that open their panel */
+.cont{display:grid;grid-template-columns:96px minmax(0,1fr);gap:6px 14px;align-items:center;width:100%;border:0;border-radius:22px;padding:14px;text-align:start;color:#fff;background:linear-gradient(135deg,#4766ff,#1b2a8f);box-shadow:0 12px 28px -16px rgba(27,42,143,.85);font:inherit;cursor:pointer}
+.cont:active{transform:translateY(2px)}
+div.cont{cursor:default}div.cont:active{transform:none}
+.cont .cth{width:96px;height:60px;border-radius:14px;overflow:hidden;background:#fff;display:grid;place-items:center;font-size:2.2rem;line-height:1}
+.cont .cth svg{display:block;width:100%;height:100%}
+.cont .ctx{display:flex;flex-direction:column;gap:2px;min-width:0}
+.cont .ck{font-size:.8rem;font-weight:800;color:#ffd969}
+.cont .ctx b{font-family:var(--display);font-weight:600;font-size:1.12rem;line-height:1.25;color:#fff}
+.cont .ctx small{font-size:.85rem;font-weight:600;color:#d8defe}
+.cont .cbtn{grid-column:1/-1;margin-top:6px;border-radius:14px;padding:11px;text-align:center;font-weight:800;font-size:1.02rem;background:var(--xp);color:var(--xp-ink)}
+.hts{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:8px}
+.ht{display:flex;flex-direction:column;align-items:center;gap:3px;min-height:98px;padding:10px 4px 9px;border:1px solid var(--line);border-radius:18px;background:var(--surface);box-shadow:var(--shadow);color:var(--ink);font:inherit;text-align:center;cursor:pointer}
+.ht[aria-expanded="true"]{border-color:var(--primary);box-shadow:inset 0 0 0 1.5px var(--primary),var(--shadow)}
+.ht .tic{font-size:1.6rem;line-height:40px;height:40px}
+.ht b{font-size:.86rem;line-height:1.2}
+.ht small{font-size:.74rem;line-height:1.25;color:var(--muted);font-weight:700}
+.tring{width:40px;height:40px;flex:none;border-radius:50%;display:grid;place-items:center;background:conic-gradient(var(--xp) calc(var(--p)*1%),var(--bg2) 0)}
+.tring span{width:31px;height:31px;border-radius:50%;background:var(--surface);display:grid;place-items:center;font-size:.7rem;font-weight:800}
+.tpanel{margin-top:-8px}
+.grow{display:flex;align-items:center;gap:12px;width:100%;border:0;border-radius:16px;padding:12px 14px;background:var(--bg);color:var(--ink);font:inherit;text-align:start;cursor:pointer}
+.grow .gi{font-size:1.8rem;line-height:1;flex:none}
+.grow b{display:block;font-size:1.02rem}
+.grow small{display:block;color:var(--muted);font-size:.85rem}
+.grow .go{margin-inline-start:auto;flex:none;font-weight:800;color:var(--primary)}
+.who.tap{cursor:pointer}
+.who.tap::after{content:"";flex:none;width:7px;height:7px;margin:0 2px 4px 0;border:solid var(--muted);border-width:0 2px 2px 0;transform:rotate(45deg)}
+.who.tap:hover{border-color:var(--primary)}
+.role.psheet{place-items:end center;padding:0}
+.psheet>div{border-radius:24px 24px 0 0;max-width:520px;gap:8px;padding:16px 16px calc(18px + env(safe-area-inset-bottom,0px))}
+@media (min-width:600px){.role.psheet{place-items:center;padding:16px}.psheet>div{border-radius:24px}}
+.pme{display:flex;align-items:center;gap:12px;padding-bottom:10px;border-bottom:1px solid var(--line)}
+.pme .av{width:52px;height:52px;font-size:1.9rem}
+.pme b{display:block;font-size:1.15rem}
+.pme .pclose{margin-inline-start:auto;flex:none;width:42px;height:42px;border-radius:50%;border:0;background:var(--bg);color:var(--ink);font-size:1rem}
+.prow{display:flex;align-items:center;gap:10px;width:100%;min-height:48px;border:0;border-radius:14px;padding:10px 14px;background:var(--bg);color:var(--ink);font:inherit;font-weight:800;text-align:start;cursor:pointer}
+.prow .av{width:32px;height:32px;font-size:1.1rem}
+.prow small{margin-inline-start:auto;color:var(--muted);font-weight:700}
+.plbl{font-size:.8rem;font-weight:800;color:var(--muted);margin-top:6px}
+.hfold{border:1px dashed var(--line);border-radius:14px;background:var(--good-soft)}
+.hfold>summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:10px;padding:11px 12px;font-weight:800}
+.hfold>summary::-webkit-details-marker{display:none}
+.hfold .hfoldb{margin-inline-start:auto;font-size:.85rem;color:var(--muted)}
+.hfold[open]>.hmap{padding:0 8px 10px}
+.wsteps{display:flex;flex-direction:column;gap:6px}
+.wbar{display:flex;gap:6px}
+.wbar i{flex:1;height:6px;border-radius:3px;background:var(--line)}
+.wbar i.on{background:var(--primary)}
+.wchips{display:flex;flex-wrap:wrap;gap:8px}
+.wchips button{min-width:52px;height:52px;padding:0 12px;border-radius:14px;border:2px solid var(--line);background:var(--surface);color:var(--ink);font:inherit;font-weight:800;font-size:1.15rem;cursor:pointer}
+.wchips button[aria-pressed="true"]{border-color:var(--primary);background:var(--primary-soft);color:var(--primary)}
+.wprev{display:flex;align-items:center;justify-content:center;gap:10px;padding:10px;border-radius:16px;background:var(--bg)}
+.wprev .av{width:44px;height:44px;font-size:1.6rem}
+.wwel{display:none;text-align:center}
+@media (max-width:760px){.onb.wiz .showcase{display:none}.wwel{display:block}}
+@media (max-width:520px){.wiz .avs{grid-template-columns:repeat(4,1fr)}.wiz .avs button{font-size:2rem}}
+/* dark mode: world pictures sit on the world's own dark tint; lesson pictures with writing stay light, a little dimmed */
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) :is(.whead,.world .art)>svg>rect[width="320"][height="200"]{fill:var(--cs,var(--primary-soft))}:root:not([data-theme="light"]) :is(.whead,.world .art)>svg.ontxt>text{fill:var(--ink)}:root:not([data-theme="light"]) :is(.thumb,.figure) svg{filter:brightness(.88)}}
+:root[data-theme="dark"] :is(.whead,.world .art)>svg>rect[width="320"][height="200"]{fill:var(--cs,var(--primary-soft))}:root[data-theme="dark"] :is(.whead,.world .art)>svg.ontxt>text{fill:var(--ink)}:root[data-theme="dark"] :is(.thumb,.figure) svg{filter:brightness(.88)}
 .brand{display:flex;align-items:center;gap:10px;font-family:var(--display);font-weight:600;font-size:1.15rem}
 .brand .logo{flex:none;width:40px;height:40px;border-radius:12px;background:linear-gradient(135deg,#4766ff,#1b2a8f);display:grid;place-items:center;box-shadow:0 2px 6px -2px rgba(27,42,143,.55)}
 .who{display:flex;align-items:center;gap:8px;background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:4px 6px 4px 12px}
@@ -370,7 +429,6 @@ button{cursor:pointer}
 .wgsets{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
 .wgset{border:2px solid var(--line);background:var(--surface);color:var(--ink);border-radius:18px;padding:12px;display:flex;flex-direction:column;gap:4px;align-items:flex-start;text-align:start;cursor:pointer;box-shadow:0 4px 0 var(--line)}
 .wgset:active{transform:translateY(3px);box-shadow:0 1px 0 var(--line)}.wgset b{font-size:1.05rem}
-.wgpanel{background:linear-gradient(135deg,#4c6ef5,#7048e8);color:#fff;border:0}.wgpanel .muted{color:#e5dbff}
 .wgboard{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:14px 0;padding:12px;border-radius:24px;background:linear-gradient(160deg,#4263eb,#5f3dc4);box-shadow:var(--shadow)}
 .wgside{display:grid;grid-template-columns:1fr 1fr;gap:10px;align-content:start}
 .wgt{min-height:62px;border:0;border-radius:16px;padding:6px 4px;font:800 1.06rem/1.15 var(--display);cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;overflow-wrap:break-word;hyphens:none;transition:transform .12s,opacity .3s}
@@ -503,8 +561,9 @@ mark.hw.old{background:color-mix(in srgb,var(--primary) 22%,transparent)}
 .whead .txt{padding:20px;display:flex;flex-direction:column;gap:8px}
 .whead .txt .tag{color:var(--c);font-weight:800}
 .whead svg{display:block;width:100%;height:auto}
-@media (max-width:600px){.whead{grid-template-columns:1fr}}
+@media (max-width:600px){.whead{grid-template-columns:104px minmax(0,1fr);gap:12px;padding:12px}.whead>svg{order:-1;width:104px;border-radius:14px}.whead .txt{padding:0;gap:3px}.whead .txt h1{font-size:1.3rem}.whead .txt .tag{font-size:.82rem}.whead .txt>p{font-size:.86rem;line-height:1.35;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}}   /* phones: a small picture next to the name, so the lessons start on the first screen */
 .tabs{display:flex;gap:6px;background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:5px}
+.wtabs{position:sticky;top:max(8px,env(safe-area-inset-top,0px));z-index:6;box-shadow:var(--shadow)}
 .tabs button{flex:1;border:none;background:transparent;border-radius:12px;padding:10px 6px;font-weight:800}
 .tabs button[aria-selected="true"]{background:var(--c,var(--primary));color:#fff}
 .lessons{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
@@ -3904,6 +3963,7 @@ const HEBREW_G5 = {
  "course": "ה:hebrew",
  "title": "הכנה למבחן הארצי בשפה – כיתה ה׳",
  "testDate": "2026-12-16",
+ "testEnd": "2026-12-17",
  "dims": {
   "explicit": "משמעות גלויה",
   "implied": "משמעות משתמעת",
@@ -20718,8 +20778,15 @@ function confetti(){
    ============================================================ */
 function onboarding(){
   let av=me?me.av:AVATARS[Math.random()*AVATARS.length|0];
+  const wiz=!me;   // a new profile: three short steps (who → name and class → avatar); editing keeps one form
+  const fRole=`<div class="field"><label>${wiz?"":"מי משתמש/ת בפרופיל הזה?"}</label><p class="small muted">טבלת ההישגים מיועדת לתלמידים בלבד. הורים שנכנסים כדי להכיר את החומר לא מופיעים בה – לכן חשוב לבחור.</p><div class="stack" id="roles"><button type="button" class="pick" data-role="kid" aria-pressed="${!!me&&me.role==="kid"}">${ROLE_KID}</button><button type="button" class="pick" data-role="parent" aria-pressed="${!!me&&me.role==="parent"}">${ROLE_PARENT}</button></div>${wiz&&LIVE_ON?`<button type="button" class="btn ghost block" id="wOld">🔑 כבר נרשמתי במכשיר אחר</button>`:""}</div>`;
+  const fName=`<div class="field"><label for="pn">שם פרטי ושם משפחה</label><input class="input" id="pn" maxlength="30" autocomplete="off" value="${me?esc(me.name):""}" placeholder="למשל: ליאם כהן"></div>`;
+  const fCls=`<div class="field"><label for="pg">כיתה</label>${wiz?`<div class="stack" style="gap:8px"><span class="small muted">שכבה</span><div class="wchips" id="gch">${GRADES.map(g=>`<button type="button" data-g="${g}" aria-pressed="false">${g}׳</button>`).join("")}</div><span class="small muted">מספר הכיתה</span><div class="wchips" id="cch">${[1,2,3,4,5,6,7,8].map(n=>`<button type="button" data-c="${n}" aria-pressed="false">${n}</button>`).join("")}</div></div>`:""}<div class="row" style="flex-wrap:nowrap" ${wiz?"hidden":""}>
+        <select class="input" id="pg">${me?"":`<option value="" selected>שכבה</option>`}${GRADES.map(g=>`<option ${me&&me.cls.startsWith(g)?"selected":""}>${g}</option>`).join("")}</select>
+        <select class="input" id="pc">${me?"":`<option value="" selected>מספר כיתה</option>`}${[1,2,3,4,5,6,7,8].map(n=>`<option ${me&&me.cls.endsWith(String(n))?"selected":""}>${n}</option>`).join("")}</select></div><p class="small muted" id="pgHint"></p></div>`;
+  const fAv=`<div class="field"><label>הדמות שלי</label>${wiz?`<div class="wprev" id="wprev"></div>`:""}<div class="avs" id="avs">${AVATARS.map(a=>`<button type="button" aria-pressed="${a===av}" data-av="${a}">${a}</button>`).join("")}</div></div>`;
   root.innerHTML=`${topbar(me?"home":null)}
-  <div class="onb">
+  <div class="onb${wiz?" wiz":""}">
     <div class="showcase">
       <span class="pill xp">כיתות ב׳ · ה׳ · ו׳</span>
       <h1>לומדים, מתרגלים, ומגיעים מוכנים למבחן.</h1>
@@ -20727,15 +20794,12 @@ function onboarding(){
       <div class="mini3">${WORLDS.slice(0,3).map(w=>ILL[w.art]()).join("")}</div>
     </div>
     <form class="panel stack" id="pf">
-      <h2>${me?"עריכת פרופיל":"מי לומד היום?"}</h2>
-      <div class="field"><label for="pn">שם פרטי ושם משפחה</label><input class="input" id="pn" maxlength="30" autocomplete="off" value="${me?esc(me.name):""}" placeholder="למשל: ליאם כהן"></div>
-      <div class="field"><label for="pg">כיתה</label><div class="row" style="flex-wrap:nowrap">
-        <select class="input" id="pg">${me?"":`<option value="" selected>שכבה</option>`}${GRADES.map(g=>`<option ${me&&me.cls.startsWith(g)?"selected":""}>${g}</option>`).join("")}</select>
-        <select class="input" id="pc">${me?"":`<option value="" selected>מספר כיתה</option>`}${[1,2,3,4,5,6,7,8].map(n=>`<option ${me&&me.cls.endsWith(String(n))?"selected":""}>${n}</option>`).join("")}</select></div><p class="small muted" id="pgHint"></p></div>
-      <div class="field"><label>הדמות שלי</label><div class="avs" id="avs">${AVATARS.map(a=>`<button type="button" aria-pressed="${a===av}" data-av="${a}">${a}</button>`).join("")}</div></div>
-      <div class="field"><label>מי משתמש/ת בפרופיל הזה?</label><p class="small muted">טבלת ההישגים מיועדת לתלמידים בלבד. הורים שנכנסים כדי להכיר את החומר לא מופיעים בה – לכן חשוב לבחור.</p><div class="stack" id="roles"><button type="button" class="pick" data-role="kid" aria-pressed="${!!me&&me.role==="kid"}">${ROLE_KID}</button><button type="button" class="pick" data-role="parent" aria-pressed="${!!me&&me.role==="parent"}">${ROLE_PARENT}</button></div></div>
+      ${wiz?`<div class="wwel"><b>👋 ברוכים הבאים!</b><div class="small muted">שלושה צעדים קצרים, ומתחילים ללמוד.</div></div>
+      <div class="wsteps"><div class="wbar" aria-hidden="true"><i class="on"></i><i></i><i></i></div><span class="small muted" id="wstepT">שלב 1 מתוך 3</span></div>`:""}
+      <h2 id="wh">${me?"עריכת פרופיל":"מי משתמש/ת באפליקציה?"}</h2>
+      ${wiz?`<div data-st="1">${fRole}</div><div data-st="2" hidden><p class="fb good" id="wOldHint" hidden style="margin:0">כתבו את השם והכיתה כמו בהרשמה הראשונה – ונמצא את ההישגים שלכם.</p>${fName}${fCls}</div><div data-st="3" hidden>${fAv}</div>`:fName+fCls+fAv+fRole}
       <div id="perr"></div>
-      <button class="btn primary block">${me?"שמירה":"יוצאים לדרך ←"}</button>
+      ${wiz?`<div class="row" style="flex-wrap:nowrap"><button type="button" class="btn ghost" id="wback" hidden>→ חזרה</button><button type="button" class="btn primary" id="wnext" style="flex:1">המשך ←</button><button class="btn primary" id="wgo" style="flex:1" hidden>יוצאים לדרך ←</button></div>`:`<button class="btn primary block">שמירה</button>`}
       ${profiles.length>(me?1:0)?`<div class="stack"><span class="small muted">או המשיכו כ:</span><div class="profiles">${profiles.filter(p=>!me||p.id!==me.id).map(p=>`<button type="button" data-pid="${p.id}"><span class="av">${p.av}</span>${esc(p.name)}</button>`).join("")}</div></div>`:""}
       <p class="small muted">ההתקדמות נשמרת במכשיר הזה. ${LIVE_ON?"השם, הכיתה וההתקדמות יופיעו אוטומטית בטבלת התוצאות שכולם רואים.":"השם והכיתה יופיעו בטבלת התוצאות אחרי שתשתפו תוצאה עם ההורה."}</p>
     </form>
@@ -20743,24 +20807,53 @@ function onboarding(){
   ${me&&!isParent()&&LIVE_ON?`<section class="panel stack" id="dHist"><h2>⚔️ היסטוריית הקרבות שלי</h2><p class="muted">טוען…</p></section>`:""}`;
   bindNav();
   if(document.getElementById("dHist"))loadDuelHistory();
-  root.querySelectorAll("[data-av]").forEach(b=>b.onclick=()=>{av=b.dataset.av;root.querySelectorAll("[data-av]").forEach(x=>x.setAttribute("aria-pressed",x===b))});
+  const $=id=>document.getElementById(id),err=t=>{$("perr").innerHTML=t?`<div class="fb bad">${t}</div>`:""};
+  const prev=()=>{const w=$("wprev");if(w)w.innerHTML=`<span class="av">${av}</span><b>${esc($("pn").value.trim()||"")}</b><span class="small muted">${$("pg").value&&$("pc").value?esc($("pg").value+"׳"+$("pc").value):""}</span>`};
+  root.querySelectorAll("[data-av]").forEach(b=>b.onclick=()=>{av=b.dataset.av;root.querySelectorAll("[data-av]").forEach(x=>x.setAttribute("aria-pressed",x===b));prev()});
   let role=me&&me.role?me.role:null;
-  root.querySelectorAll("#roles [data-role]").forEach(b=>b.onclick=()=>{role=b.dataset.role;root.querySelectorAll("#roles [data-role]").forEach(x=>x.setAttribute("aria-pressed",x===b))});
+  root.querySelectorAll("#roles [data-role]").forEach(b=>b.onclick=()=>{role=b.dataset.role;root.querySelectorAll("#roles [data-role]").forEach(x=>x.setAttribute("aria-pressed",x===b));err("");if(wiz)go(2)});
   root.querySelectorAll("[data-pid]").forEach(b=>b.onclick=()=>switchTo(b.dataset.pid));
-  document.getElementById("pc").onchange=()=>{document.getElementById("perr").innerHTML=""};
-  const pgHint=()=>{const g=document.getElementById("pg").value;document.getElementById("pgHint").innerHTML=g?`📚 בכיתה ${g}׳ לומדים: <b>${courseTitle(g)}</b>. רואים רק את החומר ואת התלמידים של שכבה ${g}׳.`:""};
-  document.getElementById("pg").onchange=()=>{document.getElementById("perr").innerHTML="";pgHint()};pgHint();
-  document.getElementById("pf").onsubmit=e=>{e.preventDefault();
-    const name=document.getElementById("pn").value.trim().replace(/\s+/g," ");
-    if(name.length<2){document.getElementById("perr").innerHTML=`<div class="fb bad">כתבו שם כדי שנדע מי מתקדם.</div>`;return}
-    if(!role){document.getElementById("perr").innerHTML=`<div class="fb bad">בחרו אם אתם תלמיד/ה או הורה.</div>`;document.getElementById("roles").scrollIntoView({behavior:"smooth",block:"center"});return}
-    if(!document.getElementById("pg").value){document.getElementById("perr").innerHTML=`<div class="fb bad">בחרו שכבה.</div>`;document.getElementById("pg").focus();return}
-    if(!document.getElementById("pc").value){document.getElementById("perr").innerHTML=`<div class="fb bad">בחרו את מספר הכיתה.</div>`;document.getElementById("pc").focus();return}
-    const cls=document.getElementById("pg").value+"׳"+document.getElementById("pc").value;
-    if(!me&&role==="kid"&&LIVE_ON&&!e.skipLookup){const btn=document.querySelector("#pf button.primary");btn.disabled=true;
+  $("pc").onchange=()=>err("");
+  const pgHint=()=>{const g=$("pg").value;$("pgHint").innerHTML=g?`📚 בכיתה ${g}׳ לומדים: <b>${courseTitle(g)}</b>. רואים רק את החומר ואת התלמידים של שכבה ${g}׳.`:""};
+  $("pg").onchange=()=>{err("");pgHint()};pgHint();
+  /* wizard steps */
+  let step=1,looked="";
+  const TITLES=["","מי משתמש/ת באפליקציה?","איך קוראים לך ובאיזו כיתה?","בוחרים דמות"];
+  function go(n){if(!wiz)return;step=n;err("");
+    root.querySelectorAll("[data-st]").forEach(x=>x.hidden=+x.dataset.st!==n);
+    root.querySelectorAll(".wbar i").forEach((x,i)=>x.classList.toggle("on",i<n));
+    $("wstepT").textContent=`שלב ${n} מתוך 3`;$("wh").textContent=TITLES[n];
+    $("wback").hidden=n===1;$("wnext").hidden=n!==2;$("wgo").hidden=n!==3;
+    if(n===2)setTimeout(()=>{if(!$("pn").value)$("pn").focus()},30);
+    if(n===3)prev();
+    const f=$("pf");if(f.getBoundingClientRect().top<0)f.scrollIntoView({block:"start"})}
+  if(wiz){go(1);
+    const chip=(box,attr,sel)=>root.querySelectorAll(`#${box} [${attr}]`).forEach(b=>b.onclick=()=>{root.querySelectorAll(`#${box} [${attr}]`).forEach(x=>x.setAttribute("aria-pressed",x===b));$(sel).value=b.getAttribute(attr);$(sel).onchange()});
+    chip("gch","data-g","pg");chip("cch","data-c","pc");
+    $("wback").onclick=()=>go(step-1);
+    const old=$("wOld");if(old)old.onclick=()=>{role="kid";root.querySelectorAll("#roles [data-role]").forEach(x=>x.setAttribute("aria-pressed",x.dataset.role==="kid"));$("wOldHint").hidden=false;go(2)};
+    $("wnext").onclick=()=>{const name=$("pn").value.trim().replace(/\s+/g," ");
+      if(name.length<2){err("כתבו שם כדי שנדע מי מתקדם.");$("pn").focus();return}
+      if(!$("pg").value)return err("בחרו שכבה.");
+      if(!$("pc").value)return err("בחרו את מספר הכיתה.");
+      const cls=$("pg").value+"׳"+$("pc").value,key=name+"|"+cls;
+      if(role==="kid"&&LIVE_ON&&looked!==key){const btn=$("wnext");btn.disabled=true;
+        rpc("find_users",{p_name:name,p_cls:cls,p_me:null}).then(list=>{btn.disabled=false;looked=key;
+          if(Array.isArray(list)&&list.length)return askExisting(name,cls,list,()=>go(3));go(3)});return}
+      go(3)}}
+  $("pf").onsubmit=e=>{e.preventDefault();
+    if(wiz&&step===1)return;
+    if(wiz&&step===2)return $("wnext").onclick();
+    const name=$("pn").value.trim().replace(/\s+/g," ");
+    if(name.length<2){if(wiz)go(2);err("כתבו שם כדי שנדע מי מתקדם.");return}
+    if(!role){if(wiz)go(1);err("בחרו אם אתם תלמיד/ה או הורה.");$("roles").scrollIntoView({behavior:"smooth",block:"center"});return}
+    if(!$("pg").value){if(wiz)go(2);err("בחרו שכבה.");$("pg").focus();return}
+    if(!$("pc").value){if(wiz)go(2);err("בחרו את מספר הכיתה.");$("pc").focus();return}
+    const cls=$("pg").value+"׳"+$("pc").value;
+    if(!me&&role==="kid"&&LIVE_ON&&!e.skipLookup&&looked!==name+"|"+cls){const btn=document.querySelector("#pf button.primary:not([hidden])");btn.disabled=true;
       rpc("find_users",{p_name:name,p_cls:cls,p_me:null}).then(list=>{btn.disabled=false;
-        if(Array.isArray(list)&&list.length)return askExisting(name,cls,list,()=>{const ev=new Event("submit");ev.skipLookup=true;document.getElementById("pf").dispatchEvent(ev)});
-        const ev=new Event("submit");ev.skipLookup=true;document.getElementById("pf").dispatchEvent(ev)});return}
+        if(Array.isArray(list)&&list.length)return askExisting(name,cls,list,()=>{const ev=new Event("submit");ev.skipLookup=true;$("pf").dispatchEvent(ev)});
+        const ev=new Event("submit");ev.skipLookup=true;$("pf").dispatchEvent(ev)});return}
     if(me){Object.assign(me,{name,cls,av,clsOk:true});if(role!==me.role)setRole(role)}else{me={id:Date.now().toString(36)+Math.random().toString(36).slice(2,6),name,cls,av,role,clsOk:true,roleSynced:true};profiles.push(me);P=blank();{const pr=me;if(role==="parent")setParentOnServer(pr,true);else setTimeout(()=>setParentOnServer(pr,false),4000)}}
     ls.set("profiles",profiles);ls.set("active",me.id);if(gradeOf(cls)!==GRADE){save();setView(me.id,null);clearTimeout(syncT);return location.reload()}save();home();};
 }
@@ -20883,8 +20976,45 @@ function entryQuestion(){
   });
 }
 let ROLE_SYNC=null;   // profile whose earlier choice is being sent to the server (once)
-let FOLD={my:false,board:false,duel:false};
-document.addEventListener("toggle",e=>{const d=e.target;if(d&&d.dataset&&d.dataset.fold)FOLD[d.dataset.fold]=d.open},true);
+let TILE=null;   // the home tile whose panel is open (one at a time; kept while home re-renders)
+/* world pictures whose writing sits on the background itself: in dark mode their text turns light */
+const ART_TXT=new Set(["worldSources"]);
+const wArt=a=>{const s=ILL[a]();return ART_TXT.has(a)?s.replace("<svg ",'<svg class="ontxt" '):s};
+/* "continue where you stopped": the one next step of the course, on top of home */
+function nextStep(){
+  if(DAILY)return hNextStep();
+  if(PATH)return e2NextStep();
+  for(const w of WORLDS){if(w.practiceOnly)continue;const i=w.lessons.findIndex(l=>!lessonDone(l.id));
+    if(i>=0)return {th:wArt(w.art),k:`${w.name} · שיעור ${i+1} מתוך ${w.lessons.length}`,t:w.lessons[i].title,s:lessonStale(w.lessons[i].id)?"נוסף חומר חדש – קוראים שוב":"שיעור קצר ושאלת בדיקה",b:"להמשיך ללמוד ←",go:()=>{lesson(w.id,i);scrollTo(0,0)}}}
+  for(const w of WORLDS){if(w.practiceOnly||!(CARDS[w.id]||[]).length)continue;const c=CARDS[w.id],d=c.filter((_,i)=>P.cards[w.id+i]).length;
+    if(d<c.length)return {th:wArt(w.art),k:`${w.name} · כרטיסיות`,t:`${d} מתוך ${c.length} כרטיסיות`,s:"הופכים כרטיסייה ובודקים אם זכרתם",b:"להמשיך ←",go:()=>{world(w.id,"cards");scrollTo(0,0)}}}
+  for(const w of WORLDS){const n=worldQs(w.id).length,d=masteredIn(w.id);
+    if(n&&d<n)return {th:wArt(w.art),k:`${w.name} · תרגול`,t:`${d} מתוך ${n} שאלות נפתרו`,s:"עונים נכון בפעם הראשונה – והנושא נסגר",b:"לתרגל ←",go:()=>{world(w.id,"practice");scrollTo(0,0)}}}
+  const best=P.exam.best;
+  if(meter()>=EXAM_UNLOCK||isParent()){
+    if(!P.exam.attempts)return {th:"📝",k:"🎉 למדת את כל החומר!",t:"המבחן המסכם פתוח",s:`${EXAM_Q} שאלות מכל העולמות`,b:"להתחיל את המבחן ←",go:()=>nav("exam")};
+    if(best<90)return {th:"📝",k:`הציון הכי טוב שלך: ${best}`,t:"אפשר לשפר במבחן חוזר",s:"השאלות מתחלפות בכל פעם",b:"מבחן חוזר ←",go:()=>nav("exam")};
+    return {th:"🏅",k:`ציון ${best} – כל הכבוד!`,t:"חזרה אישית לפני המבחן",s:"השאלות שהכי כדאי לחזור עליהן",b:"לחזרה ←",go:()=>nav("refresh")}}
+  return null;
+}
+function hNextStep(){
+  const today=hToday(),ds=HD.days,te=HD.testEnd||HD.testDate,after=today>te,ex=Object.keys(HD.exams||{}).length>0;
+  if(after&&ex)return {th:"🎯",k:"המבחן מאחוריכם – כל הכבוד!",t:"ממשיכים לתרגל בסגנון המבחן",s:"מבחנים לדוגמה ותרגילי לשון, פתוחים תמיד",b:"לתרגול ←",go:()=>{const x=document.getElementById("hexams");if(x)x.scrollIntoView({behavior:"smooth",block:"start"})}};
+  const ok=d=>!hDone(d.day)&&hOpen(d.day);
+  const d=ds.find(x=>x.date===today&&ok(x))||ds.find(x=>x.date<today&&ok(x))||ds.find(ok);
+  if(!d)return hDoneCount()===ds.length?{th:"🏆",k:"סיימת את כל התוכנית!",t:"כל הכבוד – עבודה מעולה",s:after?"המבחן מאחוריכם":"אפשר לחזור לכל יום ולתרגל שוב"}:null;
+  const kind={sim:"⏱ סימולציה עם שעון",learn:"📖 יום לימוד",review:"🔁 יום חזרה",weak:"💪 מחזקים נקודות חלשות",open:"✍️ שאלות פתוחות",final:"🏁 חזרה אחרונה"}[d.type]||"📅 יום בתוכנית";
+  const started=!!(HP().days[d.day]&&Object.keys(HP().days[d.day]).length);
+  return {th:d.type==="sim"?"⏱":HD.math?"🧮":"📅",k:d.date===today?`היום · יום ${d.day} מתוך ${ds.length}`:`יום ${d.day} מתוך ${ds.length} · ${hDayName(d.date)}`,t:d.title,s:kind+(after?" · המבחן מאחוריכם":""),b:(started?"להמשיך":"להתחיל")+" ←",go:()=>hGo(d.day)};
+}
+function e2NextStep(){
+  const e=E2P(),C=PC(),LS=C.ls,i=LS.findIndex((l,j)=>!e.done[l.id]&&e2Open(j));
+  if(i<0)return {th:C.mascot||"🏆",k:"סיימת את כל השלבים!",t:"כל הכבוד!",s:`⭐ ${e.stars} כוכבים · אפשר לחזור לכל שיעור`};
+  const l=LS[i],u=C.units[l.ui],lab=l.lab?l.lab[0]:l.k==="R"?"חזרה על השלב":`שיעור ${l.li+1}`;
+  return {th:C.mascot||"🦉",k:`שלב ${l.ui+1} · ${u.t}`,t:lab,s:`שיעור ${i+1} מתוך ${LS.length}`,b:(e2DoneCount()?"להמשיך":"להתחיל")+" ←",go:()=>e2Start(i)};
+}
+function contCard(nx){if(!nx)return "";const inner=`<span class="cth" aria-hidden="true">${nx.th}</span><span class="ctx"><span class="ck">${nx.k}</span><b>${esc(nx.t)}</b>${nx.s?`<small>${nx.s}</small>`:""}</span>`;
+  return nx.go?`<button class="cont" id="contGo">${inner}<span class="cbtn">${nx.b}</span></button>`:`<div class="cont">${inner}</div>`}
 function pickSubject(){
   if(document.querySelector(".role"))return;
   const el=document.createElement("div");el.className="role";el.setAttribute("role","dialog");el.setAttribute("aria-modal","true");
@@ -21229,29 +21359,17 @@ function home(){
     if(Date.now()-t>30*60000)setTimeout(entryQuestion,700);else ENTRY_DONE=true}
   SCREEN="home";loadLive();queueSync();
   const m=meter(),best=P.exam.best,[st,stc]=statusOf(m,best),open=m>=EXAM_UNLOCK||isParent();
-  const rows=boardRows();
+  const rows=boardRows(),nx=nextStep(),onN=rows.filter(r=>r.online).length,duelOn=!(isParent()||VISITING()||NOEXAM),games=WG_ON(),balloons=GRADE==="ב"&&SUBJECT==="english";
+  const tiles=[["my",`<span class="tring" style="--p:${m}" aria-hidden="true"><span class="num">${m}%</span></span><b>ההישגים שלי</b><small>${PATH?`⭐ ${E2P().stars} כוכבים`:best!=null?`ציון ${best}`:"מד הלמידה"}</small>`],
+    ...(duelOn?[["duel",`<span class="tic" aria-hidden="true">⚔️</span><b>חדר קרבות</b><small id="duelN" data-def="${meter()>=EXAM_UNLOCK?"מי אונליין?":P.duelTry?"🔒 נעול":"קרב ניסיון"}"></small>`]]:[]),
+    ["board",`<span class="tic" aria-hidden="true">🏆</span><b>טבלת ההישגים</b><small>${onN?`🟢 ${onN} לומדים עכשיו`:"כל הכיתות"}</small>`],
+    ...(games?[["games",`<span class="tic" aria-hidden="true">🎮</span><b>משחקים</b><small>${balloons?"בלונים · התאמה":"משחק התאמה"}</small>`]]:[])];
+  if(TILE&&!tiles.some(t=>t[0]===TILE))TILE=null;
+  const hid=k=>`class="tpanel" id="tp-${k}" ${TILE===k?"":"hidden"}`;
   root.innerHTML=`${topbar(null,ADM()?`<button class="hbtn tbtn" id="fbAdm" title="הודעות (מנהל)" aria-label="הודעות (מנהל)">📬<span class="hbadge" id="fbAdmN"></span></button>`:"")}
   <div class="hbar">
     <div class="hsel" role="group" aria-label="חומר הלימוד"><label class="hsl hsg"><select id="gradeSel" aria-label="כיתה">${GRADES.map(g=>`<option value="${g}" ${g===GRADE?"selected":""}>כיתה ${g}׳${g===gradeOf(me.cls)?" 🎒":""}</option>`).join("")}</select></label>${SUBJECTS(GRADE).length>1?`<label class="hsl"><select id="subjSel" aria-label="מקצוע">${SUBJECTS(GRADE).map(x=>`<option value="${x}" ${x===SUBJECT?"selected":""}>${COURSES[GRADE][x].icon||""} ${COURSES[GRADE][x].subject}</option>`).join("")}</select></label>`:""}</div>
     <button class="hbtn" id="fbGo" title="הצעה או תקלה" aria-label="הצעה או תקלה">💡<span class="hbt">הצעה או תקלה</span></button></div>
-  <details class="fold" data-fold="my" ${FOLD.my?"open":""}><summary><span>📈 ההישגים שלי <span class="small muted">· מד הלמידה ${m}%${best!=null?` · ציון ${best}`:""}</span></span></summary>
-  <div class="hero" style="padding-bottom:20px">
-    <div class="ring" style="--p:${m}"><div><div><b class="num">${m}%</b><small>מד הלמידה</small></div></div></div>
-    <div class="stack">
-      <div class="row"><span class="status ${stc}">${st}</span>${best!=null?`<span class="pill good">ציון מבחן: ${best}</span>`:""}${P.time>=60?`<span class="pill">⏱ ${fmtTime(Math.round(P.time/60))}</span>`:""}</div>
-      <h2>${PATH?`${e2DoneCount()} שיעורים מתוך ${PC().ls.length} – שיעור קטן כל יום ${PC().mascot}`:DAILY?`${hDoneCount()} ימים מתוך ${COURSE.DATA.days.length} – ממשיכים יום ביומו 💪`:open?"למדת את כל החומר! המבחן פתוח 🎉":`עוד ${EXAM_UNLOCK-m}% והמבחן נפתח`}</h2>
-      <div><div class="bar" style="--c:var(--xp)"><i style="width:${m}%"></i></div>
-      <div class="milestones">${PATH?`<span>כל שיעור שמסיימים מקדם את המד – ${PC().ls.length} שיעורים = 100%</span>`:DAILY?`<span>כל יום שמסיימים מקדם את המד – ${COURSE.DATA.days.length} ימים = 100%</span>`:`<span>כל השיעורים 50%</span><span>כל הכרטיסיות 30%</span><span>כל שאלות התרגול 20%</span>`}</div></div>
-      <div class="row"><button class="btn ghost" data-nav="profile">✎ פרופיל</button>${!isParent()&&LIVE_ON?`<button class="btn ghost" data-nav="profile">⚔️ הקרבות שלי</button>`:""}<button class="btn ghost" id="share">${WA_SVG} שליחת התקדמות להורה</button></div>
-    </div>
-  </div></details>
-  ${isParent()||VISITING()||NOEXAM?"":`<details class="fold" data-fold="duel" ${FOLD.duel?"open":""}><summary><span>⚔️ חדר קרבות <span class="small" style="color:#16a34a" id="duelN"></span></span></summary>
-    <div class="stack" style="padding-bottom:20px"><p class="small muted">מזמינים ילד/ה שאונליין עכשיו לקרב: אותה שאלה מופיעה לשניכם, מי שעונה נכון ראשון מקבל נקודה, והראשון/ה ל-${DUEL_TARGET} מנצח/ת. תשובה לא נכונה נועלת אותך בשאלה הזו. בטבלה מופיעים רק ניצחונות.</p>${meter()>=EXAM_UNLOCK?"":`<div class="fb ${P.duelTry?"bad":"good"}" style="margin:0">${P.duelTry?`🔒 קרב הניסיון שלך נוצל. הקרבות ייפתחו כשתסיימו ללמוד את כל החומר (מד הלמידה ${meter()}% מתוך 100%).`:"⚔️ הקרבות פתוחים למי שסיים/ה ללמוד את כל החומר. עד אז – יש לך קרב ניסיון אחד."}</div>`}<div id="duelList" class="stack"></div></div></details>`}
-  <details class="fold" data-fold="board" ${FOLD.board?"open":""}><summary><span>🏆 טבלת ההישגים${rows.some(r=>r.online)?` <span class="small" style="color:#16a34a">· 🟢 ${rows.filter(r=>r.online).length} לומדים עכשיו</span>`:""}</span></summary>
-  <div class="stack" style="padding-bottom:20px">
-    <div class="row" style="justify-content:flex-end"><button class="btn ghost" data-nav="board">לכל הטבלה</button></div>
-    ${rows.length?leaderboard(rows,true):`<p class="muted">${LIVE_ON?"הטבלה עוד ריקה. ברגע שמישהו יתחיל ללמוד, הוא יופיע כאן.":"הטבלה עוד ריקה. שלחו להורה את ההתקדמות, והיא תתווסף לטבלה שכולם רואים."}</p>`}
-  </div></details>
   ${VISITING()?`<section class="panel stack" style="border:2px solid var(--en2)">
     <h2>👀 את/ה בחומר של כיתה ${GRADE}׳</h2>
     <p class="muted">כאן אפשר לקרוא, ללמוד ולתרגל בחופשיות – אבל זה לא נספר: אין ציונים, לא מופיעים בטבלאות ואין קרבות.</p>
@@ -21262,13 +21380,33 @@ function home(){
     <a class="btn primary block" style="text-align:center;text-decoration:none" href="${moveLink()}" target="_blank" rel="noopener">מעבר לאתר החדש עם ההתקדמות שלי ←</a>
     <p class="small muted">מעכשיו כדאי להיכנס רק מהכתובת: denizvek.github.io/science-exam-prep</p>
   </section>`}
+  ${contCard(nx)}
+  <div class="hts">${tiles.map(([k,h])=>`<button class="ht" data-tile="${k}" aria-expanded="${TILE===k}" aria-controls="tp-${k}">${h}</button>`).join("")}</div>
+  <section ${hid("my")}><div class="panel">
+  <div class="hero">
+    <div class="ring" style="--p:${m}"><div><div><b class="num">${m}%</b><small>מד הלמידה</small></div></div></div>
+    <div class="stack">
+      <div class="row"><span class="status ${stc}">${st}</span>${best!=null?`<span class="pill good">ציון מבחן: ${best}</span>`:""}${P.time>=60?`<span class="pill">⏱ ${fmtTime(Math.round(P.time/60))}</span>`:""}</div>
+      <h2>${PATH?`${e2DoneCount()} שיעורים מתוך ${PC().ls.length} – שיעור קטן כל יום ${PC().mascot}`:DAILY?`${hDoneCount()} ימים מתוך ${COURSE.DATA.days.length} – ממשיכים יום ביומו 💪`:open?"למדת את כל החומר! המבחן פתוח 🎉":`עוד ${EXAM_UNLOCK-m}% והמבחן נפתח`}</h2>
+      <div><div class="bar" style="--c:var(--xp)"><i style="width:${m}%"></i></div>
+      <div class="milestones">${PATH?`<span>כל שיעור שמסיימים מקדם את המד – ${PC().ls.length} שיעורים = 100%</span>`:DAILY?`<span>כל יום שמסיימים מקדם את המד – ${COURSE.DATA.days.length} ימים = 100%</span>`:`<span>כל השיעורים 50%</span><span>כל הכרטיסיות 30%</span><span>כל שאלות התרגול 20%</span>`}</div></div>
+      <div class="row"><button class="btn ghost" data-nav="profile">✎ פרופיל</button>${!isParent()&&LIVE_ON?`<button class="btn ghost" data-nav="profile">⚔️ הקרבות שלי</button>`:""}<button class="btn ghost" id="share">${WA_SVG} שליחת התקדמות להורה</button></div>
+    </div>
+  </div>
+  </div></section>
+  ${duelOn?`<section ${hid("duel")}><div class="panel stack"><p class="small muted">מזמינים ילד/ה שאונליין עכשיו לקרב: אותה שאלה מופיעה לשניכם, מי שעונה נכון ראשון מקבל נקודה, והראשון/ה ל-${DUEL_TARGET} מנצח/ת. תשובה לא נכונה נועלת אותך בשאלה הזו. בטבלה מופיעים רק ניצחונות.</p>${meter()>=EXAM_UNLOCK?"":`<div class="fb ${P.duelTry?"bad":"good"}" style="margin:0">${P.duelTry?`🔒 קרב הניסיון שלך נוצל. הקרבות ייפתחו כשתסיימו ללמוד את כל החומר (מד הלמידה ${meter()}% מתוך 100%).`:"⚔️ הקרבות פתוחים למי שסיים/ה ללמוד את כל החומר. עד אז – יש לך קרב ניסיון אחד."}</div>`}<div id="duelList" class="stack"></div></div></section>`:""}
+  <section ${hid("board")}><div class="panel stack">
+    <div class="row" style="justify-content:flex-end"><button class="btn ghost" data-nav="board">לכל הטבלה</button></div>
+    ${rows.length?leaderboard(rows,true):`<p class="muted">${LIVE_ON?"הטבלה עוד ריקה. ברגע שמישהו יתחיל ללמוד, הוא יופיע כאן.":"הטבלה עוד ריקה. שלחו להורה את ההתקדמות, והיא תתווסף לטבלה שכולם רואים."}</p>`}
+  </div></section>
+  ${games?`<section ${hid("games")}><div class="panel stack"><button class="grow" id="wgGo"><span class="gi" aria-hidden="true">🧩</span><span><b>משחק התאמה</b><small>מתאימים מילה באנגלית לפירוש שלה – נגד השעון</small></span><span class="go">לשחק ←</span></button>${balloons?`<button class="grow" id="bgGo"><span class="gi" aria-hidden="true">🎈</span><span><b>משחק הבלונים</b><small>מפוצצים את הבלון עם המילה הנכונה</small></span><span class="go">לשחק ←</span></button>`:""}</div></section>`:""}
   ${isParent()?"":(()=>{const st=[];WORLDS.forEach(w=>w.lessons.forEach((l,i)=>{if(lessonStale(l.id))st.push({w,l,i})}));
     return st.length?`<section class="panel stack" style="border:2px solid var(--bad)">
     <h2>🆕 נוסף חומר חדש ב-${st.length} שיעורים</h2>
     <p class="muted">הוספנו לשיעורים חומר מדפי המידע, והוא חלק מהמבחן. קראו כל שיעור שוב וענו על שאלת הבדיקה – ומד הלמידה יחזור לעלות.</p>
     <div class="profiles">${st.map(x=>`<button data-redo="${x.w.id}:${x.i}">📖 ${x.l.title}</button>`).join("")}</div></section>`:""})()}
-  ${WG_ON()?`<section class="panel stack wgpanel"><div class="row between" style="align-items:center;gap:12px;flex-wrap:wrap"><div class="stack" style="gap:2px"><h2>🎮 משחק התאמה</h2><span class="small muted">מתאימים מילה באנגלית לפירוש שלה – נגד השעון</span></div><button class="btn xp" id="wgGo">לשחק ←</button></div></section>`:""}${GRADE==="ב"&&SUBJECT==="english"?`<section class="panel stack wgpanel"><div class="row between" style="align-items:center;gap:12px;flex-wrap:wrap"><div class="stack" style="gap:2px"><h2>🎈 משחק הבלונים</h2><span class="small muted">מפוצצים את הבלון עם המילה הנכונה – חלקי הגוף ועוד</span></div><button class="btn xp" id="bgGo">לשחק ←</button></div></section>`:""}${DAILY?hPlanHTML():PATH?e2PathHTML():""}<div class="worlds${WORLDS.length===4?" four":""}" ${NOEXAM?"hidden":""}>${WORLDS.map(w=>{const wm=worldMeter(w.id),d=w.lessons.filter(l=>lessonDone(l.id)).length;return `<button class="world w-${w.id}" data-nav="world:${w.id}">
-    <div class="art">${ILL[w.art]()}</div>
+  ${DAILY?hPlanHTML():PATH?e2PathHTML():""}<div class="worlds${WORLDS.length===4?" four":""}" ${NOEXAM?"hidden":""}>${WORLDS.map(w=>{const wm=worldMeter(w.id),d=w.lessons.filter(l=>lessonDone(l.id)).length;return `<button class="world w-${w.id}" data-nav="world:${w.id}">
+    <div class="art">${wArt(w.art)}</div>
     <div class="body"><span class="tag">${w.tag} · ${w.practiceOnly?"תרגול בלבד":w.lessons.length?`${d}/${w.lessons.length} שיעורים`:"כרטיסיות, תרגול ודף עבודה"}</span><h3>${w.name}</h3><span class="small muted">${w.blurb}</span>
     <div class="row between"><div class="bar" style="flex:1"><i style="width:${wm}%"></i></div><b class="num small">${wm}%</b></div></div></button>`}).join("")}</div>
   <section class="exam" ${NOEXAM?"hidden":""}>
@@ -21283,7 +21421,12 @@ function home(){
     <h2>🌙 חזרה לפני המבחן</h2>
     <div class="row" style="flex-wrap:wrap"><button class="btn xp" data-nav="refresh" style="flex:1;min-width:150px">🎯 החזרה האישית שלי</button><button class="btn primary" data-nav="classlike:fill" style="flex:1;min-width:150px">📝 כמו במבחן בכיתה</button></div>
   </section>`;
-  bindNav();if(DAILY)bindPlan();if(PATH)e2Bind();const wgb=document.getElementById("wgGo");if(wgb)wgb.onclick=wgMenu;{const g=document.getElementById("bgGo");if(g)g.onclick=bgMenu}{const g=document.getElementById("fbGo");if(g)g.onclick=()=>fbOpen()}const fba=document.getElementById("fbAdm");if(fba){fba.onclick=()=>fbAdmin();fbCount()}
+  bindNav();
+  {const c=document.getElementById("contGo");if(c&&nx&&nx.go)c.onclick=nx.go}
+  root.querySelectorAll("[data-tile]").forEach(t=>t.onclick=()=>{TILE=TILE===t.dataset.tile?null:t.dataset.tile;
+    root.querySelectorAll("[data-tile]").forEach(x=>{const on=x.dataset.tile===TILE;x.setAttribute("aria-expanded",on);const pn=document.getElementById("tp-"+x.dataset.tile);if(pn)pn.hidden=!on});
+    const pn=TILE&&document.getElementById("tp-"+TILE);if(pn){const r=pn.getBoundingClientRect();if(r.top>innerHeight-120)pn.scrollIntoView({behavior:"smooth",block:"nearest"})}});
+  {const w=root.querySelector(".who");if(w){w.classList.add("tap");w.setAttribute("role","button");w.tabIndex=0;w.setAttribute("aria-label","הפרופיל שלי");w.onclick=profileSheet;w.onkeydown=e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();profileSheet()}}}}if(DAILY)bindPlan();if(PATH)e2Bind();const wgb=document.getElementById("wgGo");if(wgb)wgb.onclick=wgMenu;{const g=document.getElementById("bgGo");if(g)g.onclick=bgMenu}{const g=document.getElementById("fbGo");if(g)g.onclick=()=>fbOpen()}const fba=document.getElementById("fbAdm");if(fba){fba.onclick=()=>fbAdmin();fbCount()}
   document.getElementById("share").onclick=()=>shareSheet();
   drawDuelList();
   root.querySelectorAll("[data-redo]").forEach(b=>b.onclick=()=>{const [w,i]=b.dataset.redo.split(":");lesson(w,+i);scrollTo(0,0)});
@@ -21382,8 +21525,8 @@ function world(wid,tab,opt){
   const w=W[wid];tab=w.practiceOnly?"practice":tab||(w.lessons.length?"lessons":"practice");
   root.innerHTML=`${topbar("home")}
   <section class="whead w-${wid}"><div class="txt"><span class="tag">${w.tag}</span><h1>${w.name}</h1><p class="muted">${w.blurb}</p>
-    <div class="row"><div class="bar" style="flex:1"><i style="width:${worldMeter(wid)}%"></i></div><b class="num">${worldMeter(wid)}%</b></div></div>${ILL[w.art]()}</section>
-  <div class="tabs w-${wid}" role="tablist" ${w.practiceOnly?"hidden":""}>${[...(w.lessons.length?[["lessons","📖 שיעורים"]]:[]),["cards","🃏 כרטיסיות"],["practice","🎯 תרגול"],...(w.sheet?[["sheet","📝 דף עבודה"]]:[])].map(([k,n])=>`<button role="tab" aria-selected="${k===tab}" data-tab="${k}">${n}</button>`).join("")}</div>
+    <div class="row"><div class="bar" style="flex:1"><i style="width:${worldMeter(wid)}%"></i></div><b class="num">${worldMeter(wid)}%</b></div></div>${wArt(w.art)}</section>
+  <div class="tabs wtabs w-${wid}" role="tablist" ${w.practiceOnly?"hidden":""}>${[...(w.lessons.length?[["lessons","📖 שיעורים"]]:[]),["cards","🃏 כרטיסיות"],["practice","🎯 תרגול"],...(w.sheet?[["sheet","📝 דף עבודה"]]:[])].map(([k,n])=>`<button role="tab" aria-selected="${k===tab}" data-tab="${k}">${n}</button>`).join("")}</div>
   <div id="wbody" class="w-${wid}"></div>`;
   bindNav();
   root.querySelectorAll("[data-tab]").forEach(b=>b.onclick=()=>world(wid,b.dataset.tab));
@@ -22080,23 +22223,29 @@ function hParentSummary(){
     ${weak.length?`<p class="small"><b>סוגי השאלות לחיזוק:</b> ${weak.map(([d,c])=>`${HD.dims[d]} (${c} טעויות)`).join(" · ")}</p>`:`<p class="small muted">עדיין אין טעויות במאגר.</p>`}</section>`;
 }
 function hPlanHTML(){
-  const today=hToday(),tdays=Math.max(0,Math.round((new Date(HD.testDate+"T12:00:00")-new Date(today+"T12:00:00"))/864e5));
-  const last=hSimRec().slice(-1)[0];
-  return `<section class="panel stack">
-    <div class="row between"><h2>🗺️ התוכנית שלי</h2><span class="pill xp">${tdays?`עוד ${tdays} ימים למבחן`:"היום המבחן! בהצלחה"}</span></div>
-    <div class="row"><span class="pill good">✅ ${hDoneCount()}/${HD.days.length}</span>${last?`<span class="pill">📝 סימולציה אחרונה: ${last.r.total}%</span>`:""}<span class="pill">🔥 רצף ${hStreak()}</span></div>
-    <div class="hmap">${HD.days.map(d=>{const done=hDone(d.day),open=hOpen(d.day),isT=d.date===today;
+  const today=hToday(),dd=iso=>Math.round((new Date(iso+"T12:00:00")-new Date(today+"T12:00:00"))/864e5),tdays=dd(HD.testDate),tend=HD.testEnd||HD.testDate,after=today>tend;
+  const pill=tdays>0?`עוד ${tdays} ימים למבחן`:tdays===0?"היום המבחן! בהצלחה":after?"המבחן מאחוריכם – כל הכבוד!":"בהצלחה במבחן!";   // the test may run over two days (testEnd)
+  const last=hSimRec().slice(-1)[0],tile=d=>{const done=hDone(d.day),open=hOpen(d.day),isT=d.date===today;
       return `<button class="htile${d.type==="sim"?" hsim":""}${isT?" htoday":""}${done?" hdone":""}" data-hday="${d.day}" ${open?"":"disabled"}>
-        <span class="small muted">יום ${d.day} · ${hDayName(d.date)}</span><b>${esc(d.title)}</b><span class="small">${done?`✅ הושלם${(HP().days[d.day]||{}).extraDone?" · 📚":""}`:open?(d.type==="sim"?"⏱ פתוח":"▶ פתוח"):"🔒 נעול"}</span></button>`}).join("")}</div>
-  </section>${hExamsHTML()}${hProgressCard()}${isParent()?hParentSummary():""}`;
+        <span class="small muted">יום ${d.day} · ${hDayName(d.date)}</span><b>${esc(d.title)}</b><span class="small">${done?`✅ הושלם${(HP().days[d.day]||{}).extraDone?" · 📚":""}`:open?(d.type==="sim"?"⏱ פתוח":"▶ פתוח"):"🔒 נעול"}</span></button>`};
+  const done=HD.days.filter(d=>hDone(d.day)),rest=HD.days.filter(d=>!hDone(d.day));
+  let fo=false;try{fo=sessionStorage.getItem("hfold")==="1"}catch(e){}
+  const plan=`<section class="panel stack">
+    <div class="row between"><h2>🗺️ התוכנית שלי</h2><span class="pill xp">${pill}</span></div>
+    <div class="row"><span class="pill good">✅ ${hDoneCount()}/${HD.days.length}</span>${last?`<span class="pill">📝 סימולציה אחרונה: ${last.r.total}%</span>`:""}<span class="pill">🔥 רצף ${hStreak()}</span></div>
+    ${done.length>1?`<details class="hfold" id="hfold" ${fo?"open":""}><summary>✅ ${done.length} ימים הושלמו<span class="hfoldb">${fo?"▴ לסגור":"▾ להציג"}</span></summary><div class="hmap">${done.map(tile).join("")}</div></details>`:""}
+    ${rest.length||done.length<=1?`<div class="hmap">${(done.length>1?rest:HD.days).map(tile).join("")}</div>`:""}
+  </section>`;
+  return after?`${hExamsHTML()}${plan}${hProgressCard()}${isParent()?hParentSummary():""}`:`${plan}${hExamsHTML()}${hProgressCard()}${isParent()?hParentSummary():""}`;
 }
 function bindPlan(){root.querySelectorAll("[data-hday]").forEach(b=>b.onclick=()=>hGo(+b.dataset.hday));
+  {const f=document.getElementById("hfold");if(f)f.ontoggle=()=>{try{sessionStorage.setItem("hfold",f.open?"1":"0")}catch(_){}const x=f.querySelector(".hfoldb");if(x)x.textContent=f.open?"▴ לסגור":"▾ להציג"}}
   root.querySelectorAll("[data-hex]").forEach(b=>b.onclick=()=>{SCREEN="hday";scrollTo(0,0);hSimIntro(hCurDay(),hExam(b.dataset.hex))});
   root.querySelectorAll("[data-hlx]").forEach(b=>b.onclick=()=>{SCREEN="hday";scrollTo(0,0);hLx(b.dataset.hlx,0)})}
 const hExam=key=>({key,s:HD.exams[key],title:HD.exams[key].title});
 /* practice exams in the national-test format and short grammar sets: open any day, outside the plan */
 function hExamsHTML(){const E=HD.exams||{},L=HD.lashon||{};if(!Object.keys(E).length&&!Object.keys(L).length)return "";
-  return `<section class="panel stack" style="border:2px solid var(--xp)"><h2>🎯 תרגול בסגנון המבחן הארצי</h2>
+  return `<section class="panel stack" id="hexams" style="border:2px solid var(--xp)"><h2>🎯 תרגול בסגנון המבחן הארצי</h2>
     <p class="small muted">פתוח בכל יום, ולא משנה את התוכנית. מבחן לדוגמה = טקסט ארוך כמו במבחן, כל סוגי השאלות ומשימת כתיבה.</p>
     <div class="hsims">${Object.entries(E).map(([k,e])=>{const r=HP().sims[k],dr=(HP().simDraft||{})[k];
       return `<button class="htile hsim" data-hex="${k}"><span class="small muted">📝 מבחן לדוגמה · ${e.minutes} דקות</span><b>${esc(e.title)}</b><span class="small">${r?`✅ ${r.total}%`:dr?"⏸ להמשיך":"▶ להתחיל"}</span></button>`}).join("")}
@@ -22646,7 +22795,7 @@ const canDuel=()=>LIVE_ON&&!!me&&!isParent()&&!VISITING()&&!NOEXAM;
 function drawDuelList(){
   const box=document.getElementById("duelList"),n=document.getElementById("duelN");if(!box)return;
   const others=(LIVE||[]).filter(r=>r.online&&r.handle&&!isMine(r));
-  if(n)n.textContent=others.length?`· 🟢 ${others.length} אונליין`:"";
+  if(n)n.textContent=others.length?`🟢 ${others.length} אונליין`:(n.dataset.def||"");
   box.innerHTML=others.length?others.map(r=>`<div class="row between" style="flex-wrap:nowrap;border:1px solid var(--line);border-radius:14px;padding:8px 10px">
       <span class="nm" style="font-weight:800;display:flex;align-items:center;gap:8px;min-width:0"><span class="av">${r.av}</span><span class="nmt">${esc(r.name)} <span class="small muted">${esc(r.cls)}</span>${rankBadge(r.wins)}</span></span>
       <button class="btn xp" data-duel="${esc(r.handle)}" style="padding:8px 12px;flex:none">⚔️ לקרב</button></div>`).join("")
@@ -22800,6 +22949,28 @@ const findHandle=o=>{const r=(LIVE||[]).find(x=>x.name===o.name&&x.cls===o.cls);
 function shareText(){
   const tok=makeToken(),m=meter(),b=P.exam.best;
   return `🔬 ${me.name} (${me.cls}) · ${COURSE.brand||"מבחן ב"+COURSE.subject}\n📈 מד למידה: ${m}%\n${b!=null?`📝 ציון במבחן: ${b} (ניסיונות: ${P.exam.attempts})`:"📝 עוד לא נגשתי למבחן"}\n\n✅ התוצאה המאומתת:\n${APP_URL}#${tok}`;
+}
+/* the name/avatar pill on home opens this sheet: profile, duels, sending progress, switching child, adding a child */
+function profileSheet(){
+  if(document.querySelector(".role"))return;
+  const others=profiles.filter(p=>p.id!==me.id),d=document.createElement("div");d.className="role psheet";
+  d.innerHTML=`<div role="dialog" aria-modal="true" aria-label="הפרופיל שלי">
+    <div class="pme"><span class="av">${me.av}</span><div><b>${esc(me.name)}</b><span class="small muted">${isParent()?"👨‍👩‍👧 הורה":esc(me.cls)} · כיתה ${gradeOf(me.cls)}׳ · ${COURSE.subject}</span></div><button class="pclose" data-p="x" aria-label="סגירה">✕</button></div>
+    <button class="prow" data-p="edit">✎ עריכת הפרופיל<small>שם, כיתה ודמות</small></button>
+    ${!isParent()&&LIVE_ON?`<button class="prow" data-p="duels">⚔️ הקרבות שלי</button>`:""}
+    <button class="prow" data-p="share">${WA_SVG} שליחת ההתקדמות להורה</button>
+    ${others.length?`<div class="plbl">להחליף לילד/ה אחר/ת במכשיר</div>${others.map(p=>`<button class="prow" data-pid="${p.id}"><span class="av">${p.av}</span>${esc(p.name)}<small>${esc(p.cls)}</small></button>`).join("")}`:""}
+    <button class="prow" data-p="add">+ תלמיד/ה נוסף/ת במכשיר הזה</button>
+  </div>`;
+  const close=()=>{d.remove();removeEventListener("keydown",esc_)},esc_=e=>{if(e.key==="Escape")close()};
+  addEventListener("keydown",esc_);document.body.appendChild(d);
+  d.onclick=e=>{if(e.target===d)return close();const b=e.target.closest("button");if(!b)return;const k=b.dataset.p;close();
+    if(b.dataset.pid)return switchTo(b.dataset.pid);
+    if(k==="edit")nav("profile");
+    else if(k==="duels"){nav("profile");setTimeout(()=>{const h=document.getElementById("dHist");if(h)h.scrollIntoView({behavior:"smooth",block:"start"})},60)}
+    else if(k==="share")shareSheet();
+    else if(k==="add"){me=null;P=blank();onboarding()}};
+  d.querySelector(".pclose").focus();
 }
 function shareSheet(){
   const m=meter(),b=P.exam.best,t=shareText();
