@@ -419,13 +419,19 @@ function e2MapWatch(){if(!("IntersectionObserver" in window))return;const io=new
 function e2PathHTML(){const e=E2P(),C=PC(),LS=C.ls,cur=LS.findIndex((l,i)=>!e.done[l.id]&&e2Open(i));const zig=[0,56,84,56,0,-56,-84,-56];let g=0;
   return `<section class="e2top"><div class="e2stats"><span title="ימים ברצף">🔥 <b class="num">${e2Streak()}</b></span><span title="כוכבים">⭐ <b class="num">${e.stars}</b></span><span title="שיעורים">📚 <b class="num">${e2DoneCount()}/${LS.length}</b></span><span title="שלבים שהושלמו">🏁 <b class="num">${e.stages}/${C.units.length}</b></span></div>
     ${C.abc?`<button class="btn ghost" id="e2abc">🔤 לוח האותיות</button>`:""}</section>
-  ${C.units.map((u,ui)=>{const mine=LS.map((l,i)=>({l,i})).filter(x=>x.l.ui===ui),dn=mine.filter(x=>e.done[x.l.id]).length,locked=!e2Open(mine[0].i),full=dn===mine.length;
-    return `<section class="e2unit${locked?" locked":""}${full?" full":""}" style="--uc:${locked?"#8a94a6":u.c}"><div class="e2uh">${E2_WINTER?`<svg class="e2cap" viewBox="0 0 400 26" preserveAspectRatio="none" aria-hidden="true"><path d="M0 0H400V9C384 24 366 6 348 13C328 24 306 5 284 12C262 22 244 4 220 11C196 22 176 5 152 12C128 22 108 4 86 11C62 22 40 6 20 14L0 8Z"/></svg>`:""}
+  ${(()=>{const fulls=[];const html=C.units.map((u,ui)=>{const mine=LS.map((l,i)=>({l,i})).filter(x=>x.l.ui===ui),dn=mine.filter(x=>e.done[x.l.id]).length,locked=!e2Open(mine[0].i),full=dn===mine.length;
+    if(full)fulls.push(ui);
+    return [full,`<section class="e2unit${locked?" locked":""}${full?" full":""}" style="--uc:${locked?"#8a94a6":u.c}"><div class="e2uh">${E2_WINTER?`<svg class="e2cap" viewBox="0 0 400 26" preserveAspectRatio="none" aria-hidden="true"><path d="M0 0H400V9C384 24 366 6 348 13C328 24 306 5 284 12C262 22 244 4 220 11C196 22 176 5 152 12C128 22 108 4 86 11C62 22 40 6 20 14L0 8Z"/></svg>`:""}
       <div class="e2uhr"><span class="e2chip">שלב ${ui+1}</span><span class="e2chip">${locked?`${e2Svg("lock")} נפתח אחרי שלב ${ui}`:full?`${e2Svg("check")} הושלם`:`${dn}/${mine.length} שיעורים`}</span></div>
       <b>${u.t}</b><span class="e2ud" dir="auto">${u.d}</span><div class="e2ubar"><i style="width:${Math.round(100*dn/mine.length)}%"></i></div></div>
-    ${e2Map(u,ui,mine,e,cur,locked)}</section>`}).join("")}
+    ${e2Map(u,ui,mine,e,cur,locked)}</section>`]});
+    /* stages already done fold into one row at the top (owner, Dec 2026); tap to open them */
+    const done=html.filter(x=>x[0]).map(x=>x[1]),rest=html.filter(x=>!x[0]).map(x=>x[1]);
+    if(!done.length)return rest.join("");
+    let op=false;try{op=sessionStorage.getItem("e2fold")==="1"}catch(_){}
+    return `<details class="e2fold" id="e2fold"${op?" open":""}><summary><span class="e2foldi">🏁</span><span class="stack" style="gap:2px"><b>${done.length===1?"עברת שלב אחד":`עברת ${done.length} שלבים`} – כל הכבוד!</b><span class="small muted">${fulls.map(i=>C.units[i].t).join(" · ")}</span></span><span class="e2foldb">${op?"▴ לסגור":"▾ להציג"}</span></summary><div class="stack" style="gap:18px">${done.join("")}</div></details>${rest.join("")}`})()}
   <section class="panel stack" style="text-align:center"><div style="font-size:2.4rem">${C.mascot}</div><b>${C.tipT}</b><span class="muted">${C.tip}</span></section>`}
-function e2Bind(){e2MapWatch();root.querySelectorAll("[data-e2l]").forEach(b=>b.onclick=()=>e2Start(+b.dataset.e2l));const a=document.getElementById("e2abc");if(a)a.onclick=e2Abc}
+function e2Bind(){e2MapWatch();{const f=document.getElementById("e2fold");if(f)f.ontoggle=()=>{try{sessionStorage.setItem("e2fold",f.open?"1":"0")}catch(_){}const x=f.querySelector(".e2foldb");if(x)x.textContent=f.open?"▴ לסגור":"▾ להציג"}}root.querySelectorAll("[data-e2l]").forEach(b=>b.onclick=()=>e2Start(+b.dataset.e2l));const a=document.getElementById("e2abc");if(a)a.onclick=e2Abc}
 function e2Abc(){SCREEN="e2abc";scrollTo(0,0);
   root.innerHTML=`${topbar("home")}<section class="panel stack"><h2>🔤 לוח האותיות</h2><p class="muted">לוחצים על אות – ושומעים אותה ואת המילה שלה.</p>
   <div class="e2abc" dir="ltr">${E2_LET.map(([L,w,p])=>`<button class="e2abct" data-l="${L}"><b dir="ltr">${L} ${L.toLowerCase()}</b><span>${p}</span></button>`).join("")}</div></section>`;
