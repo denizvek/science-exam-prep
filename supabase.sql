@@ -380,3 +380,6 @@ create table if not exists public.login_fail (h text not null, at timestamptz no
 -- To change the code: update public.admin_key set h = encode(sha256(convert_to('<new code>','UTF8')),'hex');
 -- Migration feedback_images: table feedback_img (fid → feedback, data = JPEG data URL ≤600KB, max 3 per message);
 --   send_feedback gained p_images jsonb default null; admin_feedback returns imgs (count); admin_feedback_img(p_code, p_fid) → the images.
+
+-- Migration feedback_replies_and_usage: replies (feedback_msg, admin_reply, my_feedback, feedback_seen, feedback_answer),
+--   admin_feedback now also returns msgs and last_at; usage statistics (usage_day, trigger usage_track, admin_stats). Full SQL in supabase-admin.sql.

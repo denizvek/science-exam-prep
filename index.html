@@ -20741,6 +20741,7 @@ async function startSync(){
   // 2) what this child learned on other devices
   if(me&&!isParent()&&!VISITING()){const st=await rpc("get_state",{p_id:SID()});if(st&&typeof st==="object"){P=mergeP(P,st);ls.set(pkey(me.id),P)}}
   STATE_READY=true;queueSync();if(SCREEN==="home")home();
+  setTimeout(()=>fbInbox(),2500);
 }
 setTimeout(()=>{startSync();setTimeout(()=>{if(!STATE_READY){STATE_READY=true;queueSync()}},8000)},300);
 const ROLE_KID=`<span class="ic">🎒</span><span><b>אני תלמיד/ה</b>לומד/ת למבחן. ההתקדמות שלי נשמרת ומופיעה בטבלת ההישגים.</span>`;
@@ -20891,7 +20892,7 @@ const FB_SUBJ={science:"מדעים",english:"אנגלית",enpath:"אנגלית 
 const ADM=()=>ls.get("adminCode","");
 /* email alert for every new suggestion (Web3Forms; its access key is public by design – it only sends to the owner's address). Empty = off. */
 const W3F_KEY="";
-function fbMail(kind,t,subj){if(!W3F_KEY)return;const K=Object.fromEntries(FB_KINDS.map(([k,ic,x])=>[k,ic+" "+x]));
+function fbMail(kind,t,subj){if(!W3F_KEY)return;const K=Object.fromEntries(FB_KINDS.map(([k,ic,x])=>[k,ic+" "+x]));K.reply="↩️ תשובה בשרשור";
   fetch("https://api.web3forms.com/submit",{method:"POST",headers:{"Content-Type":"application/json",Accept:"application/json"},body:JSON.stringify({access_key:W3F_KEY,subject:`${K[kind]||"הצעה"} – ${me.name} (${me.cls||""})`,from_name:"אפליקציית ההכנה למבחנים",name:me.name,"כיתה":me.cls||"","מקצוע":subj,"סוג":K[kind]||kind,message:t})}).catch(()=>{})}
 /* a picked photo/screenshot → a JPEG data URL, at most 1280px and ~400KB */
 function fbShrink(file){return new Promise(res=>{const u=URL.createObjectURL(file),im=new Image();
@@ -20913,6 +20914,7 @@ function fbOpen(k0){
       <div class="row" id="fbi" style="gap:8px;flex-wrap:wrap"></div><span class="small muted">עד 3 תמונות.</span></div>
     <div id="fbm"></div>
     <div class="row" style="gap:8px"><button class="btn primary" id="fbs" style="flex:1">שליחה ✉️</button><button class="btn ghost" id="fbx">ביטול</button></div>
+    ${LIVE_ON?`<button class="btn ghost" id="fbmine" style="align-self:center;min-height:0;padding:6px 14px">📨 ההודעות שלי והתשובות</button>`:""}
     <button class="small muted" id="fba" style="background:none;border:none;align-self:center;cursor:pointer">${ADM()?"🔑 מחובר/ת כמנהל/ת":"🔑 כניסת מנהל"}</button></div>`;
   document.body.appendChild(el);
   const msg=(t,c)=>{el.querySelector("#fbm").innerHTML=`<div class="fb ${c}">${t}</div>`};
@@ -20923,6 +20925,7 @@ function fbOpen(k0){
     for(const f of fs){if(imgs.length>=3){msg("אפשר לצרף עד 3 תמונות.","bad");break}const d=await fbShrink(f);if(d)imgs.push(d);else msg("לא הצלחתי לקרוא את התמונה.","bad")}drawImgs()};
   el.querySelector("#fbx").onclick=()=>el.remove();
   el.querySelector("#fba").onclick=()=>{el.remove();adminLogin()};
+  {const mb=el.querySelector("#fbmine");if(mb)mb.onclick=()=>fbMine(el)}
   el.querySelector("#fbs").onclick=async()=>{
     const t=el.querySelector("#fbt").value.trim();if(t.length<3){msg("כתבו כמה מילים לפני השליחה.","bad");return}
     if(!LIVE_ON){msg("אין חיבור לשרת – אי אפשר לשלוח כרגע.","bad");return}
@@ -20931,7 +20934,99 @@ function fbOpen(k0){
     if(r===true){fbMail(kind,t+(imgs.length?`\n\n📷 צורפו ${imgs.length} תמונות – אפשר לראות אותן במסך המנהל.`:""),(FB_SUBJ[SUBJECT]||SUBJECT));el.querySelector("div").innerHTML=`<div style="font-size:2.6rem;text-align:center">🙏</div><h2>תודה רבה!</h2><p class="why" style="text-align:center">ההצעה נשלחה. כל רעיון עוזר לשפר את האפליקציה.</p><button class="btn primary block" id="fbok">סגירה</button>`;el.querySelector("#fbok").onclick=()=>el.remove()}
     else{b.disabled=false;b.textContent="שליחה ✉️";msg(r===false?"שלחת כבר 5 הודעות היום – אפשר לשלוח שוב מחר. תודה!":"השליחה לא הצליחה. בדקו שיש אינטרנט ונסו שוב.","bad")}
   };
-  setTimeout(()=>el.querySelector("#fbt").focus(),50);
+  setTimeout(()=>{const t=el.querySelector("#fbt");if(t)t.focus()},50);
+}
+const fbWhen=s=>new Date(s).toLocaleString("he-IL",{day:"numeric",month:"numeric",hour:"2-digit",minute:"2-digit"});
+/* one conversation: the first message, then the replies (a = from the owner) */
+function fbThread(r,adm){
+  const items=[{a:false,t:r.body!=null?r.body:r.t,at:r.created_at||r.at},...(r.msgs||[])];
+  return `<div class="stack fbthr" style="gap:6px">${items.map(x=>`<div style="align-self:${x.a?"flex-end":"flex-start"};max-width:88%;background:${x.a?"var(--primary-soft)":"var(--bg)"};border:1px solid var(--line);border-radius:14px;padding:6px 10px">
+    <div class="small muted">${adm?(x.a?"↩️ התשובה שלי":"✉️ "+esc(r.name||"")):(x.a?"💬 תשובה":"✉️ ההודעה שלי")} · ${fbWhen(x.at)}</div>
+    <div style="white-space:pre-wrap">${esc(x.t||"")}</div></div>`).join("")}</div>`}
+/* the child's side: a reply box under a thread */
+const fbReplyBox=id=>`<div class="stack" style="gap:6px"><textarea class="input" data-ans="${id}" rows="2" maxlength="1500" placeholder="רוצה לענות? אפשר לכתוב כאן…" style="min-height:64px"></textarea>
+  <button class="btn primary" data-anss="${id}" style="align-self:flex-start;min-height:0;padding:6px 16px">שליחת תשובה ✉️</button><div data-ansm="${id}"></div></div>`;
+function fbBindAnswers(box,th,after){
+  box.querySelectorAll("[data-anss]").forEach(b=>b.onclick=async()=>{const id=+b.dataset.anss,ta=box.querySelector(`[data-ans="${id}"]`),m=box.querySelector(`[data-ansm="${id}"]`),t=ta.value.trim();
+    if(t.length<2){m.innerHTML=`<div class="fb bad">כתבו כמה מילים לפני השליחה.</div>`;return}
+    b.disabled=true;b.textContent="שולח…";const r=await rpc("feedback_answer",{p_id:me.id,p_fid:id,p_text:t});
+    if(r===true){const x=th.find(z=>z.id===id);if(x){x.msgs=[...(x.msgs||[]),{a:false,t,at:new Date().toISOString()}];fbMail("reply","↩️ תשובה בשרשור:\n"+t,FB_SUBJ[SUBJECT]||SUBJECT)}after&&after(id)}
+    else{b.disabled=false;b.textContent="שליחת תשובה ✉️";m.innerHTML=`<div class="fb bad">${r===false?"אי אפשר לשלוח עוד תשובות היום – נסו מחר.":"השליחה לא הצליחה. בדקו שיש אינטרנט ונסו שוב."}</div>`}})}
+/* at the start of a visit: a popup for every new reply of the owner */
+let FB_INBOX_DONE=false;
+async function fbInbox(tries){
+  if(FB_INBOX_DONE||!LIVE_ON||!me)return;
+  if(document.querySelector(".role")||SCREEN==="duel"){if((tries||0)<20)setTimeout(()=>fbInbox((tries||0)+1),6000);return}
+  FB_INBOX_DONE=true;const th=await rpc("my_feedback",{p_id:me.id});if(!Array.isArray(th))return;
+  const q=th.filter(x=>x.unseen>0);
+  const next=()=>{const x=q.shift();if(!x)return;if(document.querySelector(".role"))return setTimeout(()=>{q.unshift(x);next()},4000);
+    rpc("feedback_seen",{p_id:me.id,p_fid:x.id});
+    const el=document.createElement("div");el.className="role";el.setAttribute("role","dialog");el.setAttribute("aria-modal","true");
+    const draw=sent=>{el.innerHTML=`<div><div style="font-size:2.4rem;text-align:center">📨</div><h2>קיבלת תשובה להודעה שלך!</h2>
+      <div style="max-height:46vh;overflow:auto;padding:2px">${fbThread(x,false)}</div>
+      ${sent?`<div class="fb good">התשובה נשלחה ✓</div>`:fbReplyBox(x.id)}
+      <button class="btn ${sent?"primary":"ghost"} block" id="fbiClose">סגירה</button></div>`;
+      el.querySelector("#fbiClose").onclick=()=>{el.remove();setTimeout(next,400)};
+      fbBindAnswers(el,[x],()=>draw(true));const s=el.querySelector(".fbthr");if(s)s.parentNode.scrollTop=1e6};
+    document.body.appendChild(el);draw(false)};
+  next()}
+/* "my messages" from the suggestions dialog */
+async function fbMine(el){
+  const box=el.querySelector("div");box.innerHTML=`<h2>📨 ההודעות שלי</h2><p class="muted">טוען…</p>`;
+  const th=await rpc("my_feedback",{p_id:me.id});if(!el.isConnected)return;
+  const draw=()=>{box.innerHTML=`<h2>📨 ההודעות שלי</h2>${!Array.isArray(th)?`<p class="muted">אין חיבור לשרת. נסו שוב מאוחר יותר.</p>`:!th.length?`<p class="muted">עוד לא שלחת הודעות.</p>`:
+    `<div class="stack" style="gap:14px;max-height:60vh;overflow:auto">${th.map(x=>`<div class="stack" style="gap:8px;border:1px solid var(--line);border-radius:14px;padding:10px">${fbThread(x,false)}${(x.msgs||[]).some(m=>m.a)?fbReplyBox(x.id):`<span class="small muted">עוד אין תשובה. כשתגיע תשובה – היא תופיע כאן ותקפוץ בכניסה הבאה לאפליקציה.</span>`}</div>`).join("")}</div>`}
+    <div class="row" style="gap:8px"><button class="btn ghost" id="fbmBack">→ חזרה</button><button class="btn ghost" id="fbmX">סגירה</button></div>`;
+    box.querySelector("#fbmBack").onclick=()=>{el.remove();fbOpen()};box.querySelector("#fbmX").onclick=()=>el.remove();
+    if(Array.isArray(th)){th.forEach(x=>{if(x.unseen>0){rpc("feedback_seen",{p_id:me.id,p_fid:x.id});x.unseen=0}});fbBindAnswers(box,th,()=>{draw();toast("התשובה נשלחה ✓")})}};
+  draw()}
+/* owner screen: tabs */
+const fbAdmTabs=on=>`<div class="tabs" role="tablist" style="margin:0"><button role="tab" aria-selected="${on==="msg"}" data-adm="msg">📬 הודעות</button><button role="tab" aria-selected="${on==="stats"}" data-adm="stats">📊 סטטיסטיקה</button></div>`;
+const fbAdmBind=()=>root.querySelectorAll("[data-adm]").forEach(b=>b.onclick=()=>b.dataset.adm==="stats"?fbStats():fbAdmin());
+/* usage statistics (owner only) */
+const ST_G={"ב":"ב׳","ה":"ה׳","ו":"ו׳"};
+const stCourse=c=>{const [g,s]=String(c).split(":");return `${FB_SUBJ[s]||s} – כיתה ${ST_G[g]||g}`};
+const stMin=m=>m>=60?`${Math.floor(m/60)} ש׳ ${m%60?(m%60)+" ד׳":""}`.trim():`${m} ד׳`;
+const stShort=m=>m>=60?(Math.round(m/6)/10)+"ש׳":m+"ד׳";
+const stDay=d=>{const x=new Date(d+"T12:00:00");return x.toLocaleDateString("he-IL",{weekday:"short",day:"numeric",month:"numeric"})};
+function stBars(vals,labels,fmt,title){const mx=Math.max(1,...vals);
+  return `<figure class="stack" style="gap:6px;margin:0"><figcaption><b>${title}</b></figcaption>
+    <div class="stbars" style="display:flex;align-items:flex-end;gap:2px;height:140px;border-bottom:1px solid var(--line);direction:ltr">${vals.map((v,i)=>`<div title="${esc(labels[i])}: ${fmt(v)}" style="flex:1;min-width:0;height:100%;display:flex;flex-direction:column;justify-content:flex-end;align-items:center">
+      ${v&&(vals.length<=8||v===mx)?`<span class="small" style="font-size:.7rem;color:var(--ink)">${fmt(v)}</span>`:""}<div style="width:100%;max-width:28px;height:${v?Math.max(3,Math.round(v/mx*110)):0}px;background:var(--primary);border-radius:4px 4px 0 0"></div></div>`).join("")}</div>
+    <div style="display:flex;gap:2px;direction:ltr">${labels.map((l,i)=>`<span class="small muted" style="flex:1;min-width:0;text-align:center;font-size:.65rem;overflow:hidden;white-space:nowrap">${i%Math.ceil(vals.length/7)===0||i===vals.length-1?esc(l):""}</span>`).join("")}</div></figure>`}
+async function fbStats(days){
+  const code=ADM();if(!code)return home();SCREEN="fbstats";days=days||14;
+  root.innerHTML=`${topbar("home")}<section class="panel stack"><h1>📊 סטטיסטיקה</h1>${fbAdmTabs("stats")}<p class="muted">טוען…</p></section>`;bindNav();fbAdmBind();
+  const S=await rpc("admin_stats",{p_code:code,p_days:days});if(SCREEN!=="fbstats")return;
+  if(!S||!Array.isArray(S.days)){root.querySelector(".panel p").textContent="אין חיבור לשרת, או שקוד המנהל לא תקף.";return}
+  const D=S.days,T=D[D.length-1]||{kids:0,minutes:0},act=D.filter(d=>d.kids),sum=(a,k)=>a.reduce((s,x)=>s+(x[k]||0),0);
+  const avg=(m,k)=>k?Math.round(m/k):0,tot=sum(D,"minutes");
+  const tile=(n,l,sub)=>`<div class="stack" style="gap:2px;flex:1 1 120px;border:1px solid var(--line);border-radius:14px;padding:10px;text-align:center"><b style="font-size:1.6rem">${n}</b><span class="small">${l}</span>${sub?`<span class="small muted">${sub}</span>`:""}</div>`;
+  const hrs=(S.hours||[]).map(Number);
+  root.innerHTML=`${topbar("home")}<section class="panel stack">
+    <h1>📊 סטטיסטיקה</h1>${fbAdmTabs("stats")}
+    <div class="row" style="gap:6px;flex-wrap:wrap">${[7,14,30,90].map(n=>`<button class="btn ${n===days?"primary":"ghost"}" data-days="${n}" style="min-height:0;padding:5px 12px">${n} ימים</button>`).join("")}</div>
+    <h2 style="margin:0">היום</h2>
+    <div class="row" style="gap:8px;flex-wrap:wrap">${tile(T.kids,"ילדים למדו")}${tile(stMin(T.minutes),"זמן למידה")}${tile(stMin(avg(T.minutes,T.kids)),"ממוצע לילד")}${tile(S.online,"מחוברים עכשיו")}</div>
+    <h2 style="margin:0">${days} הימים האחרונים</h2>
+    <div class="row" style="gap:8px;flex-wrap:wrap">${tile(act.length?Math.round(sum(D,"kids")/act.length):0,"ילדים ביום (ממוצע)","בימים עם פעילות")}${tile(stMin(tot),"זמן למידה בסך הכול")}${tile(stMin(avg(tot,sum(D,"kids"))),"ממוצע לילד ביום")}${tile(S.season_kids,"ילדים השנה",Object.entries(S.season_by_grade||{}).sort().map(([g,n])=>`${ST_G[g]||g}: ${n}`).join(" · "))}</div>
+    ${stBars(D.map(d=>d.kids),D.map(d=>d.d.slice(8)+"."+(+d.d.slice(5,7))),v=>v,"👧 כמה ילדים למדו בכל יום")}
+    ${stBars(D.map(d=>d.minutes),D.map(d=>d.d.slice(8)+"."+(+d.d.slice(5,7))),stShort,"⏱ כמה זמן למדו בכל יום (כל הילדים יחד)")}
+    <h2 style="margin:0">לפי יום</h2>
+    ${D.slice().reverse().filter(d=>d.kids).map(d=>`<div class="stack" style="gap:3px;border:1px solid var(--line);border-radius:12px;padding:8px 10px">
+      <div class="row between" style="flex-wrap:wrap;gap:4px"><b>${stDay(d.d)}</b><span>👧 ${d.kids} · ⏱ ${stMin(d.minutes)}</span></div>
+      <span class="small muted">ממוצע לילד ${stMin(avg(d.minutes,d.kids))}${d.new?` · ${d.new} חדשים`:""}${d.exams?` · ${d.exams} מבחנים`:""}${d.duels?` · ${d.duels} קרבות`:""}${d.feedback?` · ${d.feedback} הודעות`:""}</span>
+      ${Object.entries(d.courses||{}).sort((x,y)=>y[1].minutes-x[1].minutes).map(([c,v])=>`<div class="small">📚 ${stCourse(c)}: ${v.kids} ילדים, ${stMin(v.minutes)}</div>`).join("")}</div>`).join("")||`<p class="muted">אין עדיין ימים עם פעילות.</p>`}
+    <h2 style="margin:0">לפי מקצוע</h2>
+    ${(S.courses||[]).map(c=>`<div class="row between" style="gap:6px;flex-wrap:wrap;border-bottom:1px solid var(--line);padding:4px 0"><b>${stCourse(c.c)}</b><span class="small">👧 ${c.kids} · ⏱ ${stMin(c.minutes)} · ממוצע ${stMin(avg(c.minutes,c.kids))}</span></div>`).join("")||`<p class="muted">אין נתונים</p>`}
+    ${stBars(hrs,hrs.map((_,i)=>String(i)),stShort,"🕒 באיזו שעה לומדים (סך הדקות לפי שעה)")}
+    <h2 style="margin:0">לפי כיתה</h2>
+    ${(S.classes||[]).map(c=>`<div class="row between" style="gap:6px;flex-wrap:wrap;border-bottom:1px solid var(--line);padding:4px 0"><b>${esc(c.cls||"")}</b><span class="small">👧 ${c.kids} · ⏱ ${stMin(c.minutes)} · ממוצע ${stMin(avg(c.minutes,c.kids))}</span></div>`).join("")}
+    <h2 style="margin:0">🏅 הכי הרבה זמן למידה</h2>
+    ${(S.top||[]).map((c,i)=>`<div class="row between" style="gap:6px;flex-wrap:wrap;border-bottom:1px solid var(--line);padding:4px 0"><span>${i+1}. <b>${esc(c.name||"")}</b> · ${esc(c.cls||"")}</span><span class="small">⏱ ${stMin(c.minutes)} · ${c.days===1?"יום אחד":c.days+" ימים"}</span></div>`).join("")}
+    <p class="small muted">הנתונים נאספים מ־17.12.2026, כך שימים קודמים ריקים. לא נספרים: פרופילי הורים, צפייה בחומר של כיתה אחרת, ושורות מוסתרות. "ילדים" = ילדים שונים (ילד שלמד שני מקצועות נספר פעם אחת ביום). זמן למידה = הזמן שהאפליקציה פתוחה ופעילה.</p>
+  </section>`;
+  bindNav();fbAdmBind();root.querySelectorAll("[data-days]").forEach(b=>b.onclick=()=>fbStats(+b.dataset.days));
 }
 function adminLogin(){
   if(ADM())return fbAdmin();
@@ -20940,7 +21035,7 @@ function adminLogin(){
 }
 async function fbAdmin(filter){
   const code=ADM();if(!code)return home();SCREEN="fbadmin";filter=filter||"new";
-  root.innerHTML=`${topbar("home")}<section class="panel stack"><h1>📬 הצעות ודיווחים</h1><p class="muted">טוען…</p></section>`;bindNav();
+  root.innerHTML=`${topbar("home")}<section class="panel stack"><h1>📬 הצעות ודיווחים</h1>${fbAdmTabs("msg")}<p class="muted">טוען…</p></section>`;bindNav();fbAdmBind();
   const rows=await rpc("admin_feedback",{p_code:code});
   if(SCREEN!=="fbadmin")return;
   if(!Array.isArray(rows)){root.querySelector(".panel p").textContent="אין חיבור לשרת. נסו שוב מאוחר יותר.";return}
@@ -20949,20 +21044,24 @@ async function fbAdmin(filter){
   const K=Object.fromEntries(FB_KINDS.map(([k,ic,t])=>[k,ic+" "+t]));
   const when=s=>new Date(s).toLocaleString("he-IL",{day:"numeric",month:"numeric",hour:"2-digit",minute:"2-digit"});
   root.innerHTML=`${topbar("home")}<section class="panel stack">
-    <h1>📬 הצעות ודיווחים</h1>
+    <h1>📬 הצעות ודיווחים</h1>${fbAdmTabs("msg")}
     <p class="muted">רק מי שיש לו את קוד המנהל רואה את המסך הזה. ${nNew?`<b>${nNew} חדשות.</b>`:"אין הודעות חדשות."}</p>
     <div class="tabs" role="tablist" style="margin:0"><button role="tab" aria-selected="${filter==="new"}" data-f="new">חדשות (${nNew})</button><button role="tab" aria-selected="${filter==="all"}" data-f="all">הכול (${rows.length})</button></div>
     ${list.length?list.map(r=>`<div class="stack" style="gap:6px;border:1px solid var(--line);border-radius:14px;padding:10px;${r.done?"opacity:.6":""}">
       <div class="row between" style="flex-wrap:wrap;gap:6px"><b>${esc(K[r.kind]||r.kind||"")}</b><span class="small muted">${when(r.created_at)}</span></div>
       <span class="small">${esc(r.name||"")} · ${esc(r.cls||"")} · ${esc(r.subject||"")}</span>
-      <div style="white-space:pre-wrap;background:var(--bg);border-radius:10px;padding:8px 10px">${esc(r.body)}</div>${r.imgs?`<div class="stack" style="gap:6px"><button class="btn ghost" data-img="${r.id}" style="align-self:flex-start;min-height:0;padding:6px 14px">📷 ${r.imgs===1?"תמונה אחת":r.imgs+" תמונות"} – להציג</button><div id="fbimg${r.id}" class="stack" style="gap:8px"></div></div>`:""}
-      <div class="row" style="gap:8px;flex-wrap:wrap"><button class="btn ${r.done?"ghost":"primary"}" data-done="${r.id}" data-v="${!r.done}" style="min-height:0;padding:6px 14px">${r.done?"↺ להחזיר לחדשות":"✓ טופל"}</button><button class="btn ghost" data-del="${r.id}" style="min-height:0;padding:6px 14px">🗑 מחיקה</button></div></div>`).join(""):`<p class="muted">${filter==="new"?"אין הודעות חדשות 🎉":"עוד לא התקבלו הודעות."}</p>`}
+      ${fbThread(r,true)}${r.msgs&&r.msgs.length&&!r.msgs[r.msgs.length-1].a?`<span class="small" style="color:var(--primary)"><b>💬 ${esc(r.name||"")} ענה/תה לתשובה שלך</b></span>`:r.msgs&&r.msgs.length?`<span class="small muted">${r.msgs[r.msgs.length-1].seen?"👀 התשובה שלך נקראה":"התשובה תקפוץ לשולח/ת בכניסה הבאה לאפליקציה"}</span>`:""}${r.imgs?`<div class="stack" style="gap:6px"><button class="btn ghost" data-img="${r.id}" style="align-self:flex-start;min-height:0;padding:6px 14px">📷 ${r.imgs===1?"תמונה אחת":r.imgs+" תמונות"} – להציג</button><div id="fbimg${r.id}" class="stack" style="gap:8px"></div></div>`:""}
+      <textarea class="input" data-rtx="${r.id}" rows="2" maxlength="2000" placeholder="תשובה ל${esc(r.name||"שולח/ת")}…" style="min-height:60px"></textarea>
+      <div class="row" style="gap:8px;flex-wrap:wrap"><button class="btn primary" data-rep="${r.id}" style="min-height:0;padding:6px 14px">↩️ לענות</button><button class="btn ${r.done?"ghost":"primary"}" data-done="${r.id}" data-v="${!r.done}" style="min-height:0;padding:6px 14px">${r.done?"↺ להחזיר לחדשות":"✓ טופל"}</button><button class="btn ghost" data-del="${r.id}" style="min-height:0;padding:6px 14px">🗑 מחיקה</button></div></div>`).join(""):`<p class="muted">${filter==="new"?"אין הודעות חדשות 🎉":"עוד לא התקבלו הודעות."}</p>`}
     <button class="btn ghost" id="admout" style="align-self:flex-start">יציאה ממצב מנהל במכשיר הזה</button></section>`;
   bindNav();
+  fbAdmBind();
   root.querySelectorAll("[data-f]").forEach(b=>b.onclick=()=>fbAdmin(b.dataset.f));
   root.querySelectorAll("[data-img]").forEach(b=>b.onclick=async()=>{b.disabled=true;b.textContent="טוען…";const box=document.getElementById("fbimg"+b.dataset.img);
     const im=await rpc("admin_feedback_img",{p_code:code,p_fid:+b.dataset.img});b.remove();
     box.innerHTML=Array.isArray(im)&&im.length?im.filter(d=>typeof d==="string"&&d.startsWith("data:image/jpeg;base64,")).map(d=>`<a href="${d}" target="_blank" rel="noopener"><img src="${d}" alt="" style="max-width:100%;border-radius:10px;border:1px solid var(--line)"></a>`).join(""):`<span class="small muted">לא הצלחתי לטעון את התמונות.</span>`});
+  root.querySelectorAll("[data-rep]").forEach(b=>b.onclick=async()=>{const t=root.querySelector(`[data-rtx="${b.dataset.rep}"]`).value.trim();if(!t){toast("כתבו תשובה לפני השליחה");return}
+    b.disabled=true;b.textContent="שולח…";const ok=await rpc("admin_reply",{p_code:code,p_fid:+b.dataset.rep,p_text:t});if(ok===true){toast("התשובה נשלחה ✓");fbAdmin(filter)}else{b.disabled=false;b.textContent="↩️ לענות";toast("השליחה לא הצליחה")}});
   root.querySelectorAll("[data-done]").forEach(b=>b.onclick=async()=>{b.disabled=true;await rpc("admin_feedback_set",{p_code:code,p_fid:+b.dataset.done,p_done:b.dataset.v==="true",p_delete:false});fbAdmin(filter)});
   root.querySelectorAll("[data-del]").forEach(b=>b.onclick=async()=>{if(!confirm("למחוק את ההודעה?"))return;b.disabled=true;await rpc("admin_feedback_set",{p_code:code,p_fid:+b.dataset.del,p_done:false,p_delete:true});fbAdmin(filter)});
   document.getElementById("admout").onclick=()=>{ls.set("adminCode","");toast("יצאת ממצב מנהל");home()};
