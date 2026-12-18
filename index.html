@@ -2722,10 +2722,75 @@ const ENGLISH_G5=(()=>{
     if(v!==need)return `עם ${sub} צריך ${need}, לא ${v}.`;
     if(!ADJ_OK.has(adj))return `✓? בדקו שהמילה ${adj} היא תואר (איך?), כמו happy או tall.`;
     return "ok"};
+  /* "הבנת הנקרא מהספר" (owner, Dec 2026): two texts from the class book, copied exactly as printed (the Hebrew / Arabic glosses in brackets too),
+     with every exercise of the book pages. Run as practice exams in the comp world (cxGallery, second panel); questions are already in the exam format
+     (hSim: mc, fill – fields with accepted answers a, or free:true = a personal answer, accepted when written in English with at least min words; tpl = the email with blanks). */
+  PASSAGES.bclara={t:"New Message",ltr:true,lines:[
+   "Hi,",
+   "I'm Clara. I live in France (צרפת / فرنسا). I'm happy to meet a new friend from Israel. I'm 10 years old. My birthday is February 6.",
+   "I'm in grade 5. I like my school. My teacher is nice. There are thirty students in my class. We go to school five days a week. Wednesdays are short days. We study a lot of subjects like math, French (צרפתית / اللغة الفرنسيّة), English and sport. My favorite subject is math.",
+   "I like to swim and read books.",
+   "Please write to me soon. Tell me about your school and your hobbies.",
+   "From,",
+   "Clara"]};
+  PASSAGES.bhomes={t:"Special Homes",ltr:true,lines:[
+   "Brenda is 10 years old. She lives on a boat with her mother, father and sister. The boat is old. It can't move (לנוע / تتحرّك). There is a big living room, a kitchen, one bathroom and one small bedroom. Brenda and her sister sleep on the sofas in the living room. They do their homework in the kitchen. Their mom and dad sleep in the bedroom. In summer, everyone sleeps outside.",
+   "Mike is 11 years old. For 10 months every year, he lives in a flat with his mother and father. Then, every July and August, they go on a trip in their caravan (קראוון / مقطورة سفر). There are two rooms in the caravan – a bedroom and a kitchen. Mike's mom and dad sleep in the bedroom. They make food, eat and watch TV in the kitchen. There's also a special sofa in the kitchen. Mike sleeps on it. There is also a bathroom with a special toilet. Where is the shower (מקלחת / دش)? It's outside."]};
+  /* floor plans for Special Homes exercise 2 – our own simple drawings (not the book's pictures) */
+  const FP=(()=>{
+    const bed=(x,y)=>`<rect x="${x}" y="${y}" width="26" height="34" rx="3" fill="#9fb8e6" stroke="#4a5a80"/><rect x="${x+3}" y="${y+3}" width="9" height="7" rx="2" fill="#fff"/><rect x="${x+14}" y="${y+3}" width="9" height="7" rx="2" fill="#fff"/>`;
+    const wc=(x,y)=>`<rect x="${x}" y="${y}" width="10" height="6" fill="#fff" stroke="#4a5a80"/><ellipse cx="${x+5}" cy="${y+12}" rx="5" ry="6" fill="#fff" stroke="#4a5a80"/>`;
+    const sink=(x,y)=>`<rect x="${x}" y="${y}" width="12" height="9" rx="2" fill="#fff" stroke="#4a5a80"/><circle cx="${x+6}" cy="${y+4.5}" r="2" fill="#9fb8e6"/>`;
+    const shower=(x,y)=>`<rect x="${x}" y="${y}" width="18" height="18" fill="#dff1ff" stroke="#4a5a80"/><path d="M${x} ${y}l18 18M${x+18} ${y}l-18 18" stroke="#4a5a80" stroke-width=".8"/>`;
+    const sofa=(x,y,w=34,h=14)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="4" fill="#f2c14e" stroke="#9a6b00"/><rect x="${x+3}" y="${y+3}" width="${w-6}" height="${h-6}" rx="2" fill="#f7d77f"/>`;
+    const chair=(x,y)=>sofa(x,y,16,16);
+    const table=(x,y)=>`<rect x="${x}" y="${y}" width="16" height="10" fill="#8a6a4a"/>`;
+    const stove=(x,y)=>`<rect x="${x}" y="${y}" width="18" height="18" fill="#ddd" stroke="#555"/>${[[5,5],[13,5],[5,13],[13,13]].map(([a,b])=>`<circle cx="${x+a}" cy="${y+b}" r="2.6" fill="none" stroke="#333"/>`).join("")}`;
+    const wall=(x,y1,y2)=>`<line x1="${x}" y1="${y1}" x2="${x}" y2="${y2}" stroke="#4a5a80" stroke-width="2"/>`;
+    const boat=inner=>`<svg viewBox="0 0 300 100" width="100%" role="img"><path d="M14 10h230l50 40-50 40H14q-10 0-10-10V20q0-10 10-10z" fill="#f4ead8" stroke="#4a5a80" stroke-width="2.5"/><path d="M244 10l50 40-50 40z" fill="#c9a27a" stroke="#4a5a80" stroke-width="2"/>${inner}</svg>`;
+    const van=inner=>`<svg viewBox="0 0 300 100" width="100%" role="img"><rect x="30" y="4" width="28" height="6" fill="#333"/><rect x="200" y="4" width="28" height="6" fill="#333"/><rect x="30" y="90" width="28" height="6" fill="#333"/><rect x="200" y="90" width="28" height="6" fill="#333"/><rect x="6" y="10" width="288" height="80" rx="14" fill="#fff" stroke="#4a5a80" stroke-width="2.5"/>${inner}</svg>`;
+    const two=(a,b)=>`<div class="fpl" dir="ltr" style="display:grid;grid-template-columns:1fr;gap:8px;margin:8px 0;max-width:460px">${[["a",a],["b",b]].map(([k,s])=>`<div style="background:#fff;border:1px solid #c9d2e6;border-radius:12px;padding:4px 6px"><b style="color:#222">${k}</b>${s}</div>`).join("")}</div>`;
+    return {
+      brenda:two(boat(`${bed(14,22)}${wall(52,10,90)}${wc(58,16)}${sink(58,66)}${wall(80,10,90)}${sofa(92,16)}${sofa(92,70)}${table(140,45)}${wall(190,10,90)}${stove(200,16)}<rect x="200" y="64" width="34" height="12" fill="#ccc" stroke="#555"/>`),
+                     boat(`${bed(14,22)}${wall(52,10,90)}${bed(60,22)}${wall(98,10,90)}${wc(104,16)}${sink(104,66)}${wall(128,10,90)}${wc(134,16)}${shower(134,62)}${wall(160,10,90)}${sofa(172,16)}${stove(214,66)}`)),
+      mike:two(van(`${bed(20,32)}${wall(64,10,90)}${wc(76,18)}${sink(76,66)}${wall(102,10,90)}${sofa(130,30,44,16)}${stove(260,22)}<rect x="250" y="62" width="34" height="14" fill="#ccc" stroke="#555"/>`),
+               van(`${bed(20,32)}${wall(64,10,90)}${wc(70,18)}${shower(82,62)}${wall(106,10,90)}${sofa(120,16)}${chair(126,62)}${table(160,45)}${wall(200,10,90)}${stove(260,22)}<rect x="250" y="62" width="34" height="14" fill="#ccc" stroke="#555"/>`))};
+  })();
+  const bq=(num,q,x)=>({id:"bk-"+num,num,dim:"read",en:true,...x,q:fixDir(q)+((x&&x.pic)||"")});   // pic: a drawing after the question (not passed through fixDir)
+  const bmc=(num,q,o,right,e,pic)=>bq(num,q,{type:"mc",o,right:o[right],keep:true,e,pic,nok:!!pic});
+  const C3="<b>3</b> Circle the correct answers.<br>הקיפו את התשובות הנכונות.<br><br>";
+  const H3="<b>3</b> Tick.<br>סמנו ב- ✓ מי עשוי להגיד כל משפט.<br><br>";
+  const BOOK=[
+   {key:"bclara",title:"New Message",minutes:20,qs:[
+     bq("2","<b>2</b> Complete.<br>השלימו את הפרטים של קלרה לפי מה שקראתם.<br><br><b>FACT FILE</b>",{type:"fill",fields:[
+       {l:"1. Name:",a:["Clara"]},{l:"2. Age:",a:["10","ten"]},{l:"3. Grade:",a:["5","five"]},
+       {l:"4. Birthday:",a:["February 6","February 6th","February sixth","6 February","6th February","Feb 6","Feb. 6"]},{l:"5. Favorite school subject:",a:["math","maths","mathematics"]}],
+       e:"I'm Clara. … I'm 10 years old. My birthday is February 6. I'm in grade 5. … My favorite subject is math."}),
+     bmc("3.1",C3+"1. Clara is writing to a new friend in … .",["Israel","France"],0,"I'm happy to meet a new friend from Israel."),
+     bmc("3.2",C3+"2. Clara has … in her class.",["a new teacher","30 students"],1,"There are thirty students in my class."),
+     bmc("3.3",C3+"3. At Clara's school, the students have … at school.",["five long days","four long days and one short day"],1,"We go to school five days a week. Wednesdays are short days."),
+     bmc("3.4",C3+"4. Clara wants her new friend to … .",["write soon","come to Clara's school"],0,"Please write to me soon."),
+     bq("4","<b>4</b> Complete.<br>השלימו את המייל לקלרה לפי מה שנכון לגביכם.",{type:"fill",tpl:"New Message\nHi Clara,\nI'm {0}. I live in {1}.\nI'm happy to meet a new friend from France.\nI'm {2} years old. My birthday is {3}.\nI'm in grade {4}. There are {5} students in my class.\nWe go to school {6} days a week. {7} is a short day.\nWe study a lot of subjects like {8}, {9}, {10}\nand {11}. My favorite subject is {12}.\nI like to {13} and {14}.\nPlease write to me soon.\nFrom,\n{15}",
+       fields:["Dana","Israel","11","May 3","5","32","six","Friday","math","English","Hebrew","art","English","play football","read books","Dana"].map(a=>({l:"",a:[a],free:true})),
+       e:"תשובה אישית – כותבים באנגלית את הפרטים שלכם."}),
+     bq("5","<b>5</b> Write a sentence.<br>כתבו עוד משפט אחד לפחות על בית הספר שלכם או על התחביב שלכם והוסיפו למייל שבתרגיל 4.",{type:"fill",
+       fields:[{l:"",a:["My teacher is very nice and funny."],free:true,min:3}],e:"תשובה אישית – משפט אחד לפחות באנגלית."})]},
+   {key:"bhomes",title:"Special Homes",minutes:20,qs:[
+     bmc("2.1","<b>2</b> Which plan is right? Choose a or b.<br>איזה ציור מתאים לטקסט?<br><br><b>1. Brenda's home:</b>",["a","b"],0,"There is a big living room, a kitchen, one bathroom and one small bedroom.",FP.brenda),
+     bmc("2.2","<b>2</b> Which plan is right? Choose a or b.<br>איזה ציור מתאים לטקסט?<br><br><b>2. Mike's home:</b>",["a","b"],0,"There are two rooms in the caravan – a bedroom and a kitchen. … There's also a special sofa in the kitchen. … Where is the shower? It's outside.",FP.mike),
+     ...[["1. I sleep in a room with one other kid.",0,"Brenda and her sister sleep on the sofas in the living room."],
+         ["2. I live with two other people.",1,"he lives in a flat with his mother and father."],
+         ["3. I sleep in the living room.",0,"Brenda and her sister sleep on the sofas in the living room."],
+         ["4. I sleep in the kitchen.",1,"There's also a special sofa in the kitchen. Mike sleeps on it."],
+         ["5. I have a summer home.",1,"every July and August, they go on a trip in their caravan."]]
+       .map(([t,a,e],j)=>bmc("3."+(j+1),H3+t,["Brenda","Mike"],a,e)),
+     bq("4","<b>4</b> Answer the questions.<br>ענו על השאלות.<br><br>Do you want to live in a boat house or have a caravan? Why or why not?",{type:"fill",
+       fields:[{l:"",a:["I want to have a caravan because I like trips."],free:true,min:4}],e:"תשובה אישית – כתבו באנגלית מה אתם רוצים ולמה (because …)."})]}];
   for(const k in PASSAGES)PASSAGES[k].audio="audio/en5/"+k+".mp3";   // recorded with a natural voice (inworld-tts-2 "Ashley")
+  PASSAGES.bclara.audio="audio/en5/clara.mp3";PASSAGES.bhomes.audio="audio/en5/shomes.mp3";   // the same words as the class-text recordings
   /* owner (Dec 2026): the worlds Sentences, Spelling and Class Texts were removed – their questions leave the bank and the exam (ids of the rest stay) */
   const DROP=new Set(["writing","spell","texts"]),WK=WORLDS.filter(w=>!DROP.has(w.id));WK.forEach((w,i)=>w.tag="עולם "+(i+1));
-  return {EXAM_Q:32,SHEET,ADJSHEET,checkFree,WORDS,WORLDS:WK,CARDS,QB:QB.filter(q=>!DROP.has(q.w)),QB2:QB2.filter(q=>!DROP.has(q.w)),PASSAGES,FILL,MATCH,MISTAKES,SPELL,PIC,ADJ,PRON};
+  return {EXAM_Q:32,SHEET,ADJSHEET,checkFree,WORDS,WORLDS:WK,CARDS,QB:QB.filter(q=>!DROP.has(q.w)),QB2:QB2.filter(q=>!DROP.has(q.w)),PASSAGES,FILL,MATCH,MISTAKES,SPELL,PIC,ADJ,PRON,BOOK};
 })();
 Object.assign(ILL,{
 en5New:()=>TILES([["🎸","guitar"],["🎹","piano"],["⚽","goal"],["🏢","building"],["🚌","trip"],["🍬","candy"]],"#e7f0ff"),
@@ -20623,7 +20688,7 @@ const roundsOf=wid=>{const qs=worldQs(wid);return qs.every(q=>q.grp)?new Set(qs.
 const roundSize=wid=>Math.ceil(worldQs(wid).length/roundsOf(wid));
 const masteredIn=wid=>worldQs(wid).filter(q=>M()[q.id]).length;
 function worldMeter(wid){
-  const w=W[wid];if(w.exams)return Math.floor(100*cxDone()/cxTexts().length+1e-9);   // reading texts as practice exams: shown, not counted in meter()
+  const w=W[wid];if(w.exams)return Math.floor(100*cxDone()/cxAll().length+1e-9);   // reading texts as practice exams: shown, not counted in meter()
   if(w.practiceOnly)return Math.floor(100*masteredIn(wid)/worldQs(wid).length+1e-9);
   const C=CARDS[wid].filter((_,i)=>P.cards[wid+i]).length/CARDS[wid].length;
   const Pr=masteredIn(wid)/worldQs(wid).length;
@@ -21467,7 +21532,7 @@ function home(){
     <div class="profiles">${st.map(x=>`<button data-redo="${x.w.id}:${x.i}">📖 ${x.l.title}</button>`).join("")}</div></section>`:""})()}
   ${DAILY?hPlanHTML():PATH?e2PathHTML():""}<div class="worlds${WORLDS.length===4?" four":""}" ${NOEXAM?"hidden":""}>${WORLDS.map(w=>{const wm=worldMeter(w.id),d=w.lessons.filter(l=>lessonDone(l.id)).length;return `<button class="world w-${w.id}" data-nav="world:${w.id}">
     <div class="art">${wArt(w.art)}</div>
-    <div class="body"><span class="tag">${w.tag} · ${w.exams?`${cxTexts().length} טקסטים · בוחרים לבד`:w.practiceOnly?"תרגול בלבד":w.lessons.length?`${d}/${w.lessons.length} שיעורים`:"כרטיסיות, תרגול ודף עבודה"}</span><h3>${w.name}</h3><span class="small muted">${w.blurb}</span>
+    <div class="body"><span class="tag">${w.tag} · ${w.exams?`${cxAll().length} טקסטים · בוחרים לבד`:w.practiceOnly?"תרגול בלבד":w.lessons.length?`${d}/${w.lessons.length} שיעורים`:"כרטיסיות, תרגול ודף עבודה"}</span><h3>${w.name}</h3><span class="small muted">${w.blurb}</span>
     <div class="row between"><div class="bar" style="flex:1"><i style="width:${wm}%"></i></div><b class="num small">${wm}%</b></div></div></button>`}).join("")}</div>
   <section class="exam" ${NOEXAM?"hidden":""}>
     <div class="stack"><span class="pill ${open?"xp":""}" style="align-self:flex-start">${open?"פתוח":"נעול"}</span><h2>המבחן המסכם</h2>
@@ -22561,6 +22626,7 @@ function hAnswered(q,a){if(a==null)return false;
 function hShuffleFor(q){if(q.keep&&(q.type==="mc"||q.type==="multi"))return q.o.slice();return q.type==="mc"||q.type==="multi"?shuffle(q.o.slice()):q.type==="order"?shuffle(q.items.slice()):q.type==="cloze"?q.blanks.map(b=>shuffle(b.slice())):null}
 function hScore(q,a){const N=x=>hNorm(x).replace(/["'\s.,-]/g,""),part=(r,n)=>r===n?2:r>=Math.ceil(n/2)?1:0;
   if(q.chk)return q.chk(a);   // English typed answers (cxQ)
+  if(q.en&&q.type==="fill"){const ok=q.fields.filter((f,j)=>cxField(f,(a||{})[j])).length;return [part(ok,q.fields.length),2]}   // English book exercises
   if(q.type==="num")return [a!=null&&HD.eq(q,a)?1:0,1];
   if(q.type==="mc")return [a===(q.right??q.o[0])||(q.alt||[]).includes(a)?1:0,1];
   if(q.type==="multi")return [Array.isArray(a)&&a.length===q.k&&(q.rs||q.o.slice(0,q.k)).every(t=>a.includes(t))?1:0,1];
@@ -22573,6 +22639,7 @@ function hTypeUI(q,a,ord){
   if(q.type==="multi")return `<p class="small muted">סמנו <b>${q.k}</b> תשובות.</p><div class="opts">${ord.map((t,k)=>{const on=(a||[]).includes(t);return `<button class="opt${on?" sel":""}" data-m="${k}"><span class="k">${on?"✓":"☐"}</span>${esc(t)}</button>`}).join("")}</div>`;
   if(q.type==="order")return `<p class="small muted">כתבו ליד כל משפט את המספר שלו לפי הסדר שבו הדברים קרו (1 = הראשון).</p><div class="stack" style="gap:8px">${ord.map((t,k)=>`<label class="row" style="flex-wrap:nowrap;gap:8px;align-items:center"><select class="input" data-o="${k}" style="width:74px;flex:none">${["",...q.items.map((_,j)=>j+1)].map(v=>`<option value="${v}" ${a&&+a[t]===v&&v?"selected":""}>${v||"–"}</option>`).join("")}</select><span>${esc(t)}</span></label>`).join("")}</div>`;
   if(q.type==="cloze")return `<div class="fb" style="background:var(--bg2);line-height:2.6;display:block">${esc(q.text).replace(/\n/g,"<br>").replace(/\{(\d+)\}/g,(_,b)=>`<select class="input" data-c="${b}" style="display:inline-block;width:auto;min-height:0;padding:2px 6px;margin:0 2px;max-width:100%;white-space:normal">${["",...ord[b]].map(t=>`<option value="${esc(t)}" ${t&&a&&a[b]===t?"selected":""}>${t?esc(t):"בחרו…"}</option>`).join("")}</select>`)}</div>`;
+  if(q.type==="fill"&&q.tpl)return `<div class="fb" dir="ltr" style="background:var(--bg2);line-height:2.7;display:block;text-align:left">${esc(q.tpl).replace(/\n/g,"<br>").replace(/\{(\d+)\}/g,(_,k)=>`<input class="input" data-f="${k}" value="${esc(a&&a[k]||"")}" autocomplete="off" autocapitalize="off" spellcheck="false" dir="ltr" style="display:inline-block;width:8.5em;max-width:60%;min-height:0;height:2.1em;line-height:1.2;padding:2px 8px;margin:2px;vertical-align:middle">`)}</div>`;
   if(q.type==="fill")return `<div class="stack" style="gap:8px">${q.en?`<p class="small muted">כתבו את התשובה באנגלית.</p>`:""}${q.fields.map((f,k)=>`<label class="row" style="flex-wrap:nowrap;gap:8px;align-items:center">${f.l?`<span style="flex:0 0 ${q.en?"auto":"45%"}">${esc(f.l)}</span>`:""}<input class="input" data-f="${k}" value="${esc(a&&a[k]||"")}" autocomplete="off"${q.en?' dir="ltr" autocapitalize="off" spellcheck="false" style="text-align:left"':""}></label>`).join("")}</div>`;
   return ""}
 /* after a simulation: see every answer next to the right one, and practise again only what was missed (the saved score does not change) */
@@ -22589,7 +22656,8 @@ function hShowAns(q,a){const L=t=>`<li>${hT(t)}</li>`;
   if(q.type==="multi")return `<ul>${a.map(L).join("")}</ul>`;
   if(q.type==="order")return `<ol>${q.items.slice().sort((x,y)=>(+a[x]||99)-(+a[y]||99)).map(t=>`<li>${a[t]?"":"(בלי מספר) "}${esc(t)}</li>`).join("")}</ol>`;
   if(q.type==="cloze")return esc(q.text).replace(/\n/g,"<br>").replace(/\{(\d+)\}/g,(_,b)=>`<b>[${esc(a[b]||"…")}]</b>`);
-  if(q.type==="fill")return q.en?`<ul dir="ltr" style="text-align:left">${q.fields.map((f,k)=>`<li>${esc(a[k]||"…")}</li>`).join("")}</ul>`:`<ul>${q.fields.map((f,k)=>`<li>${esc(f.l)}: <b>${esc(a[k]||"…")}</b></li>`).join("")}</ul>`;
+  if(q.type==="fill"&&q.tpl)return `<div dir="ltr" style="text-align:left">${esc(q.tpl).replace(/\n/g,"<br>").replace(/\{(\d+)\}/g,(_,k)=>`<b>[${esc(a[k]||"…")}]</b>`)}</div>`;
+  if(q.type==="fill")return q.en?`<ul dir="ltr" style="text-align:left">${q.fields.map((f,k)=>`<li>${f.l?esc(f.l)+" ":""}${esc(a[k]||"…")}</li>`).join("")}</ul>`:`<ul>${q.fields.map((f,k)=>`<li>${esc(f.l)}: <b>${esc(a[k]||"…")}</b></li>`).join("")}</ul>`;
   return esc(a.text||a).replace(/\n/g,"<br>")}
 function hShowRight(q){
   if(q.type==="num")return `<b>${mFmt(HD.answerText(q))}</b>`;
@@ -22597,7 +22665,8 @@ function hShowRight(q){
   if(q.type==="multi")return `<ul>${(q.rs||q.o.slice(0,q.k)).map(t=>`<li><b>${esc(t)}</b></li>`).join("")}</ul>`;
   if(q.type==="order")return `<ol>${q.items.map(t=>`<li>${esc(t)}</li>`).join("")}</ol>`;
   if(q.type==="cloze")return esc(q.text).replace(/\n/g,"<br>").replace(/\{(\d+)\}/g,(_,b)=>`<b>[${esc(q.blanks[b][0])}]</b>`);
-  if(q.type==="fill")return q.en?`<ul dir="ltr" style="text-align:left">${q.fields.map(f=>`<li><b>${esc(f.a[0])}</b></li>`).join("")}</ul>`:`<ul>${q.fields.map(f=>`<li>${esc(f.l)}: <b>${esc(f.a[0])}</b></li>`).join("")}</ul>`;
+  if(q.type==="fill"&&q.tpl)return `<span class="small">תשובה אישית. לדוגמה:</span><div dir="ltr" style="text-align:left">${esc(q.tpl).replace(/\n/g,"<br>").replace(/\{(\d+)\}/g,(_,k)=>`<b>[${esc(q.fields[k].a[0])}]</b>`)}</div>`;
+  if(q.type==="fill")return q.en?`${q.fields.every(f=>f.free)?`<span class="small">תשובה אישית. לדוגמה:</span>`:""}<ul dir="ltr" style="text-align:left">${q.fields.map(f=>`<li>${f.l?esc(f.l)+" ":""}<b>${esc(f.a[0])}</b></li>`).join("")}</ul>`:`<ul>${q.fields.map(f=>`<li>${esc(f.l)}: <b>${esc(f.a[0])}</b></li>`).join("")}</ul>`;
   return esc(q.model).replace(/\n/g,"<br>")}
 function hSimReview(n,X){const d=X?{title:X.title,sim:X.key}:hDay(n),s=X?X.s:HD.sims[d.sim],rec=HP().sims[d.sim],A=rec.answers||{};
   root.innerHTML=`${topbar(X&&X.nav||"home")}<section class="panel stack"><span class="pill xp" style="align-self:flex-start">📋 התשובות שלי · ${esc(d.title)}</span>
@@ -22630,7 +22699,7 @@ function hSim(n,practice,X,only){
     root.innerHTML=`${topbar()}<section class="panel stack"><div class="row between"><b>${esc(d.title)}${practice?" · תרגול":""}</b><span class="pill xp" id="hsclock"></span></div>
       <div class="dots">${qs.map((x,k)=>`<i class="${k===i?"cur":hAnswered(x,ans[x.id])?"ans":""}" data-go="${k}" style="cursor:pointer;${flag.has(x.id)?"outline:2px solid var(--bad)":""}"></i>`).join("")}</div>
       ${hPassages(q.p,act)}<p class="qtext">${q.qn?q.qn:`${q.num||i+1}. ${hT(q.q)}`}</p>${hQPic(q)}${HD&&HD.math?`<div class="row" style="justify-content:flex-start"><button class="btn ghost" id="hscr" style="padding:4px 12px;min-height:0;font-size:.9rem">${(SCR[skey]||{}).open?"✖️ לסגור טיוטה":"📝 טיוטה"}</button></div><div id="hscrhost"></div>`:""}
-      ${q.type==="mc"?`<div class="opts">${opts[q.id].map((t,k)=>`<button class="opt${ans[q.id]===t?" sel":""}" data-t="${k}"><span class="k">${"אבגד"[k]}</span>${hT(t)}</button>`).join("")}</div>`
+      ${q.type==="mc"?`<div class="opts">${opts[q.id].map((t,k)=>`<button class="opt${ans[q.id]===t?" sel":""}" data-t="${k}">${q.nok?"":`<span class="k">${(q.en?"abcd":"אבגד")[k]}</span>`}${hT(t)}</button>`).join("")}</div>`
         :q.type==="open"?`<textarea class="input" id="hsta" rows="${q.long?10:5}" style="min-height:${q.long?240:120}px" placeholder="${q.long?"כתבו כאן את המכתב":"טענה, ראיה מהטקסט והסבר"}">${esc(ans[q.id]||"")}</textarea>`:hTypeUI(q,ans[q.id],opts[q.id])}
       <button class="idk" id="hflag">${flag.has(q.id)?"🚩 מסומנת לחזרה – לבטל":"🏳️ סמן לחזרה"}</button>
       <div class="row between"><button class="btn ghost" id="hb" ${i?"":"disabled"}>→ הקודמת</button><button class="btn primary" id="hn">${i<qs.length-1?"הבאה ←":"לסיכום לפני הגשה ←"}</button></div></section>`;
@@ -22691,7 +22760,7 @@ function hSim(n,practice,X,only){
    (the child chooses a text; intro, timer, no feedback until the end, review before submitting, score, my answers, fix mistakes – all by hSim).
    HD is set to CX_HD while these screens run; results in P.h.sims["en:<passage>"] (merged by mergeP), drafts in P.h.simDraft. ---------- */
 const CX_HD={en:true,dims:{}};
-const CX_PIC={colors:"🦎",missy:"🐱",blog:"💻",street:"📧",trip:"🚌",cookies:"🍪",penpal:"✉️",homes:"🏡",classroom:"🏫",garden:"🌳",photo:"📷",kiwi:"🐦"};
+const CX_PIC={colors:"🦎",missy:"🐱",bclara:"✉️",bhomes:"🛥️",blog:"💻",street:"📧",trip:"🚌",cookies:"🍪",penpal:"✉️",homes:"🏡",classroom:"🏫",garden:"🌳",photo:"📷",kiwi:"🐦"};
 let CX_T=null;
 function cxQs(qs,k){return qs.map((q,i)=>{const m=q.q.match(/<b>(\d+)\.<\/b>\s*/),it=q.q.match(/<br>([a-e])\. /);
   const b={id:q.id,q:m?q.q.replace(m[0],""):q.q,e:q.e,p:["en:"+k],dim:"read",en:true,num:m?m[1]+(it?it[1]:""):null,
@@ -22708,15 +22777,27 @@ function cxTexts(){if(CX_T)return CX_T;const by={};
   return CX_T=keys.map(k=>{const ps=PASSAGES[k],qs=by[k],test=qs[0].w==="comp",words=ps.lines.join(" ").split(/\s+/).length;HPAS["en:"+k]={en:k};
     return {key:"en:"+k,ctx:k,test,title:ps.t,s:{minutes:Math.max(10,5*Math.ceil((words/40+qs.length*1.5)/5)),passages:[{id:"en:"+k}],questions:cxQs(qs,k),
       intro:test?"הטקסט והשאלות מתוך המבחן, בדיוק כמו שהם במבחן. קוראים את הטקסט ועונים על כל השאלות.":"קוראים את הטקסט ועונים על כל השאלות, כמו במבחן. אפשר לחזור לטקסט בכל שאלה."}}})}
-const cxDone=()=>cxTexts().filter(t=>HP().sims[t.key]).length;
-function cxX(key){const t=cxTexts().find(x=>x.key===key);HD=CX_HD;SCREEN="cx";
-  return {key,s:t.s,title:t.title,label:t.test?"📝 הבנת הנקרא · טקסט מתוך מבחן":"📖 הבנת הנקרא · תרגול בסגנון המבחן",nav:"world:comp",navT:"לכל הטקסטים ←"}}
-function cxGallery(body){HD=CX_HD;SCREEN="cx";const T=cxTexts();
+let CX_B=null;
+function cxBook(){if(CX_B)return CX_B;   // "הבנת הנקרא מהספר": the class book's texts, copied as printed, questions already in the exam format (ENGLISH_G5.BOOK)
+  return CX_B=(COURSE.EN5.BOOK||[]).map(b=>{HPAS["en:"+b.key]={en:b.key};
+    return {key:"bk:"+b.key,ctx:b.key,book:true,title:b.title,s:{minutes:b.minutes,passages:[{id:"en:"+b.key}],questions:b.qs.map(q=>({...q,p:["en:"+b.key],qn:q.q})),
+      intro:"טקסט מספר הלימוד, בדיוק כמו בספר, עם כל התרגילים שבעמוד. בתרגילים האישיים (לכתוב על עצמכם) כל תשובה באנגלית נכונה."}}})}
+const cxAll=()=>[...cxTexts(),...cxBook()];
+/* an answer in an English book exercise: free = a personal answer in English (at least min words), else one of the accepted answers */
+function cxField(f,v){v=String(v||"").trim();if(f.free)return (v.match(/[A-Za-z0-9']+/g)||[]).length>=(f.min||1);return f.a.some(x=>hasKw(v,[x]))}
+const cxDone=()=>cxAll().filter(t=>HP().sims[t.key]).length;
+function cxX(key){const t=cxAll().find(x=>x.key===key);HD=CX_HD;SCREEN="cx";
+  return {key,s:t.s,title:t.title,label:t.book?"📚 הבנת הנקרא מהספר":t.test?"📝 הבנת הנקרא · טקסט מתוך מבחן":"📖 הבנת הנקרא · תרגול בסגנון המבחן",nav:"world:comp",navT:"לכל הטקסטים ←"}}
+function cxGallery(body){HD=CX_HD;SCREEN="cx";const T=cxTexts(),B=cxBook();
+  const tile=(t,tag)=>{const r=HP().sims[t.key],dr=(HP().simDraft||{})[t.key];
+    return `<button class="htile hsim" data-cx="${t.key}"><span class="small muted">${tag} · ${t.s.questions.length} שאלות · ${t.s.minutes} דקות</span><b>${CX_PIC[t.ctx]||"📖"} ${esc(t.title)}</b><span class="small">${r?`✅ ${r.total}%`:dr?"⏸ להמשיך":"▶ להתחיל"}</span></button>`};
   body.innerHTML=`<section class="panel stack" style="border:2px solid var(--xp)"><h2>🎯 תרגול בסגנון המבחן</h2>
     <p class="small muted">כל הטקסטים פתוחים – בוחרים את הטקסט שמתחשק לקרוא, בכל סדר. עונים על כל השאלות כמו במבחן: עם שעון, בלי משוב באמצע, ובסוף ציון. אחר כך אפשר לראות את התשובות ולתקן טעויות.</p>
-    <span class="small" style="font-weight:800">עשית ${cxDone()} מתוך ${T.length} טקסטים</span>
-    <div class="hsims">${T.map(t=>{const r=HP().sims[t.key],dr=(HP().simDraft||{})[t.key];
-      return `<button class="htile hsim" data-cx="${t.key}"><span class="small muted">${t.test?"📝 מתוך מבחן":"📖 טקסט"} · ${t.s.questions.length} שאלות · ${t.s.minutes} דקות</span><b>${CX_PIC[t.ctx]||"📖"} ${esc(t.title)}</b><span class="small">${r?`✅ ${r.total}%`:dr?"⏸ להמשיך":"▶ להתחיל"}</span></button>`}).join("")}</div></section>`;
+    <span class="small" style="font-weight:800">עשית ${cxDone()} מתוך ${T.length+B.length} טקסטים</span>
+    <div class="hsims">${T.map(t=>tile(t,t.test?"📝 מתוך מבחן":"📖 טקסט")).join("")}</div></section>
+    ${B.length?`<section class="panel stack" style="border:2px solid var(--primary)" id="cxbook"><h2>📚 הבנת הנקרא מהספר</h2>
+    <p class="small muted">הטקסטים מספר הלימוד – בדיוק כמו בספר, עם כל התרגילים שבעמוד. גם אותם עושים כמו מבחן.</p>
+    <div class="hsims">${B.map(t=>tile(t,"📚 מהספר")).join("")}</div></section>`:""}`;
   body.querySelectorAll("[data-cx]").forEach(b=>b.onclick=()=>{scrollTo(0,0);hSimIntro(0,cxX(b.dataset.cx))})}
 
 /* ============================================================

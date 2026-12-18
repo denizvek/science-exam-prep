@@ -643,10 +643,75 @@ const ENGLISH_G5=(()=>{
     if(v!==need)return `עם ${sub} צריך ${need}, לא ${v}.`;
     if(!ADJ_OK.has(adj))return `✓? בדקו שהמילה ${adj} היא תואר (איך?), כמו happy או tall.`;
     return "ok"};
+  /* "הבנת הנקרא מהספר" (owner, Dec 2026): two texts from the class book, copied exactly as printed (the Hebrew / Arabic glosses in brackets too),
+     with every exercise of the book pages. Run as practice exams in the comp world (cxGallery, second panel); questions are already in the exam format
+     (hSim: mc, fill – fields with accepted answers a, or free:true = a personal answer, accepted when written in English with at least min words; tpl = the email with blanks). */
+  PASSAGES.bclara={t:"New Message",ltr:true,lines:[
+   "Hi,",
+   "I'm Clara. I live in France (צרפת / فرنسا). I'm happy to meet a new friend from Israel. I'm 10 years old. My birthday is February 6.",
+   "I'm in grade 5. I like my school. My teacher is nice. There are thirty students in my class. We go to school five days a week. Wednesdays are short days. We study a lot of subjects like math, French (צרפתית / اللغة الفرنسيّة), English and sport. My favorite subject is math.",
+   "I like to swim and read books.",
+   "Please write to me soon. Tell me about your school and your hobbies.",
+   "From,",
+   "Clara"]};
+  PASSAGES.bhomes={t:"Special Homes",ltr:true,lines:[
+   "Brenda is 10 years old. She lives on a boat with her mother, father and sister. The boat is old. It can't move (לנוע / تتحرّك). There is a big living room, a kitchen, one bathroom and one small bedroom. Brenda and her sister sleep on the sofas in the living room. They do their homework in the kitchen. Their mom and dad sleep in the bedroom. In summer, everyone sleeps outside.",
+   "Mike is 11 years old. For 10 months every year, he lives in a flat with his mother and father. Then, every July and August, they go on a trip in their caravan (קראוון / مقطورة سفر). There are two rooms in the caravan – a bedroom and a kitchen. Mike's mom and dad sleep in the bedroom. They make food, eat and watch TV in the kitchen. There's also a special sofa in the kitchen. Mike sleeps on it. There is also a bathroom with a special toilet. Where is the shower (מקלחת / دش)? It's outside."]};
+  /* floor plans for Special Homes exercise 2 – our own simple drawings (not the book's pictures) */
+  const FP=(()=>{
+    const bed=(x,y)=>`<rect x="${x}" y="${y}" width="26" height="34" rx="3" fill="#9fb8e6" stroke="#4a5a80"/><rect x="${x+3}" y="${y+3}" width="9" height="7" rx="2" fill="#fff"/><rect x="${x+14}" y="${y+3}" width="9" height="7" rx="2" fill="#fff"/>`;
+    const wc=(x,y)=>`<rect x="${x}" y="${y}" width="10" height="6" fill="#fff" stroke="#4a5a80"/><ellipse cx="${x+5}" cy="${y+12}" rx="5" ry="6" fill="#fff" stroke="#4a5a80"/>`;
+    const sink=(x,y)=>`<rect x="${x}" y="${y}" width="12" height="9" rx="2" fill="#fff" stroke="#4a5a80"/><circle cx="${x+6}" cy="${y+4.5}" r="2" fill="#9fb8e6"/>`;
+    const shower=(x,y)=>`<rect x="${x}" y="${y}" width="18" height="18" fill="#dff1ff" stroke="#4a5a80"/><path d="M${x} ${y}l18 18M${x+18} ${y}l-18 18" stroke="#4a5a80" stroke-width=".8"/>`;
+    const sofa=(x,y,w=34,h=14)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="4" fill="#f2c14e" stroke="#9a6b00"/><rect x="${x+3}" y="${y+3}" width="${w-6}" height="${h-6}" rx="2" fill="#f7d77f"/>`;
+    const chair=(x,y)=>sofa(x,y,16,16);
+    const table=(x,y)=>`<rect x="${x}" y="${y}" width="16" height="10" fill="#8a6a4a"/>`;
+    const stove=(x,y)=>`<rect x="${x}" y="${y}" width="18" height="18" fill="#ddd" stroke="#555"/>${[[5,5],[13,5],[5,13],[13,13]].map(([a,b])=>`<circle cx="${x+a}" cy="${y+b}" r="2.6" fill="none" stroke="#333"/>`).join("")}`;
+    const wall=(x,y1,y2)=>`<line x1="${x}" y1="${y1}" x2="${x}" y2="${y2}" stroke="#4a5a80" stroke-width="2"/>`;
+    const boat=inner=>`<svg viewBox="0 0 300 100" width="100%" role="img"><path d="M14 10h230l50 40-50 40H14q-10 0-10-10V20q0-10 10-10z" fill="#f4ead8" stroke="#4a5a80" stroke-width="2.5"/><path d="M244 10l50 40-50 40z" fill="#c9a27a" stroke="#4a5a80" stroke-width="2"/>${inner}</svg>`;
+    const van=inner=>`<svg viewBox="0 0 300 100" width="100%" role="img"><rect x="30" y="4" width="28" height="6" fill="#333"/><rect x="200" y="4" width="28" height="6" fill="#333"/><rect x="30" y="90" width="28" height="6" fill="#333"/><rect x="200" y="90" width="28" height="6" fill="#333"/><rect x="6" y="10" width="288" height="80" rx="14" fill="#fff" stroke="#4a5a80" stroke-width="2.5"/>${inner}</svg>`;
+    const two=(a,b)=>`<div class="fpl" dir="ltr" style="display:grid;grid-template-columns:1fr;gap:8px;margin:8px 0;max-width:460px">${[["a",a],["b",b]].map(([k,s])=>`<div style="background:#fff;border:1px solid #c9d2e6;border-radius:12px;padding:4px 6px"><b style="color:#222">${k}</b>${s}</div>`).join("")}</div>`;
+    return {
+      brenda:two(boat(`${bed(14,22)}${wall(52,10,90)}${wc(58,16)}${sink(58,66)}${wall(80,10,90)}${sofa(92,16)}${sofa(92,70)}${table(140,45)}${wall(190,10,90)}${stove(200,16)}<rect x="200" y="64" width="34" height="12" fill="#ccc" stroke="#555"/>`),
+                     boat(`${bed(14,22)}${wall(52,10,90)}${bed(60,22)}${wall(98,10,90)}${wc(104,16)}${sink(104,66)}${wall(128,10,90)}${wc(134,16)}${shower(134,62)}${wall(160,10,90)}${sofa(172,16)}${stove(214,66)}`)),
+      mike:two(van(`${bed(20,32)}${wall(64,10,90)}${wc(76,18)}${sink(76,66)}${wall(102,10,90)}${sofa(130,30,44,16)}${stove(260,22)}<rect x="250" y="62" width="34" height="14" fill="#ccc" stroke="#555"/>`),
+               van(`${bed(20,32)}${wall(64,10,90)}${wc(70,18)}${shower(82,62)}${wall(106,10,90)}${sofa(120,16)}${chair(126,62)}${table(160,45)}${wall(200,10,90)}${stove(260,22)}<rect x="250" y="62" width="34" height="14" fill="#ccc" stroke="#555"/>`))};
+  })();
+  const bq=(num,q,x)=>({id:"bk-"+num,num,dim:"read",en:true,...x,q:fixDir(q)+((x&&x.pic)||"")});   // pic: a drawing after the question (not passed through fixDir)
+  const bmc=(num,q,o,right,e,pic)=>bq(num,q,{type:"mc",o,right:o[right],keep:true,e,pic,nok:!!pic});
+  const C3="<b>3</b> Circle the correct answers.<br>הקיפו את התשובות הנכונות.<br><br>";
+  const H3="<b>3</b> Tick.<br>סמנו ב- ✓ מי עשוי להגיד כל משפט.<br><br>";
+  const BOOK=[
+   {key:"bclara",title:"New Message",minutes:20,qs:[
+     bq("2","<b>2</b> Complete.<br>השלימו את הפרטים של קלרה לפי מה שקראתם.<br><br><b>FACT FILE</b>",{type:"fill",fields:[
+       {l:"1. Name:",a:["Clara"]},{l:"2. Age:",a:["10","ten"]},{l:"3. Grade:",a:["5","five"]},
+       {l:"4. Birthday:",a:["February 6","February 6th","February sixth","6 February","6th February","Feb 6","Feb. 6"]},{l:"5. Favorite school subject:",a:["math","maths","mathematics"]}],
+       e:"I'm Clara. … I'm 10 years old. My birthday is February 6. I'm in grade 5. … My favorite subject is math."}),
+     bmc("3.1",C3+"1. Clara is writing to a new friend in … .",["Israel","France"],0,"I'm happy to meet a new friend from Israel."),
+     bmc("3.2",C3+"2. Clara has … in her class.",["a new teacher","30 students"],1,"There are thirty students in my class."),
+     bmc("3.3",C3+"3. At Clara's school, the students have … at school.",["five long days","four long days and one short day"],1,"We go to school five days a week. Wednesdays are short days."),
+     bmc("3.4",C3+"4. Clara wants her new friend to … .",["write soon","come to Clara's school"],0,"Please write to me soon."),
+     bq("4","<b>4</b> Complete.<br>השלימו את המייל לקלרה לפי מה שנכון לגביכם.",{type:"fill",tpl:"New Message\nHi Clara,\nI'm {0}. I live in {1}.\nI'm happy to meet a new friend from France.\nI'm {2} years old. My birthday is {3}.\nI'm in grade {4}. There are {5} students in my class.\nWe go to school {6} days a week. {7} is a short day.\nWe study a lot of subjects like {8}, {9}, {10}\nand {11}. My favorite subject is {12}.\nI like to {13} and {14}.\nPlease write to me soon.\nFrom,\n{15}",
+       fields:["Dana","Israel","11","May 3","5","32","six","Friday","math","English","Hebrew","art","English","play football","read books","Dana"].map(a=>({l:"",a:[a],free:true})),
+       e:"תשובה אישית – כותבים באנגלית את הפרטים שלכם."}),
+     bq("5","<b>5</b> Write a sentence.<br>כתבו עוד משפט אחד לפחות על בית הספר שלכם או על התחביב שלכם והוסיפו למייל שבתרגיל 4.",{type:"fill",
+       fields:[{l:"",a:["My teacher is very nice and funny."],free:true,min:3}],e:"תשובה אישית – משפט אחד לפחות באנגלית."})]},
+   {key:"bhomes",title:"Special Homes",minutes:20,qs:[
+     bmc("2.1","<b>2</b> Which plan is right? Choose a or b.<br>איזה ציור מתאים לטקסט?<br><br><b>1. Brenda's home:</b>",["a","b"],0,"There is a big living room, a kitchen, one bathroom and one small bedroom.",FP.brenda),
+     bmc("2.2","<b>2</b> Which plan is right? Choose a or b.<br>איזה ציור מתאים לטקסט?<br><br><b>2. Mike's home:</b>",["a","b"],0,"There are two rooms in the caravan – a bedroom and a kitchen. … There's also a special sofa in the kitchen. … Where is the shower? It's outside.",FP.mike),
+     ...[["1. I sleep in a room with one other kid.",0,"Brenda and her sister sleep on the sofas in the living room."],
+         ["2. I live with two other people.",1,"he lives in a flat with his mother and father."],
+         ["3. I sleep in the living room.",0,"Brenda and her sister sleep on the sofas in the living room."],
+         ["4. I sleep in the kitchen.",1,"There's also a special sofa in the kitchen. Mike sleeps on it."],
+         ["5. I have a summer home.",1,"every July and August, they go on a trip in their caravan."]]
+       .map(([t,a,e],j)=>bmc("3."+(j+1),H3+t,["Brenda","Mike"],a,e)),
+     bq("4","<b>4</b> Answer the questions.<br>ענו על השאלות.<br><br>Do you want to live in a boat house or have a caravan? Why or why not?",{type:"fill",
+       fields:[{l:"",a:["I want to have a caravan because I like trips."],free:true,min:4}],e:"תשובה אישית – כתבו באנגלית מה אתם רוצים ולמה (because …)."})]}];
   for(const k in PASSAGES)PASSAGES[k].audio="audio/en5/"+k+".mp3";   // recorded with a natural voice (inworld-tts-2 "Ashley")
+  PASSAGES.bclara.audio="audio/en5/clara.mp3";PASSAGES.bhomes.audio="audio/en5/shomes.mp3";   // the same words as the class-text recordings
   /* owner (Dec 2026): the worlds Sentences, Spelling and Class Texts were removed – their questions leave the bank and the exam (ids of the rest stay) */
   const DROP=new Set(["writing","spell","texts"]),WK=WORLDS.filter(w=>!DROP.has(w.id));WK.forEach((w,i)=>w.tag="עולם "+(i+1));
-  return {EXAM_Q:32,SHEET,ADJSHEET,checkFree,WORDS,WORLDS:WK,CARDS,QB:QB.filter(q=>!DROP.has(q.w)),QB2:QB2.filter(q=>!DROP.has(q.w)),PASSAGES,FILL,MATCH,MISTAKES,SPELL,PIC,ADJ,PRON};
+  return {EXAM_Q:32,SHEET,ADJSHEET,checkFree,WORDS,WORLDS:WK,CARDS,QB:QB.filter(q=>!DROP.has(q.w)),QB2:QB2.filter(q=>!DROP.has(q.w)),PASSAGES,FILL,MATCH,MISTAKES,SPELL,PIC,ADJ,PRON,BOOK};
 })();
 Object.assign(ILL,{
 en5New:()=>TILES([["🎸","guitar"],["🎹","piano"],["⚽","goal"],["🏢","building"],["🚌","trip"],["🍬","candy"]],"#e7f0ff"),
