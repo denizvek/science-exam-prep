@@ -571,6 +571,31 @@ const ENGLISH_G5=(()=>{
      .map(([t,a,e])=>cq(`<b>19.</b> Tick (✓) <b>Yes</b> or <b>No</b> next to each sentence.<br>סמנו (✓) כן או לא ליד כל משפט.<br><br>${t}`,["Yes","No"],a,e,{tf:true})),
    cq("<b>20.</b> Which question <b>has</b> an answer in the text?<br>לאיזו שאלה יש תשובה בטקסט?",
       ["When are snakes dangerous?","When are goby fish white?","What do chameleons eat?","What colors do animals like?"],1,"Goby fish can be white when they swim near white rocks."));
+  /* a second test text the owner sent (Dec 2026): "Missy the Cat" (Amazing Pets Magazine) with ALL its questions 12–17, in the test's wording and order */
+  PASSAGES.missy={t:"Missy the Cat",head:"Amazing Pets Magazine · March, 2019",ltr:true,gloss:[["piano*","פסנתר"],["owner**","בעלים"],["found***","מצא"]],lines:[
+   "Missy is a gray cat from New York City. Missy looks like all other cats, but there is something very different about her – she can play the piano*!",
+   "Missy's owner**, Bob, is a piano teacher. Missy liked to sit in the living room and listen to Bob and his students playing the piano. One night, when Missy was a year old, she jumped out of bed, ran to the piano and started playing it. Missy enjoyed the sound of the piano so much that she started playing it every day.",
+   "Today Missy is five years old, and she is a very good piano player. Missy plays the piano at school parties and music shows. When Missy plays music, everybody stands up and claps their hands. It is always a very special show.",
+   "Bob makes videos of Missy playing the piano and puts them on the Internet. More than 10 million people watch the videos every month.",
+   "Bob found*** Missy on the street and gave her a home. This is where she learned how to play the piano. Now Missy and her music make millions of people happy."]};
+  const mq=(q,o,a,e,x)=>cq(q,o,a,e,{ctx:"missy",...x});
+  QB.push(
+   mq("<b>12.</b> What do we know about Bob?",
+      ["Bob learns music on the Internet.","Bob plays music on the street.","Bob teaches music at his house.","Bob sings in music shows."],2,"Missy's owner, Bob, is a piano teacher. Missy liked to sit in the living room and listen to Bob and his students playing the piano."),
+   mq("<b>13.</b> Where does Missy play the piano?<br>Write <b>two</b> answers.",
+      ["at school parties · at music shows","x"],0,"Missy plays the piano at school parties and music shows.",
+      {typed:"text",two:[["school","part"],["show","concert"]],hint:"קראו שוב את הפסקה השלישית (Today Missy is five years old…) – יש בה שתי תשובות."}),
+   mq("<b>14.</b> What do people <b>do</b> when they see Missy playing the piano?",
+      ["They stand up and clap their hands.|clap|stand up|stand","x"],0,"When Missy plays music, everybody stands up and claps their hands.",
+      {typed:"text",kw:true,hint:"קראו שוב את הפסקה השלישית: מה כולם עושים כשמיסי מנגנת?"}),
+   ...[["a. Today, Missy is a street cat.",1,"Bob found Missy on the street and gave her a home."],
+       ["b. Many people watch Missy playing the piano.",0,"More than 10 million people watch the videos every month."],
+       ["c. Missy started playing the piano when she was a year old.",0,"One night, when Missy was a year old, she … ran to the piano and started playing it."]]
+     .map(([t,a,e])=>mq(`<b>15.</b> Tick (✓) <b>Yes</b> or <b>No</b> next to each sentence.<br>סמנו ב- ✓ כן או לא ליד כל משפט.<br><br>${t}`,["Yes","No"],a,e,{tf:true})),
+   mq("<b>16.</b> Another text in <b>this magazine</b> can be about ____.",
+      ["Mr. John, a man who makes special balloons","Danny, a 2-year-old boy who reads books","Peter, an elephant that lives in the jungle","Molly, a dog that makes cups of tea"],3,"The magazine is Amazing Pets Magazine – it writes about amazing pets, like a dog that makes cups of tea."),
+   mq("<b>17.</b> One good thing leads to another.<br>דבר טוב אחד גורם לדבר טוב אחר.<br><br>Choose the example from the text that shows this.<br>בחרו את הדוגמה המראה זאת בטקסט.",
+      ["Missy helps people. → People make Bob happy.","Bob helps Missy. → Missy makes people happy.","People help Bob. → Bob makes Missy happy.","People help Missy. → Bob makes other people happy."],1,"Bob found Missy on the street and gave her a home… Now Missy and her music make millions of people happy."));
   WORLDS.push({id:"comp",name:"Reading Comprehension · הבנת הנקרא",tag:"",art:"en5Comp",practiceOnly:true,exams:true,blurb:"כל טקסטי הבנת הנקרא – בוחרים טקסט, קוראים ועונים כמו במבחן",lessons:[]});   // exams: every reading text (comp + reading, not listening) as a practice exam – cxGallery in index.html
   /* English inside Hebrew: an English run that holds <b>/<i> is isolated left to right, an English-only line is left to right as a whole */
   const HEB=/[\u0590-\u05FF]/,RUN=/((?:<\/?[bi]>|[A-Za-z0-9'’.,!?=+→←…:;"\/ _-])*[A-Za-z](?:<\/?[bi]>|[A-Za-z0-9'’.,!?=+→←…:;"\/ _-])*)/g;
