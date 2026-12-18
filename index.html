@@ -2662,8 +2662,8 @@ const ENGLISH_G5=(()=>{
    mq("<b>12.</b> What do we know about Bob?",
       ["Bob learns music on the Internet.","Bob plays music on the street.","Bob teaches music at his house.","Bob sings in music shows."],2,"Missy's owner, Bob, is a piano teacher. Missy liked to sit in the living room and listen to Bob and his students playing the piano."),
    mq("<b>13.</b> Where does Missy play the piano?<br>Write <b>two</b> answers.",
-      ["at school parties · at music shows","x"],0,"Missy plays the piano at school parties and music shows.",
-      {typed:"text",two:[["school","part"],["show","concert"]],hint:"קראו שוב את הפסקה השלישית (Today Missy is five years old…) – יש בה שתי תשובות."}),
+      ["at school parties · at music shows","x"],0,"Missy plays the piano at school parties and music shows. Also right: at home – Bob gave her a home, and this is where she learned to play.",
+      {typed:"text",two:[["school","part"],["show","concert"],["home","house","living room"]],hint:"קראו שוב את הפסקה השלישית (Today Missy is five years old…) – יש בה שתי תשובות."}),
    mq("<b>14.</b> What do people <b>do</b> when they see Missy playing the piano?",
       ["They stand up and clap their hands.|clap|stand up|stand","x"],0,"When Missy plays music, everybody stands up and claps their hands.",
       {typed:"text",kw:true,hint:"קראו שוב את הפסקה השלישית: מה כולם עושים כשמיסי מנגנת?"}),
@@ -21885,7 +21885,8 @@ function examIntro(){
 const normNum=t=>String(t).replace(/[^0-9]/g,"");
 const normTxt=t=>String(t).toLowerCase().replace(/[’']/g,"'").replace(/[^a-z0-9' ]/g," ").replace(/\s+/g," ").trim();
 const hasKw=(v,g)=>g.some(x=>(" "+normTxt(v)+" ").includes(" "+normTxt(x)));
-const typedOk=(q,v,v2)=>q.two?(hasKw(v,q.two[0])&&hasKw(v2,q.two[1]))||(hasKw(v,q.two[1])&&hasKw(v2,q.two[0])):q.kw?q.o[q.a].split("|").some(x=>hasKw(v,[x])):q.typed==="text"?q.o[q.a].split("|").some(x=>normTxt(x)===normTxt(v)):normNum(v)===normNum(q.o[q.a]);
+const twoOk=(G,v,v2)=>G.some((g,i)=>G.some((h,j)=>i!==j&&hasKw(v,g)&&hasKw(v2,h)));   // two answers from two different groups (a question may have more than two right groups)
+const typedOk=(q,v,v2)=>q.two?twoOk(q.two,v,v2):q.kw?q.o[q.a].split("|").some(x=>hasKw(v,[x])):q.typed==="text"?q.o[q.a].split("|").some(x=>normTxt(x)===normTxt(v)):normNum(v)===normNum(q.o[q.a]);
 function runQuiz(st){
   const {mode,qs}=st;const ans=qs.map(()=>null);let i=0;const exam=mode==="exam";
   const solved=qs.map(()=>false),tried=qs.map(()=>new Set());   // practice: first answer is scored, retries until right
@@ -22697,8 +22698,8 @@ function cxQs(qs,k){return qs.map((q,i)=>{const m=q.q.match(/<b>(\d+)\.<\/b>\s*/
     qn:m?q.q:/^<span dir="ltr">/.test(q.q)?q.q.replace(/^<span dir="ltr">/,`$&<b>${i+1}.</b> `):`<b>${i+1}.</b> `+q.q};   // qn: the question with its number inside the English line
   if(q.multi)return {...b,type:"multi",k:q.multi,o:q.o.slice(),rs:q.ok.map(j=>q.o[j]),keep:!!q.keep};
   if(q.typed&&q.two){const pt=q.o[q.a].split(" · ");
-    return {...b,type:"fill",fields:[{l:"a.",a:[pt[0]]},{l:"b.",a:[pt[1]||""]}],chk:a=>{const A=(a||{})[0]||"",B=(a||{})[1]||"",[g,h]=q.two;
-      return [(hasKw(A,g)&&hasKw(B,h))||(hasKw(A,h)&&hasKw(B,g))?2:[g,h].some(x=>hasKw(A,x)||hasKw(B,x))?1:0,2]}}}
+    return {...b,type:"fill",fields:[{l:"a.",a:[pt[0]]},{l:"b.",a:[pt[1]||""]}],chk:a=>{const A=(a||{})[0]||"",B=(a||{})[1]||"";
+      return [twoOk(q.two,A,B)?2:q.two.some(x=>hasKw(A,x)||hasKw(B,x))?1:0,2]}}}
   if(q.typed)return {...b,type:"fill",fields:[{l:"",a:q.o[q.a].split("|")}],chk:a=>[typedOk(q,String((a||{})[0]||"").trim())?1:0,1]};
   return {...b,type:"mc",o:q.o.slice(),right:q.o[q.a],keep:!!(q.tf||q.keep)}})}
 function cxTexts(){if(CX_T)return CX_T;const by={};
