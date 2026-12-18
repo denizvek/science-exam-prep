@@ -772,6 +772,8 @@ textarea.input{min-height:110px;resize:vertical;font-size:.95rem}
    ============================================================ */
 const APP_URL="https://denizvek.github.io/science-exam-prep/";   // shares always point to the GitHub site
 const EXAM_UNLOCK=100;
+/* owner (Dec 2026): the English final exam is open to every child, whatever the learning meter (other subjects: only at 100%) */
+const examOpen=()=>meter()>=EXAM_UNLOCK||isParent()||(SUBJECT==="english"&&!NOEXAM);
 /* Supabase project that stores every child's progress for the shared table (supabase.sql). Empty = off. */
 const SUPA_URL="https://feoomirbcgyypvueaonc.supabase.co";
 const SUPA_KEY="eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImZlb29taXJiY2d5eXB2dWVhb25jIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTQwNDEwMzQsImV4cCI6MjEwOTYxNzAzNH0.unCbvDnsCbwTBUzSbw2lAOiWQHGrTC49cdtiS1SDzVY";   // the public "anon" key – safe in the page; the database only allows save_result() and reading results_public
@@ -21379,7 +21381,7 @@ function nextStep(){
   for(const w of WORLDS){if(w.exams)continue;const n=worldQs(w.id).length,d=masteredIn(w.id);
     if(n&&d<n)return {th:wArt(w.art),k:`${w.name} · תרגול`,t:`${d} מתוך ${n} שאלות נפתרו`,s:"עונים נכון בפעם הראשונה – והנושא נסגר",b:"לתרגל ←",go:()=>{world(w.id,"practice");scrollTo(0,0)}}}
   const best=P.exam.best;
-  if(meter()>=EXAM_UNLOCK||isParent()){
+  if(examOpen()){
     if(!P.exam.attempts)return {th:"📝",k:"🎉 למדת את כל החומר!",t:"המבחן המסכם פתוח",s:`${EXAM_Q} שאלות מכל העולמות`,b:"להתחיל את המבחן ←",go:()=>nav("exam")};
     if(best<90)return {th:"📝",k:`הציון הכי טוב שלך: ${best}`,t:"אפשר לשפר במבחן חוזר",s:"השאלות מתחלפות בכל פעם",b:"מבחן חוזר ←",go:()=>nav("exam")};
     return {th:"🏅",k:`ציון ${best} – כל הכבוד!`,t:"חזרה אישית לפני המבחן",s:"השאלות שהכי כדאי לחזור עליהן",b:"לחזרה ←",go:()=>nav("refresh")}}
@@ -21749,7 +21751,7 @@ function home(){
   else if(!ENTRY_DONE){let t=0;try{t=+sessionStorage.getItem("entryQ")||0}catch(e){}
     if(Date.now()-t>30*60000)setTimeout(entryQuestion,700);else ENTRY_DONE=true}
   SCREEN="home";loadLive();queueSync();
-  const m=meter(),best=P.exam.best,[st,stc]=statusOf(m,best),open=m>=EXAM_UNLOCK||isParent();
+  const m=meter(),best=P.exam.best,[st,stc]=statusOf(m,best),open=examOpen();
   const rows=boardRows(),nx=nextStep(),onN=rows.filter(r=>r.online).length,duelOn=!(isParent()||VISITING()||NOEXAM),games=WG_ON(),balloons=GRADE==="ב"&&SUBJECT==="english";
   const tiles=[["my",`<span class="tring" style="--p:${m}" aria-hidden="true"><span class="num">${m}%</span></span><b>ההישגים שלי</b><small>${PATH?`⭐ ${E2P().stars} כוכבים`:best!=null?`ציון ${best}`:"מד הלמידה"}</small>`],
     ...(duelOn?[["duel",`<span class="tic" aria-hidden="true">⚔️</span><b>חדר קרבות</b><small id="duelN" data-def="${meter()>=EXAM_UNLOCK?"מי אונליין?":P.duelTry?"🔒 נעול":"קרב ניסיון"}"></small>`]]:[]),
@@ -21778,7 +21780,7 @@ function home(){
     <div class="ring" style="--p:${m}"><div><div><b class="num">${m}%</b><small>מד הלמידה</small></div></div></div>
     <div class="stack">
       <div class="row"><span class="status ${stc}">${st}</span>${best!=null?`<span class="pill good">${FREE?`נכון בניסיון ראשון: ${best}%`:`ציון מבחן: ${best}`}</span>`:""}${P.time>=60?`<span class="pill">⏱ ${fmtTime(Math.round(P.time/60))}</span>`:""}</div>
-      <h2>${PATH?`${e2DoneCount()} שיעורים מתוך ${PC().ls.length} – שיעור קטן כל יום ${PC().mascot}`:FREE?`${hDoneCount()} דפים מתוך ${COURSE.DATA.days.length} – דף אחרי דף 💪`:DAILY?`${hDoneCount()} ימים מתוך ${COURSE.DATA.days.length} – ממשיכים יום ביומו 💪`:open?"למדת את כל החומר! המבחן פתוח 🎉":`עוד ${EXAM_UNLOCK-m}% והמבחן נפתח`}</h2>
+      <h2>${PATH?`${e2DoneCount()} שיעורים מתוך ${PC().ls.length} – שיעור קטן כל יום ${PC().mascot}`:FREE?`${hDoneCount()} דפים מתוך ${COURSE.DATA.days.length} – דף אחרי דף 💪`:DAILY?`${hDoneCount()} ימים מתוך ${COURSE.DATA.days.length} – ממשיכים יום ביומו 💪`:open&&m>=EXAM_UNLOCK?"למדת את כל החומר! המבחן פתוח 🎉":open?"המבחן המסכם פתוח – אפשר לגשת כבר עכשיו 📝":`עוד ${EXAM_UNLOCK-m}% והמבחן נפתח`}</h2>
       <div><div class="bar" style="--c:var(--xp)"><i style="width:${m}%"></i></div>
       <div class="milestones">${PATH?`<span>כל שיעור שמסיימים מקדם את המד – ${PC().ls.length} שיעורים = 100%</span>`:FREE?`<span>כל דף שמסיימים מקדם את המד – ${COURSE.DATA.days.length} דפים = 100%</span>`:DAILY?`<span>כל יום שמסיימים מקדם את המד – ${COURSE.DATA.days.length} ימים = 100%</span>`:`<span>כל השיעורים 50%</span><span>כל הכרטיסיות 30%</span><span>כל שאלות התרגול 20%</span>`}</div></div>
       <div class="row"><button class="btn ghost" data-nav="profile">✎ פרופיל</button>${!isParent()&&LIVE_ON?`<button class="btn ghost" data-nav="profile">⚔️ הקרבות שלי</button>`:""}<button class="btn ghost" id="share">${WA_SVG} שליחת התקדמות להורה</button></div>
@@ -22202,7 +22204,7 @@ function practiceIntro(wid,body){
   if(document.getElementById("rev"))document.getElementById("rev").onclick=()=>runQuiz({mode:"practice",wid,review:true,qs:pickRound(all,size).map(buildQ)});
 }
 function examIntro(){
-  if(meter()<EXAM_UNLOCK&&!isParent())return home();
+  if(!examOpen())return home();
   root.innerHTML=`${topbar("home")}
   <section class="panel stack">
     <span class="pill xp" style="align-self:flex-start">המבחן המסכם</span><h1>מוכנים?</h1>
