@@ -20940,7 +20940,8 @@ function mergeP(a,b){
   out.cards={...(b.cards||{}),...(a.cards||{})};out.mastered={...(b.mastered||{}),...(a.mastered||{})};
   const ea=a.exam||{},eb=b.exam||{},u=(x,y)=>[...new Set([...(x||[]),...(y||[])])];
   out.exam={...eb,...ea,best:ea.best==null?eb.best??null:eb.best==null?ea.best:Math.max(ea.best,eb.best),attempts:max(ea.attempts,eb.attempts),
-    history:(ea.history||[]).length>=(eb.history||[]).length?ea.history||[]:eb.history,seen:u(ea.seen,eb.seen),right:u(ea.right,eb.right),wrong:u(ea.wrong,eb.wrong).filter(id=>!u(ea.right,eb.right).includes(id))};
+    history:(ea.history||[]).length>=(eb.history||[]).length?ea.history||[]:eb.history,seen:u(ea.seen,eb.seen),right:u(ea.right,eb.right),wrong:u(ea.wrong,eb.wrong).filter(id=>!u(ea.right,eb.right).includes(id)),
+    lastRun:!ea.lastRun?eb.lastRun:!eb.lastRun?ea.lastRun:(eb.lastRun.at||0)>(ea.lastRun.at||0)?eb.lastRun:ea.lastRun};
   out.time=max(a.time,b.time);if(b.today&&a.today&&b.today.d===a.today.d)out.today={d:a.today.d,s:max(a.today.s,b.today.s)};else if(!a.today)out.today=b.today;
   if(b.duelTry&&!a.duelTry)out.duelTry=b.duelTry;
   if(a.e2||b.e2)out.e2=e2Merge(a.e2,b.e2);
@@ -21218,7 +21219,9 @@ function onboarding(){
   const pgHint=()=>{const g=$("pg").value;$("pgHint").innerHTML=g?`📚 בכיתה ${g}׳ לומדים: <b>${courseTitle(g)}</b>. רואים רק את החומר ואת התלמידים של שכבה ${g}׳.`:""};
   $("pg").onchange=()=>{err("");pgHint()};pgHint();
   /* wizard steps */
-  let step=1,looked="";
+  let step=1,looked="",taken=new Set();
+  /* "no, I am another child with the same name": the name must then differ (a letter of the surname), so two children never look the same in the tables */
+  const sameName=(name)=>{err(`יש כבר תלמיד/ה בשם <b>${esc(name)}</b> בשכבה. כדי שיהיה אפשר להבדיל ביניכם בטבלה, הוסיפו לשם אות משם המשפחה (למשל: ${esc(name)} כ.).`);$("pn").focus()};
   const TITLES=["","מי משתמש/ת באפליקציה?","איך קוראים לך ובאיזו כיתה?","בוחרים דמות"];
   function go(n){if(!wiz)return;step=n;err("");
     root.querySelectorAll("[data-st]").forEach(x=>x.hidden=+x.dataset.st!==n);
@@ -21238,9 +21241,10 @@ function onboarding(){
       if(!$("pg").value)return err("בחרו שכבה.");
       if(!$("pc").value)return err("בחרו את מספר הכיתה.");
       const cls=$("pg").value+"׳"+$("pc").value,key=name+"|"+cls;
+      if(role==="kid"&&taken.has(key))return sameName(name);
       if(role==="kid"&&LIVE_ON&&looked!==key){const btn=$("wnext");btn.disabled=true;
         rpc("find_users",{p_name:name,p_cls:cls,p_me:null}).then(list=>{btn.disabled=false;looked=key;
-          if(Array.isArray(list)&&list.length)return askExisting(name,cls,list,()=>go(3));go(3)});return}
+          if(Array.isArray(list)&&list.length)return askExisting(name,cls,list,()=>{taken.add(key);go(2);sameName(name)});go(3)});return}
       go(3)}}
   $("pf").onsubmit=e=>{e.preventDefault();
     if(wiz&&step===1)return;
@@ -21253,7 +21257,7 @@ function onboarding(){
     const cls=$("pg").value+"׳"+$("pc").value;
     if(!me&&role==="kid"&&LIVE_ON&&!e.skipLookup&&looked!==name+"|"+cls){const btn=document.querySelector("#pf button.primary:not([hidden])");btn.disabled=true;
       rpc("find_users",{p_name:name,p_cls:cls,p_me:null}).then(list=>{btn.disabled=false;
-        if(Array.isArray(list)&&list.length)return askExisting(name,cls,list,()=>{const ev=new Event("submit");ev.skipLookup=true;$("pf").dispatchEvent(ev)});
+        if(Array.isArray(list)&&list.length)return askExisting(name,cls,list,()=>{if(wiz){taken.add(name+"|"+cls);go(2)}sameName(name)});
         const ev=new Event("submit");ev.skipLookup=true;$("pf").dispatchEvent(ev)});return}
     if(me){Object.assign(me,{name,cls,av,clsOk:true});if(role!==me.role)setRole(role)}else{me={id:Date.now().toString(36)+Math.random().toString(36).slice(2,6),name,cls,av,role,clsOk:true,roleSynced:true};profiles.push(me);P=blank();{const pr=me;if(role==="parent")setParentOnServer(pr,true);else setTimeout(()=>setParentOnServer(pr,false),4000)}}
     ls.set("profiles",profiles);ls.set("active",me.id);if(gradeOf(cls)!==GRADE){save();setView(me.id,null);clearTimeout(syncT);return location.reload()}save();home();};
@@ -21817,6 +21821,7 @@ function home(){
     <div class="stack"><span class="pill ${open?"xp":""}" style="align-self:flex-start">${open?"פתוח":"נעול"}</span><h2>המבחן המסכם</h2>
       <p class="muted">${VISITING()?"<b>תרגול בלבד – הציון לא נשמר בטבלה.</b> ":""}${EXAM_Q} שאלות מכל העולמות, עם תמונות. ציון בסוף ותיקון טעויות. ${P.exam.attempts?`ניסיונות: ${P.exam.attempts} · הציון הכי טוב: ${best} · נבחנת על ${covered()} מתוך ${EXAM_BANK.length} השאלות`:"אפשר לגשת שוב ולשפר."}</p></div>
     ${open?`<button class="btn xp" data-nav="exam">${P.exam.attempts?"מבחן חוזר ←":"להתחיל ←"}</button>`:`<div class="lock" aria-hidden="true">🔒</div>`}
+    ${EXFIX()&&P.exam.lastRun?`<div class="row" style="gap:8px;width:100%">${exFixBtns()}</div>`:""}
   </section>
   ${IS_OWNER?`<button class="btn primary block" data-nav="admin">🔑 ניהול טבלת התוצאות${pending().length?` · ${pending().length} חדשים`:""}</button>`:""}
   ${profiles.length>1?`<div class="profiles">${profiles.filter(p=>p.id!==me.id).map(p=>`<button data-pid="${p.id}"><span class="av">${p.av}</span>להחליף ל${esc(p.name)}</button>`).join("")}</div>`:""}
@@ -21831,7 +21836,7 @@ function home(){
     root.querySelectorAll("[data-tile]").forEach(x=>{const on=x.dataset.tile===TILE;x.setAttribute("aria-expanded",on);const pn=document.getElementById("tp-"+x.dataset.tile);if(pn)pn.hidden=!on});
     const pn=TILE&&document.getElementById("tp-"+TILE);if(pn){const r=pn.getBoundingClientRect();if(r.top>innerHeight-120)pn.scrollIntoView({behavior:"smooth",block:"nearest"})}});
   {const w=root.querySelector(".who");if(w){w.classList.add("tap");w.setAttribute("role","button");w.tabIndex=0;w.setAttribute("aria-label","הפרופיל שלי");w.onclick=profileSheet;w.onkeydown=e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();profileSheet()}}}}if(DAILY)bindPlan();if(PATH)e2Bind();const wgb=document.getElementById("wgGo");if(wgb)wgb.onclick=wgMenu;{const g=document.getElementById("bgGo");if(g)g.onclick=bgMenu}{const g=document.getElementById("fbGo");if(g)g.onclick=()=>fbOpen()}const fba=document.getElementById("fbAdm");if(fba){fba.onclick=()=>fbAdmin();fbCount()}
-  document.getElementById("share").onclick=()=>shareSheet();
+  document.getElementById("share").onclick=()=>shareSheet();exFixBind();
   drawDuelList();
   root.querySelectorAll("[data-redo]").forEach(b=>b.onclick=()=>{const [w,i]=b.dataset.redo.split(":");lesson(w,+i);scrollTo(0,0)});
   root.querySelectorAll("[data-pid]").forEach(b=>b.onclick=()=>switchTo(b.dataset.pid));
@@ -22214,16 +22219,20 @@ function practiceIntro(wid,body){
   if(document.getElementById("go"))document.getElementById("go").onclick=()=>runQuiz({mode:"practice",wid,qs:nextQs.map(buildQ)});
   if(document.getElementById("rev"))document.getElementById("rev").onclick=()=>runQuiz({mode:"practice",wid,review:true,qs:pickRound(all,size).map(buildQ)});
 }
+/* a retake draws different questions: questions of the last exam come only when a world has too few others (owner, Dec 2026) */
+function examPick(){const n=EXAM_Q/WORLDS.length,last=new Set(((P.exam.lastRun||{}).items||[]).map(x=>x.id));
+  return WORLDS.flatMap(w=>{const pool=EXAM_BANK.filter(q=>q.w===w.id),fresh=pool.filter(q=>!last.has(q.id));
+    const out=pickRound(fresh,n).slice(0,n);if(out.length<n)out.push(...pickRound(pool.filter(q=>last.has(q.id)),n-out.length).slice(0,n-out.length));return out})}
 function examIntro(){
   if(!examOpen())return home();
   root.innerHTML=`${topbar("home")}
   <section class="panel stack">
     <span class="pill xp" style="align-self:flex-start">המבחן המסכם</span><h1>מוכנים?</h1>
-    <ul class="points" style="--c:var(--primary)"><li><span><b>${EXAM_Q} שאלות</b> – ${EXAM_Q/WORLDS.length} מכל עולם, חלקן עם תמונות, מתוך מאגר של ${EXAM_BANK.length} שאלות. כל מבחן חוזר מגריל שאלות אחרות.</span></li><li><span>אפשר לחזור לשאלות קודמות ולשנות תשובה עד ההגשה.</span></li><li><span>הציון והתיקונים מופיעים אחרי ההגשה.</span></li><li><span>אפשר לגשת שוב כמה פעמים שרוצים. נשמר <b>הציון הכי טוב</b>.</span></li></ul>
+    <ul class="points" style="--c:var(--primary)"><li><span><b>${EXAM_Q} שאלות</b> – ${EXAM_Q/WORLDS.length} מכל עולם, חלקן עם תמונות, מתוך מאגר של ${EXAM_BANK.length} שאלות. כל מבחן חוזר מגריל שאלות אחרות.</span></li><li><span>אפשר לחזור לשאלות קודמות ולשנות תשובה עד ההגשה.</span></li><li><span>הציון והתיקונים מופיעים אחרי ההגשה.</span></li><li><span>אפשר לגשת שוב כמה פעמים שרוצים. נשמר <b>הציון הכי טוב</b>.</span></li>${EXFIX()?`<li><span>אחרי המבחן אפשר לראות את התשובות ולתקן טעויות – זה תרגול בלבד ולא משנה את הציון. <b>משפרים ציון רק במבחן חוזר</b>, עם שאלות אחרות.</span></li>`:""}</ul>
     ${P.exam.attempts?`<p class="muted">ניסיונות קודמים: ${P.exam.history.map(h=>`<b>${h}</b>`).join(" · ")}</p>`:""}
     <button class="btn xp block" id="go">להתחיל את המבחן ←</button></section>`;
   bindNav();
-  document.getElementById("go").onclick=()=>runQuiz({mode:"exam",qs:WORLDS.flatMap(w=>pickRound(EXAM_BANK.filter(q=>q.w===w.id),EXAM_Q/WORLDS.length).slice(0,EXAM_Q/WORLDS.length)).map(buildQ)});
+  document.getElementById("go").onclick=()=>runQuiz({mode:"exam",qs:examPick().map(buildQ)});
 }
 /* typed answers (English): exact (alternatives with |), a key word (kw), two answers from two groups in any order (two), or a number */
 const normNum=t=>String(t).replace(/[^0-9]/g,"");
@@ -22251,7 +22260,7 @@ function runQuiz(st){
     const q=qs[i];const helped=exam&&helpSet.has(i);const lock=q.listen&&SAY_OK&&!HEARD.has(q.ctx)&&ans[i]==null;
     root.innerHTML=`${topbar(exam?"home":st.back||"world:"+st.wid)}
     <section class="panel stack w-${q.w}">
-      <div class="qhead"><span>${exam?"מבחן מסכם":"תרגול"} · ${W[q.w].name}</span><span class="num">${i+1} / ${qs.length}</span></div>
+      <div class="qhead"><span>${exam?"מבחן מסכם":st.mode==="fix"?"✏️ תיקון טעויות":"תרגול"} · ${W[q.w].name}</span><span class="num">${i+1} / ${qs.length}</span></div>
       ${exam?`<div class="dots">${qs.map((_,k)=>`<i class="${k===i?"cur":ans[k]!=null?"ans":""}"></i>`).join("")}</div>`:`<div class="bar"><i style="width:${i/qs.length*100}%"></i></div>`}
       ${q.listen&&PASSAGES[q.ctx]?listenBox(q.ctx):q.ctx&&PASSAGES[q.ctx]?passageBox(q.ctx):""}<p class="qtext">${q.q}</p>
       ${q.img?`<div class="qimg">${ill(q.img)}</div>`:""}
@@ -22304,14 +22313,51 @@ function runQuiz(st){
     };
   };draw();
 }
+/* English final exam (owner, Dec 2026: "let them see and fix the mistakes in the English final exam"): the last exam is kept in
+   P.exam.lastRun ({at, score, items:[{id, a = the child's answer as text, ok, h = help opened}]}); "📋 התשובות שלי" lists every answer
+   next to the right one, "✏️ לתקן טעויות" runs only the wrong questions as practice (try again until right, the answer is never shown);
+   the saved score never changes. */
+const EXFIX=()=>SUBJECT==="english"&&!NOEXAM;
+const exWrong=()=>((P.exam.lastRun||{}).items||[]).filter(x=>!x.ok&&EXAM_BANK.some(q=>q.id===x.id));
+function exFixBtns(){const r=P.exam.lastRun;if(!r)return "";const n=exWrong().length;
+  return `<button class="btn ghost" id="exRev">📋 התשובות שלי (מבחן אחרון: ${r.score})</button>${n?`<button class="btn xp" id="exFix">✏️ לתקן טעויות (${n} ${n===1?"שאלה":"שאלות"})${r.fixed?" ✓":""}</button>`:""}`}
+function exFixPanel(){const n=exWrong().length;
+  return `<section class="panel stack"><h2>${n?`📝 ${n} ${n===1?"שאלה לתיקון":"שאלות לתיקון"}`:"🎉 אין טעויות לתקן!"}</h2>
+    <p class="small muted">${n?"אפשר לראות את כל התשובות שלך ליד התשובות הנכונות, או קודם לנסות לתקן לבד את הטעויות – בלי לראות את התשובה. הציון במבחן לא משתנה.":"כל התשובות במבחן נכונות."}</p>
+    <div class="stack" style="gap:8px">${exFixBtns()}</div></section>`}
+function exFixBind(){const a=document.getElementById("exRev"),b=document.getElementById("exFix");
+  if(a)a.onclick=()=>{SCREEN="exrev";scrollTo(0,0);exAnswers()};if(b)b.onclick=()=>{scrollTo(0,0);exFix()}}
+function exAnswers(){const r=P.exam.lastRun;if(!r)return home();const by=Object.fromEntries(EXAM_BANK.map(q=>[q.id,q]));
+  const items=r.items.filter(x=>by[x.id]),right=items.filter(x=>x.ok).length;
+  const rightTxt=q=>q.multi?q.ok.map(k=>q.o[k]).join(" + "):q.two?q.two.map(g=>g[0]).join(" · "):String(q.o[q.a]).split("|")[0];
+  root.innerHTML=`${topbar("home")}<section class="panel stack"><span class="pill xp" style="align-self:flex-start">📋 התשובות שלי · מבחן מסכם</span>
+    <h2>ציון ${r.score} · ${right} נכונות מתוך ${items.length}</h2><p class="small muted">${new Date(r.at).toLocaleDateString("he-IL")} · ✓ = נכון, ✗ = לא נכון (ליד כל טעות – התשובה הנכונה)</p>
+    <div class="stack" style="gap:8px">${items.map((x,k)=>{const q=by[x.id],ps=q.ctx&&PASSAGES[q.ctx];
+      return `<div style="border-radius:14px;padding:10px 14px;background:${x.ok?"var(--good-soft)":"var(--bad-soft)"}">
+        <div class="small muted">${k+1}. ${W[q.w]?W[q.w].name:""}${ps?` · 📖 ${ps.t}`:""}</div><b style="display:block">${q.q}</b>
+        <div>${x.ok?"✓":"✗"} ענית: ${x.a?`<span dir="ltr">${esc(x.a.replace(/<[^>]*>/g,""))}</span>`:"—"}${x.h?` <small class="muted">· 💡 נעזרת בעזרה</small>`:""}</div>
+        ${x.ok?"":`<div><b>✓ התשובה הנכונה:</b> <span dir="ltr">${esc(rightTxt(q).replace(/<[^>]*>/g,""))}</span>${q.e?`<br><small>${q.e}</small>`:""}</div>`}</div>`}).join("")}</div>
+    <div class="row" style="justify-content:center">${exWrong().length?`<button class="btn xp" id="exFix">✏️ לתקן טעויות</button>`:""}<button class="btn ghost" data-nav="home">לדף הבית</button></div></section>`;
+  bindNav();exFixBind()}
+function exFix(){const ids=exWrong().map(x=>x.id),qs=ids.map(id=>EXAM_BANK.find(q=>q.id===id)).filter(Boolean).map(buildQ);
+  if(!qs.length)return home();SCREEN="exfix";runQuiz({mode:"fix",qs,back:"home"})}
+function fixFinish(st,ans){const {qs}=st,first=qs.filter((q,k)=>ans[k]>=0&&q.opts[ans[k]].ok).length;
+  if(P.exam.lastRun){P.exam.lastRun.fixed=true;save()}
+  root.innerHTML=`${topbar("home")}<section class="panel stack" style="text-align:center;align-items:center"><span class="pill xp">✏️ תיקון טעויות</span>
+    <div style="font-size:2.6rem">🛠️</div><h2>תיקנת את כל ${qs.length===1?"הטעות":`${qs.length} הטעויות`}!</h2>
+    <p class="muted">${first} ${first===1?"תוקנה":"תוקנו"} כבר בניסיון הראשון. הציון במבחן לא משתנה – אבל בפעם הבאה זה כבר יהיה קל יותר.</p>
+    <div class="row" style="justify-content:center"><button class="btn primary" id="exRev">📋 התשובות שלי</button><button class="btn xp" data-nav="exam">↺ מבחן חוזר</button><button class="btn ghost" data-nav="home">לדף הבית</button></div></section>`;
+  bindNav();exFixBind();confetti()}
 function finish(st,ans){
   if(st.mode==="review")return reviewFinish(st,ans);
+  if(st.mode==="fix")return fixFinish(st,ans);
   const {mode,qs}=st;const helpSet=st.helped||new Set();const isOk=(q,a,k)=>!helpSet.has(k)&&a>=0&&q.opts[a].ok;
   const right=qs.filter((q,k)=>isOk(q,ans[k],k)).length;const score=Math.round(right/qs.length*100);
   const wrong=qs.map((q,k)=>({q,a:ans[k],h:helpSet.has(k),k})).filter(x=>!isOk(x.q,x.a,x.k));
   let isBest=false,gained=0;
   if(mode==="practice"){qs.forEach((q,k)=>{if(isOk(q,ans[k])&&!M()[q.id]){M()[q.id]=1;gained++}})}
-  else{isBest=P.exam.best==null||score>P.exam.best;if(isBest)P.exam.best=score;P.exam.seen=[...new Set([...(P.exam.seen||[]),...qs.map(q=>q.id)])];P.exam.right=[...new Set([...(P.exam.right||[]),...qs.filter((q,k)=>isOk(q,ans[k],k)).map(q=>q.id)])];{const ok=new Set(qs.filter((q,k)=>isOk(q,ans[k],k)).map(q=>q.id));P.exam.wrong=[...new Set([...(P.exam.wrong||[]).filter(id=>!ok.has(id)),...qs.filter((q,k)=>!isOk(q,ans[k],k)).map(q=>q.id)])]}P.exam.attempts++;P.exam.last=score;P.exam.history.push(score)}
+  else{isBest=P.exam.best==null||score>P.exam.best;if(isBest)P.exam.best=score;P.exam.seen=[...new Set([...(P.exam.seen||[]),...qs.map(q=>q.id)])];P.exam.right=[...new Set([...(P.exam.right||[]),...qs.filter((q,k)=>isOk(q,ans[k],k)).map(q=>q.id)])];{const ok=new Set(qs.filter((q,k)=>isOk(q,ans[k],k)).map(q=>q.id));P.exam.wrong=[...new Set([...(P.exam.wrong||[]).filter(id=>!ok.has(id)),...qs.filter((q,k)=>!isOk(q,ans[k],k)).map(q=>q.id)])]}P.exam.attempts++;P.exam.last=score;P.exam.history.push(score);
+    if(EXFIX())P.exam.lastRun={at:Date.now(),score,items:qs.map((q,k)=>({id:q.id,a:q.typed||q.multi||q.two?String((st.typedVal||[])[k]||""):ans[k]>=0&&q.opts[ans[k]]?String(q.opts[ans[k]].t):"",ok:isOk(q,ans[k],k),h:helpSet.has(k)||undefined}))}}
   save();
   const msg=score>=90?"מצוין! 🌟":score>=75?"יפה מאוד!":score>=55?"בכיוון הנכון – עוד קצת תרגול":"כדאי לחזור לשיעורים ולנסות שוב";
   root.innerHTML=`${topbar(mode==="exam"?"home":"world:"+st.wid)}
@@ -22327,12 +22373,13 @@ function finish(st,ans){
       :`${masteredIn(st.wid)<worldQs(st.wid).length?`<button class="btn primary" id="retry">לסבב הבא ←</button>`:`<button class="btn primary" id="retry">חזרה לנושא</button>`}<button class="btn ghost" data-nav="home">לדף הבית</button>`}
     </div>
   </section>
-  ${wrong.length?(mode==="exam"?`<section class="panel stack"><h2>שאלות לתיקון</h2><div class="review">${wrong.map(x=>`<div><b>${x.q.q}</b><small class="muted">${x.h?"💡 נעזרת בעזרה · ":""}ענית: ${x.q.typed==="text"||x.q.multi?`<span dir="ltr">${esc((st.typedVal||[])[x.k]||"")}</span>`:x.q.opts[x.a]?x.q.opts[x.a].t:""}</small><br><span>✓ ${x.q.multi?x.q.ok.map(k=>x.q.o[k]).join(" + "):String(x.q.o[x.q.a]).split("|")[0]}</span> <small>${x.q.e}</small></div>`).join("")}</div></section>`
+  ${mode==="exam"&&EXFIX()?exFixPanel():wrong.length?(mode==="exam"?`<section class="panel stack"><h2>שאלות לתיקון</h2><div class="review">${wrong.map(x=>`<div><b>${x.q.q}</b><small class="muted">${x.h?"💡 נעזרת בעזרה · ":""}ענית: ${x.q.typed==="text"||x.q.multi?`<span dir="ltr">${esc((st.typedVal||[])[x.k]||"")}</span>`:x.q.opts[x.a]?x.q.opts[x.a].t:""}</small><br><span>✓ ${x.q.multi?x.q.ok.map(k=>x.q.o[k]).join(" + "):String(x.q.o[x.q.a]).split("|")[0]}</span> <small>${x.q.e}</small></div>`).join("")}</div></section>`
     :`<section class="panel stack"><h2>כדאי לחזור על השיעורים האלה</h2><p class="muted small">בשאלות האלה לא הצלחתם בניסיון הראשון.</p><div class="lessons">${[...new Set(wrong.map(x=>x.q.les))].map(id=>{const r=lessonRef(id);return r?`<button class="lesson" data-rl="${id}"><div class="thumb">${ILL[r.l.img]()}</div><div><div class="n">${W[r.wid].name}</div><h3>${r.l.title}</h3></div><span class="ok">📖</span></button>`:""}).join("")}</div></section>`):""}`;
   bindNav();
   if(mode==="exam"?score>=75:(gained&&masteredIn(st.wid)===worldQs(st.wid).length)||score===100)confetti();
   document.getElementById("retry").onclick=()=>{if(mode==="exam")examIntro();else{world(st.wid,"practice");scrollTo(0,0)}};
   if(document.getElementById("send"))document.getElementById("send").onclick=()=>shareSheet();
+  exFixBind();
   root.querySelectorAll("[data-rl]").forEach(b=>b.onclick=()=>{const r=lessonRef(b.dataset.rl);lesson(r.wid,r.i);scrollTo(0,0)});
 }
 
