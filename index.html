@@ -21012,7 +21012,8 @@ function parseToken(t){
 /* the shared class table is embedded in the page and republished by the owner */
 let BOARD={rows:[],updated:0};
 try{BOARD=JSON.parse(document.getElementById("board").textContent)}catch(e){}
-const weighted=r=>r.best==null?-1:FREE?Math.round(r.best*r.meter/100):!EXAM_BANK.length?r.best:Math.round(r.best*Math.min(r.covered||0,EXAM_BANK.length)/EXAM_BANK.length);   // how much of all the material the child has shown they know
+/* owner (Dec 2026): the rank weighs the learning meter and the exam score equally – half of each (no exam yet counts as 0) */
+const weighted=r=>r.best==null&&!r.meter?-1:Math.round(((+r.meter||0)+(r.best==null?0:+r.best))/2);
 /* a path course (PATH) ranks by stars, then finished stages, then the meter */
 const byRank=(a,b)=>PATH?(b.stars-a.stars||b.stages-a.stages||b.meter-a.meter):weighted(b)-weighted(a)||(b.best??-1)-(a.best??-1)||b.meter-a.meter;
 /* ---------- automatic sync to the results sheet ---------- */
@@ -21881,7 +21882,7 @@ function podium(rows,today){
       <div class="blk" style="height:${H[k]}px;background:${BG[k]}"><span>${["🥇","🥈","🥉"][k]}</span><b>⭐ ${r.stars}</b><span style="font-size:.7rem;font-family:var(--body)">כוכבים</span></div></div>`;
     return `<div class="step${isMine(r)?" me":""}"><span class="av">${r.av}</span><span class="pn"><span class="dot" data-ok="${esc(r.key)}" ${r.online?"":"hidden"} title="לומד/ת עכשיו"></span> ${esc(r.name)}</span>
       <span class="ps">${esc(r.cls)} · ${r.meter}% למידה${r.wins?`<br>${rankBadge(r.wins).trim()}`:""}${r.best!=null?`<br>ציון ${r.best} · ${EXAM_BANK.length?`על ${r.covered}/${EXAM_BANK.length}`:"סימולציה"}`:""}${r.minutes?`<br>⏱ ${fmtTime(r.minutes)}`:""}</span>
-      <div class="blk" style="height:${H[k]}px;background:${BG[k]}"><span>${["🥇","🥈","🥉"][k]}</span><b>${r.best==null?"—":weighted(r)}</b><span style="font-size:.7rem;font-family:var(--body)">משוקלל</span></div></div>`};
+      <div class="blk" style="height:${H[k]}px;background:${BG[k]}"><span>${["🥇","🥈","🥉"][k]}</span><b>${weighted(r)<0?"—":weighted(r)}</b><span style="font-size:.7rem;font-family:var(--body)">משוקלל</span></div></div>`};
   return `<div class="podium">${[1,0,2].map(step).join("")}</div>`;
 }
 let LB_TAB="rank";
@@ -21920,13 +21921,13 @@ function rankPane(rows,compact){
 const fmtDay=d=>{d=new Date(d);return isNaN(d)||d.getTime()<=0?"":String(d.getDate()).padStart(2,"0")+"."+String(d.getMonth()+1).padStart(2,"0")};
 function boardTable(rows,compact,from=0){
   const mine=isMine;
-  return `<div class="tablewrap"><table class="board${compact?" compact":""}"><thead><tr><th></th><th>תלמיד/ה</th><th>כיתה</th><th>למידה</th><th>${PATH?"כוכבים":FREE?"ציון":"מבחן"}</th>${compact?"":`<th class="wide">סטטוס</th>`}</tr></thead><tbody>
+  return `<div class="tablewrap"><table class="board${compact?" compact":""}"><thead><tr><th></th><th>תלמיד/ה</th><th>כיתה</th><th>למידה</th><th>${PATH?"כוכבים":"משוקלל"}</th>${compact?"":`<th class="wide">סטטוס</th>`}</tr></thead><tbody>
   ${rows.slice(from).map((r,j)=>{const i=from+j;const [st,stc]=PATH?(r.stages>=PC().units.length?["סיים/ה את כל השלבים 🏅","st-star"]:["בלמידה","st-learn"]):statusOf(r.meter,r.best);
     const rk=placeOf(rows,i);
     return `<tr class="r${mine(r)?" me":""}"><td class="rank">${medalCell(rk)}</td><td><span class="nm"><span class="av">${r.av}</span><span class="nmt">${esc(r.name)}${mine(r)?" (אני)":""}${rankBadge(r.wins)}</span><span class="dot" data-ok="${esc(r.key)}" ${r.online?"":"hidden"} title="לומד/ת עכשיו"></span></span></td><td>${esc(r.cls)}</td>
   <td><div class="row" style="flex-wrap:nowrap"><div class="bar mini" style="--c:var(--xp)"><i style="width:${r.meter}%"></i></div><b class="num small">${r.meter}%</b></div>${r.minutes?`<div class="small muted" style="white-space:nowrap">⏱ ${fmtTime(r.minutes)}</div>`:""}</td>
-  <td class="num">${PATH?pathCell(r):(i<SHOW_SCORES||mine(r))&&r.best==null?`<span class="small muted">${FREE?"עוד לא סיים/ה דף":"עוד לא התחיל/ה מבחנים"}</span>`:i<SHOW_SCORES||mine(r)?`<b>${weighted(r)}</b> <span class="small muted">${FREE?"משוקלל":DAILY?"סימולציה":"משוקלל"}</span><div class="small muted cov" style="white-space:nowrap">ציון ${r.best}${r.attempts&&!compact?` (${r.attempts})`:""}</div><div class="small muted cov" style="white-space:nowrap">${EXAM_BANK.length?`על ${r.covered}/${EXAM_BANK.length}`:"סימולציה"}</div>`:`${r.covered?`<span class="small muted" style="white-space:nowrap">${EXAM_BANK.length?`על ${r.covered}/${EXAM_BANK.length}`:"סימולציה"}</span>`:`<span class="small muted">עוד לא התחיל/ה מבחנים</span>`}`}</td>${compact?"":`<td class="wide"><span class="status ${stc}">${st}</span></td>`}</tr>`}).join("")}
-  </tbody></table></div>${rows.some(r=>r.covered)?`<p class="small muted">משוקלל = הציון הכי טוב × החלק מהחומר שנבחן/ה עליו: מי שקיבל/ה 98 על 70 מתוך ${EXAM_BANK.length} שאלות מקבל/ת 51; מי שקיבל/ה 100 על 24 שאלות מקבל/ת 18. הסדר נקבע לפי המשוקלל. "על 40/${EXAM_BANK.length}" = נבחן/ה עד היום על 40 שאלות שונות. הציונים מוצגים רק ל-${SHOW_SCORES} הראשונים.</p>`:""}${rows.some(r=>r.minutes)?`<p class="small muted">⏱ = זמן למידה פעיל באתר (שעות:דקות), נמדד מ-7.11.2026. 🟢 = לומד/ת באתר עכשיו.</p>${rows.some(r=>r.wins)?`<p class="small muted">⚔️ = מספר הניצחונות בקרבות.</p>`:""}`:""}`;
+  <td class="num">${PATH?pathCell(r):i<SHOW_SCORES||mine(r)?`<b>${weighted(r)<0?"—":weighted(r)}</b> <span class="small muted">משוקלל</span><div class="small muted cov" style="white-space:nowrap">${r.best==null?(FREE?"עוד לא סיים/ה דף":"עוד בלי מבחן"):`${FREE?"נכון בניסיון ראשון":"ציון"} ${r.best}${FREE?"%":""}${r.attempts&&!compact&&!FREE?` (${r.attempts})`:""}`}</div>${r.best!=null&&EXAM_BANK.length?`<div class="small muted cov" style="white-space:nowrap">על ${r.covered}/${EXAM_BANK.length}</div>`:""}`:`${r.covered?`<span class="small muted" style="white-space:nowrap">${EXAM_BANK.length?`על ${r.covered}/${EXAM_BANK.length}`:"סימולציה"}</span>`:`<span class="small muted">${r.best==null?"עוד בלי מבחן":"—"}</span>`}`}</td>${compact?"":`<td class="wide"><span class="status ${stc}">${st}</span></td>`}</tr>`}).join("")}
+  </tbody></table></div>${PATH?"":`<p class="small muted">משוקלל = חצי מד הלמידה + חצי ${FREE?"אחוז התשובות הנכונות בניסיון ראשון":DAILY?"הציון הכי טוב בסימולציה":"הציון הכי טוב במבחן המסכם"}. למשל: 100% למידה וציון 80 → 90; 0% למידה וציון 100 → 50; 100% למידה בלי ${DAILY?"סימולציה":"מבחן"} → 50. הסדר בפודיום ובטבלה נקבע לפי המשוקלל${EXAM_BANK.length?`; "על 40/${EXAM_BANK.length}" = נבחן/ה עד היום על 40 שאלות שונות`:""}. הציונים מוצגים רק ל-${SHOW_SCORES} הראשונים.</p>`}${rows.some(r=>r.minutes)?`<p class="small muted">⏱ = זמן למידה פעיל באתר (שעות:דקות), נמדד מ-7.11.2026. 🟢 = לומד/ת באתר עכשיו.</p>${rows.some(r=>r.wins)?`<p class="small muted">⚔️ = מספר הניצחונות בקרבות.</p>`:""}`:""}`;
 }
 
 /* ---------- world ---------- */
