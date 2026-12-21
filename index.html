@@ -3797,6 +3797,7 @@ const MATH_G5=(()=>{
   /* answers: typed numbers, fractions ("3/4") and mixed numbers ("2 3/4") */
   function parse(s){s=String(s||"").replace(/[,‎‏]/g,"").replace(/\s+/g," ").trim();let m;
     if((m=s.match(/^-?\d+$/)))return {n:+s,d:1};
+    if((m=s.match(/^(\d*)\.(\d{1,4})$/))){const k=10**m[2].length;return {n:+(m[1]||0)*k+ +m[2],d:k}}   // owner (Dec 2026): 2.5 is the same number as [2 1/2] – a decimal is accepted
     if((m=s.match(/^(\d+)\s*\/\s*(\d+)$/))&&+m[2])return {n:+m[1],d:+m[2]};
     if((m=s.match(/^(\d+) (\d+)\s*\/\s*(\d+)$/))&&+m[3])return {n:+m[1]*+m[3]+ +m[2],d:+m[3]};
     return null}
@@ -23359,7 +23360,7 @@ function mSheet(n,list,intro,scrollTo_){
   const card=k=>{const el=document.getElementById("mc"+k),q=qs[k],st=ws[k]&&ws[k].st,t=tries[k]||0;
     el.innerHTML=`<div class="row between" style="flex-wrap:nowrap"><span class="small" style="font-weight:800;color:var(--primary)">${k+1}. ${esc(HD.TITLES[q.topic])}${list[k].level===2?" · ⭐ אתגר":""}</span><span class="row" style="gap:6px;flex-wrap:nowrap">${st?"":`<button class="btn ghost" data-scr style="padding:4px 10px;min-height:0;font-size:.85rem">${SCR[skey(k)]&&SCR[skey(k)].open?"✖️ לסגור טיוטה":"📝 טיוטה"}</button>`}<button class="btn ghost" data-les style="padding:4px 10px;min-height:0;font-size:.85rem">📖 הסבר</button></span></div>
       <p class="qtext" style="margin:6px 0">${mFmt(q.q)}</p>${mPic(q)}<div data-scrhost></div>
-      ${st?`<div class="fb good" style="display:block">✓ ${st===1?"נכון!":"נכון – אחרי תיקון"}<span class="ex">${mFmt(q.e||"")}</span>${q.work?`<div style="margin-top:6px">${mWork(q.work,9)}</div>`:""}</div>`
+      ${st?`<div class="fb good" style="display:block">✓ ${st===1?"נכון!":"נכון – אחרי תיקון"}${ws[k].dd?`<span class="ex">💡 מספר עשרוני זה נכון. בשאלות של שברים כותבים בדרך כלל מספר מעורב: ${mFmt(HD.answerText(q))}</span>`:""}<span class="ex">${mFmt(q.e||"")}</span>${q.work?`<div style="margin-top:6px">${mWork(q.work,9)}</div>`:""}</div>`
         :`${q.type==="mc"?`<div class="opts">${q.o.map((o,j)=>`<button class="opt${(el._wrong||new Set()).has(j)?" wrong":""}" data-mo="${j}" ${(el._wrong||new Set()).has(j)?"disabled":""}><span class="k">${"אבגד"[j]}</span>${mFmt(o)}</button>`).join("")}</div>`
           :q.type==="fill"?`<div class="stack" style="gap:8px">${q.fields.map((f,j)=>`<label class="row" style="flex-wrap:nowrap;gap:8px;align-items:center"><span style="flex:0 0 40%">${esc(f.l)}</span><input class="input" data-mf="${j}" dir="ltr" autocomplete="off" inputmode="numeric" style="text-align:center"></label>`).join("")}</div><button class="btn primary block" data-chk>בדיקה ✓</button>`
           :`<div class="row" style="flex-wrap:nowrap;gap:8px"><input class="input" data-mi dir="ltr" autocomplete="off" inputmode="text" placeholder="התשובה" style="font-size:1.25rem;text-align:center;flex:1"><button class="btn primary" data-chk>בדיקה</button></div>${mTip(q)?`<p class="small muted" style="margin:4px 0 0">${mTip(q)}</p>`:""}`}
@@ -23369,7 +23370,7 @@ function mSheet(n,list,intro,scrollTo_){
     if(sb)sb.onclick=()=>{const S=SCR[sk]||(SCR[sk]=scrNew(q));S.open=!S.open;card(k)};
     const l2=el.querySelector("[data-les2]");if(l2)l2.onclick=()=>lesson(q.topic,k);
     if(st)return;
-    const answer=v=>{const missed=(ws[k]&&ws[k].m)||t>0;if(mCorrect(q,v)){ws[k]={v:(ws[k]&&ws[k].v)||0,st:missed?2:1,m:missed?1:0};save();card(k);score();return}
+    const answer=v=>{const missed=(ws[k]&&ws[k].m)||t>0;if(mCorrect(q,v)){ws[k]={v:(ws[k]&&ws[k].v)||0,st:missed?2:1,m:missed?1:0,...(!HD.dec&&typeof v==="string"&&v.includes(".")&&typeof q.a==="object"?{dd:1}:{})};save();card(k);score();return}
       if(t===0&&!(ws[k]&&ws[k].m))mMistake(q.topic);ws[k]={...(ws[k]||{v:0}),m:1};tries[k]=t+1;if(q.type==="mc"){el._wrong=el._wrong||new Set();el._wrong.add(q.o.indexOf(v))}save();card(k);el.querySelector("[data-mi],[data-mf]")?.focus({preventScroll:true})};
     el.querySelectorAll("[data-mo]").forEach(b=>b.onclick=()=>answer(q.o[+b.dataset.mo]));
     const chk=el.querySelector("[data-chk]"),inp=el.querySelector("[data-mi]");

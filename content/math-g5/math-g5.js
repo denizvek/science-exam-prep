@@ -291,6 +291,7 @@ const MATH_G5=(()=>{
   /* answers: typed numbers, fractions ("3/4") and mixed numbers ("2 3/4") */
   function parse(s){s=String(s||"").replace(/[,‎‏]/g,"").replace(/\s+/g," ").trim();let m;
     if((m=s.match(/^-?\d+$/)))return {n:+s,d:1};
+    if((m=s.match(/^(\d*)\.(\d{1,4})$/))){const k=10**m[2].length;return {n:+(m[1]||0)*k+ +m[2],d:k}}   // owner (Dec 2026): 2.5 is the same number as [2 1/2] – a decimal is accepted
     if((m=s.match(/^(\d+)\s*\/\s*(\d+)$/))&&+m[2])return {n:+m[1],d:+m[2]};
     if((m=s.match(/^(\d+) (\d+)\s*\/\s*(\d+)$/))&&+m[3])return {n:+m[1]*+m[3]+ +m[2],d:+m[3]};
     return null}
