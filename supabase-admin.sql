@@ -193,3 +193,10 @@ begin
 end $$;
 revoke all on function public.admin_stats(text, int) from public;
 grant execute on function public.admin_stats(text, int) to anon;
+
+-- Dec 2026: cancel a child's practice exam / simulation (owner's request). Migration cancel_exam_result:
+--   reset_clean(p_old jsonb, p_new jsonb) → jsonb (no grants to anon): for every key in p_old.h.reset that p_new has not applied
+--   (p_new.h.resetDone[key] <> time), removes p_new.h.sims[key] (unless newer), h.simDraft[key], and for exN the h.mistakes / h.open
+--   entries 'eN-…', then copies reset/resetDone into p_new. save_state now does: update results set state = reset_clean(state, p_state) …
+--   To cancel: update results set state = reset_clean(jsonb_set(state,'{h,reset}', coalesce(state->'h'->'reset','{}') ||
+--     jsonb_build_object('ex8', to_char(now() at time zone 'utc','YYYY-MM-DD"T"HH24:MI:SS"Z"'))), state) where id = '<id>~hebrew';
