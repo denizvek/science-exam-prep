@@ -20945,7 +20945,17 @@ function mergeP(a,b){
   out.time=max(a.time,b.time);if(b.today&&a.today&&b.today.d===a.today.d)out.today={d:a.today.d,s:max(a.today.s,b.today.s)};else if(!a.today)out.today=b.today;
   if(b.duelTry&&!a.duelTry)out.duelTry=b.duelTry;
   if(a.e2||b.e2)out.e2=e2Merge(a.e2,b.e2);
-  if(a.h||b.h){const ha=a.h||{},hb=b.h||{},h=out.h={days:{...(hb.days||{})},sims:{...(hb.sims||{}),...(ha.sims||{})},mistakes:{...(hb.mistakes||{}),...(ha.mistakes||{})},open:{...(hb.open||{})}};
+  if(a.h||b.h){
+    /* owner can cancel a child's practice exam / simulation (Dec 2026): h.reset[key] = ISO time, set on the server. Each side that has not
+       applied it yet (h.resetDone[key] !== time) drops that result, its draft and its questions' mistakes / open answers; later attempts stay. */
+    const RS={...((b.h||{}).reset||{})};for(const [k,t] of Object.entries((a.h||{}).reset||{}))if(!RS[k]||t>RS[k])RS[k]=t;
+    const clean=x=>{x=JSON.parse(JSON.stringify(x||{}));const done=x.resetDone||(x.resetDone={});
+      for(const [k,t] of Object.entries(RS)){if(done[k]===t)continue;const T=Date.parse(t),m=/^ex(\d+)$/.exec(k),pre=m?"e"+m[1]+"-":null;
+        if(x.sims&&x.sims[k]&&!(Date.parse(x.sims[k].at)>T))delete x.sims[k];
+        if(x.simDraft&&x.simDraft[k]&&!((+x.simDraft[k].start||0)>T))delete x.simDraft[k];
+        if(pre)for(const f of ["mistakes","open"])for(const q of Object.keys(x[f]||{}))if(q.startsWith(pre))delete x[f][q];
+        done[k]=t}return x};
+    const ha=clean(a.h),hb=clean(b.h),h=out.h={reset:RS,resetDone:{...hb.resetDone,...ha.resetDone},days:{...(hb.days||{})},sims:{...(hb.sims||{}),...(ha.sims||{})},mistakes:{...(hb.mistakes||{}),...(ha.mistakes||{})},open:{...(hb.open||{})}};
     for(const [k,v] of Object.entries(ha.days||{})){const o=h.days[k];h.days[k]=!o?v:{...o,...v,done:!!(o.done||v.done),doneAt:o.doneAt&&v.doneAt?(o.doneAt<v.doneAt?o.doneAt:v.doneAt):o.doneAt||v.doneAt,tries:Math.max(o.tries||0,v.tries||0),practice:{...(o.practice||{}),...(v.practice||{})},extra:{...(o.extra||{}),...(v.extra||{})},extraDone:!!(o.extraDone||v.extraDone)}}
     for(const [k,v] of Object.entries(hb.sims||{}))if(ha.sims&&ha.sims[k]&&v.at<ha.sims[k].at)h.sims[k]=v;
     const sd={...(hb.simDraft||{})};for(const [k,v] of Object.entries(ha.simDraft||{})){const o=sd[k];sd[k]=!o||Object.keys(v.ans||{}).length>=Object.keys(o.ans||{}).length?v:o}
