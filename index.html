@@ -3778,6 +3778,118 @@ const MATH_G5=(()=>{
   chart2:{pts:["קוראים קודם את הכותרת ואת המקרא: מה מייצג כל סימן? (למשל עיגול = 4, חצי עיגול = 2).","בדיאגרמת קבוצות (עיגולים): מי שבחלק המשותף שייך לשתי הקבוצות; מי שמחוץ לעיגולים – לאף אחת.","בטבלה: לכל שורה כמות × מחיר, ובסוף מחברים.","בגרף קו: עלייה תלולה = שינוי גדול. מחשבים את ההפרש בין כל שתי נקודות סמוכות."],ex:{x:"בדיאגרמת קבוצות: רק כדורגל – 7, גם כדורגל וגם שחייה – 4, רק שחייה – 6, אף אחד מהם – 3.",steps:["אוהבים כדורגל (כולל שניהם): 7 + 4 = 11.","רק אחד מהשניים: 7 + 6 = 13.","כל הכיתה: 7 + 4 + 6 + 3 = 20."],a:"11, 13, 20"}},
   seqs:{pts:["בודקים את ההפרש בין כל שני מספרים סמוכים. אם הוא קבוע – מוסיפים אותו כל פעם.","אם ההפרשים גדלים – מחפשים חוק גם בהפרשים (למשל 2, 4, 6, 8…).","אם המספרים גדלים מהר – בודקים ״פי כמה״ (כפל ב־2 או ב־3).","המספר ה־20 בסדרה: מהראשון יש 19 צעדים, לכן: הראשון + 19 × ההפרש."],ex:{x:"7, 11, 15, 19, … מהו המספר ה־30?",steps:["ההפרש קבוע: 4.","מהמספר הראשון עד ה־30 יש 29 צעדים.","29 × 4 = 116.","7 + 116 = 123."],a:"123"}},
   riddle:{pts:["חידת מספר: רושמים את כל האפשרויות שמתאימות לרמז הראשון, ומוחקים לפי שאר הרמזים.","מאזניים: מה ששוקל אותו דבר אפשר להחליף. 3 תפוחים = 2 אגסים.","״נסו מספרים״: בוחרים מספר, בודקים, ומתקנים – זה מותר וזה עובד!","מטבעות: נניח שכולם מהסוג הקטן, ובודקים כמה חסר."],ex:{x:"אני מספר דו־ספרתי. סכום הספרות שלי 9, וספרת העשרות גדולה מספרת האחדות ב־5. מי אני?",steps:["זוגות ספרות שסכומן 9: 9 ו־0, 8 ו־1, 7 ו־2, 6 ו־3, 5 ו־4.","ההפרש צריך להיות 5: 7 − 2 = 5.","ספרת העשרות היא הגדולה: 7, והאחדות: 2."],a:"72"}}};
+  /* ---------- workbook exercises (owner, Dec 2026: "all the exercises on the attached pages, harder – at least 50%"):
+     the class workbook's topic 19 (more on areas, questions 11–12) and topic 5 (the rhombus – a special parallelogram,
+     questions 2–11 and the extra tasks). Fixed questions, our own drawings; ⭐ (level 2) = made harder than the book. ---------- */
+  const sv=(h,inner,lab)=>`<svg viewBox="0 0 320 ${h}" class="msvg" role="img" aria-label="${lab}">${inner}</svg>`;
+  const tx=(x,y,t,o={})=>`<text x="${x}" y="${y}" text-anchor="${o.a||"middle"}" font-size="${o.fs||14}" font-weight="${o.b?700:400}" fill="${o.c||T}">${t}</text>`;
+  /* a polygon; sides[i] labels the side from p[i] to p[i+1], angs[i] the angle at p[i] (an arc and its label) */
+  function poly(p,o={}){const n=p.length,cx=p.reduce((a,q)=>a+q[0],0)/n,cy=p.reduce((a,q)=>a+q[1],0)/n;
+    let s=`<polygon points="${p.map(q=>q.map(v=>+v.toFixed(1)).join(",")).join(" ")}" fill="${o.fill||C}" fill-opacity="${o.fo==null?.12:o.fo}" stroke="${o.st||T}" stroke-width="${o.sw||2}"/>`;
+    (o.sides||[]).forEach((t,i)=>{if(!t)return;const a=p[i],b=p[(i+1)%n],mx=(a[0]+b[0])/2,my=(a[1]+b[1])/2;let nx=-(b[1]-a[1]),ny=b[0]-a[0];const L=Math.hypot(nx,ny)||1;nx/=L;ny/=L;
+      if(nx*(mx-cx)+ny*(my-cy)<0){nx=-nx;ny=-ny}s+=tx(+(mx+nx*(o.off||16)).toFixed(1),+(my+ny*(o.off||16)+5).toFixed(1),t,{c:C,b:1})});
+    (o.angs||[]).forEach((t,i)=>{if(!t)return;const v=p[i],a=p[(i+n-1)%n],b=p[(i+1)%n],u=[a[0]-v[0],a[1]-v[1]],w=[b[0]-v[0],b[1]-v[1]],lu=Math.hypot(...u),lw=Math.hypot(...w);
+      u[0]/=lu;u[1]/=lu;w[0]/=lw;w[1]/=lw;const r=15,cr=u[0]*w[1]-u[1]*w[0],bx=u[0]+w[0],by=u[1]+w[1],lb=Math.hypot(bx,by)||1;
+      s+=`<path d="M${(v[0]+u[0]*r).toFixed(1)} ${(v[1]+u[1]*r).toFixed(1)} A${r} ${r} 0 0 ${cr>0?1:0} ${(v[0]+w[0]*r).toFixed(1)} ${(v[1]+w[1]*r).toFixed(1)}" fill="none" stroke="${C}" stroke-width="2"/>`;
+      s+=tx(+(v[0]+bx/lb*31).toFixed(1),+(v[1]+by/lb*31+5).toFixed(1),t,{fs:13,b:1})});
+    return s}
+  /* a parallelogram (rhombus when a = b): bottom side a, slanted side b, interior angle deg at the bottom-left; fitted into a box.
+     Points: top-left, top-right, bottom-right, bottom-left. Angles: TL = 180 − deg, TR = deg, BR = 180 − deg, BL = deg */
+  function paraPts(a,b,deg,bx,by,bw,bh){const r=deg*Math.PI/180,dx=b*Math.cos(r),h=b*Math.sin(r),w=a+Math.abs(dx),k=Math.min(bw/w,bh/h);
+    const x0=bx+(bw-w*k)/2+(dx<0?-dx*k:0),y0=by+(bh-h*k)/2,BL=[x0,y0+h*k],BR=[x0+a*k,y0+h*k];return [[BL[0]+dx*k,y0],[BR[0]+dx*k,y0],BR,BL]}
+  /* a square grid (or dots) with segments, polygons and numbered points, in grid units (y down) */
+  function grid(x0,y0,cols,rows,c,o={}){let s="";
+    if(o.dots){for(let i=0;i<=cols;i++)for(let j=0;j<=rows;j++)s+=`<circle cx="${x0+i*c}" cy="${y0+j*c}" r="2.6" fill="${C}" fill-opacity=".6"/>`}
+    else{for(let i=0;i<=cols;i++)s+=`<line x1="${x0+i*c}" y1="${y0}" x2="${x0+i*c}" y2="${y0+rows*c}" stroke="${T}" stroke-opacity=".22" stroke-dasharray="3 3"/>`;
+      for(let j=0;j<=rows;j++)s+=`<line x1="${x0}" y1="${y0+j*c}" x2="${x0+cols*c}" y2="${y0+j*c}" stroke="${T}" stroke-opacity=".22" stroke-dasharray="3 3"/>`}
+    const P=([x,y])=>[x0+x*c,y0+y*c];
+    for(const g of o.polys||[])s+=poly(g.map(P),{fo:.14});
+    for(const [a,b,d,e] of o.segs||[])s+=`<line x1="${P([a,b])[0]}" y1="${P([a,b])[1]}" x2="${P([d,e])[0]}" y2="${P([d,e])[1]}" stroke="${C}" stroke-width="3.2" stroke-linecap="round"/>`;
+    for(const [x,y,t] of o.pts||[]){const [px,py]=P([x,y]);s+=`<circle cx="${px}" cy="${py}" r="5" fill="${T}"/>`+tx(px+11,py-7,t,{fs:14,b:1,c:C})}
+    return s}
+  const tag=(x,y,t)=>`<circle cx="${x}" cy="${y}" r="11" fill="none" stroke="${T}" stroke-width="1.5"/>`+tx(x,y+5,t,{fs:13,b:1});
+  /* drawings */
+  const P_RECTS=sv(150,(()=>{const k=13;return tag(95,16,"1")+`<rect x="${95-3.5*k}" y="40" width="${7*k}" height="${4*k}" fill="${C}" fill-opacity=".12" stroke="${T}" stroke-width="2"/>`+tx(95,40+4*k+20,"7 ס״מ",{c:C,b:1})+tx(95-3.5*k-8,40+2*k+5,"4 ס״מ",{a:"end",c:C,b:1})
+    +tag(240,16,"2")+`<rect x="${240-4.5*k}" y="53" width="${9*k}" height="${2*k}" fill="${C}" fill-opacity=".12" stroke="${T}" stroke-width="2"/>`})(),"מלבן 1 ומלבן 2");
+  const P_RH2=sv(170,tag(80,14,"1")+poly([[80,32],[30,95],[80,158],[130,95]],{sides:["10 ס״מ","? ס״מ","? ס״מ","? ס״מ"],off:22})
+    +tag(235,14,"2")+poly(paraPts(6,6,40,170,48,130,100),{sides:["6 ס״מ","? ס״מ","? ס״מ","? ס״מ"]}),"שני מעוינים");
+  const P_Q4=sv(190,poly(paraPts(11,11,130,40,30,240,130),{sides:["? ס״מ","? ס״מ","11 ס״מ","? ס״מ"],angs:["?","130°","50°","?"]}),"מעוין עם שתי זוויות ידועות");
+  const P_Q4H=sv(190,poly(paraPts(7,7,80,50,30,220,130),{sides:["? ס״מ","? ס״מ","7 ס״מ","? ס״מ"],angs:["?","?","?","80°"]}),"מעוין עם זווית ידועה אחת");
+  const P_X1=sv(215,tx(160,18,"היקף המעוין: 40 ס״מ",{b:1})+poly(paraPts(10,10,70,40,55,240,125),{sides:["?","?","?","?"],angs:["?","?","110°","?"]}),"מעוין שהיקפו 40 ס״מ");
+  const P_Q5A=sv(290,[[0,0,"1",{segs:[[2,0,0,3],[2,0,4,3]]}],[1,0,"2",{segs:[[0,2,2,0],[0,2,3,4]]}],[0,1,"3",{segs:[[1,1,4,1],[1,1,1,4]]}],[1,1,"4",{segs:[[0,1,4,1],[0,1,0,3]]}]]
+    .map(([cx,cy,t,o])=>{const x=32+cx*158,y=24+cy*140;return tag(x+55,y-6,t)+grid(x,y+12,5,5,22,o)}).join(""),"ארבעה סרטוטים על משבצות");
+  const P_Q5C=sv(225,grid(32,12,8,6,32,{segs:[[1,3,4,1],[1,3,4,5]],pts:[[7,3,"1"],[6,3,"2"],[5,3,"3"],[7,2,"4"]]}),"שתי צלעות של מעוין ונקודות לבחירה");
+  const P_Q7A=sv(150,grid(80,15,4,3,40,{dots:true,segs:[[1,0,3,0],[1,0,0,3]],pts:[[2,3,"1"],[3,3,"2"],[4,2,"3"]]}),"לוח נקודות עם שתי צלעות של מקבילית");
+  const P_Q7C=sv(140,tag(80,14,"1")+grid(20,36,4,3,30,{dots:true,polys:[[[1,0],[3,0],[2,3],[0,3]]]})+tag(240,14,"2")+grid(180,36,4,2,30,{dots:true,polys:[[[0,1],[2,0],[4,1],[2,2]]]}),"שתי מקביליות");
+  const KIDS=[["אלון",[[0,3],[3,3],[4,1],[1,1]]],["הדס",[[0,2],[2,1],[4,2],[2,3]]],["עומר",[[2,0],[0,1],[2,4],[4,1]]],["נועה",[[1,1],[3,1],[4,3],[0,3]]]];
+  const P_Q9=sv(290,KIDS.map(([nm,pp],i)=>{const x=40+(i%2)*150,y=8+Math.floor(i/2)*142;return tx(x+55,y+16,nm,{b:1})+grid(x,y+26,5,4,22,{polys:[pp]})}).join(""),"המרובעים של ארבעה ילדים");
+  const SH11=[[[30,60],[62,20],[94,60],[62,100]],[[120,30],[200,30],[180,75],[100,75]],[[225,20],[285,20],[285,80],[225,80]],[[30,130],[120,130],[120,175],[30,175]],[[160,110],[185,135],[160,200],[135,135]],[[215,115],[270,115],[303,159],[248,159]],[[60,195],[105,195],[125,225],[40,225]]];
+  const P_Q11=sv(235,SH11.map((p,i)=>poly(p,{fo:.1})+tx(p.reduce((a,q)=>a+q[0],0)/4,p.reduce((a,q)=>a+q[1],0)/4+5,String(i+1),{b:1,c:C})).join(""),"שבעה מרובעים ממוספרים");
+  const tiles=(x0,y0,kind)=>{let s=`<rect x="${x0}" y="${y0}" width="66" height="66" fill="none" stroke="${T}" stroke-opacity=".4"/>`,cl=["#2b8a3e","#e8590c","#1971c2","#9c36b5"];
+    const P=(pts,k)=>`<polygon points="${pts.map(q=>q.join(",")).join(" ")}" fill="${cl[k%4]}" fill-opacity=".6" stroke="${T}" stroke-width="1"/>`;
+    for(let r=0;r<3;r++)for(let c=0;c<4;c++){const x=x0+5+c*14.5,y=y0+6+r*19;
+      if(kind===1&&c<3)s+=P([[x0+6+c*19,y0+6+r*19],[x0+23+c*19,y0+6+r*19],[x0+23+c*19,y0+23+r*19],[x0+6+c*19,y0+23+r*19]],r+c);
+      if(kind===2)s+=P([[x,y],[x+12,y],[x+12,y+17],[x,y+17]],r+c+1);
+      if(kind===3&&c<3)s+=P([[x0+14+c*19,y0+5+r*19],[x0+23+c*19,y0+14+r*19],[x0+14+c*19,y0+23+r*19],[x0+5+c*19,y0+14+r*19]],r+c+2);
+      if(kind===4&&c<3)s+=P([[x0+12+c*17,y0+6+r*19],[x0+27+c*17,y0+6+r*19],[x0+21+c*17,y0+22+r*19],[x0+6+c*17,y0+22+r*19]],r+c+3)}
+    return s};
+  const P_TILES=sv(110,[1,2,3,4].map((k,i)=>{const x=12+i*76;return tag(x+33,14,String(k))+tiles(x,32,k)}).join(""),"ארבע דוגמאות של אריחים");
+  /* a big equilateral triangle cut into n×n small ones; marked = [{pts:[[row,k]…],c}] */
+  function triBig(n,side,marked){const h=side*Math.sqrt(3)/2,s=side/n,hs=h/n,cx=160,y0=10,V=(r,k)=>[cx+(k-r/2)*s,y0+r*hs];let o="";
+    for(let r=0;r<n;r++)for(let k=0;k<=r;k++){o+=`<polygon points="${[V(r,k),V(r+1,k),V(r+1,k+1)].map(q=>q.map(v=>v.toFixed(1)).join(",")).join(" ")}" fill="#4dabf7" fill-opacity=".22" stroke="${T}" stroke-opacity=".55" stroke-width="1.4"/>`}
+    for(const m of marked)o+=`<polygon points="${m.pts.map(([r,k])=>V(r,k).map(v=>v.toFixed(1)).join(",")).join(" ")}" fill="none" stroke="${m.c}" stroke-width="4" stroke-linejoin="round"/>`;
+    return sv(h+22,o,"משולש גדול שבנוי ממשולשים קטנים")}
+  const P_TRI2=triBig(2,200,[{pts:[[1,0],[2,0],[2,1],[1,1]],c:"#e03131"}]);
+  const P_TRI3=triBig(3,240,[{pts:[[1,0],[2,0],[2,1],[1,1]],c:"#e03131"},{pts:[[2,1],[3,1],[3,3],[2,2]],c:"#2f9e44"}]);
+  const BK_L={
+    bk19:{title:"שינוי הצלעות – מה קורה להיקף ולשטח",pts:["היקף המלבן = (אורך + רוחב) × 2. שטח המלבן = אורך × רוחב.","מוסיפים לזוג צלעות אחד ומורידים מהזוג השני את אותו המספר – ההיקף לא משתנה, אבל השטח כן!","צלע אחת גדלה פי 2 – השטח גדל פי 2. שתי הצלעות גדלות פי 2 – השטח גדל פי 2 × 2 = 4 (וההיקף רק פי 2).","שתי הצלעות גדלות פי 3 – השטח גדל פי 9. שתי הצלעות קטנות פי 2 – השטח קטן פי 4."],
+      ex:{x:"מלבן שצלעותיו 5 ס״מ ו־3 ס״מ. את שתי הצלעות הגדילו פי 2. מה קרה לשטח?",svg:rectPic(5,3,"5 ס״מ","3 ס״מ"),steps:["השטח לפני השינוי: 5 × 3 = 15 סמ״ר.","הצלעות החדשות: 10 ס״מ ו־6 ס״מ.","השטח אחרי השינוי: 10 × 6 = 60 סמ״ר.","60 ÷ 15 = 4 – השטח גדל פי 4."],a:"השטח גדל פי 4 (60 סמ״ר)"}},
+    bk5:{title:"המעוין – מקבילית מיוחדת",pts:["מעוין הוא מרובע שכל ארבע צלעותיו שוות.","במעוין כל שתי צלעות נגדיות מקבילות, וכל שתי זוויות נגדיות שוות – לכן כל מעוין הוא מקבילית.","מקבילית היא מרובע עם שני זוגות של צלעות נגדיות מקבילות (והן גם שוות). מקבילית שכל צלעותיה שוות היא מעוין – אבל לא כל מקבילית היא מעוין.","ריבוע הוא מעוין שכל זוויותיו ישרות. סכום הזוויות בכל מרובע הוא 360°, ולכן במעוין שתי זוויות סמוכות יחד הן 180°."],
+      ex:{x:"במעוין אחת הזוויות היא 70°. מהן שלוש הזוויות האחרות?",svg:sv(170,poly(paraPts(8,8,70,50,20,220,130),{angs:["?","?","?","70°"]}),"מעוין"),steps:["הזווית הנגדית לזווית של 70° שווה לה: 70°.","70 + 70 = 140. סכום כל הזוויות במרובע הוא 360°, אז לשתי הזוויות האחרות נשאר 360 − 140 = 220.","שתי הזוויות האחרות שוות זו לזו: 220 ÷ 2 = 110°."],a:"70°, 110°, 110°"}}};
+  const NF=(l,a)=>({l,a:[String(a)],num:true});
+  const bq=(level,les,topic,o)=>({level,les,topic,q:Object.assign({type:o.fields?"fill":o.o?"mc":"num",topic,dim:"geo",les},o)});
+  const A=(lv,o)=>bq(lv,"bk19","area",o),B=(lv,o)=>bq(lv,"bk5","quads",o);
+  const R19="במלבן של שאלה 12 א׳ (4 ס״מ על 6 ס״מ, השטח 24 סמ״ר) שינו את אורכי הצלעות.";
+  const BOOK=[
+    {key:"bk19",title:"נושא 19 · עוד על שטחים",sub:"שאלות 11–12 (עמודים 210–211)",list:[
+      A(1,{num:"שאלה 11 א׳",q:"אורכי הצלעות של מלבן 1 הם 7 ס״מ ו־4 ס״מ. את שתי הצלעות שאורכן 7 ס״מ הגדילו ב־2 ס״מ, ואת שתי הצלעות האחרות הקטינו ב־2 ס״מ – וקיבלו את מלבן 2. שערו: האם השינויים גרמו לשינוי בהיקף המלבן?",svg:P_RECTS,o:["ההיקף גדל","ההיקף לא השתנה","ההיקף קטן"],right:"ההיקף לא השתנה",hint:"כמה סנטימטרים נוספו לשתי הצלעות שהגדילו, וכמה ירדו משתי הצלעות שהקטינו?",e:"נוספו 2 + 2 = 4 ס״מ, וירדו 2 + 2 = 4 ס״מ – ההיקף נשאר 22 ס״מ."}),
+      A(1,{num:"שאלה 11 א׳",q:"ומה עם השטח? שערו: האם השינויים באורכי הצלעות גרמו לשינוי בשטח המלבן?",svg:P_RECTS,o:["השטח לא השתנה","השטח גדל","השטח קטן"],right:"השטח קטן",hint:"גם כשההיקף נשאר אותו דבר, השטח יכול להשתנות. מהן המידות של מלבן 2?",e:"מלבן 1: 7 × 4 = 28 סמ״ר. מלבן 2: 9 × 2 = 18 סמ״ר – השטח קטן."}),
+      A(1,{num:"שאלה 11 ב׳",q:"בדקו את ההשערה: חשבו את ההיקף ואת השטח של כל מלבן.",svg:P_RECTS,fields:[NF("היקף מלבן 1 (ס״מ)",22),NF("היקף מלבן 2 (ס״מ)",22),NF("שטח מלבן 1 (סמ״ר)",28),NF("שטח מלבן 2 (סמ״ר)",18)],hint:"מידות מלבן 2: 7 + 2 ו־4 − 2. היקף = (אורך + רוחב) × 2, שטח = אורך × רוחב.",e:"מלבן 1: (7 + 4) × 2 = 22, 7 × 4 = 28. מלבן 2: (9 + 2) × 2 = 22, 9 × 2 = 18."}),
+      A(2,{num:"בעקבות שאלה 11",q:"מלבן שאורכי צלעותיו 12 ס״מ ו־5 ס״מ. הפעם הגדילו ב־3 ס״מ את שתי הצלעות הקצרות, והקטינו ב־3 ס״מ את שתי הצלעות הארוכות.",fields:[NF("היקף המלבן החדש (ס״מ)",34),NF("שטח המלבן הראשון (סמ״ר)",60),NF("שטח המלבן החדש (סמ״ר)",72)],hint:"קודם מוצאים את אורכי הצלעות החדשות: 12 − 3 ו־5 + 3. האם השטח קטן גם הפעם?",e:"הצלעות החדשות 9 ס״מ ו־8 ס״מ. ההיקף נשאר 34 ס״מ, אבל השטח גדל מ־60 ל־72 סמ״ר: המלבן נעשה קרוב יותר לריבוע."}),
+      A(2,{num:"בעקבות שאלה 11",q:"לכל המלבנים בשאלה הזאת היקף של 24 ס״מ, ואורכי הצלעות שלהם הם מספרים שלמים של סנטימטרים. מהו השטח הגדול ביותר שיכול להיות למלבן כזה? (בסמ״ר)",a:36,hint:"חצי מההיקף הוא 12 ס״מ, כלומר אורך + רוחב = 12. רשמו את כל האפשרויות (1 ו־11, 2 ו־10, …) וחשבו את השטח של כל אחת.",e:"6 × 6 = 36 סמ״ר – כשהצלעות שוות (ריבוע, שהוא גם מלבן) השטח הכי גדול. 5 × 7 = 35, 4 × 8 = 32 …"}),
+      A(2,{num:"שאלה 12 א׳",q:"מלבן שהיקפו 20 ס״מ, ואחת מצלעותיו 4 ס״מ.",fields:[NF("אורך הצלע השנייה (ס״מ)",6),NF("שטח המלבן (סמ״ר)",24)],hint:"מורידים מההיקף את שתי הצלעות של 4 ס״מ. מה שנשאר – שתי צלעות שוות.",e:"20 − 4 − 4 = 12, 12 ÷ 2 = 6 ס״מ. השטח: 4 × 6 = 24 סמ״ר. זה המלבן של סעיף ב׳."}),
+      A(1,{num:"שאלה 12 ב׳",q:`${R19} את הצלע שאורכה 4 ס״מ הגדילו פי 2, וקיבלו מלבן חדש. שערו, ואז בדקו בחישוב:`,fields:[NF("השטח החדש (סמ״ר)",48),NF("השטח גדל פי",2)],hint:"פי 2 = כפול 2. מה אורך הצלע החדשה? חשבו את השטח והשוו ל־24.",e:"8 × 6 = 48 סמ״ר = 24 × 2 – השטח גדל פי 2."}),
+      A(1,{num:"שאלה 12 ב׳",q:`${R19} את כל אחת מהצלעות הגדילו פי 2, וקיבלו מלבן חדש.`,fields:[NF("השטח החדש (סמ״ר)",96),NF("השטח גדל פי",4)],hint:"שתי הצלעות גדלות. מה המידות החדשות? 48 זו לא התשובה – הגדילו את שתיהן.",e:"8 × 12 = 96 סמ״ר = 24 × 4. כל צלע גדלה פי 2, ולכן השטח גדל פי 2 × 2 = 4."}),
+      A(2,{num:"שאלה 12 ב׳",q:`${R19} את הצלע שאורכה 6 ס״מ הקטינו פי 2, ואת הצלע שאורכה 4 ס״מ הגדילו פי 2.`,fields:[NF("השטח החדש (סמ״ר)",24),NF("ההיקף החדש (ס״מ)",22)],hint:"הקטינו פי 2 = חילקו ב־2. מצאו את שתי הצלעות החדשות, ואז את השטח ואת ההיקף.",e:"הצלעות החדשות 3 ס״מ ו־8 ס״מ. השטח 3 × 8 = 24 – לא השתנה! אבל ההיקף השתנה: (3 + 8) × 2 = 22 ס״מ במקום 20."}),
+      A(2,{num:"שאלה 12 ב׳",q:"מלבן שאורכי צלעותיו 8 ס״מ ו־12 ס״מ. את כל אחת מהצלעות הקטינו פי 4.",fields:[NF("השטח לפני השינוי (סמ״ר)",96),NF("השטח אחרי השינוי (סמ״ר)",6),NF("השטח קטן פי",16)],hint:"8 ÷ 4 ו־12 ÷ 4 הן הצלעות החדשות. ואז: כמה פעמים השטח החדש נכנס בשטח הקודם?",e:"הצלעות החדשות 2 ס״מ ו־3 ס״מ, השטח 6 סמ״ר. 96 ÷ 6 = 16 = 4 × 4."}),
+      A(2,{num:"בעקבות שאלה 12",q:"את כל אחת מהצלעות של מלבן הגדילו פי 3, וקיבלו מלבן ששטחו 108 סמ״ר והיקפו 48 ס״מ. מה היו המידות של המלבן המקורי?",fields:[NF("שטח המלבן המקורי (סמ״ר)",12),NF("היקף המלבן המקורי (ס״מ)",16),NF("הצלע הקצרה (ס״מ)",2),NF("הצלע הארוכה (ס״מ)",6)],hint:"כשכל צלע גדלה פי 3, ההיקף גדל פי 3 והשטח גדל פי 3 × 3. אחר כך מחפשים שני מספרים שסכומם חצי מההיקף ומכפלתם השטח.",e:"108 ÷ 9 = 12 סמ״ר, 48 ÷ 3 = 16 ס״מ. אורך + רוחב = 8 ואורך × רוחב = 12: הצלעות 2 ס״מ ו־6 ס״מ (בדיקה: 6 × 18 = 108)."})]},
+    {key:"bk5a",title:"נושא 5 · המעוין – מקבילית מיוחדת (א)",sub:"שאלות 2–7 (עמודים 52–53)",list:[
+      B(1,{num:"שאלה 2",q:"לפניכם סרטוטים מוקטנים של מעוינים. מה אורך הצלעות החסרות?",svg:P_RH2,fields:[NF("כל צלע חסרה במעוין 1 (ס״מ)",10),NF("כל צלע חסרה במעוין 2 (ס״מ)",6)],hint:"מה מיוחד באורכי הצלעות של מעוין?",e:"במעוין כל ארבע הצלעות שוות: במעוין 1 כולן 10 ס״מ, ובמעוין 2 כולן 6 ס״מ."}),
+      B(2,{num:"בעקבות שאלה 2",q:"היקפו של מעוין הוא 52 ס״מ. היקפו של ריבוע גדול ב־8 ס״מ מהיקף המעוין.",fields:[NF("אורך צלע המעוין (ס״מ)",13),NF("אורך צלע הריבוע (ס״מ)",15)],hint:"למעוין ולריבוע יש 4 צלעות שוות. קודם מוצאים את היקף הריבוע.",e:"52 ÷ 4 = 13 ס״מ. היקף הריבוע 52 + 8 = 60, ו־60 ÷ 4 = 15 ס״מ."}),
+      B(1,{num:"שאלה 3 א׳",q:"בונים מרובע מארבע ״רצועות להרכבה״. מאילו רצועות אפשר לבנות מעוין?",o:["2 רצועות של 8 ס״מ ו־2 רצועות של 5 ס״מ","4 רצועות של 8 ס״מ","3 רצועות של 8 ס״מ ורצועה של 5 ס״מ","רצועות של 5, 6, 7 ו־8 ס״מ"],right:"4 רצועות של 8 ס״מ",hint:"במעוין כל הצלעות…",e:"במעוין ארבע צלעות שוות, ולכן צריך 4 רצועות שוות באורכן."}),
+      B(2,{num:"בעקבות שאלה 3",q:"נעמה בנתה מעוין מרצועות שאורך כל אחת מהן 15 ס״מ. יואב בנה ריבוע מרצועות שאורך כל אחת מהן 12 ס״מ. בכמה סנטימטרים היקף המעוין גדול מהיקף הריבוע?",a:12,hint:"חשבו את שני ההיקפים: 4 צלעות שוות בכל צורה.",e:"היקף המעוין 15 × 4 = 60 ס״מ, היקף הריבוע 12 × 4 = 48 ס״מ. 60 − 48 = 12 ס״מ."}),
+      B(1,{num:"שאלה 3 ב׳–ג׳",q:"השוו בין המעוינים שבניתם. מה נכון בכל מעוין?",o:["רק הצלעות הנגדיות מקבילות, והזוויות הנגדיות לא שוות","כל הזוויות במעוין ישרות","כל שתי צלעות נגדיות מקבילות, וכל שתי זוויות נגדיות שוות","יש במעוין רק זוג אחד של צלעות מקבילות"],right:"כל שתי צלעות נגדיות מקבילות, וכל שתי זוויות נגדיות שוות",hint:"הסתכלו על מעוין: צלע עליונה מול צלע תחתונה, זווית מול זווית.",e:"במעוין כל שתי צלעות נגדיות מקבילות זו לזו, וכל שתי זוויות נגדיות שוות זו לזו."}),
+      B(1,{num:"שאלה 4",q:"לפניכם סרטוט מוקטן של מעוין. בלי למדוד – כתבו את אורכי הצלעות החסרות ואת מידות הזוויות החסרות.",svg:P_Q4,fields:[NF("אורך כל צלע חסרה (ס״מ)",11),NF("הזווית שמול הזווית של 130° (מעלות)",130),NF("הזווית שמול הזווית של 50° (מעלות)",50)],hint:"במעוין: כל הצלעות שוות, וכל שתי זוויות נגדיות שוות.",e:"כל הצלעות 11 ס״מ. הזוויות הנגדיות שוות: 130° מול 130° ו־50° מול 50°."}),
+      B(2,{num:"בעקבות שאלה 4",q:"במעוין שבסרטוט ידועות רק הצלע (7 ס״מ) וזווית אחת (80°). מצאו את שאר הזוויות ואת ההיקף.",svg:P_Q4H,fields:[NF("הזווית שמול הזווית של 80° (מעלות)",80),NF("כל אחת משתי הזוויות האחרות (מעלות)",100),NF("היקף המעוין (ס״מ)",28)],hint:"סכום ארבע הזוויות במרובע הוא 360°. במעוין כל שתי זוויות נגדיות שוות.",e:"80 + 80 = 160, 360 − 160 = 200, 200 ÷ 2 = 100°. ההיקף 7 × 4 = 28 ס״מ."}),
+      B(2,{num:"שאלה 5 א׳–ב׳",q:"בכל סרטוט יש שני קטעים שהם צלעות של מרובע. באילו סרטוטים אפשר להשלים את המרובע למעוין בעזרת שני קטעים נוספים?",svg:P_Q5A,o:["רק בסרטוט 1","בסרטוטים 1, 2 ו־3","בסרטוטים 1 ו־3","בכל הסרטוטים"],right:"בסרטוטים 1 ו־3",hint:"במעוין כל הצלעות שוות: ספרו משבצות – האם שני הקטעים באותו אורך? וזכרו מה נכון לגבי ריבוע.",e:"בסרטוט 1 שני הקטעים שווים (2 משבצות הצידה ו־3 למטה). בסרטוט 3 הקטעים שווים וניצבים – יתקבל ריבוע, וריבוע הוא גם מעוין. בסרטוטים 2 ו־4 הקטעים לא שווים."}),
+      B(2,{num:"שאלה 5 ג׳",q:"שני הקטעים הם צלעות של מרובע. איזו נקודה צריכה להיות הקודקוד הרביעי, כדי שהמרובע יהיה מעוין?",svg:P_Q5C,o:["נקודה 2","נקודה 4","נקודה 1","נקודה 3"],right:"נקודה 1",hint:"במעוין כל צלע מקבילה לצלע שמולה. מכל קצה, לכו באותו כיוון ובאותו מספר משבצות כמו בצלע שמול.",e:"מהקצה העליון הולכים כמו בצלע התחתונה: 3 משבצות ימינה ו־2 למטה – ומגיעים לנקודה 1. נקודות 2 ו־3 נותנות ״דלתון״ (שני זוגות של צלעות סמוכות שוות), לא מעוין."}),
+      B(2,{num:"שאלה 6",q:"יואב אומר: ״בתוך כל מעוין אפשר לכתוב 'מקבילית'״. איזה משפט נכון?",o:["כל מקבילית היא מעוין, אבל לא כל מעוין הוא מקבילית","כל מעוין הוא מקבילית, אבל לא כל מקבילית היא מעוין","כל מעוין הוא מקבילית, וגם כל מקבילית היא מעוין","מעוין אינו מקבילית, כי הזוויות שלו אינן ישרות"],right:"כל מעוין הוא מקבילית, אבל לא כל מקבילית היא מעוין",hint:"במקבילית צריך שני זוגות של צלעות נגדיות מקבילות. במעוין צריך גם שכל הצלעות יהיו שוות.",e:"במעוין יש שני זוגות של צלעות נגדיות מקבילות – לכן הוא מקבילית. אבל יש מקביליות שהצלעות שלהן לא כולן שוות – הן לא מעוינים."}),
+      B(1,{num:"שאלה 7 א׳",q:"השלימו את הסרטוט למקבילית, כך ששני הקטעים יהיו צלעות במקבילית. איזו נקודה היא הקודקוד הרביעי?",svg:P_Q7A,o:["נקודה 3","נקודה 1","נקודה 2"],right:"נקודה 1",hint:"במקבילית הצלע הרביעית מקבילה לצלע העליונה ושווה לה באורך.",e:"הצלע העליונה עוברת 2 נקודות ימינה. מהקצה התחתון הולכים גם 2 ימינה – ומגיעים לנקודה 1."}),
+      B(1,{num:"שאלה 7 ג׳",q:"לאחת המקביליות שבסרטוט יש שם נוסף. לאיזו, ומהו השם?",svg:P_Q7C,o:["למקבילית 1 – מעוין","למקבילית 2 – מעוין","למקבילית 2 – מלבן","למקבילית 1 – ריבוע"],right:"למקבילית 2 – מעוין",hint:"בדקו בכל מקבילית: האם שתי צלעות סמוכות באותו אורך?",e:"במקבילית 2 כל הצלעות שוות (2 הצידה ו־1 למעלה או למטה) – היא מעוין. במקבילית 1 הצלע העליונה קצרה מהצלע המשופעת."})]},
+    {key:"bk5b",title:"נושא 5 · המעוין – מקבילית מיוחדת (ב)",sub:"שאלות 8–11 ומשימות נוספות (עמודים 54–57)",list:[
+      B(1,{num:"שאלה 8",q:"מאיה אומרת: ״מעוין הוא מקבילית מיוחדת״. מה ההסבר?",o:["מעוין הוא מקבילית שכל הזוויות שלה ישרות","מעוין הוא מקבילית שיש לה רק זוג אחד של צלעות מקבילות","מעוין הוא מקבילית שכל ארבע הצלעות שלה שוות","מעוין הוא מקבילית שאין לה צלעות שוות"],right:"מעוין הוא מקבילית שכל ארבע הצלעות שלה שוות",hint:"מה יש במעוין שאין בכל מקבילית?",e:"למעוין יש כל מה שיש למקבילית (שני זוגות של צלעות מקבילות), ובנוסף – ארבע צלעות שוות. לכן הוא מקבילית ״מיוחדת״."}),
+      B(2,{num:"שאלה 9 א׳",q:"ארבעה ילדים סרטטו מרובעים. אילו מהילדים סרטטו מקבילית?",svg:P_Q9,o:["רק הדס","אלון והדס","הדס ועומר","אלון, הדס ונועה"],right:"אלון והדס",hint:"במקבילית כל שתי צלעות נגדיות מקבילות. ספרו משבצות: האם כל צלע ״הולכת״ כמו הצלע שמולה?",e:"אצל אלון ואצל הדס כל צלע מקבילה לצלע שמולה. לעומר יש דלתון (אין צלעות מקבילות), ולנועה טרפז (רק זוג אחד מקביל)."}),
+      B(1,{num:"שאלה 9 ב׳",q:"מהו השם הנוסף של המקבילית שסרטטה הדס?",svg:P_Q9,o:["מלבן","טרפז","מעוין","ריבוע"],right:"מעוין",hint:"ספרו משבצות: האם כל הצלעות של הדס באותו אורך? האם יש לה זוויות ישרות?",e:"לכל הצלעות של הדס אותו אורך (2 משבצות הצידה ו־1 למעלה או למטה), והזוויות לא ישרות – זה מעוין."}),
+      B(2,{num:"שאלה 10",q:"יואב: ״מעוין הוא מקבילית שיש לה זוג צלעות סמוכות שוות״. נועה: ״מעוין הוא מרובע שיש לו זוג צלעות סמוכות שוות״. מי צודק?",o:["רק נועה","שניהם צודקים","אף אחד מהם","רק יואב"],right:"רק יואב",hint:"במקבילית צלעות נגדיות שוות. ומה עם מרובע כמו של עומר בשאלה 9?",e:"יואב צודק: במקבילית צלעות נגדיות שוות, ואם גם שתי צלעות סמוכות שוות – כל הארבע שוות. נועה טועה: לדלתון של עומר יש זוג צלעות סמוכות שוות, והוא לא מעוין."}),
+      B(2,{num:"שאלה 11 א׳–ב׳",q:"בציור יש 7 מרובעים ממוספרים. כמה מהם מקביליות? וכמה מהם מעוינים?",svg:P_Q11,fields:[NF("מספר המקביליות",5),NF("מספר המעוינים",3)],hint:"גם ריבוע ומלבן הם מקביליות! ומעוין – כל צלעותיו שוות (גם הריבוע).",e:"מקביליות: 1, 2, 3, 4, 6 (הריבוע והמלבן הם מקביליות). מעוינים: 1, 3, 6 (הריבוע הוא מעוין). 5 הוא דלתון ו־7 טרפז."}),
+      B(1,{num:"שאלה 11 ג׳",q:"הקיפו באדום את המקביליות ובכחול את המעוינים. האם יש מרובעים שהוקפו בשני הצבעים?",svg:P_Q11,o:["לא – מרובע הוא או מקבילית או מעוין","כן – כל המקביליות, כי כל מקבילית היא מעוין","כן – כל המעוינים, כי כל מעוין הוא גם מקבילית","רק המלבן"],right:"כן – כל המעוינים, כי כל מעוין הוא גם מקבילית",hint:"מה למדנו בשאלה 8?",e:"כל מעוין הוא גם מקבילית, ולכן כל מעוין מוקף גם באדום וגם בכחול."}),
+      B(2,{num:"משימות נוספות 1",q:"בסרטוט מעוין שהיקפו 40 ס״מ, ואחת מזוויותיו 110°. בלי למדוד – מצאו את הצלעות והזוויות החסרות.",svg:P_X1,fields:[NF("אורך כל צלע (ס״מ)",10),NF("הזווית שמול הזווית של 110° (מעלות)",110),NF("כל אחת משתי הזוויות האחרות (מעלות)",70)],hint:"ההיקף מתחלק ל־4 צלעות שוות. סכום הזוויות במרובע 360°, וזוויות נגדיות שוות.",e:"40 ÷ 4 = 10 ס״מ. 360 − 110 − 110 = 140, 140 ÷ 2 = 70°."}),
+      B(2,{num:"משימות נוספות 1",q:"במעוין אחת הזוויות גדולה פי 2 מהזווית הסמוכה לה. מה גודל כל אחת משתי הזוויות?",fields:[NF("הזווית הקטנה (מעלות)",60),NF("הזווית הגדולה (מעלות)",120)],hint:"שתי זוויות סמוכות במעוין יחד הן 180° (בדקו: 130 + 50, 110 + 70). הזווית הגדולה = 2 חלקים, הקטנה = חלק אחד.",e:"3 חלקים = 180°, חלק אחד = 60°. הזוויות 60° ו־120° (60 + 120 = 180)."}),
+      B(2,{num:"משימות נוספות 2",q:"משפחתו של אלון רוצה לקשט את קיר המטבח באריחים בדוגמת מעוינים. אילו דוגמאות מתאימות?",svg:P_TILES,o:["רק 3","3 ו־4","1 ו־3","1, 3 ו־4"],right:"1 ו־3",hint:"אריח מתאים אם כל ארבע הצלעות שלו שוות. האם ריבוע מתאים?",e:"באריחים 1 (ריבועים) ו־3 (מעוינים) כל הצלעות שוות – ריבוע הוא גם מעוין. באריחים 2 (מלבנים) ו־4 (מקביליות) הצלעות לא כולן שוות."}),
+      B(1,{num:"משימות נוספות 3",q:"יואב ונעמה לקחו ארבע ״רצועות להרכבה״ שוות באורכן, ובנו מהן מרובע. נעמה: ״המרובע שבניתי הוא מעוין״. יואב: ״המרובע שבניתי הוא מקבילית״. מי צודק?",o:["רק נעמה","שניהם צודקים","רק יואב","אף אחד מהם"],right:"שניהם צודקים",hint:"מה מקבלים מארבע צלעות שוות? ומה ידוע על כל מעוין?",e:"מארבע רצועות שוות מקבלים מעוין, וכל מעוין הוא גם מקבילית – לכן שניהם צודקים."}),
+      B(1,{num:"משימות נוספות 4",q:"מאיה שואלת: ״האם אפשר לסרטט מקבילית שאינה מעוין?״ ו״האם אפשר לסרטט מעוין שאינו מקבילית?״. מה התשובה?",o:["אפשר לסרטט מעוין שאינו מקבילית, אבל לא מקבילית שאינה מעוין","אפשר לסרטט את שניהם","אפשר לסרטט מקבילית שאינה מעוין, אבל לא מעוין שאינו מקבילית","אי אפשר לסרטט אף אחד מהם"],right:"אפשר לסרטט מקבילית שאינה מעוין, אבל לא מעוין שאינו מקבילית",hint:"חשבו על מלבן ארוך. ומה ידוע על כל מעוין?",e:"מלבן של 6 ס״מ על 2 ס״מ הוא מקבילית ואינו מעוין. אבל כל מעוין הוא מקבילית, ולכן אי אפשר לסרטט מעוין שאינו מקבילית."}),
+      B(1,{num:"משימות נוספות 5 א׳",q:"במשחק ״צורות מסתוריות״ בנתה נעמה משולש גדול מארבעה משולשים שווי־צלעות. בבנייה נוצר המרובע האדום. מהו שם המרובע?",svg:P_TRI2,o:["ריבוע","טרפז","מעוין","מלבן"],right:"מעוין",hint:"המרובע בנוי משני משולשים שווי־צלעות. מה אורכי הצלעות שלו? האם יש בו זוויות ישרות?",e:"כל צלעות המרובע הן צלעות של משולשים שווי־צלעות זהים – ארבע צלעות שוות, בלי זוויות ישרות: מעוין."}),
+      B(2,{num:"משימות נוספות 5 ב׳",q:"הפעם בנתה נעמה משולש גדול מ־9 משולשים שווי־צלעות זהים. ההיקף של כל משולש קטן הוא 36 ס״מ.",svg:P_TRI3,fields:[NF("היקף המעוין האדום (ס״מ)",48),NF("היקף הטרפז הירוק (ס״מ)",60),NF("היקף המשולש הגדול (ס״מ)",108)],hint:"קודם מוצאים את הצלע של משולש קטן: ההיקף מתחלק ל־3. אחר כך סופרים מכמה צלעות קטנות בנוי כל קו חיצוני.",e:"צלע קטנה: 36 ÷ 3 = 12 ס״מ. מעוין: 4 × 12 = 48. טרפז: 5 צלעות קטנות (בסיס של 2 ועוד 3) = 60. המשולש הגדול: 9 צלעות קטנות = 108 ס״מ."})]}];
   /* ---------- the plan ---------- */
   const TITLES={mul:"כפל במאונך",dist:"חוק הפילוג",sdiv:"חילוק קצר (צרפתי)",ldiv:"חילוק ארוך",addsub:"חיבור וחיסור עד מיליון",order:"סדר פעולות חשבון",fracvis:"שברים: ישר המספרים וייצוג ציורי",fraccomp:"השלמה לשלם ומספרים מעורבים",fracadd:"חיבור וחיסור שברים ומספרים מעורבים",fracunlike:"שברים במכנה לא משותף",fracmul:"כפל וחילוק שברים",fracmix:"תרגילים משולבים בשברים (סוגריים וסדר פעולות)",word:"בעיות מילוליות ואומדן",geo1:"צלעות מקבילות, מאונכות וסמוכות",diagram:"דיאגרמות",quads:"ריבוע, מלבן ומעוין",area:"שטח והיקף",
     wordx:"בעיה מילולית לחשיבה",logic:"חשיבה והיגיון",chart2:"תרשימים וטבלאות",seqs:"סדרות",riddle:"חידה"};
@@ -3815,7 +3927,7 @@ const MATH_G5=(()=>{
   const gen=(topic,level)=>{const g=G[topic](level);g.topic=topic;g.dim=DIM[topic];g.id="g"+Math.random().toString(36).slice(2,9);return g};
   return {math:true,testDate:"2026-12-29",dims:{arith:"ארבע פעולות חשבון",frac:"שברים",geo:"גאומטריה",data:"בעיות ודיאגרמות"},days,content:{},sims,
     specialDays:{},
-    TITLES,DIM,L,gen,genSeeded,eq,parse,answerText,ft,fa,
+    TITLES,DIM,L:{...L,...BK_L},book:BOOK,gen,genSeeded,eq,parse,answerText,ft,fa,
     fill:(f,v)=>f.num?f.a.some(x=>{const p=parse(v),y=parse(x);return p&&y&&p.n*y.d===y.n*p.d}):null}
 })();
 /* MATH_G5:END */
@@ -23145,7 +23257,9 @@ else if(HD){
 /* the plan day of today (practice exams and grammar sets are outside the plan; their mistakes are due from here) */
 const hCurDay=()=>{const t=hToday();let n=1;HD.days.forEach(d=>{if(d.date<=t)n=Math.max(n,d.day)});return n};
 const HP=()=>{const h=P.h||(P.h={});h.days=h.days||{};h.sims=h.sims||{};h.mistakes=h.mistakes||{};h.open=h.open||{};h.lx=h.lx||{};h.mt=h.mt||{};return h};
-const hDay=n=>HD.days[n-1];
+const hDay=n=>typeof n==="string"?mBookDay(n):HD.days[n-1];
+/* grade ה math workbook sheets (owner, Dec 2026): fixed exercises from the class workbook, a "day" whose key is a string ("bk19") */
+const mBookDay=k=>{const b=(HD.book||[]).find(x=>x.key===k);return b&&{day:k,title:b.title,book:b,type:"book"}};
 const hDone=n=>!!(HP().days[n]&&HP().days[n].done);
 const hDoneCount=()=>HD.days.filter(d=>hDone(d.day)).length;
 const hToday=()=>localDay();
@@ -23227,12 +23341,21 @@ function hPlanHTML(){
     ${done.length>1?`<details class="hfold" id="hfold" ${fo?"open":""}><summary>✅ ${done.length} ${HD.free?"דפים":"ימים"} הושלמו<span class="hfoldb">${fo?"▴ לסגור":"▾ להציג"}</span></summary><div class="hmap">${done.map(tile).join("")}</div></details>`:""}
     ${rest.length||done.length<=1?`<div class="hmap">${(done.length>1?rest:HD.days).map(tile).join("")}</div>`:""}
   </section>`;
-  return after?`${hExamsHTML()}${plan}${hProgressCard()}${isParent()?hParentSummary():""}`:`${plan}${hExamsHTML()}${hProgressCard()}${isParent()?hParentSummary():""}`;
+  return after?`${hExamsHTML()}${mBookHTML()}${plan}${hProgressCard()}${isParent()?hParentSummary():""}`:`${plan}${mBookHTML()}${hExamsHTML()}${hProgressCard()}${isParent()?hParentSummary():""}`;
 }
 function bindPlan(){root.querySelectorAll("[data-hday]").forEach(b=>b.onclick=()=>hGo(+b.dataset.hday));
   {const f=document.getElementById("hfold");if(f)f.ontoggle=()=>{try{sessionStorage.setItem("hfold",f.open?"1":"0")}catch(_){}const x=f.querySelector(".hfoldb");if(x)x.textContent=f.open?"▴ לסגור":"▾ להציג"}}
   root.querySelectorAll("[data-hex]").forEach(b=>b.onclick=()=>{SCREEN="hday";scrollTo(0,0);hSimIntro(hCurDay(),hExam(b.dataset.hex))});
-  root.querySelectorAll("[data-hlx]").forEach(b=>b.onclick=()=>{SCREEN="hday";scrollTo(0,0);hLx(b.dataset.hlx,0)})}
+  root.querySelectorAll("[data-hlx]").forEach(b=>b.onclick=()=>{SCREEN="hday";scrollTo(0,0);hLx(b.dataset.hlx,0)});
+  root.querySelectorAll("[data-hbk]").forEach(b=>b.onclick=()=>{SCREEN="hday";scrollTo(0,0);mBook(b.dataset.hbk)})}
+/* workbook exercises: open any day, outside the plan (no effect on unlocking or the meter); progress in HP().days[key] */
+function mBookHTML(){const B=HD.book||[];if(!B.length)return "";
+  return `<section class="panel stack" id="hbook" style="border:2px solid var(--primary)"><h2>📘 תרגילי חוברת</h2>
+    <p class="small muted">כל התרגילים מהדפים של חוברת העבודה, בתוספת אתגרים (⭐) – תרגילים שהעלינו בהם את רמת הקושי. פתוח בכל יום, ולא משנה את התוכנית.</p>
+    <div class="hsims">${B.map(b=>{const ws=(HP().days[b.key]||{}).ws||{},ok=b.list.filter((_,k)=>ws[k]&&ws[k].st).length,dn=hDone(b.key),st=b.list.filter(x=>x.level===2).length;
+      return `<button class="htile${dn?" hdone":""}" data-hbk="${b.key}"><span class="small muted">📘 ${esc(b.sub)}</span><b>${esc(b.title)}</b><span class="small">${dn?"✅ הושלם":ok?`${ok}/${b.list.length} תרגילים`:`▶ ${b.list.length} תרגילים · ${st} ⭐`}</span></button>`}).join("")}</div></section>`}
+function mBook(key){const d=mBookDay(key);if(!d)return;
+  mSheet(key,d.book.list,`<p class="small muted" style="margin:0">התרגילים מהדפים של החוברת. בתרגילים עם <b>⭐ אתגר</b> העלינו את רמת הקושי. לא בטוחים איך? לוחצים על <b>📖 הסבר</b> ליד התרגיל.</p>`)}
 const hExam=key=>({key,s:HD.exams[key],title:HD.exams[key].title});
 /* practice exams in the national-test format and short grammar sets: open any day, outside the plan */
 function hExamsHTML(){const E=HD.exams||{},L=HD.lashon||{};if(!Object.keys(E).length&&!Object.keys(L).length)return "";
@@ -23271,7 +23394,7 @@ let hTimer=null,hStart=0;
 function hShell(n,step,inner){const d=hDay(n);
   if(!hStart)hStart=Date.now();
   return `${topbar("home")}<section class="panel stack">
-    <span class="small" style="color:var(--primary);font-weight:800">${HD.free?`שלב ${n} מתוך ${HD.days.length}`:`יום ${n} · ${hDayName(d.date)}`}${d.dim?" · "+HD.dims[d.dim]:""}</span><h1>${esc(d.title)}</h1>
+    <span class="small" style="color:var(--primary);font-weight:800">${d.book?`📘 תרגילי חוברת · ${esc(d.book.sub)}`:HD.free?`שלב ${n} מתוך ${HD.days.length}`:`יום ${n} · ${hDayName(d.date)}`}${d.dim?" · "+HD.dims[d.dim]:""}</span><h1>${esc(d.title)}</h1>
     ${step?`<div class="hsteps">${(HD.steps||hSteps).map(([k,t])=>`<span class="${k===step?"on":""}">${t}</span>`).join("<i>←</i>")}</div>`:""}
     <div class="small muted" id="hclock"></div>${inner}</section>`;
 }
@@ -23765,7 +23888,7 @@ function scrDraw(body,S,fs){
 }
 /* lesson: points + a worked example, step by step */
 function mLesson(n,topic,back){const L=HD.L[topic];let shown=0;
-  const draw=()=>{root.innerHTML=hShell(n,null,`<span class="pill primary" style="align-self:flex-start">📖 הסבר: ${esc(HD.TITLES[topic])}</span><ul class="points">${L.pts.map(t=>`<li><span>${mFmt(t)}</span></li>`).join("")}</ul>
+  const draw=()=>{root.innerHTML=hShell(n,null,`<span class="pill primary" style="align-self:flex-start">📖 הסבר: ${esc(L.title||HD.TITLES[topic])}</span><ul class="points">${L.pts.map(t=>`<li><span>${mFmt(t)}</span></li>`).join("")}</ul>
       <div class="check"><span class="lbl">דוגמה פתורה</span>${L.ex.work?mWork(L.ex.work,shown):/[א-ת]/.test(L.ex.x)?`<p class="qtext" style="text-align:center">${mFmt(L.ex.x)}</p>`:`<div class="mx">${mFmt(L.ex.x)}</div>`}${L.ex.svg||""}
         <ol class="msteps">${L.ex.steps.slice(0,shown).map((t,k)=>`<li><b>שלב ${["ראשון","שני","שלישי","רביעי","חמישי","שישי"][k]}:</b> ${mFmt(t)}</li>`).join("")}</ol>
         ${shown<L.ex.steps.length?`<button class="btn ghost" id="mstep">${shown?"השלב הבא ←":"להראות את הפתרון שלב אחרי שלב ←"}</button>`:`<div class="fb good"><b>התשובה: ${mFmt(L.ex.a)}</b></div>`}</div>
@@ -23778,11 +23901,11 @@ function mLearn(n){const d=hDay(n);return mSheet(n,d.list,null)}
 function mSheet(n,list,intro,scrollTo_){
   const rec=HP().days[n]||(HP().days[n]={}),ws=rec.ws||(rec.ws={}),tries={};
   const idh=[...String(me&&me.id||"x")].reduce((a,c)=>(a*31+c.charCodeAt(0))>>>0,7);
-  const qOf=k=>HD.genSeeded(list[k].topic,list[k].level,(idh^(n*100003+k*977+((ws[k]&&ws[k].v)||0)*7919))>>>0);
+  const qOf=k=>list[k].q||HD.genSeeded(list[k].topic,list[k].level,(idh^(n*100003+k*977+((ws[k]&&ws[k].v)||0)*7919))>>>0);
   const qs=list.map((_,k)=>qOf(k));window.__ms=qs;const solved=()=>list.filter((_,k)=>ws[k]&&ws[k].st).length,first=()=>list.filter((_,k)=>ws[k]&&ws[k].st===1).length;
-  const topics=[...new Set(list.map(x=>x.topic))],skey=k=>`${n}:${k}:${(ws[k]&&ws[k].v)||0}:${qs[k].q}`;
+  const topics=[...new Set(list.map(x=>x.les||x.topic))],skey=k=>`${n}:${k}:${(ws[k]&&ws[k].v)||0}:${qs[k].q}`;
   root.innerHTML=hShell(n,null,`${intro||`<p class="small muted" style="margin:0">${HD.free?"":"כל החומר כבר נלמד בכיתה. "}פותרים את כל התרגילים בדף. לא בטוחים איך? לוחצים על <b>📖 הסבר</b> ליד התרגיל.</p>`}
-    <div class="row between"><span class="pill good" id="msc"></span><details class="fold" style="padding:0 12px"><summary class="small"><b>📚 כל ההסברים</b></summary><div class="stack" style="gap:6px;padding-bottom:10px">${topics.map(t=>`<button class="btn ghost" data-lt="${t}">${esc(HD.TITLES[t])}</button>`).join("")}</div></details></div>
+    <div class="row between"><span class="pill good" id="msc"></span><details class="fold" style="padding:0 12px"><summary class="small"><b>📚 כל ההסברים</b></summary><div class="stack" style="gap:6px;padding-bottom:10px">${topics.map(t=>`<button class="btn ghost" data-lt="${t}">${esc((HD.L[t]||{}).title||HD.TITLES[t])}</button>`).join("")}</div></details></div>
     <div class="bar"><i id="mbar"></i></div>
     ${list.map((_,k)=>`<div class="mcard" id="mc${k}"></div>`).join("")}<div id="mend"></div>`);
   bindNav();hTick();
@@ -23794,17 +23917,17 @@ function mSheet(n,list,intro,scrollTo_){
   const lesson=(t,k)=>{scrollTo(0,0);mLesson(n,t,()=>mSheet(n,list,intro,k))};
   root.querySelectorAll("[data-lt]").forEach(b=>b.onclick=()=>lesson(b.dataset.lt,null));
   const card=k=>{const el=document.getElementById("mc"+k),q=qs[k],st=ws[k]&&ws[k].st,t=tries[k]||0;
-    el.innerHTML=`<div class="row between" style="flex-wrap:nowrap"><span class="small" style="font-weight:800;color:var(--primary)">${k+1}. ${esc(HD.TITLES[q.topic])}${list[k].level===2?" · ⭐ אתגר":""}</span><span class="row" style="gap:6px;flex-wrap:nowrap">${st?"":`<button class="btn ghost" data-scr style="padding:4px 10px;min-height:0;font-size:.85rem">${SCR[skey(k)]&&SCR[skey(k)].open?"✖️ לסגור טיוטה":"📝 טיוטה"}</button>`}<button class="btn ghost" data-les style="padding:4px 10px;min-height:0;font-size:.85rem">📖 הסבר</button></span></div>
+    el.innerHTML=`<div class="row between" style="flex-wrap:nowrap"><span class="small" style="font-weight:800;color:var(--primary)">${k+1}. ${esc(q.num||HD.TITLES[q.topic])}${list[k].level===2?" · ⭐ אתגר":""}</span><span class="row" style="gap:6px;flex-wrap:nowrap">${st?"":`<button class="btn ghost" data-scr style="padding:4px 10px;min-height:0;font-size:.85rem">${SCR[skey(k)]&&SCR[skey(k)].open?"✖️ לסגור טיוטה":"📝 טיוטה"}</button>`}<button class="btn ghost" data-les style="padding:4px 10px;min-height:0;font-size:.85rem">📖 הסבר</button></span></div>
       <p class="qtext" style="margin:6px 0">${mFmt(q.q)}</p>${mPic(q)}<div data-scrhost></div>
       ${st?`<div class="fb good" style="display:block">✓ ${st===1?"נכון!":"נכון – אחרי תיקון"}${ws[k].dd?`<span class="ex">💡 מספר עשרוני זה נכון. בשאלות של שברים כותבים בדרך כלל מספר מעורב: ${mFmt(HD.answerText(q))}</span>`:""}<span class="ex">${mFmt(q.e||"")}</span>${q.work?`<div style="margin-top:6px">${mWork(q.work,9)}</div>`:""}</div>`
         :`${q.type==="mc"?`<div class="opts">${q.o.map((o,j)=>`<button class="opt${(el._wrong||new Set()).has(j)?" wrong":""}" data-mo="${j}" ${(el._wrong||new Set()).has(j)?"disabled":""}><span class="k">${"אבגד"[j]}</span>${mFmt(o)}</button>`).join("")}</div>`
           :q.type==="fill"?`<div class="stack" style="gap:8px">${q.fields.map((f,j)=>`<label class="row" style="flex-wrap:nowrap;gap:8px;align-items:center"><span style="flex:0 0 40%">${esc(f.l)}</span><input class="input" data-mf="${j}" dir="ltr" autocomplete="off" inputmode="numeric" style="text-align:center"></label>`).join("")}</div><button class="btn primary block" data-chk>בדיקה ✓</button>`
           :`<div class="row" style="flex-wrap:nowrap;gap:8px"><input class="input" data-mi dir="ltr" autocomplete="off" inputmode="text" placeholder="התשובה" style="font-size:1.25rem;text-align:center;flex:1"><button class="btn primary" data-chk>בדיקה</button></div>${mTip(q)?`<p class="small muted" style="margin:4px 0 0">${mTip(q)}</p>`:""}`}
-        ${t?`<div class="fb bad" style="display:block">לא מדויק – נסו שוב.<span class="ex">💡 ${mFmt(q.hint||"")}</span>${t>=2?`<div class="actions"><button class="btn ghost" data-again>🔄 תרגיל אחר מאותו סוג</button><button class="btn ghost" data-les2>📖 להסבר</button></div>`:""}</div>`:""}`}`;
-    el.querySelector("[data-les]").onclick=()=>lesson(q.topic,k);
+        ${t?`<div class="fb bad" style="display:block">לא מדויק – נסו שוב.<span class="ex">💡 ${mFmt(q.hint||"")}</span>${t>=2?`<div class="actions">${list[k].q?"":`<button class="btn ghost" data-again>🔄 תרגיל אחר מאותו סוג</button>`}<button class="btn ghost" data-les2>📖 להסבר</button></div>`:""}</div>`:""}`}`;
+    el.querySelector("[data-les]").onclick=()=>lesson(q.les||q.topic,k);
     const sk=skey(k),sb=el.querySelector("[data-scr]"),sh=el.querySelector("[data-scrhost]");if(!st&&SCR[sk]&&SCR[sk].open)scratchPad(sh,sk,q);
     if(sb)sb.onclick=()=>{const S=SCR[sk]||(SCR[sk]=scrNew(q));S.open=!S.open;card(k)};
-    const l2=el.querySelector("[data-les2]");if(l2)l2.onclick=()=>lesson(q.topic,k);
+    const l2=el.querySelector("[data-les2]");if(l2)l2.onclick=()=>lesson(q.les||q.topic,k);
     if(st)return;
     const answer=v=>{const missed=(ws[k]&&ws[k].m)||t>0;if(mCorrect(q,v)){ws[k]={v:(ws[k]&&ws[k].v)||0,st:missed?2:1,m:missed?1:0,...(!HD.dec&&typeof v==="string"&&v.includes(".")&&typeof q.a==="object"?{dd:1}:{})};save();card(k);score();return}
       if(t===0&&!(ws[k]&&ws[k].m))mMistake(q.topic);ws[k]={...(ws[k]||{v:0}),m:1};tries[k]=t+1;if(q.type==="mc"){el._wrong=el._wrong||new Set();el._wrong.add(q.o.indexOf(v))}save();card(k);el.querySelector("[data-mi],[data-mf]")?.focus({preventScroll:true})};
