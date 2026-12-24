@@ -23191,6 +23191,7 @@ let LOCK_BUSY=false;
 async function lockOpen(g,s){
   if(LOCK_BUSY)return;LOCK_BUSY=true;const o={g,s,c:lockOf(g,s)};toast("בודקים אם יש לך גישה…");
   const acc=LIVE_ON?await rpc("my_access",{p_id:me.id}):null,k=Array.isArray(acc)&&acc.includes(o.c)?await rpc("course_key",{p_id:me.id,p_course:o.c}):null;LOCK_BUSY=false;
+  const w=document.querySelector(".toast");if(w)w.hidden=true;   // the check is over
   if(k){setCourseKey(me.id,o.c,k);return lockGo(o)}
   if(ADM()&&Array.isArray(acc))return lockAdmin(o);
   lockInfo(o,Array.isArray(acc))}
@@ -23220,7 +23221,7 @@ function lockAdmin(o){
   el.querySelector('[data-l="give"]').onclick=()=>go(true);el.querySelector('[data-l="look"]').onclick=()=>go(false)}
 /* at the start of a visit: a new approval opens the course and tells the child; an approval that was taken back closes it */
 const lockNew=id=>!!(ls.get("lockNew",{})||{})[id],lockMark=(id,on)=>{const m=ls.get("lockNew",{})||{};if(on)m[id]=1;else delete m[id];ls.set("lockNew",m)};   // approved, and the child was not told yet
-const lockDraw=()=>{const p=document.querySelector(".role.picks");if(p){p.remove();if(!document.querySelector(".role"))pickSubject()}else if(SCREEN==="home"&&!document.querySelector(".role"))home()};
+const lockDraw=()=>{const p=document.querySelector(".role.picks");if(p)p.remove();if(document.querySelector(".role"))return;if(SCREEN==="home")home();if(p&&!document.querySelector(".role"))pickSubject()};   // the list on the home page, and the "what do we learn today" window when it is open
 async function lockSync(){
   const id=me&&me.id,mine=id&&(keyMap()[id]||{}),asked=id&&(ls.get("lockReq",{})||{})[id];
   if(!id||!LIVE_ON||!LOCKED.some(o=>mine[o.c]||asked||GRADE===o.g||gradeOf(me.cls)===o.g))return;
