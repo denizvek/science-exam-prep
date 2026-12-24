@@ -97,7 +97,7 @@ button{cursor:pointer}
 .cont{display:grid;grid-template-columns:96px minmax(0,1fr);gap:6px 14px;align-items:center;width:100%;border:0;border-radius:22px;padding:14px;text-align:start;color:#fff;background:linear-gradient(135deg,#4766ff,#1b2a8f);box-shadow:0 12px 28px -16px rgba(27,42,143,.85);font:inherit;cursor:pointer}
 .cont:active{transform:translateY(2px)}
 div.cont{cursor:default}div.cont:active{transform:none}
-.cont .cth{width:96px;height:60px;border-radius:14px;overflow:hidden;background:#fff;display:grid;place-items:center;font-size:2.2rem;line-height:1}
+.cont .cth{width:96px;height:60px;border-radius:14px;overflow:hidden;background:#fff;color:#1b2559;display:grid;place-items:center;font-size:2.2rem;line-height:1}
 .cont .cth svg{display:block;width:100%;height:100%}
 .cont .ctx{display:flex;flex-direction:column;gap:2px;min-width:0}
 .cont .ck{font-size:.8rem;font-weight:800;color:#ffd969}
@@ -611,6 +611,17 @@ th{background:var(--cs,var(--bg2));font-weight:800}
 .gpic{background:#fff;border-radius:14px;padding:8px;text-align:center;overflow-x:auto}.gpic img{max-width:100%;height:auto;max-height:260px}
 .gopts{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.gopts .opt{flex-direction:column;align-items:center;padding:6px;gap:4px;background:#fff;color:#222}.gopts .opt img{width:100%;max-width:110px;height:auto}
 .gopts .opt.wrong{opacity:.45}.gopts .opt .k{background:#e6ebf5;color:#223}.glet{display:grid;grid-template-columns:repeat(auto-fit,minmax(48px,1fr));gap:8px}.glet .opt{justify-content:center;font-size:1.4rem;font-weight:800;padding:10px 0}.glet .opt .k{display:none}.gboard{display:inline-flex;flex-direction:column;gap:6px;padding:8px;border:2px solid #555;background:#fff}.gbrow{display:flex;gap:6px;justify-content:center;direction:rtl}
+.gopts:has(>.opt:nth-child(4):last-child){grid-template-columns:repeat(2,1fr)}@media (min-width:700px){.gopts:has(>.opt:nth-child(4):last-child){grid-template-columns:repeat(4,1fr)}.gopts:has(>.opt:nth-child(5)){grid-template-columns:repeat(6,1fr)}.gopts:has(>.opt:nth-child(5):last-child){grid-template-columns:repeat(5,1fr)}}
+.gfar{background:var(--bg)}.gopts .opt svg{width:100%;max-width:92px;height:auto;display:block}.gopts .opt.sel{background:#fff;box-shadow:0 0 0 3px var(--primary)}.gopts .opt.right{box-shadow:0 0 0 3px var(--good)}
+.gsq,.gan{display:flex;gap:4px;justify-content:center;align-items:center}.gsq>svg,.gan>svg{flex:1 1 0;min-width:0;max-width:72px;height:auto}.gan i{font-style:normal;font-size:1.1rem;font-weight:800;color:#333}
+.gc{border:1.5px solid #666;background:#fff}.gmx{display:grid;gap:4px;justify-content:center}.gmx svg{width:100%;height:auto;display:block}.g3{grid-template-columns:repeat(3,minmax(0,68px))}.g2{grid-template-columns:repeat(2,minmax(0,76px))}.gbig{width:240px;max-width:100%;height:auto;display:block;margin:auto}
+.gans{display:inline-flex;align-items:center;gap:8px;background:#fff;color:#222;border-radius:12px;padding:6px 10px;margin:6px 0;border:1px solid var(--line)}.gans img,.gans svg{width:64px;height:auto;max-height:80px;object-fit:contain;display:block}.fb>.gans{display:flex;width:max-content;max-width:100%}
+.gbx{display:flex;flex-wrap:wrap;gap:5px;justify-content:center}.gbx span,.gtb span{min-width:42px;height:42px;padding:0 6px;display:grid;place-items:center;border:2px solid var(--line);border-radius:10px;background:var(--surface);font:800 1.2rem var(--display)}
+.gprs{display:flex;flex-wrap:wrap;gap:14px;justify-content:center}.gprs .gbx{gap:0}.gprs .gbx span:first-child{border-radius:10px 0 0 10px;border-right-width:1px}.gprs .gbx span:last-child{border-radius:0 10px 10px 0;border-left-width:1px}.gtb{display:grid;gap:5px;justify-content:center}
+.gbx .gq,.gtb .gq,.ganl .gq{border-color:var(--primary);background:var(--primary-soft);color:var(--primary)}
+.ganl{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}.ganl>div{display:flex;align-items:center;gap:8px;background:var(--bg);border-radius:14px;padding:8px 14px;font:800 1.2rem var(--display)}.ganl i{font-style:normal;color:var(--muted)}.ganl .gq{padding:0 14px;border-radius:8px;border:2px dashed var(--primary)}
+.gbx.sm{gap:4px}.gbx.sm span{min-width:32px;height:38px;padding:0 2px;border-width:1.5px;font-size:1.08rem}.mx .gq{display:inline-grid;place-items:center;min-width:38px;height:36px;border:2px solid var(--primary);border-radius:10px;background:var(--primary-soft);color:var(--primary);vertical-align:middle}.gan>svg:nth-of-type(3){margin-left:14px}
+details.gtip{--c:var(--primary);padding:0 12px;box-shadow:none;border-radius:14px}details.gtip>summary{padding:10px 0;font-size:1rem}.gtip .points{margin:0 0 12px;gap:6px}.plock{opacity:.85;border-style:dashed}
 .opts.two{display:grid;grid-template-columns:1fr 1fr}
 .opt{text-align:start;font-weight:700;padding:13px 16px;border-radius:14px;border:2px solid var(--line);background:var(--surface);display:flex;gap:10px;align-items:center}
 .opt .k{width:26px;height:26px;flex:none;border-radius:8px;background:var(--bg2);display:grid;place-items:center;font-size:.85rem;font-family:var(--display)}
@@ -4284,7 +4295,7 @@ const MATH_G6=(()=>{
     const t=ri(1,3);
     if(t===1){const [sv,sk]=pick([[1,1],[2,1],[5,2],[25,2],[5,1],[2,2]]),k=2,step=sv*10**(k-sk),i1=ri(1,3),i2=i1+pick([4,5]),base=ri(1,40)*10,m=pick([...Array(11)].map((_,i)=>i).filter(i=>i!==i1&&i!==i2&&i>0)),val=i=>base+(i-i1)*step;
       if(val(0)<0)return G.dline(2);return dq({q:"איזה מספר מסומן בנקודה? (שימו לב: המספרים לא רשומים בקצוות)",svg:nline(10,{[i1]:ds(val(i1),k),[i2]:ds(val(i2),k)},m),hint:`כמה חלקים יש בין ${ds(val(i1),k)} ל־${ds(val(i2),k)}? חלקו את ההפרש במספר החלקים, ותקבלו את הגודל של כל חלק.`,e:`בין ${ds(val(i1),k)} ל־${ds(val(i2),k)} יש ${i2-i1} חלקים, וכל חלק ${ds(step,k)}. בנקודה: ${ds(val(m),k)}.`},val(m),k)}
-    if(t===2){const A=ri(10,89),right=ds(A*10+5,2),wr=[ds(A*10+15,2),ds(A*10-5,2),ds(A*10+(R()<.5?20:-10),2)],lo=ds(A,1),hi=ds(A+1,1);return q({type:"mc",q:`איזה מספר נמצא על ישר המספרים בין ${lo} ל־${hi}?`,o:sh(opts(right,wr)),right,hint:`כתבו את ${lo} ואת ${hi} עם שתי ספרות אחרי הנקודה, והשוו כל אפשרות.`,e:`${lo} = ${ds(A*10,2)}0 ו־${hi} = ${ds(A*10+10,2)}0. ${right} נמצא בדיוק באמצע ביניהם.`})}
+    if(t===2){const A=ri(10,89),right=ds(A*10+5,2),wr=[ds(A*10+15,2),ds(A*10-5,2),ds(A*10+(R()<.5?20:-10),2)],lo=ds(A,1),hi=ds(A+1,1);return q({type:"mc",q:`איזה מספר נמצא על ישר המספרים בין ${lo} ל־${hi}?`,o:sh(opts(right,wr)),right,hint:`כתבו את ${lo} ואת ${hi} עם שתי ספרות אחרי הנקודה, והשוו כל אפשרות.`,e:`${lo} = ${(A/10).toFixed(2)} ו־${hi} = ${((A+1)/10).toFixed(2)}. ${right} נמצא בדיוק באמצע ביניהם.`})}
     const d=pick([4,5]),A=ri(1,6),k=ri(1,d-1),v=A*100+k*100/d;return dq({q:"איזה מספר מסומן בנקודה? כתבו כמספר עשרוני.",svg:nline(2*d,{0:A-1,[d]:A,[2*d]:A+1},d+k),form:"dec",hint:`כל שלם מחולק ל־${d} חלקים. כמה שווה כל חלק כמספר עשרוני?`,e:`כל חלק = ${ds(100/d,2)}. ${A} + ${k} × ${ds(100/d,2)} = ${ds(v,2)}.`},v,2)},
   /* ===== fractions ===== */
   faddsub(l){const P1=[[2,3],[3,4],[2,5],[4,6],[3,8],[6,8],[4,10],[5,6],[3,5],[4,5],[6,9],[8,12],[3,10]];
@@ -4721,10 +4732,10 @@ const MATH_G2=(()=>{
    whoever wants access sends a message to the admin, and I open it for that user").
    The content is not in this file: this repository is public, so the questions, answers and pictures are published only encrypted
    (g2b/*.bin, built by content/gifted-g2b/build-g2b.mjs from the private source, see vault.mjs). The app gets the key from the server
-   (course_key) only for a profile the owner approved (access_grant) or with the admin code, decrypts the bundle and merges it here (g2bLoad). */
-const GIFTED_G2B={soon:true,math:true,free:true,gifted:true,locked:"ב:gifted2",pack:"g2b/",   // soon: hidden from everyone until the content is ready
-  steps:[["learn","📖 לומדים"],["quiz","✏️ בוחן יומי"]],dims:{g:"מחוננים שלב ב׳"},
-  days:[],content:{},sims:{},specialDays:{},TITLES:{},HINT:{},L:{},DIM:{},QB:[],
+   (course_key) only for a profile the owner approved (access_grant) or with the admin code, decrypts the files and fills this object (g2bLoad). */
+const GIFTED_G2B={math:true,free:true,gifted:true,nobank:true,locked:"ב:gifted2",ready:false,path:"g2b/",ver:"165e03f797",
+  days:Array.from({length:100},(_,i)=>({day:i+1,type:"learn",title:"",learn:[],list:[]})),   // the titles and questions come with the decrypted file
+  exams:{},content:{},sims:{},specialDays:{},dims:{},TITLES:{},HINT:{},L:{},
   eq:()=>false,parse:()=>null,answerText:q=>q.right,genSeeded:()=>null,gen:()=>null,fill:()=>null};
 /* GIFTED_G2B:END */
 /* GEO_G5:START */
@@ -22603,10 +22614,17 @@ const COURSES={
       math:{subject:"חשבון",icon:"🔢",brand:"חשבון ברמת כיתה ג׳",title:"חשבון – דפי תרגול ברמת כיתה ג׳",kind:"daily",DATA:MATH_G2,WORLDS:[],CARDS:{},QB:[],QB2:[],LESSON_VER:{}}},
  "ז":{lit:{subject:"ספרות",icon:"📚",brand:"מבחן בספרות",title:"״מקץ עשרים שנה״ והסיפור הקצר",WORLDS:LIT_G7.WORLDS,LESSON_VER:{},CARDS:LIT_G7.CARDS,QB:LIT_G7.QB,QB2:LIT_G7.QB2,PASSAGES:LIT_G7.PASSAGES,LIKE:LIT_G7.LIKE,LIT:LIT_G7}}
 };
-if(GIFTED_G2B.soon)delete COURSES["ב"].gifted2;   // stage B is hidden until its content is ready (content/gifted-g2b/gifted-g2b.js)
+/* 🔒 a locked course (DATA.locked = "grade:subject") – only grade ב "מחוננים שלב ב׳" (owner, Dec 2026); every other course is open to everyone.
+   It opens with the key the server gives an approved profile; the key is kept on the device per profile (adm: opened with the admin code) */
+const keyMap=()=>{try{return JSON.parse(localStorage.getItem("sci1:ckey")||"{}")||{}}catch(e){return {}}};
+const courseKey=(id,course)=>((keyMap()[id]||{})[course]||{}).k||null;
+function setCourseKey(id,course,k,adm){const m=keyMap(),x=m[id]||(m[id]={});if(k)x[course]={k,...(adm?{adm:1}:{})};else delete x[course];try{localStorage.setItem("sci1:ckey",JSON.stringify(m))}catch(e){}}
+const lockOf=(g,s)=>{const c=(COURSES[g]||{})[s];return (c&&c.DATA&&c.DATA.locked)||null};
+const isLocked=(id,g,s)=>!!lockOf(g,s)&&!courseKey(id,lockOf(g,s));
+const LOCKED=Object.entries(COURSES).flatMap(([g,S])=>Object.keys(S).filter(s=>lockOf(g,s)).map(s=>({g,s,c:lockOf(g,s)})));
 const courseTitle=g=>Object.values(COURSES[g])[0].title;
 const firstSubj=g=>Object.keys(COURSES[g])[0];
-const subjOf=(id,g)=>{const s=subjMap()[id];return COURSES[g][s]?s:firstSubj(g)};
+const subjOf=(id,g)=>{const s=subjMap()[id];return COURSES[g][s]&&!isLocked(id,g,s)?s:firstSubj(g)};
 const SUBJECT=(()=>{let a="";try{a=JSON.parse(localStorage.getItem("sci1:active")||'""')}catch(e){}return subjOf(a,GRADE)})();   // progress of each subject is stored under its own key (see pkey)
 const SUBJECTS=g=>Object.keys(COURSES[g]);
 /* the id this child has on the server for the subject being studied: the first subject of the grade keeps the plain id,
@@ -22644,6 +22662,8 @@ const VISITING=()=>!!me&&GRADE!==gradeOf(me.cls);
 if(me&&NEW_YEAR&&me.role==="kid"){me.clsOk=false;setView(me.id,null);ls.set("profiles",profiles)}   // new school year: ask the class again (they moved up a grade)
 const save=()=>{if(me){ls.set(pkey(me.id),P);queueSync()}};
 const pkeyFor=(id,g,subj)=>g==="ה"&&subj==="science"?"p:"+id:"p:"+id+":"+g+":"+subj;
+/* one practice sheet solved partly on two devices: every exercise that was solved on either */
+const wsMerge=(a,b)=>{const r={...a};for(const k in b)if(!r[k]||(!r[k].st&&b[k].st))r[k]=b[k];else if(b[k].f&&!r[k].f)r[k]={...r[k],f:1};return r};
 /* progress from two devices of the same child: keep everything that was learned on either */
 function mergeP(a,b){
   if(!b||typeof b!=="object")return a;if(!a)return b;
@@ -22669,7 +22689,7 @@ function mergeP(a,b){
         if(pre)for(const f of ["mistakes","open"])for(const q of Object.keys(x[f]||{}))if(q.startsWith(pre))delete x[f][q];
         done[k]=t}return x};
     const ha=clean(a.h),hb=clean(b.h),h=out.h={reset:RS,resetDone:{...hb.resetDone,...ha.resetDone},days:{...(hb.days||{})},sims:{...(hb.sims||{}),...(ha.sims||{})},mistakes:{...(hb.mistakes||{}),...(ha.mistakes||{})},open:{...(hb.open||{})}};
-    for(const [k,v] of Object.entries(ha.days||{})){const o=h.days[k];h.days[k]=!o?v:{...o,...v,done:!!(o.done||v.done),doneAt:o.doneAt&&v.doneAt?(o.doneAt<v.doneAt?o.doneAt:v.doneAt):o.doneAt||v.doneAt,tries:Math.max(o.tries||0,v.tries||0),practice:{...(o.practice||{}),...(v.practice||{})},extra:{...(o.extra||{}),...(v.extra||{})},extraDone:!!(o.extraDone||v.extraDone)}}
+    for(const [k,v] of Object.entries(ha.days||{})){const o=h.days[k];h.days[k]=!o?v:{...o,...v,done:!!(o.done||v.done),doneAt:o.doneAt&&v.doneAt?(o.doneAt<v.doneAt?o.doneAt:v.doneAt):o.doneAt||v.doneAt,tries:Math.max(o.tries||0,v.tries||0),practice:{...(o.practice||{}),...(v.practice||{})},extra:{...(o.extra||{}),...(v.extra||{})},extraDone:!!(o.extraDone||v.extraDone),...(o.ws&&v.ws?{ws:wsMerge(v.ws,o.ws)}:{}),...(o.ld&&v.ld?{ld:{...o.ld,...v.ld}}:{})}}
     for(const [k,v] of Object.entries(hb.sims||{}))if(ha.sims&&ha.sims[k]&&v.at<ha.sims[k].at)h.sims[k]=v;
     const sd={...(hb.simDraft||{})};for(const [k,v] of Object.entries(ha.simDraft||{})){const o=sd[k];sd[k]=!o||Object.keys(v.ans||{}).length>=Object.keys(o.ans||{}).length?v:o}
     for(const k of Object.keys(sd))if(h.sims[k])delete sd[k];h.simDraft=sd;
@@ -22699,7 +22719,7 @@ const meter=()=>DAILY?Math.floor(hDoneCount()/COURSE.DATA.days.length*100):PATH?
 const lessonsDone=()=>DAILY?hDoneCount():PATH?e2DoneCount():WORLDS.reduce((s,w)=>s+w.lessons.filter(l=>lessonDone(l.id)).length,0);
 const lessonsTotal=WORLDS.reduce((s,w)=>s+w.lessons.length,0);
 function statusOf(m,best){
-  if(FREE)return m>=100?["סיים/ה את כל הדפים 🏅","st-star"]:["בתרגול","st-learn"];
+  if(FREE)return m>=100?[COURSE.DATA.gifted?"סיים/ה את כל הימים 🏅":"סיים/ה את כל הדפים 🏅","st-star"]:["בתרגול","st-learn"];
   if(best!=null&&best>=90)return["מצטיין/ת 🏅","st-star"];
   if(best!=null)return["עשה/תה מבחן","st-done"];
   if(m>=EXAM_UNLOCK)return["מוכן/ה למבחן","st-ready"];
@@ -23023,14 +23043,14 @@ async function startSync(){
       for(let i=localStorage.length-1;i>=0;i--){const k=localStorage.key(i);if(!k||!k.startsWith(LS+"p:"+o))continue;
         const nk=LS+"p:"+n+k.slice((LS+"p:"+o).length);let a=null,b=null;try{a=JSON.parse(localStorage.getItem(k));b=JSON.parse(localStorage.getItem(nk))}catch(e){}
         try{localStorage.setItem(nk,JSON.stringify(mergeP(a,b)));localStorage.removeItem(k)}catch(e){}}
-      for(const mk of ["sci1:subj","sci1:view"]){try{const m=JSON.parse(localStorage.getItem(mk)||"{}");if(m[o]!=null){m[n]=m[o];delete m[o];localStorage.setItem(mk,JSON.stringify(m))}}catch(e){}}
+      for(const mk of ["sci1:subj","sci1:view","sci1:ckey","sci1:lockReq","sci1:lockNew"]){try{const m=JSON.parse(localStorage.getItem(mk)||"{}");if(m[o]!=null){m[n]=m[o];delete m[o];localStorage.setItem(mk,JSON.stringify(m))}}catch(e){}}
       if(profiles.some(x=>x.id===n))profiles=profiles.filter(x=>x.id!==o);else pr.id=n;
       if(ls.get("active","")===o)ls.set("active",n)}
     ls.set("profiles",profiles);return location.reload()}
   // 2) what this child learned on other devices
   if(me&&!isParent()&&!VISITING()){const st=await rpc("get_state",{p_id:SID()});if(st&&typeof st==="object"){P=mergeP(P,st);ls.set(pkey(me.id),P)}}
   STATE_READY=true;queueSync();if(SCREEN==="home")home();
-  setTimeout(()=>fbInbox(),2500);
+  setTimeout(()=>fbInbox(),2500);lockSync();
 }
 setTimeout(()=>{startSync();setTimeout(()=>{if(!STATE_READY){STATE_READY=true;queueSync()}},8000)},300);
 const ROLE_KID=`<span class="ic">🎒</span><span><b>אני תלמיד/ה</b>לומד/ת למבחן. ההתקדמות שלי נשמרת ומופיעה בטבלת ההישגים.</span>`;
@@ -23127,9 +23147,11 @@ function nextStep(){
   return null;
 }
 function hNextStep(){
+  if(HD.locked&&!HD.ready)return null;   // the locked course is still being opened
   const today=hToday(),ds=HD.days,te=HD.testEnd||HD.testDate,after=today>te,ex=Object.keys(HD.exams||{}).length>0;
   if(after&&ex)return {th:"🎯",k:"המבחן מאחוריכם – כל הכבוד!",t:"ממשיכים לתרגל בסגנון המבחן",s:"מבחנים לדוגמה ותרגילי לשון, פתוחים תמיד",b:"לתרגול ←",go:()=>{const x=document.getElementById("hexams");if(x)x.scrollIntoView({behavior:"smooth",block:"start"})}};
   const ok=d=>!hDone(d.day)&&hOpen(d.day);
+  if(HD.gifted)return gNextStep();
   if(HD.free){const f=ds.find(ok);if(!f)return hDoneCount()===ds.length?{th:"🏆",k:"סיימת את כל הדפים!",t:"כל הכבוד – עבודה מעולה",s:"אפשר לחזור לכל דף ולתרגל שוב"}:null;
     const st=!!(HP().days[f.day]&&Object.keys(HP().days[f.day]).length);
     return {th:f.type==="learn"?"🧮":f.type==="weak"?"💪":"🏆",k:`שלב ${f.day} מתוך ${ds.length}`,t:f.title,s:{learn:"🧮 דף תרגול",weak:"💪 מחזקים נקודות חלשות",final:"🏆 התרגילים הכי קשים"}[f.type]||"",b:(st?"להמשיך":"להתחיל")+" ←",go:()=>hGo(f.day)}}
@@ -23149,15 +23171,71 @@ function contCard(nx){if(!nx)return "";const inner=`<span class="cth" aria-hidde
   return nx.go?`<button class="cont" id="contGo">${inner}<span class="cbtn">${nx.b}</span></button>`:`<div class="cont">${inner}</div>`}
 function pickSubject(){
   if(document.querySelector(".role"))return;
-  const el=document.createElement("div");el.className="role";el.setAttribute("role","dialog");el.setAttribute("aria-modal","true");
+  const el=document.createElement("div");el.className="role picks";el.setAttribute("role","dialog");el.setAttribute("aria-modal","true");
   el.innerHTML=`<div><div style="font-size:2.2rem;text-align:center">📚</div><h2>מה לומדים היום?</h2>
     <p class="why" style="text-align:center">לכל מקצוע יש מבחן, טבלת הישגים ופודיום משלו.</p>
-    <div class="stack">${SUBJECTS(GRADE).map(x=>{const c=COURSES[GRADE][x];return `<button class="pick" data-subj="${x}" aria-pressed="${x===SUBJECT}"><span class="ic">${c.icon||"📘"}</span><span><b>${c.subject}</b>${c.title}</span></button>`}).join("")}</div></div>`;
+    <div class="stack">${SUBJECTS(GRADE).map(x=>{const c=COURSES[GRADE][x];const lk=isLocked(me.id,GRADE,x);return `<button class="pick${lk?" plock":""}" data-subj="${x}" aria-pressed="${x===SUBJECT}"><span class="ic">${lk?"🔒":c.icon||"📘"}</span><span><b>${c.subject}</b>${lk?"חומר ייחודי – נפתח בגישה אישית":lockOf(GRADE,x)&&lockNew(me.id)?"🎉 נפתח עבורך!":c.title}</span></button>`}).join("")}</div></div>`;
   document.body.appendChild(el);
-  el.querySelectorAll("[data-subj]").forEach(b=>b.onclick=()=>{try{sessionStorage.setItem("subjPicked",me.id)}catch(e){}
+  el.querySelectorAll("[data-subj]").forEach(b=>b.onclick=()=>{if(isLocked(me.id,GRADE,b.dataset.subj))return lockOpen(GRADE,b.dataset.subj);
+    try{sessionStorage.setItem("subjPicked",me.id)}catch(e){}
     if(b.dataset.subj===SUBJECT){el.remove();ENTRY_DONE=false;home();return}
     clearTimeout(syncT);setSubj(me.id,b.dataset.subj);location.reload()});
 }
+/* ============================================================
+   🔒 the locked course (owner, Dec 2026: "do not open the material to everyone; put a lock next to it, and whoever tries to enter sees a message").
+   The server decides: my_access / course_key answer only for profiles the owner approved (admin_grant), or with the admin code.
+   ============================================================ */
+function dialog(html){const el=document.createElement("div");el.className="role";el.setAttribute("role","dialog");el.setAttribute("aria-modal","true");el.innerHTML=`<div>${html}</div>`;document.body.appendChild(el);return el}
+function lockGo(o){try{sessionStorage.setItem("subjPicked",me.id)}catch(e){}clearTimeout(syncT);sendSync();if(o.g!==GRADE)setView(me.id,o.g,gradeOf(me.cls));setSubj(me.id,o.s);location.reload()}
+let LOCK_BUSY=false;
+async function lockOpen(g,s){
+  if(LOCK_BUSY)return;LOCK_BUSY=true;const o={g,s,c:lockOf(g,s)};toast("בודקים אם יש לך גישה…");
+  const acc=LIVE_ON?await rpc("my_access",{p_id:me.id}):null,k=Array.isArray(acc)&&acc.includes(o.c)?await rpc("course_key",{p_id:me.id,p_course:o.c}):null;LOCK_BUSY=false;
+  if(k){setCourseKey(me.id,o.c,k);return lockGo(o)}
+  if(ADM()&&Array.isArray(acc))return lockAdmin(o);
+  lockInfo(o,Array.isArray(acc))}
+/* what the material is and how to get access (the owner's text) */
+function lockInfo(o,online){
+  const sent=(ls.get("lockReq",{})||{})[me.id];
+  const el=dialog(`<div style="font-size:2.6rem;text-align:center">🔒</div><h2>${COURSES[o.g][o.s].subject}</h2>
+    <p class="why" style="font-size:1rem;color:var(--ink)">זה חומר ייחודי עם <b>יותר מ־850 שאלות</b> שמכין למבחן <b>שלב ב׳</b>, עם דוגמאות ממבחן אמיתי וסימולציות.</p>
+    <p style="margin:0">כדי לקבל גישה, שולחים הודעה למנהל המערכת – דרך 💡 <b>הצעה או תקלה</b> שמופיע למעלה, או בלחיצה כאן:</p>
+    ${sent?`<div class="fb good">📨 שלחת כבר בקשה ב־${fmtDay(new Date(sent))}. אחרי האישור החומר ייפתח כאן, ותופיע הודעה.</div>`:""}
+    ${online?"":`<div class="fb bad">אין כרגע חיבור לשרת, ולכן אי אפשר לבדוק אם כבר קיבלת גישה.</div>`}
+    <button class="btn ${sent?"ghost":"primary"} block" data-l="ask">📨 ${sent?"לשלוח בקשה נוספת":"לבקש גישה"}</button>
+    <button class="btn ghost block" data-l="x">סגירה</button>`);
+  el.querySelector('[data-l="x"]').onclick=()=>el.remove();
+  el.querySelector('[data-l="ask"]').onclick=()=>{const pick=[...document.querySelectorAll(".role")].length>1;document.querySelectorAll(".role").forEach(x=>x.remove());fbOpen("access",pick?home:null)}}
+/* the owner's own device (admin code): open it for this profile for good, or only look */
+function lockAdmin(o){
+  const el=dialog(`<div style="font-size:2.6rem;text-align:center">🔑</div><h2>${COURSES[o.g][o.s].subject}</h2>
+    <p class="why" style="text-align:center">במכשיר הזה את/ה מחובר/ת כמנהל/ת. לפרופיל <b>${esc(me.name)}</b> עדיין אין גישה לחומר.</p>
+    <button class="btn primary block" data-l="give">🔓 לפתוח גישה לפרופיל הזה</button>
+    <button class="btn ghost block" data-l="look">👀 להיכנס רק כמנהל/ת</button>
+    <button class="btn ghost block" data-l="x">ביטול</button>`);
+  el.querySelector('[data-l="x"]').onclick=()=>el.remove();
+  const go=async give=>{el.querySelectorAll("button").forEach(b=>b.disabled=true);
+    const ok=!give||await rpc("admin_grant",{p_code:ADM(),p_id:me.id,p_course:o.c,p_on:true})===true,k=ok?await rpc("course_key",give?{p_id:me.id,p_course:o.c}:{p_id:me.id,p_course:o.c,p_code:ADM()}):null;
+    if(k){setCourseKey(me.id,o.c,k,!give);return lockGo(o)}el.remove();toast("לא הצליח. בדקו את החיבור ואת קוד המנהל.")};
+  el.querySelector('[data-l="give"]').onclick=()=>go(true);el.querySelector('[data-l="look"]').onclick=()=>go(false)}
+/* at the start of a visit: a new approval opens the course and tells the child; an approval that was taken back closes it */
+const lockNew=id=>!!(ls.get("lockNew",{})||{})[id],lockMark=(id,on)=>{const m=ls.get("lockNew",{})||{};if(on)m[id]=1;else delete m[id];ls.set("lockNew",m)};   // approved, and the child was not told yet
+const lockDraw=()=>{const p=document.querySelector(".role.picks");if(p){p.remove();if(!document.querySelector(".role"))pickSubject()}else if(SCREEN==="home"&&!document.querySelector(".role"))home()};
+async function lockSync(){
+  const id=me&&me.id,mine=id&&(keyMap()[id]||{}),asked=id&&(ls.get("lockReq",{})||{})[id];
+  if(!id||!LIVE_ON||!LOCKED.some(o=>mine[o.c]||asked||GRADE===o.g||gradeOf(me.cls)===o.g))return;
+  const acc=await rpc("my_access",{p_id:id});if(!Array.isArray(acc)||!me||me.id!==id)return;
+  for(const o of LOCKED){const have=mine[o.c],here=GRADE===o.g&&SUBJECT===o.s;
+    if(acc.includes(o.c)){
+      if(!have||have.adm){const k=await rpc("course_key",{p_id:id,p_course:o.c});if(!k)continue;setCourseKey(id,o.c,k);if(!have){lockMark(id,!ls.get(pkeyFor(id,o.g,o.s),null));lockDraw()}}
+      if(lockNew(id)){if(here)lockMark(id,false);else lockWelcome(o,0)}}
+    else if(have&&!(have.adm&&ADM())){setCourseKey(id,o.c,null);lockMark(id,false);if(here)location.reload();else lockDraw()}}}
+function lockWelcome(o,t){
+  if(document.querySelector(".role")||SCREEN!=="home"){if(t<60)setTimeout(()=>lockWelcome(o,t+1),2000);return}
+  if(!me||!lockNew(me.id))return;lockMark(me.id,false);
+  const el=dialog(`<div style="font-size:2.8rem;text-align:center">🎉</div><h2>קיבלת גישה!</h2><p class="why" style="text-align:center">החומר <b>${COURSES[o.g][o.s].subject}</b> נפתח עבורך.<br>בכל יום לומדים קצת, ואז עושים בוחן קצר.</p>
+    <button class="btn primary block" data-l="go">להתחיל ←</button><button class="btn ghost block" data-l="x">אחר כך</button>`);confetti();
+  el.querySelector('[data-l="x"]').onclick=()=>el.remove();el.querySelector('[data-l="go"]').onclick=()=>lockGo(o)}
 /* ---------- 🎮 word-match game (owner, Dec 2026): English words on one side, Hebrew on the other; tap a word and then its translation,
    a matched pair disappears and new words come in. A wrong match only shakes – the answer is never shown. Extra practice: no effect on the meter. ---------- */
 const WG_ON=()=>SUBJECT==="english"||SUBJECT==="enpath";
@@ -23296,11 +23374,13 @@ function wgEnd(){const X=WG;clearInterval(X.tick);WG=null;const t=Math.round((Da
   confetti();scrollTo(0,0);bindNav();document.getElementById("wgagain").onclick=()=>wgStart(X.set);document.getElementById("wgsets").onclick=wgMenu}
 /* ---------- 💡 suggestions to improve the app (owner, Dec 2026): sent to the server, read on the owner's 📬 screen (admin code) ---------- */
 const FB_KINDS=[["idea","💡","רעיון לשיפור"],["bug","🐞","דיווח על תקלה"],["question","❓","טעות בשאלה או בתשובה"]];
+const FB_ACCESS=["access","🔓","בקשת גישה למחוננים שלב ב׳"],FB_ALL=[...FB_KINDS,FB_ACCESS];   // the locked course: offered in grade ב to whoever has no access yet
+const FB_ASK="שלום, אני רוצה לקבל גישה לחומר ״מחוננים שלב ב׳״. תודה!";
 const FB_SUBJ={science:"מדעים",english:"אנגלית",enpath:"אנגלית בשלבים",hebrew:"שפה",math:"מתמטיקה",geo:"גאוגרפיה",lit:"ספרות",gifted:"מחוננים",gifted2:"מחוננים שלב ב׳"};
 const ADM=()=>ls.get("adminCode","");
 /* email alert for every new suggestion (Web3Forms; its access key is public by design – it only sends to the owner's address). Empty = off. */
 const W3F_KEY="";
-function fbMail(kind,t,subj){if(!W3F_KEY)return;const K=Object.fromEntries(FB_KINDS.map(([k,ic,x])=>[k,ic+" "+x]));K.reply="↩️ תשובה בשרשור";
+function fbMail(kind,t,subj){if(!W3F_KEY)return;const K=Object.fromEntries(FB_ALL.map(([k,ic,x])=>[k,ic+" "+x]));K.reply="↩️ תשובה בשרשור";
   fetch("https://api.web3forms.com/submit",{method:"POST",headers:{"Content-Type":"application/json",Accept:"application/json"},body:JSON.stringify({access_key:W3F_KEY,subject:`${K[kind]||"הצעה"} – ${me.name} (${me.cls||""})`,from_name:"אפליקציית ההכנה למבחנים",name:me.name,"כיתה":me.cls||"","מקצוע":subj,"סוג":K[kind]||kind,message:t})}).catch(()=>{})}
 /* a picked photo/screenshot → a JPEG data URL, at most 1280px and ~400KB */
 function fbShrink(file){return new Promise(res=>{const u=URL.createObjectURL(file),im=new Image();
@@ -23309,16 +23389,16 @@ function fbShrink(file){return new Promise(res=>{const u=URL.createObjectURL(fil
       out=c.toDataURL("image/jpeg",q);if(out.length<=560000)break;m=Math.round(m*.8);q=Math.max(.5,q-.08)}
     URL.revokeObjectURL(u);res(out.length<=600000?out:null)};
   im.onerror=()=>{URL.revokeObjectURL(u);res(null)};im.src=u})}
-const FB_PH={idea:"מה כדאי לשפר או להוסיף?",bug:"מה קרה? באיזה מסך? מה ציפית שיקרה? אפשר לצרף צילום מסך 📷",question:"איזו שאלה (מקצוע, יום או מבחן, מספר השאלה) ומה לא בסדר בה? אפשר לצרף צילום מסך 📷"};
-function fbOpen(k0){
+const FB_PH={idea:"מה כדאי לשפר או להוסיף?",bug:"מה קרה? באיזה מסך? מה ציפית שיקרה? אפשר לצרף צילום מסך 📷",question:"איזו שאלה (מקצוע, יום או מבחן, מספר השאלה) ומה לא בסדר בה? אפשר לצרף צילום מסך 📷",access:"כתבו כאן שאתם רוצים לקבל גישה"};
+function fbOpen(k0,after){
   if(document.querySelector(".role"))return;
-  let kind=k0||"idea";const imgs=[];
+  let kind=k0||"idea";const imgs=[],KS=k0==="access"||LOCKED.some(o=>o.g===GRADE&&isLocked(me.id,o.g,o.s))?FB_ALL:FB_KINDS,close=()=>{el.remove();if(after)after()};
   const el=document.createElement("div");el.className="role";el.setAttribute("role","dialog");el.setAttribute("aria-modal","true");
-  el.innerHTML=`<div><div style="font-size:2.2rem;text-align:center">💡</div><h2>הצעה לשיפור או דיווח על תקלה</h2>
-    <p class="why">יש לך רעיון, משהו לא עובד או מצאת טעות בשאלה? כתבו כאן ואפשר לצרף צילום מסך – ההודעה מגיעה ישר למי שבונה את האפליקציה.</p>
-    <div class="stack" style="gap:8px">${FB_KINDS.map(([k,ic,t])=>`<button class="pick" data-k="${k}" aria-pressed="${k===kind}" style="align-items:center;padding:8px 12px"><span class="ic" style="font-size:1.5rem">${ic}</span><b style="margin:0">${t}</b></button>`).join("")}</div>
-    <textarea class="input" id="fbt" rows="5" maxlength="1500" placeholder="${FB_PH[kind]}" style="min-height:120px"></textarea>
-    <div class="stack" style="gap:6px"><label class="btn ghost" style="align-self:flex-start;cursor:pointer;min-height:0;padding:8px 14px">📷 הוספת תמונה או צילום מסך<input type="file" id="fbf" accept="image/*" multiple hidden></label>
+  el.innerHTML=`<div><div style="font-size:2.2rem;text-align:center">${k0==="access"?"🔓":"💡"}</div><h2>${k0==="access"?"בקשת גישה":"הצעה לשיפור או דיווח על תקלה"}</h2>
+    <p class="why">${k0==="access"?"ההודעה מגיעה ישר למנהל המערכת, יחד עם השם והכיתה שלך. אחרי האישור החומר ייפתח.":"יש לך רעיון, משהו לא עובד או מצאת טעות בשאלה? כתבו כאן ואפשר לצרף צילום מסך – ההודעה מגיעה ישר למי שבונה את האפליקציה."}</p>
+    <div class="stack" style="gap:8px">${(k0==="access"?[FB_ACCESS]:KS).map(([k,ic,t])=>`<button class="pick" data-k="${k}" aria-pressed="${k===kind}" style="align-items:center;padding:8px 12px"><span class="ic" style="font-size:1.5rem">${ic}</span><b style="margin:0">${t}</b></button>`).join("")}</div>
+    <textarea class="input" id="fbt" rows="5" maxlength="1500" placeholder="${FB_PH[kind]}" style="min-height:120px">${k0==="access"?FB_ASK:""}</textarea>
+    <div class="stack" style="gap:6px${k0==="access"?";display:none":""}"><label class="btn ghost" style="align-self:flex-start;cursor:pointer;min-height:0;padding:8px 14px">📷 הוספת תמונה או צילום מסך<input type="file" id="fbf" accept="image/*" multiple hidden></label>
       <div class="row" id="fbi" style="gap:8px;flex-wrap:wrap"></div><span class="small muted">עד 3 תמונות.</span></div>
     <div id="fbm"></div>
     <div class="row" style="gap:8px"><button class="btn primary" id="fbs" style="flex:1">שליחה ✉️</button><button class="btn ghost" id="fbx">ביטול</button></div>
@@ -23326,20 +23406,20 @@ function fbOpen(k0){
     <button class="small muted" id="fba" style="background:none;border:none;align-self:center;cursor:pointer">${ADM()?"🔑 מחובר/ת כמנהל/ת":"🔑 כניסת מנהל"}</button></div>`;
   document.body.appendChild(el);
   const msg=(t,c)=>{el.querySelector("#fbm").innerHTML=`<div class="fb ${c}">${t}</div>`};
-  el.querySelectorAll("[data-k]").forEach(b=>b.onclick=()=>{kind=b.dataset.k;el.querySelector("#fbt").placeholder=FB_PH[kind];el.querySelectorAll("[data-k]").forEach(x=>x.setAttribute("aria-pressed",x===b))});
+  el.querySelectorAll("[data-k]").forEach(b=>b.onclick=()=>{kind=b.dataset.k;const ta=el.querySelector("#fbt");ta.placeholder=FB_PH[kind];if(kind==="access"&&!ta.value.trim())ta.value=FB_ASK;else if(kind!=="access"&&ta.value===FB_ASK)ta.value="";el.querySelectorAll("[data-k]").forEach(x=>x.setAttribute("aria-pressed",x===b))});
   const drawImgs=()=>{el.querySelector("#fbi").innerHTML=imgs.map((d,i)=>`<span style="position:relative;display:inline-block"><img src="${d}" alt="תמונה ${i+1}" style="width:72px;height:72px;object-fit:cover;border-radius:10px;border:1px solid var(--line)"><button data-rmi="${i}" aria-label="הסרה" style="position:absolute;top:-8px;inset-inline-end:-8px;width:24px;height:24px;border-radius:50%;border:none;background:var(--bad);color:#fff;font-weight:800;cursor:pointer">✕</button></span>`).join("");
     el.querySelectorAll("[data-rmi]").forEach(b=>b.onclick=()=>{imgs.splice(+b.dataset.rmi,1);drawImgs()})};
   el.querySelector("#fbf").onchange=async e=>{const fs=[...e.target.files];e.target.value="";
     for(const f of fs){if(imgs.length>=3){msg("אפשר לצרף עד 3 תמונות.","bad");break}const d=await fbShrink(f);if(d)imgs.push(d);else msg("לא הצלחתי לקרוא את התמונה.","bad")}drawImgs()};
-  el.querySelector("#fbx").onclick=()=>el.remove();
+  el.querySelector("#fbx").onclick=close;
   el.querySelector("#fba").onclick=()=>{el.remove();adminLogin()};
   {const mb=el.querySelector("#fbmine");if(mb)mb.onclick=()=>fbMine(el)}
   el.querySelector("#fbs").onclick=async()=>{
     const t=el.querySelector("#fbt").value.trim();if(t.length<3){msg("כתבו כמה מילים לפני השליחה.","bad");return}
     if(!LIVE_ON){msg("אין חיבור לשרת – אי אפשר לשלוח כרגע.","bad");return}
     const b=el.querySelector("#fbs");b.disabled=true;b.textContent="שולח…";
-    const r=await rpc("send_feedback",{p_id:me.id,p_name:me.name,p_cls:me.cls||"",p_subject:(VISITING()?"צפייה בכיתה "+GRADE+": ":"")+(FB_SUBJ[SUBJECT]||SUBJECT),p_kind:kind,p_text:t,p_screen:SCREEN||"",p_images:imgs.length?imgs:null});
-    if(r===true){fbMail(kind,t+(imgs.length?`\n\n📷 צורפו ${imgs.length} תמונות – אפשר לראות אותן במסך המנהל.`:""),(FB_SUBJ[SUBJECT]||SUBJECT));el.querySelector("div").innerHTML=`<div style="font-size:2.6rem;text-align:center">🙏</div><h2>תודה רבה!</h2><p class="why" style="text-align:center">ההצעה נשלחה. כל רעיון עוזר לשפר את האפליקציה.</p><button class="btn primary block" id="fbok">סגירה</button>`;el.querySelector("#fbok").onclick=()=>el.remove()}
+    const r=await rpc("send_feedback",{p_id:me.id,p_name:me.name,p_cls:me.cls||"",p_subject:(VISITING()?"צפייה בכיתה "+GRADE+": ":"")+(kind==="access"?FB_SUBJ.gifted2:FB_SUBJ[SUBJECT]||SUBJECT),p_kind:kind,p_text:t,p_screen:SCREEN||"",p_images:imgs.length?imgs:null});
+    if(r===true){if(kind==="access")ls.set("lockReq",{...ls.get("lockReq",{}),[me.id]:Date.now()});fbMail(kind,t+(imgs.length?`\n\n📷 צורפו ${imgs.length} תמונות – אפשר לראות אותן במסך המנהל.`:""),kind==="access"?FB_SUBJ.gifted2:(FB_SUBJ[SUBJECT]||SUBJECT));el.querySelector("div").innerHTML=`<div style="font-size:2.6rem;text-align:center">🙏</div><h2>${kind==="access"?"הבקשה נשלחה":"תודה רבה!"}</h2><p class="why" style="text-align:center">${kind==="access"?"אחרי שמנהל המערכת יאשר, החומר ייפתח ותופיע כאן הודעה בכניסה הבאה.":"ההצעה נשלחה. כל רעיון עוזר לשפר את האפליקציה."}</p><button class="btn primary block" id="fbok">סגירה</button>`;el.querySelector("#fbok").onclick=close}
     else{b.disabled=false;b.textContent="שליחה ✉️";msg(r===false?"שלחת כבר 5 הודעות היום – אפשר לשלוח שוב מחר. תודה!":"השליחה לא הצליחה. בדקו שיש אינטרנט ונסו שוב.","bad")}
   };
   setTimeout(()=>{const t=el.querySelector("#fbt");if(t)t.focus()},50);
@@ -23389,8 +23469,22 @@ async function fbMine(el){
     if(Array.isArray(th)){th.forEach(x=>{if(x.unseen>0){rpc("feedback_seen",{p_id:me.id,p_fid:x.id});x.unseen=0}});fbBindAnswers(box,th,()=>{draw();toast("התשובה נשלחה ✓")})}};
   draw()}
 /* owner screen: tabs */
-const fbAdmTabs=on=>`<div class="tabs" role="tablist" style="margin:0"><button role="tab" aria-selected="${on==="msg"}" data-adm="msg">📬 הודעות</button><button role="tab" aria-selected="${on==="stats"}" data-adm="stats">📊 סטטיסטיקה</button></div>`;
-const fbAdmBind=()=>root.querySelectorAll("[data-adm]").forEach(b=>b.onclick=()=>b.dataset.adm==="stats"?fbStats():fbAdmin());
+const fbAdmTabs=on=>`<div class="tabs" role="tablist" style="margin:0"><button role="tab" aria-selected="${on==="msg"}" data-adm="msg">📬 הודעות</button><button role="tab" aria-selected="${on==="acc"}" data-adm="acc">🔑 גישות</button><button role="tab" aria-selected="${on==="stats"}" data-adm="stats">📊 סטטיסטיקה</button></div>`;
+const fbAdmBind=()=>root.querySelectorAll("[data-adm]").forEach(b=>b.onclick=()=>({stats:()=>fbStats(),acc:()=>fbAcc(),msg:()=>fbAdmin()})[b.dataset.adm]());
+/* 🔓 approve / close the locked course for one profile */
+async function fbGrant(btn,id,course,on,fid,then){
+  if(!on&&!confirm("לסגור את הגישה? בכניסה הבאה החומר יינעל. ההתקדמות נשמרת."))return;
+  btn.disabled=true;const ok=await rpc("admin_grant",{p_code:ADM(),p_id:id,p_course:course,p_on:on,...(fid?{p_fid:+fid}:{})});
+  if(ok===true){toast(on?"הגישה נפתחה ✓":"הגישה נסגרה");then()}else{btn.disabled=false;toast("לא הצליח. נסו שוב.")}}
+/* who has access to the locked course */
+async function fbAcc(){
+  const code=ADM();if(!code)return home();SCREEN="fbacc";
+  const head=`${topbar("home")}<section class="panel stack"><h1>🔑 גישות</h1>${fbAdmTabs("acc")}`;
+  root.innerHTML=`${head}<p class="muted">טוען…</p></section>`;bindNav();fbAdmBind();
+  const L=await rpc("admin_access",{p_code:code});if(SCREEN!=="fbacc")return;
+  root.innerHTML=`${head}<p class="muted">מי יכול להיכנס לחומר הנעול 🔒 <b>מחוננים שלב ב׳</b>. גישה חדשה פותחים בלשונית 📬 הודעות, ליד הבקשה.</p>
+    ${!Array.isArray(L)?`<div class="fb bad">אין חיבור לשרת, או שקוד המנהל לא תקף.</div>`:L.length?L.map(x=>`<div class="row between" style="gap:8px;border:1px solid var(--line);border-radius:14px;padding:10px"><span><b>${esc(x.name||"ללא שם")}</b> <span class="small muted">· ${esc(x.cls||"")} · מ־${fmtDay(new Date(x.at))}</span></span><button class="btn ghost" data-close="${esc(x.id)}" data-c="${esc(x.course)}" style="min-height:0;padding:6px 14px">🔒 לסגור גישה</button></div>`).join(""):`<p class="muted">עוד לא פתחת גישה לאף אחד.</p>`}</section>`;
+  bindNav();fbAdmBind();root.querySelectorAll("[data-close]").forEach(b=>b.onclick=()=>fbGrant(b,b.dataset.close,b.dataset.c,false,null,fbAcc))}
 /* usage statistics (owner only) */
 const ST_G={"ב":"ב׳","ה":"ה׳","ו":"ו׳","ז":"ז׳"};
 const stCourse=c=>{const [g,s]=String(c).split(":");return `${FB_SUBJ[s]||s} – כיתה ${ST_G[g]||g}`};
@@ -23449,7 +23543,9 @@ async function fbAdmin(filter){
   if(!Array.isArray(rows)){root.querySelector(".panel p").textContent="אין חיבור לשרת. נסו שוב מאוחר יותר.";return}
   if(!rows.length&&await rpc("admin_check",{p_code:code})===false){ls.set("adminCode","");toast("קוד המנהל כבר לא תקף");return home()}
   const nNew=rows.filter(r=>!r.done).length,list=filter==="new"?rows.filter(r=>!r.done):rows;
-  const K=Object.fromEntries(FB_KINDS.map(([k,ic,t])=>[k,ic+" "+t]));
+  const K=Object.fromEntries(FB_ALL.map(([k,ic,t])=>[k,ic+" "+t]));
+  const LK=LOCKED[0],accBox=r=>{if(!LK||!r.sender)return "";const has=(r.acc||[]).includes(LK.c);if(!has&&r.kind!=="access"&&gradeOf(r.cls)!==LK.g)return "";
+    return `<div class="row" style="gap:8px;flex-wrap:wrap;background:var(--bg);border-radius:12px;padding:8px 10px">${has?`<span class="small"><b>🔓 יש גישה למחוננים שלב ב׳</b></span><button class="btn ghost" data-acc="${esc(r.sender)}" data-on="0" style="min-height:0;padding:5px 12px">🔒 לסגור גישה</button>`:`<button class="btn ${r.kind==="access"?"primary":"ghost"}" data-acc="${esc(r.sender)}" data-on="1" ${r.kind==="access"?`data-fid="${r.id}"`:""} style="min-height:0;padding:7px 16px">🔓 ${r.kind==="access"?"לאשר ולפתוח גישה":"לפתוח גישה למחוננים שלב ב׳"}</button>`}</div>`};
   const when=s=>new Date(s).toLocaleString("he-IL",{day:"numeric",month:"numeric",hour:"2-digit",minute:"2-digit"});
   root.innerHTML=`${topbar("home")}<section class="panel stack">
     <h1>📬 הצעות ודיווחים</h1>${fbAdmTabs("msg")}
@@ -23458,13 +23554,14 @@ async function fbAdmin(filter){
     ${list.length?list.map(r=>`<div class="stack" style="gap:6px;border:1px solid var(--line);border-radius:14px;padding:10px;${r.done?"opacity:.6":""}">
       <div class="row between" style="flex-wrap:wrap;gap:6px"><b>${esc(K[r.kind]||r.kind||"")}</b><span class="small muted">${when(r.created_at)}</span></div>
       <span class="small">${esc(r.name||"")} · ${esc(r.cls||"")} · ${esc(r.subject||"")}</span>
-      ${fbThread(r,true)}${r.msgs&&r.msgs.length&&!r.msgs[r.msgs.length-1].a?`<span class="small" style="color:var(--primary)"><b>💬 ${esc(r.name||"")} ענה/תה לתשובה שלך</b></span>`:r.msgs&&r.msgs.length?`<span class="small muted">${r.msgs[r.msgs.length-1].seen?"👀 התשובה שלך נקראה":"התשובה תקפוץ לשולח/ת בכניסה הבאה לאפליקציה"}</span>`:""}${r.imgs?`<div class="stack" style="gap:6px"><button class="btn ghost" data-img="${r.id}" style="align-self:flex-start;min-height:0;padding:6px 14px">📷 ${r.imgs===1?"תמונה אחת":r.imgs+" תמונות"} – להציג</button><div id="fbimg${r.id}" class="stack" style="gap:8px"></div></div>`:""}
+      ${fbThread(r,true)}${accBox(r)}${r.msgs&&r.msgs.length&&!r.msgs[r.msgs.length-1].a?`<span class="small" style="color:var(--primary)"><b>💬 ${esc(r.name||"")} ענה/תה לתשובה שלך</b></span>`:r.msgs&&r.msgs.length?`<span class="small muted">${r.msgs[r.msgs.length-1].seen?"👀 התשובה שלך נקראה":"התשובה תקפוץ לשולח/ת בכניסה הבאה לאפליקציה"}</span>`:""}${r.imgs?`<div class="stack" style="gap:6px"><button class="btn ghost" data-img="${r.id}" style="align-self:flex-start;min-height:0;padding:6px 14px">📷 ${r.imgs===1?"תמונה אחת":r.imgs+" תמונות"} – להציג</button><div id="fbimg${r.id}" class="stack" style="gap:8px"></div></div>`:""}
       <textarea class="input" data-rtx="${r.id}" rows="2" maxlength="2000" placeholder="תשובה ל${esc(r.name||"שולח/ת")}…" style="min-height:60px"></textarea>
       <div class="row" style="gap:8px;flex-wrap:wrap"><button class="btn primary" data-rep="${r.id}" style="min-height:0;padding:6px 14px">↩️ לענות</button><button class="btn ${r.done?"ghost":"primary"}" data-done="${r.id}" data-v="${!r.done}" style="min-height:0;padding:6px 14px">${r.done?"↺ להחזיר לחדשות":"✓ טופל"}</button><button class="btn ghost" data-del="${r.id}" style="min-height:0;padding:6px 14px">🗑 מחיקה</button></div></div>`).join(""):`<p class="muted">${filter==="new"?"אין הודעות חדשות 🎉":"עוד לא התקבלו הודעות."}</p>`}
     <button class="btn ghost" id="admout" style="align-self:flex-start">יציאה ממצב מנהל במכשיר הזה</button></section>`;
   bindNav();
   fbAdmBind();
   root.querySelectorAll("[data-f]").forEach(b=>b.onclick=()=>fbAdmin(b.dataset.f));
+  root.querySelectorAll("[data-acc]").forEach(b=>b.onclick=()=>fbGrant(b,b.dataset.acc,LK.c,b.dataset.on==="1",b.dataset.fid,()=>fbAdmin(filter)));
   root.querySelectorAll("[data-img]").forEach(b=>b.onclick=async()=>{b.disabled=true;b.textContent="טוען…";const box=document.getElementById("fbimg"+b.dataset.img);
     const im=await rpc("admin_feedback_img",{p_code:code,p_fid:+b.dataset.img});b.remove();
     box.innerHTML=Array.isArray(im)&&im.length?im.filter(d=>typeof d==="string"&&d.startsWith("data:image/jpeg;base64,")).map(d=>`<a href="${d}" target="_blank" rel="noopener"><img src="${d}" alt="" style="max-width:100%;border-radius:10px;border:1px solid var(--line)"></a>`).join(""):`<span class="small muted">לא הצלחתי לטעון את התמונות.</span>`});
@@ -23472,7 +23569,9 @@ async function fbAdmin(filter){
     b.disabled=true;b.textContent="שולח…";const ok=await rpc("admin_reply",{p_code:code,p_fid:+b.dataset.rep,p_text:t});if(ok===true){toast("התשובה נשלחה ✓");fbAdmin(filter)}else{b.disabled=false;b.textContent="↩️ לענות";toast("השליחה לא הצליחה")}});
   root.querySelectorAll("[data-done]").forEach(b=>b.onclick=async()=>{b.disabled=true;await rpc("admin_feedback_set",{p_code:code,p_fid:+b.dataset.done,p_done:b.dataset.v==="true",p_delete:false});fbAdmin(filter)});
   root.querySelectorAll("[data-del]").forEach(b=>b.onclick=async()=>{if(!confirm("למחוק את ההודעה?"))return;b.disabled=true;await rpc("admin_feedback_set",{p_code:code,p_fid:+b.dataset.del,p_done:false,p_delete:true});fbAdmin(filter)});
-  document.getElementById("admout").onclick=()=>{ls.set("adminCode","");toast("יצאת ממצב מנהל");home()};
+  document.getElementById("admout").onclick=()=>{ls.set("adminCode","");toast("יצאת ממצב מנהל");
+    const cur=lockOf(GRADE,SUBJECT),m=keyMap();for(const id in m)for(const c in m[id])if(m[id][c].adm)setCourseKey(id,c,null);   // what was opened only with the code closes
+    if(cur&&!courseKey(me.id,cur))return location.reload();home()};
 }
 function fbCount(){const code=ADM();if(!code||!LIVE_ON)return;rpc("admin_feedback",{p_code:code}).then(rows=>{const el=document.getElementById("fbAdmN");if(el&&Array.isArray(rows)){const n=rows.filter(r=>!r.done).length;el.textContent=n?String(n):""}})}
 
@@ -23500,7 +23599,7 @@ function home(){
   const hid=k=>`class="tpanel" id="tp-${k}" ${TILE===k?"":"hidden"}`;
   root.innerHTML=`${topbar(null,ADM()?`<button class="hbtn tbtn" id="fbAdm" title="הודעות (מנהל)" aria-label="הודעות (מנהל)">📬<span class="hbadge" id="fbAdmN"></span></button>`:"")}
   <div class="hbar">
-    <div class="hsel" role="group" aria-label="חומר הלימוד"><label class="hsl hsg"><select id="gradeSel" aria-label="כיתה">${GRADES.map(g=>`<option value="${g}" ${g===GRADE?"selected":""}>כיתה ${g}׳${g===gradeOf(me.cls)?" 🎒":""}</option>`).join("")}</select></label>${SUBJECTS(GRADE).length>1?`<label class="hsl"><select id="subjSel" aria-label="מקצוע">${SUBJECTS(GRADE).map(x=>`<option value="${x}" ${x===SUBJECT?"selected":""}>${COURSES[GRADE][x].icon||""} ${COURSES[GRADE][x].subject}</option>`).join("")}</select></label>`:""}</div>
+    <div class="hsel" role="group" aria-label="חומר הלימוד"><label class="hsl hsg"><select id="gradeSel" aria-label="כיתה">${GRADES.map(g=>`<option value="${g}" ${g===GRADE?"selected":""}>כיתה ${g}׳${g===gradeOf(me.cls)?" 🎒":""}</option>`).join("")}</select></label>${SUBJECTS(GRADE).length>1?`<label class="hsl"><select id="subjSel" aria-label="מקצוע">${SUBJECTS(GRADE).map(x=>`<option value="${x}" ${x===SUBJECT?"selected":""}>${isLocked(me.id,GRADE,x)?"🔒":COURSES[GRADE][x].icon||""} ${COURSES[GRADE][x].subject}</option>`).join("")}</select></label>`:""}</div>
     <button class="hbtn" id="fbGo" title="הצעה או תקלה" aria-label="הצעה או תקלה">💡<span class="hbt">הצעה או תקלה</span></button></div>
   ${VISITING()?`<section class="panel stack" style="border:2px solid var(--en2)">
     <h2>👀 את/ה בחומר של כיתה ${GRADE}׳</h2>
@@ -23519,9 +23618,9 @@ function home(){
     <div class="ring" style="--p:${m}"><div><div><b class="num">${m}%</b><small>מד הלמידה</small></div></div></div>
     <div class="stack">
       <div class="row"><span class="status ${stc}">${st}</span>${best!=null?`<span class="pill good">${FREE?`נכון בניסיון ראשון: ${best}%`:`ציון מבחן: ${best}`}</span>`:""}${P.time>=60?`<span class="pill">⏱ ${fmtTime(Math.round(P.time/60))}</span>`:""}</div>
-      <h2>${PATH?`${e2DoneCount()} שיעורים מתוך ${PC().ls.length} – שיעור קטן כל יום ${PC().mascot}`:FREE?`${hDoneCount()} דפים מתוך ${COURSE.DATA.days.length} – דף אחרי דף 💪`:DAILY?`${hDoneCount()} ימים מתוך ${COURSE.DATA.days.length} – ממשיכים יום ביומו 💪`:open&&m>=EXAM_UNLOCK?"למדת את כל החומר! המבחן פתוח 🎉":open?"המבחן המסכם פתוח – אפשר לגשת כבר עכשיו 📝":`עוד ${EXAM_UNLOCK-m}% והמבחן נפתח`}</h2>
+      <h2>${PATH?`${e2DoneCount()} שיעורים מתוך ${PC().ls.length} – שיעור קטן כל יום ${PC().mascot}`:FREE?(COURSE.DATA.gifted?`${hDoneCount()} ימים מתוך ${COURSE.DATA.days.length} – יום אחרי יום 💪`:`${hDoneCount()} דפים מתוך ${COURSE.DATA.days.length} – דף אחרי דף 💪`):DAILY?`${hDoneCount()} ימים מתוך ${COURSE.DATA.days.length} – ממשיכים יום ביומו 💪`:open&&m>=EXAM_UNLOCK?"למדת את כל החומר! המבחן פתוח 🎉":open?"המבחן המסכם פתוח – אפשר לגשת כבר עכשיו 📝":`עוד ${EXAM_UNLOCK-m}% והמבחן נפתח`}</h2>
       <div><div class="bar" style="--c:var(--xp)"><i style="width:${m}%"></i></div>
-      <div class="milestones">${PATH?`<span>כל שיעור שמסיימים מקדם את המד – ${PC().ls.length} שיעורים = 100%</span>`:FREE?`<span>כל דף שמסיימים מקדם את המד – ${COURSE.DATA.days.length} דפים = 100%</span>`:DAILY?`<span>כל יום שמסיימים מקדם את המד – ${COURSE.DATA.days.length} ימים = 100%</span>`:`<span>כל השיעורים 50%</span><span>כל הכרטיסיות 30%</span><span>כל שאלות התרגול 20%</span>`}</div></div>
+      <div class="milestones">${PATH?`<span>כל שיעור שמסיימים מקדם את המד – ${PC().ls.length} שיעורים = 100%</span>`:FREE?(COURSE.DATA.gifted?`<span>כל יום שמסיימים מקדם את המד – ${COURSE.DATA.days.length} ימים = 100%</span>`:`<span>כל דף שמסיימים מקדם את המד – ${COURSE.DATA.days.length} דפים = 100%</span>`):DAILY?`<span>כל יום שמסיימים מקדם את המד – ${COURSE.DATA.days.length} ימים = 100%</span>`:`<span>כל השיעורים 50%</span><span>כל הכרטיסיות 30%</span><span>כל שאלות התרגול 20%</span>`}</div></div>
       <div class="row"><button class="btn ghost" data-nav="profile">✎ פרופיל</button>${!isParent()&&LIVE_ON?`<button class="btn ghost" data-nav="profile">⚔️ הקרבות שלי</button>`:""}<button class="btn ghost" id="share">${WA_SVG} שליחת התקדמות להורה</button></div>
     </div>
   </div>
@@ -23565,7 +23664,8 @@ function home(){
   root.querySelectorAll("[data-redo]").forEach(b=>b.onclick=()=>{const [w,i]=b.dataset.redo.split(":");lesson(w,+i);scrollTo(0,0)});
   root.querySelectorAll("[data-pid]").forEach(b=>b.onclick=()=>switchTo(b.dataset.pid));
   document.getElementById("addp").onclick=()=>{me=null;P=blank();onboarding()};
-  const ss=document.getElementById("subjSel");if(ss)ss.onchange=()=>{clearTimeout(syncT);sendSync();setSubj(me.id,ss.value);try{sessionStorage.setItem("subjPicked",me.id)}catch(e){}location.reload()};
+  const ss=document.getElementById("subjSel");if(ss)ss.onchange=()=>{if(isLocked(me.id,GRADE,ss.value)){const x=ss.value;ss.value=SUBJECT;return lockOpen(GRADE,x)}
+    clearTimeout(syncT);sendSync();setSubj(me.id,ss.value);try{sessionStorage.setItem("subjPicked",me.id)}catch(e){}location.reload()};
   const gs=document.getElementById("gradeSel");if(gs)gs.onchange=()=>{const g=gs.value,own=gradeOf(me.cls);if(g===GRADE)return;
     if(g!==own&&!confirm(`לעבור לחומר של כיתה ${g}׳?\nאפשר לקרוא, ללמוד ולתרגל – אבל זה לא נספר: אין ציונים, לא מופיעים בטבלאות ואין קרבות.\nההתקדמות שלך בכיתה ${own}׳ נשמרת.`)){gs.value=GRADE;return}
     clearTimeout(syncT);sendSync();setView(me.id,g,own);location.reload()};
@@ -23618,7 +23718,7 @@ function recentTable(rows){
   return `<div class="tablewrap"><table class="board compact"><thead><tr><th>תלמיד/ה</th><th>כיתה</th><th>מתי למד/ה</th><th>למידה</th><th>${PATH?"כוכבים":FREE?"ציון":"מבחן"}</th></tr></thead><tbody>
   ${list.map(r=>`<tr class="r${isMine(r)?" me":""}"><td><span class="nm"><span class="av">${r.av}</span><span class="nmt">${esc(r.name)}${isMine(r)?" (אני)":""}${rankBadge(r.wins)}</span><span class="dot" data-ok="${esc(r.key)}" ${r.online?"":"hidden"}></span></span></td><td>${esc(r.cls)}</td>
     <td class="small" style="white-space:nowrap">${r.online?`<b style="color:#16a34a">🟢 עכשיו</b>`:`📅 ${fmtDay(r.activeAt)}<br><span class="muted">🕒 ${fmtTimeOfDay(r.activeAt)}</span>`}<br><b style="color:var(--primary)">⏱ היום: ${r.todayMin?fmtTime(r.todayMin):"0 דק׳"}</b></td>
-    <td class="num small"><b>${r.meter}%</b></td><td class="num">${PATH?pathCell(r):(top.has(r.key)||isMine(r))&&r.best!=null?`<b>${r.best}</b>${r.covered?`<div class="small muted" style="white-space:nowrap">${EXAM_BANK.length?`על ${r.covered}/${EXAM_BANK.length}`:"סימולציה"}</div>`:""}`:`${r.covered?`<span class="small muted" style="white-space:nowrap">${EXAM_BANK.length?`על ${r.covered}/${EXAM_BANK.length}`:"סימולציה"}</span>`:`<span class="small muted">${FREE?"עוד לא סיים/ה דף":"עוד לא התחיל/ה מבחנים"}</span>`}`}</td></tr>`).join("")}
+    <td class="num small"><b>${r.meter}%</b></td><td class="num">${PATH?pathCell(r):(top.has(r.key)||isMine(r))&&r.best!=null?`<b>${r.best}</b>${r.covered?`<div class="small muted" style="white-space:nowrap">${EXAM_BANK.length?`על ${r.covered}/${EXAM_BANK.length}`:"סימולציה"}</div>`:""}`:`${r.covered?`<span class="small muted" style="white-space:nowrap">${EXAM_BANK.length?`על ${r.covered}/${EXAM_BANK.length}`:"סימולציה"}</span>`:`<span class="small muted">${FREE?COURSE.DATA.gifted?"עוד לא סיים/ה יום":"עוד לא סיים/ה דף":"עוד לא התחיל/ה מבחנים"}</span>`}`}</td></tr>`).join("")}
   </tbody></table></div>`;
 }
 function recentPane(rows){
@@ -23649,7 +23749,7 @@ function boardTable(rows,compact,from=0){
     const rk=placeOf(rows,i);
     return `<tr class="r${mine(r)?" me":""}"><td class="rank">${medalCell(rk)}</td><td><span class="nm"><span class="av">${r.av}</span><span class="nmt">${esc(r.name)}${mine(r)?" (אני)":""}${rankBadge(r.wins)}</span><span class="dot" data-ok="${esc(r.key)}" ${r.online?"":"hidden"} title="לומד/ת עכשיו"></span></span></td><td>${esc(r.cls)}</td>
   <td><div class="row" style="flex-wrap:nowrap"><div class="bar mini" style="--c:var(--xp)"><i style="width:${r.meter}%"></i></div><b class="num small">${r.meter}%</b></div>${r.minutes?`<div class="small muted" style="white-space:nowrap">⏱ ${fmtTime(r.minutes)}</div>`:""}</td>
-  <td class="num">${PATH?pathCell(r):i<SHOW_SCORES||mine(r)?`<b>${weighted(r)<0?"—":weighted(r)}</b> <span class="small muted">משוקלל</span><div class="small muted cov" style="white-space:nowrap">${r.best==null?(FREE?"עוד לא סיים/ה דף":"ללא מבחן"):`${FREE?"נכון בניסיון ראשון":"ציון"} ${r.best}${FREE?"%":""}${r.attempts&&!compact&&!FREE?` (${r.attempts})`:""}`}</div>${r.best!=null&&EXAM_BANK.length?`<div class="small muted cov" style="white-space:nowrap">על ${r.covered}/${EXAM_BANK.length}</div>`:""}`:`${r.covered?`<span class="small muted" style="white-space:nowrap">${EXAM_BANK.length?`על ${r.covered}/${EXAM_BANK.length}`:"סימולציה"}</span>`:`<span class="small muted" style="white-space:nowrap">${r.best==null?"ללא מבחן":"—"}</span>`}`}</td>${compact?"":`<td class="wide"><span class="status ${stc}">${st}</span></td>`}</tr>`}).join("")}
+  <td class="num">${PATH?pathCell(r):i<SHOW_SCORES||mine(r)?`<b>${weighted(r)<0?"—":weighted(r)}</b> <span class="small muted">משוקלל</span><div class="small muted cov" style="white-space:nowrap">${r.best==null?(FREE?COURSE.DATA.gifted?"עוד לא סיים/ה יום":"עוד לא סיים/ה דף":"ללא מבחן"):`${FREE?"נכון בניסיון ראשון":"ציון"} ${r.best}${FREE?"%":""}${r.attempts&&!compact&&!FREE?` (${r.attempts})`:""}`}</div>${r.best!=null&&EXAM_BANK.length?`<div class="small muted cov" style="white-space:nowrap">על ${r.covered}/${EXAM_BANK.length}</div>`:""}`:`${r.covered?`<span class="small muted" style="white-space:nowrap">${EXAM_BANK.length?`על ${r.covered}/${EXAM_BANK.length}`:"סימולציה"}</span>`:`<span class="small muted" style="white-space:nowrap">${r.best==null?"ללא מבחן":"—"}</span>`}`}</td>${compact?"":`<td class="wide"><span class="status ${stc}">${st}</span></td>`}</tr>`}).join("")}
   </tbody></table></div>${PATH?"":`<p class="small muted">משוקלל = חצי מד הלמידה + חצי ${FREE?"אחוז התשובות הנכונות בניסיון ראשון":DAILY?"הציון הכי טוב בסימולציה":"הציון הכי טוב במבחן המסכם"}. למשל: 100% למידה וציון 80 → 90; 0% למידה וציון 100 → 50; 100% למידה בלי ${DAILY?"סימולציה":"מבחן"} → 50. הסדר בפודיום ובטבלה נקבע לפי המשוקלל${EXAM_BANK.length?`; "על 40/${EXAM_BANK.length}" = נבחן/ה עד היום על 40 שאלות שונות`:""}. הציונים מוצגים רק ל-${SHOW_SCORES} הראשונים.</p>`}${rows.some(r=>r.minutes)?`<p class="small muted">⏱ = זמן למידה פעיל באתר (שעות:דקות), נמדד מ-7.11.2026. 🟢 = לומד/ת באתר עכשיו.</p>${rows.some(r=>r.wins)?`<p class="small muted">⚔️ = מספר הניצחונות בקרבות.</p>`:""}`:""}`;
 }
 
@@ -24353,7 +24453,7 @@ else if(HD){
 /* the plan day of today (practice exams and grammar sets are outside the plan; their mistakes are due from here) */
 const hCurDay=()=>{const t=hToday();let n=1;HD.days.forEach(d=>{if(d.date<=t)n=Math.max(n,d.day)});return n};
 const HP=()=>{const h=P.h||(P.h={});h.days=h.days||{};h.sims=h.sims||{};h.mistakes=h.mistakes||{};h.open=h.open||{};h.lx=h.lx||{};h.mt=h.mt||{};return h};
-const hDay=n=>typeof n==="string"?mBookDay(n):HD.days[n-1];
+const hDay=n=>typeof n==="string"?n==="fix"?{day:n,title:"תיקון טעויות",type:n}:mBookDay(n):HD.days[n-1];
 /* grade ה math workbook sheets (owner, Dec 2026): fixed exercises from the class workbook, a "day" whose key is a string ("bk19") */
 const mBookDay=k=>{const b=(HD.book||[]).find(x=>x.key===k);return b&&{day:k,title:b.title,book:b,type:"book"}};
 const hDone=n=>!!(HP().days[n]&&HP().days[n].done);
@@ -24361,7 +24461,7 @@ const hDoneCount=()=>HD.days.filter(d=>hDone(d.day)).length;
 const hToday=()=>localDay();
 const hDateOf=iso=>{const t=new Date(iso);return t.getFullYear()+"-"+String(t.getMonth()+1).padStart(2,"0")+"-"+String(t.getDate()).padStart(2,"0")};
 function hOpen(n){
-  if(n===1||hDone(n)||isParent()||!HD.math)return true;   // owner, Dec 2026: every Hebrew day is open to every child
+  if(n===1||hDone(n)||isParent()||!HD.math||(HD.gifted&&ADM()))return true;   // owner, Dec 2026: every Hebrew day is open to every child
   const prev=HP().days[n-1];if(!prev||!prev.done)return false;
   if(HD.free)return true;   // free practice: a sheet opens as soon as the one before it is finished
   return hToday()>=hDay(n).date||hDateOf(prev.doneAt)<hToday();
@@ -24370,7 +24470,7 @@ const hDayName=iso=>{const d=new Date(iso+"T12:00:00");return "א ב ג ד ה ו
 const hSimRec=()=>HD.days.filter(d=>d.type==="sim").map(d=>({d,r:HP().sims[d.sim]})).filter(x=>x.r);
 const hBestSim=()=>{const l=hSimRec();return l.length?Math.max(...l.map(x=>x.r.total)):null};
 function hMarkDone(n){const r=HP().days[n]||(HP().days[n]={});if(!r.done){r.done=true;r.doneAt=new Date().toISOString()}
-  if(HD.free){const ws=Object.values(HP().days).filter(x=>x.done&&x.ws).flatMap(x=>Object.values(x.ws));   // free practice: the score = exercises right on the first try
+  if(HD.free){const ws=HD.days.map(d=>HP().days[d.day]).filter(x=>x&&x.done&&x.ws).flatMap(x=>Object.values(x.ws));   // free practice: the score = exercises right on the first try
     P.exam.best=ws.length?Math.round(ws.filter(w=>w.st===1).length/ws.length*100):null;P.exam.attempts=hDoneCount();save();return}
   P.exam.best=hBestSim();P.exam.attempts=hSimRec().length;save()}
 function hMistake(qid,day){if(HD&&HD.nobank)return;HP().mistakes[qid]={wrongOnDay:day,due:[day+2,day+7]}}
@@ -24424,6 +24524,7 @@ function hParentSummary(){
     ${weak.length?`<p class="small"><b>סוגי השאלות לחיזוק:</b> ${weak.map(([d,c])=>`${HD.dims[d]} (${c} טעויות)`).join(" · ")}</p>`:`<p class="small muted">עדיין אין טעויות במאגר.</p>`}</section>`;
 }
 function hPlanHTML(){
+  if(HD.gifted)return gPlanHTML();
   const today=hToday(),dd=iso=>Math.round((new Date(iso+"T12:00:00")-new Date(today+"T12:00:00"))/864e5),tdays=dd(HD.testDate),tend=HD.testEnd||HD.testDate,after=today>tend;
   const pill=HD.free?"דף אחרי דף – בקצב שלך":tdays>0?`עוד ${tdays} ימים למבחן`:tdays===0?"היום המבחן! בהצלחה":after?"המבחן מאחוריכם – כל הכבוד!":"בהצלחה במבחן!";   // the test may run over two days (testEnd)
   const last=hSimRec().slice(-1)[0],tile=d=>{const done=hDone(d.day),open=hOpen(d.day),isT=d.date===today;
@@ -24439,7 +24540,7 @@ function hPlanHTML(){
   </section>`;
   return after?`${hExamsHTML()}${mBookHTML()}${plan}${hProgressCard()}${isParent()?hParentSummary():""}`:`${plan}${mBookHTML()}${hExamsHTML()}${hProgressCard()}${isParent()?hParentSummary():""}`;
 }
-function bindPlan(){root.querySelectorAll("[data-hday]").forEach(b=>b.onclick=()=>hGo(+b.dataset.hday));
+function bindPlan(){root.querySelectorAll("[data-hday]").forEach(b=>b.onclick=()=>hGo(+b.dataset.hday));if(HD.gifted)gBindPlan();
   {const f=document.getElementById("hfold");if(f)f.ontoggle=()=>{try{sessionStorage.setItem("hfold",f.open?"1":"0")}catch(_){}const x=f.querySelector(".hfoldb");if(x)x.textContent=f.open?"▴ לסגור":"▾ להציג"}}
   root.querySelectorAll("[data-hex]").forEach(b=>b.onclick=()=>{SCREEN="hday";scrollTo(0,0);hSimIntro(hCurDay(),hExam(b.dataset.hex))});
   root.querySelectorAll("[data-hlx]").forEach(b=>b.onclick=()=>{SCREEN="hday";scrollTo(0,0);hLx(b.dataset.hlx,0)});
@@ -24452,7 +24553,7 @@ function mBookHTML(){const B=HD.book||[];if(!B.length)return "";
       return `<button class="htile${dn?" hdone":""}" data-hbk="${b.key}"><span class="small muted">📘 ${esc(b.sub)}</span><b>${esc(b.title)}</b><span class="small">${dn?"✅ הושלם":ok?`${ok}/${b.list.length} תרגילים`:`▶ ${b.list.length} תרגילים · ${st} ⭐`}</span></button>`}).join("")}</div>`:""}).join("")}</section>`}
 function mBook(key){const d=mBookDay(key);if(!d)return;
   mSheet(key,d.book.list,`<p class="small muted" style="margin:0">התרגילים מהדפים של החוברת. בתרגילים עם <b>⭐ אתגר</b> העלינו את רמת הקושי. לא בטוחים איך? לוחצים על <b>📖 הסבר</b> ליד התרגיל.</p>`)}
-const hExam=key=>({key,s:HD.exams[key],title:HD.exams[key].title});
+const hExam=key=>({key,s:HD.exams[key],title:HD.exams[key].title,label:HD.exams[key].label});
 /* practice exams in the national-test format and short grammar sets: open any day, outside the plan */
 function hExamsHTML(){const E=HD.exams||{},L=HD.lashon||{};if(!Object.keys(E).length&&!Object.keys(L).length)return "";
   return `<section class="panel stack" id="hexams" style="border:2px solid var(--xp)"><h2>🎯 תרגול בסגנון המבחן הארצי</h2>
@@ -24477,7 +24578,7 @@ function hLx(key,i){const l=HD.lashon[key],qs=l.questions,r=HP().lx[key]||(HP().
     document.getElementById("hb").onclick=()=>hLx(key,i-1);document.getElementById("hn").onclick=()=>{scrollTo(0,0);hLx(key,i+1)}};
   draw()}
 function hGo(n){const d=hDay(n);SCREEN="hday";scrollTo(0,0);
-  if(HD.gifted&&d.type==="learn")return gDay(n,"learn");
+  if(HD.gifted)return gDay(n);
   if(HD.math)return d.type==="learn"?mLearn(n):d.type==="sim"?hSimIntro(n):mSpecial(n);
   if(d.type==="learn")return hLearn(n,"words");
   if(d.type==="sim")return hSimIntro(n);
@@ -24490,8 +24591,8 @@ const hDayWords=c=>[...c.words,...((c.extra&&c.extra.words)||[]).map(w=>({...w,s
 let hTimer=null,hStart=0;
 function hShell(n,step,inner){const d=hDay(n);
   if(!hStart)hStart=Date.now();
-  return `${topbar("home")}<section class="panel stack">
-    <span class="small" style="color:var(--primary);font-weight:800">${d.book?`📘 תרגילי חוברת · ${esc(d.book.sub)}`:HD.free?`שלב ${n} מתוך ${HD.days.length}`:`יום ${n} · ${hDayName(d.date)}`}${d.dim?" · "+HD.dims[d.dim]:""}</span><h1>${esc(d.title)}</h1>
+  return `${topbar("home")}<section class="panel stack"${HD.gifted?' style="--c:var(--primary)"':""}>
+    <span class="small" style="color:var(--primary);font-weight:800">${HD.gifted?`🧩 ${COURSE.subject}${n==="fix"?"":` · יום ${n} מתוך ${HD.days.length}`}`:d.book?`📘 תרגילי חוברת · ${esc(d.book.sub)}`:HD.free?`שלב ${n} מתוך ${HD.days.length}`:`יום ${n} · ${hDayName(d.date)}`}${d.dim?" · "+HD.dims[d.dim]:""}</span><h1>${HD.gifted&&n!=="fix"?`יום ${n}</h1><p class="small muted" style="margin:0">היום לומדים: ${esc(d.title)}</p>`:`${esc(d.title)}</h1>`}
     ${step?`<div class="hsteps">${(HD.steps||hSteps).map(([k,t])=>`<span class="${k===step?"on":""}">${t}</span>`).join("<i>←</i>")}</div>`:""}
     <div class="small muted" id="hclock"></div>${inner}</section>`;
 }
@@ -24721,7 +24822,7 @@ function hRevBind(n,X,s,rec){const r=document.getElementById("hrev");if(r)r.oncl
 function hShowAns(q,a){const L=t=>`<li>${hT(t)}</li>`;
   if(q.type==="num")return a?`<span dir="ltr">${esc(a)}</span>`:`<i class="muted">לא ענית</i>`;
   if(a==null||a===""||(typeof a==="object"&&!Object.keys(a).length))return `<i class="muted">לא ענית</i>`;
-  if(q.type==="mc")return hT(a);
+  if(q.type==="mc")return mAnsPic(q,a)||hT(a);
   if(q.type==="multi")return `<ul>${a.map(L).join("")}</ul>`;
   if(q.type==="order")return `<ol>${q.items.slice().sort((x,y)=>(+a[x]||99)-(+a[y]||99)).map(t=>`<li>${a[t]?"":"(בלי מספר) "}${esc(t)}</li>`).join("")}</ol>`;
   if(q.type==="cloze")return esc(q.text).replace(/\n/g,"<br>").replace(/\{(\d+)\}/g,(_,b)=>`<b>[${esc(a[b]||"…")}]</b>`);
@@ -24730,7 +24831,7 @@ function hShowAns(q,a){const L=t=>`<li>${hT(t)}</li>`;
   return esc(a.text||a).replace(/\n/g,"<br>")}
 function hShowRight(q){
   if(q.type==="num")return `<b>${mFmt(HD.answerText(q))}</b>`;
-  if(q.type==="mc")return `<b>${[q.right??q.o[0],...(q.alt||[])].map(hT).join(" או ")}</b>`;
+  if(q.type==="mc")return mAnsPic(q,q.right)||`<b>${[q.right??q.o[0],...(q.alt||[])].map(hT).join(" או ")}</b>`;
   if(q.type==="multi")return `<ul>${(q.rs||q.o.slice(0,q.k)).map(t=>`<li><b>${esc(t)}</b></li>`).join("")}</ul>`;
   if(q.type==="order")return `<ol>${q.items.map(t=>`<li>${esc(t)}</li>`).join("")}</ol>`;
   if(q.type==="cloze")return esc(q.text).replace(/\n/g,"<br>").replace(/\{(\d+)\}/g,(_,b)=>`<b>[${esc(q.blanks[b][0])}]</b>`);
@@ -24767,8 +24868,8 @@ function hSim(n,practice,X,only){
   const draw=()=>{const q=qs[i],skey=`sim:${d.sim}:${practice?"p":"s"}:${q.id}`;
     root.innerHTML=`${topbar()}<section class="panel stack"><div class="row between"><b>${esc(d.title)}${practice?" · תרגול":""}</b><span class="pill xp" id="hsclock"></span></div>
       <div class="dots">${qs.map((x,k)=>`<i class="${k===i?"cur":hAnswered(x,ans[x.id])?"ans":""}" data-go="${k}" style="cursor:pointer;${flag.has(x.id)?"outline:2px solid var(--bad)":""}"></i>`).join("")}</div>
-      ${hPassages(q.p,act)}<p class="qtext">${q.qn?q.qn:`${q.num||i+1}. ${hT(q.q)}`}</p>${hQPic(q)}${HD&&HD.math?`<div class="row" style="justify-content:flex-start"><button class="btn ghost" id="hscr" style="padding:4px 12px;min-height:0;font-size:.9rem">${(SCR[skey]||{}).open?"✖️ לסגור טיוטה":"📝 טיוטה"}</button></div><div id="hscrhost"></div>`:""}
-      ${q.type==="mc"?`<div class="opts">${opts[q.id].map((t,k)=>`<button class="opt${ans[q.id]===t?" sel":""}" data-t="${k}">${q.nok?"":`<span class="k">${(q.en?"abcd":"אבגד")[k]}</span>`}${hT(t)}</button>`).join("")}</div>`
+      ${hPassages(q.p,act)}<p class="qtext">${q.qn?q.qn:`${q.num||i+1}. ${hT(q.q)}`}</p>${hQPic(q)}${HD&&HD.math&&gScr(q)?`<div class="row" style="justify-content:flex-start"><button class="btn ghost" id="hscr" style="padding:4px 12px;min-height:0;font-size:.9rem">${(SCR[skey]||{}).open?"✖️ לסגור טיוטה":"📝 טיוטה"}</button></div><div id="hscrhost"></div>`:""}
+      ${q.type==="mc"?`<div class="opts${q.keep&&!q.en?mOptCls(q):""}">${opts[q.id].map((t,k)=>`<button class="opt${ans[q.id]===t?" sel":""}" data-t="${k}">${q.nok?"":`<span class="k">${(q.en?"abcd":LETS)[k]}</span>`}${q.keep&&mOptPic(q,k)||hT(t)}</button>`).join("")}</div>`
         :q.type==="open"?`<textarea class="input" id="hsta" rows="${q.long?10:5}" style="min-height:${q.long?240:120}px" placeholder="${q.long?"כתבו כאן את המכתב":HD.ph||"טענה, ראיה מהטקסט והסבר"}">${esc(ans[q.id]||"")}</textarea>`:hTypeUI(q,ans[q.id],opts[q.id])}
       <button class="idk" id="hflag">${flag.has(q.id)?"🚩 מסומנת לחזרה – לבטל":"🏳️ סמן לחזרה"}</button>
       <div class="row between"><button class="btn ghost" id="hb" ${i?"":"disabled"}>→ הקודמת</button><button class="btn primary" id="hn">${i<qs.length-1?"הבאה ←":"לסיכום לפני הגשה ←"}</button></div></section>`;
@@ -24920,11 +25021,25 @@ function litOpen(k){const L=COURSE.LIT,N=L.OWNER_OPEN,q=L.OPEN[k],o=HP().open[q.
    ============================================================ */
 /* math inside Hebrew text: every run of numbers and signs is isolated left-to-right, [3/4] and [2 3/4] become stacked fractions */
 function mFmt(t){return mFmt0(t).replace(/(?<![A-Za-z])([A-D]{1,4})(?![A-Za-z])/g,`<bdi dir="ltr" class="mxp">$1</bdi>`)}   // vertex names (AB, ABCD) stay isolated
-function mFmt0(t){return esc(t).replace(/[\da-c(\[][\da-c,.\s×÷+−=()\[\]\/≈<>?]*[\da-c)\]?]/g,m=>{if(/^\d+$/.test(m))return m;let pre="",post="";const c=(x,ch)=>(x.split(ch).length-1);
+function mFmt0(t){return esc(t).replace(/[\da-c(\[](?:[\da-c,.\s×÷+−=()\[\]\/≈<>?]| : )*[\da-c)\]?]/g,m=>{if(/^\d+$/.test(m))return m;
+    if(/[\d)\]][.?] [\d(\[]/.test(m))return m.split(/(?<=[\d)\]][.?]) (?=[\d(\[])/).map(mFmt0).join(" ");   // "= 14. 14 : 2 = 7": two sentences, each one a run of its own
+    if(m.includes("=")&&m.includes(", ")&&(HD&&HD.gifted||m.length>30))return m.split(/, (?=\S)/).map(mFmt0).join(", ");   // a list of exercises: each one is a run of its own, so the line can break between them
+    let pre="",post="";const c=(x,ch)=>(x.split(ch).length-1);
     if(/[\d)\]]\?$/.test(m)){post="?";m=m.slice(0,-1)}   // a question mark that ends the sentence stays outside
     while(m.endsWith(")")&&c(m,")")>c(m,"(")){post=")"+post;m=m.slice(0,-1).trimEnd()}while(m.startsWith("(")&&c(m,"(")>c(m,")")){pre+="(";m=m.slice(1)}
     if(/^[a-c]$/.test(m))return m;return `${pre}<bdi dir="ltr" class="mxp">${m}</bdi>${post}`}).replace(/\[(\d+) (\d+)\/(\d+)\]/g,(_,w,n,d)=>`<span class="mfr">${w}<span class="fr"><b>${n}</b><i>${d}</i></span></span>`).replace(/\[(\d+|\?)\/(\d+|\?)\]/g,(_,n,d)=>`<span class="fr"><b>${n}</b><i>${d}</i></span>`)}
-function mPic(q){return `${q.img?`<div class="gpic"><img src="${q.img}" alt="השאלה בתמונה" loading="lazy"></div>`:""}${q.svg||""}${q.vert?`<div class="mvert"><div>${esc(q.vert[0])}</div><div>${esc(q.vert[2])} ${esc(q.vert[1])}</div></div>`:""}${q.x?`<div class="mx"${/[א-ת]/.test(q.x)?' style="direction:rtl;white-space:pre-wrap"':""}>${mFmt(q.x)}</div>`:""}`}
+function mPic(q){return `${q.img?`<div class="gpic"><img src="${q.img}" alt="השאלה בתמונה"${/^blob:/.test(q.img)?"":' loading="lazy"'}></div>`:""}${q.svg||""}${q.vert?`<div class="mvert"><div>${esc(q.vert[0])}</div><div>${esc(q.vert[2])} ${esc(q.vert[1])}</div></div>`:""}${q.x?mX(q.x):""}`}
+/* an expression on its own line. Gifted stage B also has a row of boxes ("seq:1,3,5,___"), pairs, a table, a few numbers, and word analogies ("a : b    c : ___") */
+function mX(x){const c=t=>{t=t.trim();return /^_+$/.test(t)?`<span class="gq">?</span>`:`<span>${mFmt(t)}</span>`},m=/^(seq|pairs|table|nums):(.*)$/.exec(x),an=/^(.+?) : (.+?) {4}(.+?) : (.+)$/.exec(x);
+  if(m){const R=m[2].split(";").map(r=>r.split(",").map(c)),box=r=>`<div class="gbx${r.length>5?" sm":""}">${r.join("")}</div>`;
+    return m[1]==="table"?`<div class="gtb" dir="ltr" style="grid-template-columns:repeat(${R[0].length},auto)">${R.flat().join("")}</div>`:m[1]==="pairs"?`<div class="gprs" dir="ltr">${R.map(box).join("")}</div>`:`<div dir="ltr">${box(R.flat())}</div>`}
+  if(an)return `<div class="ganl">${[[an[1],an[2]],[an[3],an[4]]].map(([a,b])=>`<div>${c(a)}<i>:</i>${c(b)}</div>`).join("")}</div>`;
+  return `<div class="mx"${/[א-ת]/.test(x)?' style="direction:rtl;white-space:pre-wrap"':""}>${HD&&HD.gifted?mFmt(x).replace(/_{2,}/g,`<span class="gq">?</span>`):mFmt(x)}</div>`}
+/* the options of a choice question: words, pictures (oi: image files, os: our own drawings) or only letters (the pictures are in the question) */
+const LETS="אבגדהו",mOptCls=q=>q.oi||q.os?" gopts":q.o.every(o=>/^[א-ו]$/.test(o))?" glet":"";
+const mOptPic=(q,j)=>q.oi?`<img src="${q.oi[j]}" alt="תשובה ${LETS[j]}">`:q.os?q.os[j]:"";
+const mOptIn=(q,j,t)=>`<span class="k">${LETS[j]}</span>${mOptPic(q,j)||mFmt(t)}`;
+const mAnsPic=(q,a)=>{const j=q.o.indexOf(a);return q.oi||q.os?`<span class="gans"><b>${LETS[j]}</b>${mOptPic(q,j)}</span>`:""};
 /* column work (כפל במאונך / חיבור וחיסור במאונך): rows of digits aligned to the right, carries small above, revealed step by step */
 function mColumns(rows,width){return `<div class="mcol" dir="ltr">${rows.map(r=>`<div class="mrow${r.line?" mline":""}${r.small?" msmall":""}${r.dim?" mdim":""}">${Array.from({length:width},(_,k)=>{const c=(r.t||"").padStart(width," ")[k];return `<span>${c===" "?"":esc(c)}</span>`}).join("")}${r.note?`<em dir="rtl">${mFmt(r.note)}</em>`:""}</div>`).join("")}</div>`}
 function mWork(w,shown){
@@ -25031,28 +25146,110 @@ function scrDraw(body,S,fs){
 /* lesson: points + a worked example, step by step */
 function mLesson(n,topic,back){const L=HD.L[topic];let shown=0;
   const draw=()=>{root.innerHTML=hShell(n,null,`<span class="pill primary" style="align-self:flex-start">📖 הסבר: ${esc(L.title||HD.TITLES[topic])}</span><ul class="points">${L.pts.map(t=>`<li><span>${mFmt(t)}</span></li>`).join("")}</ul>
-      <div class="check"><span class="lbl">דוגמה פתורה</span>${L.ex.work?mWork(L.ex.work,shown):/[א-ת]/.test(L.ex.x)?`<p class="qtext" style="text-align:center">${mFmt(L.ex.x)}</p>`:`<div class="mx">${mFmt(L.ex.x)}</div>`}${L.ex.svg||""}
+      <div class="check"><span class="lbl">דוגמה פתורה</span>${L.ex.work?mWork(L.ex.work,shown):/[א-ת]/.test(L.ex.x)&&!/^(seq|pairs|table|nums):| {4}/.test(L.ex.x)?`<p class="qtext" style="text-align:center">${mFmt(L.ex.x)}</p>`:mX(L.ex.x)}${L.ex.svg||""}
         <ol class="msteps">${L.ex.steps.slice(0,shown).map((t,k)=>`<li><b>שלב ${["ראשון","שני","שלישי","רביעי","חמישי","שישי"][k]}:</b> ${mFmt(t)}</li>`).join("")}</ol>
-        ${shown<L.ex.steps.length?`<button class="btn ghost" id="mstep">${shown?"השלב הבא ←":"להראות את הפתרון שלב אחרי שלב ←"}</button>`:`<div class="fb good"><b>התשובה: ${mFmt(L.ex.a)}</b></div>`}</div>
-      <div class="row between"><span></span><button class="btn primary" id="hn">חזרה לתרגילים ←</button></div>`);
+        ${shown<L.ex.steps.length?`<button class="btn ghost" id="mstep">${shown?"השלב הבא ←":"להראות את הפתרון שלב אחרי שלב ←"}</button>`:`<div class="fb good"><b>התשובה: ${mFmt(L.ex.a)}</b>${L.ex.asvg?`<span class="gans">${L.ex.asvg}</span>`:""}</div>`}</div>
+      <div class="row between"><span></span><button class="btn primary" id="hn">${HD.gifted?"חזרה לשאלות":"חזרה לתרגילים"} ←</button></div>`);
     bindNav();hTick();const st=document.getElementById("mstep");if(st)st.onclick=()=>{shown++;draw()};
     document.getElementById("hn").onclick=()=>back?back():mLearn(n)};draw()}
 /* a practice sheet: one page, an exercise from every topic; each exercise has its own answer box, a hint on a mistake (never the answer),
    "another exercise" after 2 tries, and "📖 הסבר" (the topic's explanation, then back to the same exercise). Done = every exercise solved. */
 function mLearn(n){const d=hDay(n);return mSheet(n,d.list,null)}
-/* gifted stage B (grade ב): a day = 📖 learning (our own examples, solved step by step after the child answers) → ✏️ the daily quiz (mSheet) */
-function gDay(n,step){const d=hDay(n),rec=HP().days[n]||(HP().days[n]={});
-  if(step==="quiz")return mSheet(n,d.list,`<div class="hsteps"><span>📖 לומדים</span><i>←</i><span class="on">✏️ בוחן יומי</span></div><p class="small muted" style="margin:0">שאלה או שתיים מכל נושא. טעיתם? יש רמז, ואפשר לנסות שוב. לא בטוחים איך? לוחצים על <b>📖 הסבר</b>.</p>`);
-  const ld=rec.ld||(rec.ld={}),wrong={};
-  root.innerHTML=hShell(n,"learn",`<p class="small muted" style="margin:0">לפני הבוחן – כמה דוגמאות. נסו לפתור, ואחר כך תראו איך פותרים שלב אחרי שלב.</p>${d.learn.map((_,k)=>`<div class="mcard" id="gl${k}"></div>`).join("")}
+/* ============================================================
+   GIFTED STAGE B (grade ב, locked): 100 days, each = 📖 learning (our own examples, solved step by step after the child answers) → ✏️ a daily quiz
+   (mSheet: 1–2 questions of every kind), 5 simulations (hSim), and 🔁 the questions that were wrong at first. Content: content/gifted-g2b
+   (encrypted files g2b/*.bin; g2bLoad fills HD with the days and questions, g2bPack brings the pictures of ten days).
+   ============================================================ */
+const gScr=q=>!HD.gifted||["numseq","numshape","calc","muldiv","conv","word","fracw"].includes(q.topic);   // scratch paper only where there is something to calculate
+let G2B_ST="",G2B_K=null,G2B_AGAIN=false;const G2B_P={},G2B_OK=new Set();   // state of opening: "" / load / net / key; packs asked for / ready
+async function g2bGet(f){const r=await fetch(HD.path+f+"?v="+HD.ver).catch(()=>null);if(!r||!r.ok)throw new Error("net");const b=new Uint8Array(await r.arrayBuffer());
+  try{return new Uint8Array(await crypto.subtle.decrypt({name:"AES-GCM",iv:b.subarray(0,12)},G2B_K,b.subarray(12)))}catch(e){throw new Error("key")}}
+async function g2bLoad(){
+  if(G2B_ST==="load"||HD.ready)return;G2B_ST="load";const hex=courseKey(me.id,HD.locked)||"";
+  try{G2B_K=await crypto.subtle.importKey("raw",new Uint8Array((hex.match(/../g)||[]).map(x=>parseInt(x,16))),"AES-GCM",false,["decrypt"]).catch(()=>{throw new Error("key")});
+    const z=await g2bGet("m.bin"),D=JSON.parse(await new Response(new Blob([z]).stream().pipeThrough(new DecompressionStream("gzip"))).text());
+    const pic=v=>v?`<div class="gpic">${v}</div>`:"",O=x=>x.o||[...LETS.slice(0,x.n)];
+    const Q=Object.fromEntries(Object.entries(D.Q).map(([id,x])=>{const o=O(x);return [id,{id,type:"mc",keep:true,topic:x.t,dim:x.d,q:x.q,x:x.x,svg:pic(x.s),os:x.os,im:x.im,ois:x.oi,o,right:o[x.r],e:x.e,hint:D.HINT[x.t],u:x.u}]}));
+    Object.assign(HD,{TITLES:D.TITLES,HINT:D.HINT,dims:D.DIMS,L:D.L});
+    D.days.forEach((d,i)=>Object.assign(HD.days[i],{title:d.t,learn:d.l.map(x=>{const o=O(x);return {topic:x.t,q:x.q,x:x.x,svg:pic(x.s),os:x.os,o,right:o[x.r],how:x.h}}),list:d.q.map(id=>({topic:Q[id].topic,q:Q[id]}))}));
+    HD.exams=Object.fromEntries(Object.entries(D.exams).map(([k,e])=>[k,{title:e.t,label:"⏱ סימולציה · מחוננים שלב ב׳",minutes:e.m,after:e.a,passages:[],questions:e.q.map(id=>Q[id]),
+      intro:"כמו במבחן: שאלות מכל הסוגים, בלי רמזים ובלי הסברים. לא יודעים? מסמנים את השאלה, ממשיכים, וחוזרים אליה בסוף."}]));
+    HD.ready=true;G2B_ST=""}
+  catch(e){G2B_ST=e.message==="key"?"key":"net";
+    if(G2B_ST==="key"&&!G2B_AGAIN&&LIVE_ON){G2B_AGAIN=true;const adm=!!ADM(),k=await rpc("course_key",{p_id:me.id,p_course:HD.locked,...(adm?{p_code:ADM()}:{})});   // the saved key does not fit: ask the server once
+      if(k&&k!==hex){setCourseKey(me.id,HD.locked,k,adm);G2B_ST="";return g2bLoad()}}}
+  if(SCREEN==="home")home()}
+/* the pictures of days 1–10, 11–20 … */
+const gPackOf=n=>Math.ceil(n/10);
+function g2bPack(n){const p=gPackOf(n);return G2B_P[p]||(G2B_P[p]=g2bGet(`p${p}.bin`).then(b=>{const h=new DataView(b.buffer,b.byteOffset).getUint32(0,true),H=JSON.parse(new TextDecoder().decode(b.subarray(4,4+h))),U={};
+    for(const [k,[o,l,t]] of Object.entries(H))U[k]=URL.createObjectURL(new Blob([b.subarray(4+h+o,4+h+o+l)],{type:t}));
+    HD.days.slice((p-1)*10,p*10).forEach(d=>d.list.forEach(({q})=>{if(q.im)q.img=U[q.im];if(q.ois)q.oi=q.ois.map(x=>U[x])}));G2B_OK.add(p)}).catch(e=>{delete G2B_P[p];throw e}))}
+/* draw a screen that needs pictures: at once when they are here, else after a short "loading" */
+let G_AT=0;
+function gWith(days,n,draw){const at=++G_AT,need=[...new Set(days.map(gPackOf))].filter(p=>!G2B_OK.has(p));if(!need.length)return draw();
+  const wait=bad=>{root.innerHTML=hShell(n,null,bad?`<div class="fb bad" style="display:block">לא הצלחנו לטעון את התמונות. בדקו שיש אינטרנט.<div class="actions"><button class="btn primary" id="gAgain">↺ לנסות שוב</button></div></div>`:`<p class="muted" style="text-align:center;padding:24px 0">🧩 טוענים את השאלות…</p>`);bindNav();
+    const a=document.getElementById("gAgain");if(a)a.onclick=()=>gWith(days,n,draw)};
+  wait(false);Promise.all(need.map(p=>g2bPack((p-1)*10+1))).then(()=>{if(at===G_AT&&SCREEN==="hday")draw()}).catch(()=>{if(at===G_AT&&SCREEN==="hday")wait(true)})}
+const gTabs=step=>`<div class="tabs" role="tablist" style="margin:0"><button role="tab" aria-selected="${step==="learn"}" data-gs="learn">📖 לומדים</button><button role="tab" aria-selected="${step==="quiz"}" data-gs="quiz">✏️ בוחן יומי</button></div>`;
+const gBindTabs=n=>root.querySelectorAll("[data-gs]").forEach(b=>b.onclick=()=>{scrollTo(0,0);gDay(n,b.dataset.gs)});
+function gDay(n,step,at){const d=hDay(n),rec=HP().days[n]||(HP().days[n]={}),ld=rec.ld||(rec.ld={}),wrong={};
+  if(!step)step=rec.done||rec.ws&&Object.keys(rec.ws).length||d.learn.every((_,k)=>ld[k])?"quiz":"learn";
+  if(step==="quiz")return gWith([n],n,()=>mSheet(n,d.list,`${gTabs("quiz")}<p class="small muted" style="margin:0">שאלה או שתיים מכל סוג. טעיתם? יש רמז, ואפשר לנסות שוב. לא בטוחים איך פותרים? לוחצים על <b>📖 הסבר</b>.</p>`,at));
+  G_AT++;g2bPack(n).catch(()=>{});   // the quiz pictures load while the child is learning
+  root.innerHTML=hShell(n,null,`${gTabs("learn")}<p class="small muted" style="margin:0">לפני הבוחן – ${d.learn.length} דוגמאות. מנסים לפתור לבד, ואז רואים איך פותרים שלב אחרי שלב.</p>${d.learn.map((_,k)=>`<div class="mcard" id="gl${k}"></div>`).join("")}
     <div class="row between"><span></span><button class="btn primary" id="gq">לבוחן היומי ←</button></div>`);
-  bindNav();hTick();document.getElementById("gq").onclick=()=>{scrollTo(0,0);gDay(n,"quiz")};
+  bindNav();hTick();gBindTabs(n);document.getElementById("gq").onclick=()=>{scrollTo(0,0);gDay(n,"quiz")};
   const card=k=>{const x=d.learn[k],el=document.getElementById("gl"+k),ok=ld[k],w=wrong[k]||new Set();
-    el.innerHTML=`<span class="small" style="font-weight:800;color:var(--primary)">דוגמה ${k+1} · ${esc(HD.TITLES[x.topic])}</span><p class="qtext" style="margin:6px 0">${mFmt(x.q)}</p>${x.svg?`<div class="gpic">${x.svg}</div>`:""}${x.x?`<div class="mx"${/[א-ת]/.test(x.x)?' style="direction:rtl;white-space:pre-wrap"':""}>${mFmt(x.x)}</div>`:""}
-      <div class="opts${x.os?" gopts":""}">${x.o.map((o,j)=>`<button class="opt${ok&&o===x.right?" right":w.has(j)?" wrong":""}" data-go="${j}" ${ok||w.has(j)?"disabled":""}><span class="k">${"אבגדהו"[j]}</span>${x.os?x.os[j]:mFmt(o)}</button>`).join("")}</div>
+    el.innerHTML=`<span class="small" style="font-weight:800;color:var(--primary)">דוגמה ${k+1} · ${esc(HD.TITLES[x.topic])}</span>
+      <details class="fold gtip" ${n<=10&&!ok?"open":""}><summary class="small"><b>📖 איך ניגשים לשאלה כזאת?</b></summary><ul class="points">${HD.L[x.topic].pts.map(t=>`<li><span>${mFmt(t)}</span></li>`).join("")}</ul></details>
+      <p class="qtext" style="margin:6px 0">${mFmt(x.q)}</p>${mPic(x)}
+      <div class="opts${mOptCls(x)}">${x.o.map((o,j)=>`<button class="opt${ok&&o===x.right?" right":w.has(j)?" wrong":""}" data-go="${j}" ${ok||w.has(j)?"disabled":""}>${mOptIn(x,j,o)}</button>`).join("")}</div>
       ${ok?`<div class="fb good" style="display:block"><b>✓ נכון! ככה פותרים:</b><ol class="msteps">${x.how.map((t,i)=>`<li><b>שלב ${["ראשון","שני","שלישי","רביעי","חמישי"][i]}:</b> ${mFmt(t)}</li>`).join("")}</ol></div>`:w.size?`<div class="fb bad" style="display:block">לא מדויק – נסו שוב.<span class="ex">💡 ${esc(HD.HINT[x.topic])}</span></div>`:""}`;
     el.querySelectorAll("[data-go]").forEach(b=>b.onclick=()=>{const j=+b.dataset.go;if(x.o[j]===x.right){ld[k]=1;save()}else{w.add(j);wrong[k]=w}card(k)})};
   d.learn.forEach((_,k)=>card(k))}
+/* the end of a daily quiz (or of "fix my mistakes") */
+function gEnd(n,el,ok,all){const fix=n==="fix",next=!fix&&HD.days[n],sim=fix?null:Object.entries(HD.exams).find(([k,e])=>e.after===hDoneCount()&&!HP().sims[k]);
+  el.innerHTML=`<div class="fb good" style="display:block;text-align:center"><b>🏆 ${fix?"תיקנת את כל השאלות!":`סיימת את יום ${n}!`}</b><br>${ok} מתוך ${all} נכונות כבר בניסיון הראשון.${!fix&&ok<all?"<br>השאלות שטעית בהן מחכות במסך הבית, ב<b>תיקון טעויות</b> 🔁":""}${sim?`<br>⏱ נפתחה ${esc(sim[1].title)} – במסך הבית.`:""}
+    <div class="actions" style="justify-content:center">${next?`<button class="btn primary" id="gnext">ליום ${n+1} ←</button>`:""}<button class="btn ${next?"ghost":"primary"}" data-nav="home">למסך הבית</button></div></div>`;bindNav();
+  const b=document.getElementById("gnext");if(b)b.onclick=()=>hGo(n+1)}
+/* 🔁 questions that were wrong at first: up to 10 at a time; one that is right on the first try leaves the list */
+const gMissed=()=>HD.days.flatMap(d=>{const ws=(HP().days[d.day]||{}).ws||{};return d.list.map((x,k)=>({...x,src:[d.day,k]})).filter((_,k)=>ws[k]&&ws[k].m&&!ws[k].f)});
+const gFixed=([d,k])=>{const w=((HP().days[d]||{}).ws||{})[k];if(w)w.f=1};
+function gFix(){const L=gMissed().slice(0,10);if(!L.length)return home();SCREEN="hday";scrollTo(0,0);HP().days.fix={ws:{}};
+  gWith(L.map(x=>x.src[0]),"fix",()=>mSheet("fix",L,`<p class="small muted" style="margin:0">אלה שאלות שטעית בהן בבחנים. מי שנפתרת נכון בניסיון הראשון יוצאת מהרשימה.</p>`))}
+/* the home of the course */
+const gExOpen=k=>!!HP().sims[k]||isParent()||!!ADM()||hDoneCount()>=HD.exams[k].after;
+function gNextStep(){const ex=Object.entries(HD.exams).find(([k,e])=>hDoneCount()>=e.after&&!HP().sims[k]);
+  if(ex)return {th:"⏱️",k:"נפתחה לך סימולציה",t:ex[1].title,s:`${ex[1].questions.length} שאלות · ${ex[1].minutes} דקות`,b:((HP().simDraft||{})[ex[0]]?"להמשיך":"להתחיל")+" ←",go:()=>{SCREEN="hday";scrollTo(0,0);hSimIntro(1,hExam(ex[0]))}};
+  const d=HD.days.find(x=>!hDone(x.day)&&hOpen(x.day));if(!d)return {th:"🏆",k:"סיימת את כל 100 הימים!",t:"כל הכבוד – עבודה מעולה",s:"אפשר לחזור לכל יום ולתרגל שוב"};
+  const r=HP().days[d.day]||{},st=Object.keys(r.ld||{}).length||Object.keys(r.ws||{}).length;
+  return {th:"🧩",k:`יום ${d.day} מתוך ${HD.days.length}`,t:d.title,s:`📖 לומדים, ואז ✏️ בוחן של ${d.list.length} שאלות`,b:(st?"להמשיך":"להתחיל")+" ←",go:()=>hGo(d.day)}}
+function gPlanHTML(){
+  if(!HD.ready){const err=G2B_ST==="net"||G2B_ST==="key";if(!err)setTimeout(g2bLoad,0);
+    return `<section class="panel stack" style="text-align:center"><div style="font-size:2.6rem">${err?"📡":"🧩"}</div><h2>${err?"החומר לא נטען":"פותחים את החומר…"}</h2><p class="muted">${G2B_ST==="key"?"אין אפשרות לפתוח את החומר במכשיר הזה. נסו שוב, ואם זה לא עוזר – כתבו לנו דרך 💡.":err?"בדקו שיש אינטרנט, ונסו שוב.":"זה לוקח כמה שניות."}</p>${err?`<button class="btn primary" id="gRetry" style="align-self:center">↺ לנסות שוב</button>`:""}</section>`}
+  const tile=d=>{const dn=hDone(d.day),op=hOpen(d.day),r=HP().days[d.day]||{},n=Object.values(r.ws||{}).filter(w=>w.st).length;
+    return `<button class="htile${dn?" hdone":""}" data-hday="${d.day}" ${op?"":"disabled"}><b>יום ${d.day}</b><span class="small muted">${esc(d.title)}</span><span class="small">${dn?"✅ הושלם":n?`✏️ ${n}/${d.list.length} שאלות`:op?"▶ פתוח":"🔒"}</span></button>`};
+  const done=HD.days.filter(d=>hDone(d.day)),rest=HD.days.filter(d=>!hDone(d.day)),near=rest.slice(0,6),far=rest.slice(6),miss=gMissed().length,T={};let fo=false;try{fo=sessionStorage.getItem("hfold")==="1"}catch(e){}
+  HD.days.forEach(d=>{const ws=(HP().days[d.day]||{}).ws||{};d.list.forEach(({q},k)=>{const w=ws[k];if(!w||!w.st&&!w.m)return;const t=T[q.dim]||(T[q.dim]=[0,0]);t[1]++;if(w.st===1)t[0]++})});
+  const U=ADM()?HD.days.flatMap(d=>d.list.map(({q},k)=>[d.day,k,q])).filter(x=>x[2].u):[];
+  return `<section class="panel stack"><div class="row between"><h2>🗺️ 100 הימים שלי</h2><span class="pill xp">יום אחרי יום, בקצב שלך</span></div>
+    <div class="row"><span class="pill good">✅ ${done.length}/${HD.days.length}</span><span class="pill">🔥 רצף ${hStreak()}</span></div>
+    ${done.length?`<details class="hfold" id="hfold" ${fo?"open":""}><summary>✅ ${done.length===1?"יום אחד הושלם":done.length+" ימים הושלמו"}<span class="hfoldb">${fo?"▴ לסגור":"▾ להציג"}</span></summary><div class="hmap">${done.map(tile).join("")}</div></details>`:""}
+    <div class="hmap">${near.map(tile).join("")}</div>
+    ${far.length?`<details class="hfold gfar"><summary>${isParent()||ADM()?"📅":"🔒"} עוד ${far.length===1?"יום אחד":far.length+" ימים"}<span class="hfoldb">▾ להציג</span></summary><div class="hmap">${far.map(tile).join("")}</div></details>`:""}
+    <p class="small muted" style="margin:0">כשמסיימים יום, היום הבא נפתח מיד. אפשר לעשות גם שני ימים ברצף, וכך להספיק הכול לפני המבחן במרץ.</p></section>
+  ${miss?`<section class="panel row between" style="flex-wrap:nowrap;gap:10px"><span><b>🔁 תיקון טעויות</b><br><span class="small muted">${miss===1?"שאלה אחת מחכה":miss+" שאלות מחכות"} לניסיון נוסף</span></span><button class="btn primary" id="gfix">לתקן ←</button></section>`:""}
+  <section class="panel stack" id="hexams" style="border:2px solid var(--xp)"><h2>⏱ סימולציות</h2>
+    <p class="small muted" style="margin:0">מבחנים לתרגול עם שעון, מכל סוגי השאלות. כל השאלות חדשות. בסוף רואים ציון לכל נושא ואת התשובות, ואפשר לתקן טעויות.</p>
+    <div class="hsims">${Object.entries(HD.exams).map(([k,e])=>{const r=HP().sims[k],dr=(HP().simDraft||{})[k],op=gExOpen(k);
+      return `<button class="htile hsim" data-hex="${k}" ${op?"":"disabled"}><b>${esc(e.title)}</b><span class="small muted">${e.questions.length} שאלות · ${e.minutes} דקות</span><span class="small">${r?`✅ ${r.total}%`:dr?"⏸ להמשיך":op?"▶ להתחיל":`🔒 אחרי יום ${e.after}`}</span></button>`}).join("")}</div></section>
+  ${Object.values(T).reduce((a,t)=>a+t[1],0)>=24?`<section class="panel stack"><h2>📊 איך הולך בכל נושא</h2><p class="small muted" style="margin:0">כמה שאלות נפתרו נכון כבר בניסיון הראשון.</p>${Object.keys(HD.dims).filter(k=>T[k]).map(k=>{const v=Math.round(T[k][0]/T[k][1]*100);return `<div><div class="row between" style="flex-wrap:nowrap;gap:8px"><span class="small">${HD.dims[k]}</span><b class="num small">${T[k][0]}/${T[k][1]}</b></div><div class="bar"><i style="width:${v}%"></i></div></div>`}).join("")}</section>`:""}
+  ${U.length?`<section class="panel stack" style="border:2px dashed var(--bad)"><h2>⚠️ שאלות לבדיקה</h2><p class="small muted" style="margin:0">מופיע רק למי שמחובר כמנהל. ב־${U.length} השאלות האלה התשובה לא חד־משמעית. לחיצה פותחת את השאלה, עם התשובה שסומנה ומה הספק.</p><div class="row" style="gap:6px;flex-wrap:wrap">${U.map(([d,k,q])=>`<button class="btn ghost" data-gu="${d}:${k}" style="min-height:0;padding:5px 12px;font-size:.88rem">יום ${d} · שאלה ${k+1} · ${esc(HD.dims[q.dim])}</button>`).join("")}</div></section>`:""}`}
+function gBindPlan(){const r=document.getElementById("gRetry");if(r)r.onclick=()=>{G2B_ST="";G2B_AGAIN=false;home()};
+  const f=document.getElementById("gfix");if(f)f.onclick=gFix;
+  const x=root.querySelector(".gfar");if(x)x.ontoggle=()=>{x.querySelector(".hfoldb").textContent=x.open?"▴ לסגור":"▾ להציג"};
+  root.querySelectorAll("[data-gu]").forEach(b=>b.onclick=()=>{const [d,k]=b.dataset.gu.split(":").map(Number);SCREEN="hday";gDay(d,"quiz",k)});
+  if(HD.ready){const nx=HD.days.find(d=>!hDone(d.day));if(nx)g2bPack(nx.day).catch(()=>{})}}
 function mSheet(n,list,intro,scrollTo_){
   const rec=HP().days[n]||(HP().days[n]={}),ws=rec.ws||(rec.ws={}),tries={};
   const idh=[...String(me&&me.id||"x")].reduce((a,c)=>(a*31+c.charCodeAt(0))>>>0,7);
@@ -25063,19 +25260,20 @@ function mSheet(n,list,intro,scrollTo_){
     <div class="row between"><span class="pill good" id="msc"></span><details class="fold" style="padding:0 12px"><summary class="small"><b>📚 כל ההסברים</b></summary><div class="stack" style="gap:6px;padding-bottom:10px">${topics.map(t=>`<button class="btn ghost" data-lt="${t}">${esc((HD.L[t]||{}).title||HD.TITLES[t])}</button>`).join("")}</div></details></div>
     <div class="bar"><i id="mbar"></i></div>
     ${list.map((_,k)=>`<div class="mcard" id="mc${k}"></div>`).join("")}<div id="mend"></div>`);
-  bindNav();hTick();
-  const score=()=>{const s=solved();document.getElementById("msc").textContent=`✅ ${s}/${list.length} תרגילים`;document.getElementById("mbar").style.width=(s/list.length*100)+"%";
+  bindNav();hTick();if(HD.gifted)gBindTabs(n);
+  const score=()=>{const s=solved();document.getElementById("msc").textContent=`✅ ${s}/${list.length} ${HD.gifted?"שאלות":"תרגילים"}`;document.getElementById("mbar").style.width=(s/list.length*100)+"%";
     const end=document.getElementById("mend");
     if(s===list.length){if(!hDone(n)){hMarkDone(n);confetti()}else save();
+      if(HD.gifted){gEnd(n,end,first(),list.length);return}
       end.innerHTML=`<div class="fb good" style="display:block;text-align:center"><b>🏆 סיימת את הדף!</b><br>${first()} מתוך ${list.length} נכונים כבר בניסיון הראשון.${first()<list.length?` הנושאים שטעית בהם יחזרו ב${HD.free?"דפי":"ימי"} החיזוק.`:""}<div class="actions" style="justify-content:center"><button class="btn primary" data-nav="home">למפה ←</button></div></div>`;bindNav()}
     else end.innerHTML=""};
   const lesson=(t,k)=>{scrollTo(0,0);mLesson(n,t,()=>mSheet(n,list,intro,k))};
   root.querySelectorAll("[data-lt]").forEach(b=>b.onclick=()=>lesson(b.dataset.lt,null));
   const card=k=>{const el=document.getElementById("mc"+k),q=qs[k],st=ws[k]&&ws[k].st,t=tries[k]||0;
-    el.innerHTML=`<div class="row between" style="flex-wrap:nowrap"><span class="small" style="font-weight:800;color:var(--primary)">${k+1}. ${esc(q.num||HD.TITLES[q.topic])}${list[k].level===2?" · ⭐ אתגר":""}</span><span class="row" style="gap:6px;flex-wrap:nowrap">${st?"":`<button class="btn ghost" data-scr style="padding:4px 10px;min-height:0;font-size:.85rem">${SCR[skey(k)]&&SCR[skey(k)].open?"✖️ לסגור טיוטה":"📝 טיוטה"}</button>`}<button class="btn ghost" data-les style="padding:4px 10px;min-height:0;font-size:.85rem">📖 הסבר</button></span></div>
-      <p class="qtext" style="margin:6px 0">${mFmt(q.q)}</p>${mPic(q)}<div data-scrhost></div>
-      ${st?`<div class="fb good" style="display:block">✓ ${st===1?"נכון!":"נכון – אחרי תיקון"}${ws[k].dd?`<span class="ex">💡 מספר עשרוני זה נכון. בשאלות של שברים כותבים בדרך כלל מספר מעורב: ${mFmt(HD.answerText(q))}</span>`:""}<span class="ex">${mFmt(q.e||"")}</span>${q.work?`<div style="margin-top:6px">${mWork(q.work,9)}</div>`:""}</div>`
-        :`${q.type==="mc"?`<div class="opts${q.oi?" gopts":q.o.every(o=>/^[א-ו]$/.test(o))?" glet":""}">${q.o.map((o,j)=>`<button class="opt${(el._wrong||new Set()).has(j)?" wrong":""}" data-mo="${j}" ${(el._wrong||new Set()).has(j)?"disabled":""}><span class="k">${"אבגדהו"[j]}</span>${q.oi?`<img src="${q.oi[j]}" alt="תשובה ${"אבגדהו"[j]}" loading="lazy">`:mFmt(o)}</button>`).join("")}</div>`
+    el.innerHTML=`<div class="row between" style="flex-wrap:nowrap"><span class="small" style="font-weight:800;color:var(--primary)">${k+1}. ${esc(q.num||HD.TITLES[q.topic])}${list[k].level===2?" · ⭐ אתגר":""}</span><span class="row" style="gap:6px;flex-wrap:nowrap">${st||!gScr(q)?"":`<button class="btn ghost" data-scr style="padding:4px 10px;min-height:0;font-size:.85rem">${SCR[skey(k)]&&SCR[skey(k)].open?"✖️ לסגור טיוטה":"📝 טיוטה"}</button>`}<button class="btn ghost" data-les style="padding:4px 10px;min-height:0;font-size:.85rem">📖 הסבר</button></span></div>
+      <p class="qtext" style="margin:6px 0">${mFmt(q.q)}</p>${mPic(q)}${q.u&&ADM()?`<div class="fb bad" style="display:block">⚠️ לבדיקת המנהל (הילדים לא רואים): סימנתי תשובה ${LETS[q.o.indexOf(q.right)]}. ${esc(q.u)}</div>`:""}<div data-scrhost></div>
+      ${st?`<div class="fb good" style="display:block">✓ ${st===1?"נכון!":"נכון – אחרי תיקון"}${HD.gifted?mAnsPic(q,q.right)||` <b>${LETS[q.o.indexOf(q.right)]}${/^[א-ו]$/.test(q.right)?"":". "+mFmt(q.right)}</b>`:""}${ws[k].dd?`<span class="ex">💡 מספר עשרוני זה נכון. בשאלות של שברים כותבים בדרך כלל מספר מעורב: ${mFmt(HD.answerText(q))}</span>`:""}<span class="ex">${mFmt(q.e||"")}</span>${q.work?`<div style="margin-top:6px">${mWork(q.work,9)}</div>`:""}</div>`
+        :`${q.type==="mc"?`<div class="opts${mOptCls(q)}">${q.o.map((o,j)=>`<button class="opt${(el._wrong||new Set()).has(j)?" wrong":""}" data-mo="${j}" ${(el._wrong||new Set()).has(j)?"disabled":""}>${mOptIn(q,j,o)}</button>`).join("")}</div>`
           :q.type==="fill"?`<div class="stack" style="gap:8px">${q.fields.map((f,j)=>`<label class="row" style="flex-wrap:nowrap;gap:8px;align-items:center"><span style="flex:0 0 40%">${esc(f.l)}</span><input class="input" data-mf="${j}" dir="ltr" autocomplete="off" inputmode="numeric" style="text-align:center"></label>`).join("")}</div><button class="btn primary block" data-chk>בדיקה ✓</button>`
           :`<div class="row" style="flex-wrap:nowrap;gap:8px"><input class="input" data-mi dir="ltr" autocomplete="off" inputmode="text" placeholder="התשובה" style="font-size:1.25rem;text-align:center;flex:1"><button class="btn primary" data-chk>בדיקה</button></div>${mTip(q)?`<p class="small muted" style="margin:4px 0 0">${mTip(q)}</p>`:""}`}
         ${t?`<div class="fb bad" style="display:block">לא מדויק – נסו שוב.<span class="ex">💡 ${mFmt(q.hint||"")}</span>${t>=2?`<div class="actions">${list[k].q?"":`<button class="btn ghost" data-again>🔄 תרגיל אחר מאותו סוג</button>`}<button class="btn ghost" data-les2>📖 להסבר</button></div>`:""}</div>`:""}`}`;
@@ -25084,7 +25282,7 @@ function mSheet(n,list,intro,scrollTo_){
     if(sb)sb.onclick=()=>{const S=SCR[sk]||(SCR[sk]=scrNew(q));S.open=!S.open;card(k)};
     const l2=el.querySelector("[data-les2]");if(l2)l2.onclick=()=>lesson(q.les||q.topic,k);
     if(st)return;
-    const answer=v=>{const missed=(ws[k]&&ws[k].m)||t>0;if(mCorrect(q,v)){ws[k]={v:(ws[k]&&ws[k].v)||0,st:missed?2:1,m:missed?1:0,...(!HD.dec&&typeof v==="string"&&v.includes(".")&&typeof q.a==="object"?{dd:1}:{})};save();card(k);score();return}
+    const answer=v=>{const missed=(ws[k]&&ws[k].m)||t>0;if(mCorrect(q,v)){if(list[k].src&&!missed)gFixed(list[k].src);ws[k]={v:(ws[k]&&ws[k].v)||0,st:missed?2:1,m:missed?1:0,...(!HD.dec&&typeof v==="string"&&v.includes(".")&&typeof q.a==="object"?{dd:1}:{})};save();card(k);score();return}
       if(t===0&&!(ws[k]&&ws[k].m))mMistake(q.topic);ws[k]={...(ws[k]||{v:0}),m:1};tries[k]=t+1;if(q.type==="mc"){el._wrong=el._wrong||new Set();el._wrong.add(q.o.indexOf(v))}save();card(k);el.querySelector("[data-mi],[data-mf]")?.focus({preventScroll:true})};
     el.querySelectorAll("[data-mo]").forEach(b=>b.onclick=()=>answer(q.o[+b.dataset.mo]));
     const chk=el.querySelector("[data-chk]"),inp=el.querySelector("[data-mi]");
@@ -25267,7 +25465,7 @@ const findHandle=o=>{const r=(LIVE||[]).find(x=>x.name===o.name&&x.cls===o.cls);
 /* ---------- sharing to the parent ---------- */
 function shareText(){
   const tok=makeToken(),m=meter(),b=P.exam.best;
-  return `🔬 ${me.name} (${me.cls}) · ${COURSE.brand||"מבחן ב"+COURSE.subject}\n📈 מד למידה: ${m}%\n${FREE?`🧮 דפים שסיימתי: ${hDoneCount()} מתוך ${HD.days.length}${b!=null?` · נכון בניסיון ראשון: ${b}%`:""}`:b!=null?`📝 ציון במבחן: ${b} (ניסיונות: ${P.exam.attempts})`:"📝 עוד לא נגשתי למבחן"}\n\n✅ התוצאה המאומתת:\n${APP_URL}#${tok}`;
+  return `🔬 ${me.name} (${me.cls}) · ${COURSE.brand||"מבחן ב"+COURSE.subject}\n📈 מד למידה: ${m}%\n${FREE?`${HD.gifted?"🧩 ימים":"🧮 דפים"} שסיימתי: ${hDoneCount()} מתוך ${HD.days.length}${b!=null?` · נכון בניסיון ראשון: ${b}%`:""}`:b!=null?`📝 ציון במבחן: ${b} (ניסיונות: ${P.exam.attempts})`:"📝 עוד לא נגשתי למבחן"}\n\n✅ התוצאה המאומתת:\n${APP_URL}#${tok}`;
 }
 /* the name/avatar pill on home opens this sheet: profile, duels, sending progress, switching child, adding a child */
 function profileSheet(){
