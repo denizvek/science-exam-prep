@@ -580,9 +580,9 @@ insert into public.duel_key (qid, answer, course) values
 on conflict (qid) do update set answer = excluded.answer, course = excluded.course;
 
 -- Grade ב (gifted-test preparation): grade_of() maps a class to its grade; duel_invite uses it and the course key 'ב:gifted'.
--- Only questions without a reading passage are in duel_key for grade ב (qids 2000+).
+-- Only questions without a reading passage are in duel_key for grade ב (qids 2000+). Grades with material: ב, ה, ו, ז (Dec 2026).
 create or replace function public.grade_of(p_cls text) returns text
-language sql immutable as $$ select case when left(p_cls, 1) in ('ב', 'ו') then left(p_cls, 1) else 'ה' end $$;
+language sql immutable as $$ select case when left(p_cls, 1) in ('ב', 'ו', 'ז') then left(p_cls, 1) else 'ה' end $$;
 insert into public.duel_key (qid, answer, course) values
 (2010, 'עצוב', 'ב:gifted'),
 (2011, 'במהירות', 'ב:gifted'),
@@ -1575,4 +1575,185 @@ insert into public.duel_key (qid, answer, course) values
 (5204, 'מעבר מים שבני אדם חפרו בין הים התיכון לים האדום', 'ה:geo'),
 (5205, 'לא נכון', 'ה:geo'),
 (5206, 'יבשת', 'ה:geo')
+on conflict (qid) do update set answer = excluded.answer, course = excluded.course;
+
+-- Grade ז (Dec 2026, literature): first_subject(grade) = the subject whose rows have the plain id ("<id>"); duel_invite uses it,
+-- so a grade-ז child's literature duels draw from duel_key.course = 'ז:lit'. A course without questions in duel_key has no duels.
+create or replace function public.first_subject(p_grade text) returns text
+language sql immutable as $$ select case p_grade when 'ב' then 'gifted' when 'ז' then 'lit' else 'science' end $$;
+revoke all on function public.first_subject(text) from public, anon, authenticated;
+
+create or replace function public.duel_invite(p_me text, p_handle text) returns json
+language plpgsql security definer set search_path to 'public' as $$
+declare me results%rowtype; them results%rowtype; new_id uuid; my_course text;
+begin
+  select * into me from results where id = left(p_me, 40);
+  if not found or me.is_parent then return json_build_object('ok', false, 'reason', 'not_kid'); end if;
+  -- courses whose questions all need a reading passage have no duels (grade ה · שפה)
+  if subject_of(me.id) = 'hebrew' then return json_build_object('ok', false, 'reason', 'no_duels'); end if;
+  select * into them from results where substr(md5('duel:' || id), 1, 12) = p_handle and not hidden and not is_parent;
+  if not found or them.id = me.id then return json_build_object('ok', false, 'reason', 'not_found'); end if;
+  if grade_of(me.cls) <> grade_of(them.cls) then return json_build_object('ok', false, 'reason', 'other_grade'); end if;
+  if coalesce(subject_of(me.id), '') <> coalesce(subject_of(them.id), '') then return json_build_object('ok', false, 'reason', 'other_grade'); end if;
+  my_course := case when grade_of(me.cls) = 'ב' then 'ב:gifted'
+                    else grade_of(me.cls) || ':' || coalesce(subject_of(me.id), first_subject(grade_of(me.cls))) end;
+  if not exists (select 1 from duel_key where course = my_course) then return json_build_object('ok', false, 'reason', 'no_duels'); end if;
+  if them.last_seen is null or them.last_seen < now() - interval '2 minutes' then return json_build_object('ok', false, 'reason', 'offline'); end if;
+  update duels set status = 'expired' where status = 'invited' and created_at < now() - interval '40 seconds' and (a_id in (me.id, them.id) or b_id in (me.id, them.id));
+  if exists (select 1 from duels where status in ('invited', 'active') and (a_id in (me.id, them.id) or b_id in (me.id, them.id))
+             and (status = 'invited' or greatest(coalesce(a_seen, created_at), coalesce(b_seen, created_at)) > now() - interval '30 seconds')) then
+    return json_build_object('ok', false, 'reason', 'busy');
+  end if;
+  insert into duels (a_id, b_id, a_name, b_name, a_av, b_av, a_cls, b_cls, qs, a_seen)
+    values (me.id, them.id, me.name, them.name, me.av, them.av, me.cls, them.cls,
+            array(select qid from duel_key where course = my_course order by random() limit 30), now())
+    returning id into new_id;
+  return json_build_object('ok', true, 'id', new_id);
+end $$;
+
+-- grade ז · ספרות (rows "<id>"): every question (mc and true/false), qids 6000+.
+-- Regenerate when the questions change: node content/lit-g7/tools/duel-key.mjs
+delete from public.duel_key where course = 'ז:lit';
+insert into public.duel_key (qid, answer, course) values
+(6000, 'או. הנרי', 'ז:lit'),
+(6001, 'בסוף, אחרי שעבר הזמן', 'ז:lit'),
+(6002, 'בסופים המפתיעים שלהם', 'ז:lit'),
+(6003, 'בפתח של חנות חשוכה לכלי עבודה', 'ז:lit'),
+(6004, 'קצת לפני עשר בלילה', 'ז:lit'),
+(6005, 'בודק אם הדלתות נעולות', 'ז:lit'),
+(6006, 'לפני חמש שנים', 'ז:lit'),
+(6007, 'ליד הגבה הימנית', 'ז:lit'),
+(6008, 'הגפרור שהוא מדליק', 'ז:lit'),
+(6009, 'בסיכת העניבה', 'ז:lit'),
+(6010, 'בוב בן 18 וג׳ימי בן 20', 'ז:lit'),
+(6011, 'למערב, כדי להתעשר', 'ז:lit'),
+(6012, 'הוא לא רצה לעזוב את ניו־יורק', 'ז:lit'),
+(6013, 'להיפגש שם שוב אחרי עשרים שנה', 'ז:lit'),
+(6014, 'אלף מילין', 'ז:lit'),
+(6015, 'הם התכתבו זמן קצר, ואז הקשר נותק', 'ז:lit'),
+(6016, 'לפחות חצי שעה', 'ז:lit'),
+(6017, 'ישר ונאמן, אבל עובד לאט', 'ז:lit'),
+(6018, 'כעשרים דקות אחרי שהשוטר הלך', 'ז:lit'),
+(6019, 'במעיל ארוך עם צווארון מורם', 'ז:lit'),
+(6020, 'הוא גבה קצת אחרי גיל עשרים', 'ז:lit'),
+(6021, 'שהוא עובד באחת ממחלקות העירייה', 'ז:lit'),
+(6022, 'ליד בית מרקחת מואר', 'ז:lit'),
+(6023, 'לפי צורת האף', 'ז:lit'),
+(6024, 'לבוב', 'ז:lit'),
+(6025, 'נכון', 'ז:lit'),
+(6026, 'בהתחלה הייתה יציבה, ובסוף רעדה קצת', 'ז:lit'),
+(6027, 'הוא ראה את פניו לאור הגפרור', 'ז:lit'),
+(6028, 'הוא לא היה מסוגל לעצור את החבר שלו', 'ז:lit'),
+(6029, 'לא נכון', 'ז:lit'),
+(6030, 'כל העלילה עוסקת בפגישה אחת', 'ז:lit'),
+(6031, 'ליל החורף, ועשרים שנה קודם לכן', 'ז:lit'),
+(6032, 'ג׳ימי, בוב והבלש', 'ז:lit'),
+(6033, 'השוטר פוגש את בוב ושומע על הפגישה', 'ז:lit'),
+(6034, 'סיבוך', 'ז:lit'),
+(6035, 'בוב נעצר ומקבל את הפתק', 'ז:lit'),
+(6036, 'שלווה – רחוב שקט ושוטר בסיור', 'ז:lit'),
+(6037, 'מסירות ושמירת אמונים', 'ז:lit'),
+(6038, 'הוא בא מרחוק, בדיוק בזמן שקבעו', 'ז:lit'),
+(6039, 'הוא הגיע לפגישה, ולא עצר את בוב בעצמו', 'ז:lit'),
+(6040, 'הוא דאג שבוב ייעצר, בעזרת שוטר אחר', 'ז:lit'),
+(6041, 'מצב שבו קשה לבחור בין אפשרויות', 'ז:lit'),
+(6042, 'החברות מול השמירה על החוק', 'ז:lit'),
+(6043, 'לטובת החוק והחובה', 'ז:lit'),
+(6044, 'בוב הפושע מול החוק', 'ז:lit'),
+(6045, 'הציבור, שהחוק שומר עליו', 'ז:lit'),
+(6046, 'נאמן להבטחה, אבל ראוותן ופושע', 'ז:lit'),
+(6047, 'האופי שלהם', 'ז:lit'),
+(6048, 'הוא גאוותן, וזה אפיון עקיף', 'ז:lit'),
+(6049, 'החברים נפגשים, ומתברר שהם שוטר ופושע', 'ז:lit'),
+(6050, 'למפגש מרגש בין חברים ותיקים', 'ז:lit'),
+(6051, 'הצלקת והעיניים העזות שלו', 'ז:lit'),
+(6052, 'הוא גדל בניו־יורק', 'ז:lit'),
+(6053, 'בקריאה שנייה', 'ז:lit'),
+(6054, 'כול־יודע', 'ז:lit'),
+(6055, 'הוא קורא לו ״השוטר״, בלי לומר את שמו', 'ז:lit'),
+(6056, 'שיחזור ויצבור משמעות', 'ז:lit'),
+(6057, 'הוא מציג את העושר שלו לראווה', 'ז:lit'),
+(6058, 'נכון', 'ז:lit'),
+(6059, 'סיפורת', 'ז:lit'),
+(6060, 'סיפור קצר', 'ז:lit'),
+(6061, 'כי ההיקף שלו מצומצם והוא חסכוני', 'ז:lit'),
+(6062, 'הסיפור מתמקד במקום אחד, ויש לו חשיבות', 'ז:lit'),
+(6063, 'הדמות הראשית בסיפור', 'ז:lit'),
+(6064, 'המאמנת', 'ז:lit'),
+(6065, 'השוואה שמדגישה הבדל בין דמויות', 'ז:lit'),
+(6066, 'אחות קמצנית ואחות נדיבה', 'ז:lit'),
+(6067, 'שטוחה', 'ז:lit'),
+(6068, 'עגולה', 'ז:lit'),
+(6069, 'דמות שלא משתנה במהלך הסיפור', 'ז:lit'),
+(6070, 'ישיר', 'ז:lit'),
+(6071, 'עקיף – רון נדיב', 'ז:lit'),
+(6072, 'דרך דמות אחרת', 'ז:lit'),
+(6073, 'מסיק את התכונה מתוך סימנים', 'ז:lit'),
+(6074, 'אקספוזיציה', 'ז:lit'),
+(6075, 'סיבוך', 'ז:lit'),
+(6076, 'האיזון מופר ונוצרת בעיה', 'ז:lit'),
+(6077, 'פנימי', 'ז:lit'),
+(6078, 'חיצוני', 'ז:lit'),
+(6079, 'נקודת המתח, שבה חל שינוי חשוב', 'ז:lit'),
+(6080, 'היא פתרון, והוא יכול להיות טוב או רע', 'ז:lit'),
+(6081, 'פתוח', 'ז:lit'),
+(6082, 'סגור', 'ז:lit'),
+(6083, 'מעגלי', 'ז:lit'),
+(6084, 'נכון', 'ז:lit'),
+(6085, 'מספר כול־יודע', 'ז:lit'),
+(6086, 'מספר גיבור', 'ז:lit'),
+(6087, 'שניהם דמויות, והידיעה שלהם מוגבלת', 'ז:lit'),
+(6088, 'לא נכון', 'ז:lit'),
+(6089, 'מעגלי', 'ז:lit'),
+(6090, 'עד', 'ז:lit'),
+(6091, 'מקום וזמן', 'ז:lit'),
+(6092, 'סטטית וצפויה', 'ז:lit'),
+(6093, 'התרה', 'ז:lit'),
+(6094, 'שיא', 'ז:lit'),
+(6095, 'השיא', 'ז:lit'),
+(6096, 'הגפרור', 'ז:lit'),
+(6097, 'הפתק', 'ז:lit'),
+(6098, 'נאמנות', 'ז:lit'),
+(6099, 'שוטר לפושע', 'ז:lit'),
+(6100, 'ישיר – המראה מתואר במפורש', 'ז:lit'),
+(6101, 'עקיף – הוא ראוותן', 'ז:lit'),
+(6102, 'חיצוני', 'ז:lit'),
+(6103, 'פנימי', 'ז:lit'),
+(6104, 'נכון', 'ז:lit'),
+(6105, 'המספר כול־יודע. הוא מספר מבחוץ, למשל: ״השוטר הלך לאורך השדרה״', 'ז:lit'),
+(6106, 'למספר 1, 2, 3 ולכתוב שלושה', 'ז:lit'),
+(6107, 'לנשום, לסמן ולחזור לשאלה בסוף', 'ז:lit'),
+(6108, 'הבלש', 'ז:lit'),
+(6109, 'השוטר הראשון', 'ז:lit'),
+(6110, 'לדבר עם בוב', 'ז:lit'),
+(6111, 'בוב הראה שעון עם יהלומים', 'ז:lit'),
+(6112, 'זה אתה, בוב?', 'ז:lit'),
+(6113, 'הבלש', 'ז:lit'),
+(6114, 'שאדם שוקע בה בשגרה', 'ז:lit'),
+(6115, 'שוטר בבגדים אזרחיים', 'ז:lit'),
+(6116, 'לא נכון', 'ז:lit'),
+(6117, 'סיום', 'ז:lit'),
+(6118, 'אם יגיע לפגישה', 'ז:lit'),
+(6119, 'כי בוב היה החבר הכי טוב שלו', 'ז:lit'),
+(6120, 'דמות משנית שמקדמת את העלילה', 'ז:lit'),
+(6121, 'הוא משנה את המשמעות של כל הסיפור', 'ז:lit'),
+(6122, 'בסיכת העניבה ובמכסה השעון', 'ז:lit'),
+(6123, 'מה קורה לאנשים עם הזמן?', 'ז:lit'),
+(6124, 'לא נכון', 'ז:lit'),
+(6125, 'משפחה אחת לאורך שלושה דורות', 'ז:lit'),
+(6126, 'דמות משנית שמקדמת את העלילה', 'ז:lit'),
+(6127, 'אמיצה עם זרים, פחדנית בבית, ומשתנה', 'ז:lit'),
+(6128, 'היא מפוזרת', 'ז:lit'),
+(6129, 'בפסקאות הראשונות', 'ז:lit'),
+(6130, 'בפתוח לא יודעים מה קרה, ובסגור הכול נפתר', 'ז:lit'),
+(6131, 'מספר עד', 'ז:lit'),
+(6132, 'הדמות הראשית מספרת על עצמה: ״אני״', 'ז:lit'),
+(6133, 'אפיון עקיף דורש מהקורא להסיק', 'ז:lit'),
+(6134, 'המסעדה שנסגרה', 'ז:lit'),
+(6135, 'ה', 'ז:lit'),
+(6136, 'דוגמה מהסיפור והסבר', 'ז:lit'),
+(6137, 'הוא נאמן לחבר ולתפקיד, והתפקיד מכריע', 'ז:lit'),
+(6138, 'האקספוזיציה מציגה, וההתרה פותרת', 'ז:lit'),
+(6139, 'תשובה ישירה עם מילים מהשאלה', 'ז:lit'),
+(6140, 'לא נכון', 'ז:lit')
 on conflict (qid) do update set answer = excluded.answer, course = excluded.course;

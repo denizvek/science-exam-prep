@@ -156,7 +156,7 @@ begin
   if not admin_ok(p_code) then return null; end if;
   with u as (
     select u.*, split_part(u.id, '~', 1) as kid, grade_of(u.cls) as g,
-           grade_of(u.cls) || ':' || coalesce(subject_of(u.id), case grade_of(u.cls) when 'ב' then 'gifted' else 'science' end) as course
+           grade_of(u.cls) || ':' || coalesce(subject_of(u.id), first_subject(grade_of(u.cls))) as course
     from usage_day u join results r on r.id = u.id
     where u.d >= d0 and not r.hidden and not r.is_parent),
   kids as (select distinct split_part(id, '~', 1) kid, grade_of(cls) g, cls from results
