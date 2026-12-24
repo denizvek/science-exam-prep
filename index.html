@@ -4295,7 +4295,7 @@ const MATH_G6=(()=>{
     const t=ri(1,3);
     if(t===1){const [sv,sk]=pick([[1,1],[2,1],[5,2],[25,2],[5,1],[2,2]]),k=2,step=sv*10**(k-sk),i1=ri(1,3),i2=i1+pick([4,5]),base=ri(1,40)*10,m=pick([...Array(11)].map((_,i)=>i).filter(i=>i!==i1&&i!==i2&&i>0)),val=i=>base+(i-i1)*step;
       if(val(0)<0)return G.dline(2);return dq({q:"איזה מספר מסומן בנקודה? (שימו לב: המספרים לא רשומים בקצוות)",svg:nline(10,{[i1]:ds(val(i1),k),[i2]:ds(val(i2),k)},m),hint:`כמה חלקים יש בין ${ds(val(i1),k)} ל־${ds(val(i2),k)}? חלקו את ההפרש במספר החלקים, ותקבלו את הגודל של כל חלק.`,e:`בין ${ds(val(i1),k)} ל־${ds(val(i2),k)} יש ${i2-i1} חלקים, וכל חלק ${ds(step,k)}. בנקודה: ${ds(val(m),k)}.`},val(m),k)}
-    if(t===2){const A=ri(10,89),right=ds(A*10+5,2),wr=[ds(A*10+15,2),ds(A*10-5,2),ds(A*10+(R()<.5?20:-10),2)],lo=ds(A,1),hi=ds(A+1,1);return q({type:"mc",q:`איזה מספר נמצא על ישר המספרים בין ${lo} ל־${hi}?`,o:sh(opts(right,wr)),right,hint:`כתבו את ${lo} ואת ${hi} עם שתי ספרות אחרי הנקודה, והשוו כל אפשרות.`,e:`${lo} = ${ds(A*10,2)}0 ו־${hi} = ${ds(A*10+10,2)}0. ${right} נמצא בדיוק באמצע ביניהם.`})}
+    if(t===2){const A=ri(10,89),right=ds(A*10+5,2),wr=[ds(A*10+15,2),ds(A*10-5,2),ds(A*10+(R()<.5?20:-10),2)],lo=ds(A,1),hi=ds(A+1,1);return q({type:"mc",q:`איזה מספר נמצא על ישר המספרים בין ${lo} ל־${hi}?`,o:sh(opts(right,wr)),right,hint:`כתבו את ${lo} ואת ${hi} עם שתי ספרות אחרי הנקודה, והשוו כל אפשרות.`,e:`${lo} = ${(A/10).toFixed(2)} ו־${hi} = ${((A+1)/10).toFixed(2)}. ${right} נמצא בדיוק באמצע ביניהם.`})}
     const d=pick([4,5]),A=ri(1,6),k=ri(1,d-1),v=A*100+k*100/d;return dq({q:"איזה מספר מסומן בנקודה? כתבו כמספר עשרוני.",svg:nline(2*d,{0:A-1,[d]:A,[2*d]:A+1},d+k),form:"dec",hint:`כל שלם מחולק ל־${d} חלקים. כמה שווה כל חלק כמספר עשרוני?`,e:`כל חלק = ${ds(100/d,2)}. ${A} + ${k} × ${ds(100/d,2)} = ${ds(v,2)}.`},v,2)},
   /* ===== fractions ===== */
   faddsub(l){const P1=[[2,3],[3,4],[2,5],[4,6],[3,8],[6,8],[4,10],[5,6],[3,5],[4,5],[6,9],[8,12],[3,10]];
@@ -24591,7 +24591,7 @@ const hDayWords=c=>[...c.words,...((c.extra&&c.extra.words)||[]).map(w=>({...w,s
 let hTimer=null,hStart=0;
 function hShell(n,step,inner){const d=hDay(n);
   if(!hStart)hStart=Date.now();
-  return `${topbar("home")}<section class="panel stack">
+  return `${topbar("home")}<section class="panel stack"${HD.gifted?' style="--c:var(--primary)"':""}>
     <span class="small" style="color:var(--primary);font-weight:800">${HD.gifted?`🧩 ${COURSE.subject}${n==="fix"?"":` · יום ${n} מתוך ${HD.days.length}`}`:d.book?`📘 תרגילי חוברת · ${esc(d.book.sub)}`:HD.free?`שלב ${n} מתוך ${HD.days.length}`:`יום ${n} · ${hDayName(d.date)}`}${d.dim?" · "+HD.dims[d.dim]:""}</span><h1>${HD.gifted&&n!=="fix"?`יום ${n}</h1><p class="small muted" style="margin:0">היום לומדים: ${esc(d.title)}</p>`:`${esc(d.title)}</h1>`}
     ${step?`<div class="hsteps">${(HD.steps||hSteps).map(([k,t])=>`<span class="${k===step?"on":""}">${t}</span>`).join("<i>←</i>")}</div>`:""}
     <div class="small muted" id="hclock"></div>${inner}</section>`;
@@ -25022,6 +25022,7 @@ function litOpen(k){const L=COURSE.LIT,N=L.OWNER_OPEN,q=L.OPEN[k],o=HP().open[q.
 /* math inside Hebrew text: every run of numbers and signs is isolated left-to-right, [3/4] and [2 3/4] become stacked fractions */
 function mFmt(t){return mFmt0(t).replace(/(?<![A-Za-z])([A-D]{1,4})(?![A-Za-z])/g,`<bdi dir="ltr" class="mxp">$1</bdi>`)}   // vertex names (AB, ABCD) stay isolated
 function mFmt0(t){return esc(t).replace(/[\da-c(\[](?:[\da-c,.\s×÷+−=()\[\]\/≈<>?]| : )*[\da-c)\]?]/g,m=>{if(/^\d+$/.test(m))return m;
+    if(/[\d)\]][.?] [\d(\[]/.test(m))return m.split(/(?<=[\d)\]][.?]) (?=[\d(\[])/).map(mFmt0).join(" ");   // "= 14. 14 : 2 = 7": two sentences, each one a run of its own
     if(m.includes("=")&&m.includes(", ")&&(HD&&HD.gifted||m.length>30))return m.split(/, (?=\S)/).map(mFmt0).join(", ");   // a list of exercises: each one is a run of its own, so the line can break between them
     let pre="",post="";const c=(x,ch)=>(x.split(ch).length-1);
     if(/[\d)\]]\?$/.test(m)){post="?";m=m.slice(0,-1)}   // a question mark that ends the sentence stays outside
