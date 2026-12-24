@@ -1,4 +1,4 @@
--- Owner screen: replies to suggestions (a conversation thread) and usage statistics.
+-- Owner screen: replies to suggestions (a conversation thread), usage statistics and access to locked courses.
 -- Applied as migrations feedback_replies_and_usage (Dec 2026). Everything here is reached only through
 -- security-definer functions; the tables have RLS on and no policies, so anon cannot read them directly.
 
@@ -200,3 +200,100 @@ grant execute on function public.admin_stats(text, int) to anon;
 --   entries 'eN-…', then copies reset/resetDone into p_new. save_state now does: update results set state = reset_clean(state, p_state) …
 --   To cancel: update results set state = reset_clean(jsonb_set(state,'{h,reset}', coalesce(state->'h'->'reset','{}') ||
 --     jsonb_build_object('ex8', to_char(now() at time zone 'utc','YYYY-MM-DD"T"HH24:MI:SS"Z"'))), state) where id = '<id>~hebrew';
+
+-- 3) Locked courses (owner, Dec 2026): grade ב "מחוננים שלב ב׳" opens only for profiles the owner approves on the admin screen.
+-- The course content is published encrypted (g2b/*.bin); course_key holds its key and gives it only to approved profiles
+-- (or with the admin code). Tables have RLS on and no policies: reached only through the functions below.
+create table if not exists public.access_grant (
+  id text not null,
+  course text not null,                -- grade:subject, e.g. 'ב:gifted2'
+  granted_at timestamptz not null default now(),
+  primary key (id, course)
+);
+alter table public.access_grant enable row level security;
+create table if not exists public.course_key (course text primary key, k text not null);
+alter table public.course_key enable row level security;
+
+-- a grant follows merged duplicates (id_alias old -> new) both ways
+create or replace function public.has_access(p_id text, p_course text) returns boolean
+language sql stable security definer set search_path = public as $$
+  select length(coalesce(p_id, '')) >= 8 and exists (
+    select 1 from access_grant g where g.course = p_course and (g.id = p_id
+      or g.id in (select a.old_id from id_alias a where a.new_id = p_id)
+      or p_id in (select a.old_id from id_alias a where a.new_id = g.id)));
+$$;
+revoke all on function public.has_access(text, text) from public, anon, authenticated;
+
+create or replace function public.my_access(p_id text) returns text[]
+language sql stable security definer set search_path = public as $$
+  select coalesce(array_agg(distinct g.course), '{}'::text[]) from access_grant g
+  where length(coalesce(p_id, '')) >= 8 and (g.id = p_id
+    or g.id in (select a.old_id from id_alias a where a.new_id = p_id)
+    or p_id in (select a.old_id from id_alias a where a.new_id = g.id));
+$$;
+revoke all on function public.my_access(text) from public;
+grant execute on function public.my_access(text) to anon;
+
+create or replace function public.course_key(p_id text, p_course text, p_code text default null) returns text
+language plpgsql security definer set search_path = public as $$
+begin
+  if (coalesce(p_code, '') <> '' and admin_ok(p_code)) or has_access(p_id, p_course) then
+    return (select k from course_key where course = p_course);
+  end if;
+  return null;
+end $$;
+revoke all on function public.course_key(text, text, text) from public;
+grant execute on function public.course_key(text, text, text) to anon;
+
+-- the owner opens (p_on) or closes a course for one profile; p_fid marks that suggestion thread as handled
+create or replace function public.admin_grant(p_code text, p_id text, p_course text, p_on boolean, p_fid bigint default null) returns boolean
+language plpgsql security definer set search_path = public as $$
+begin
+  if not admin_ok(p_code) then return false; end if;
+  if length(coalesce(p_id, '')) < 8 or coalesce(p_course, '') = '' then return false; end if;
+  if p_on then
+    insert into access_grant(id, course) values (p_id, p_course) on conflict do nothing;
+    if p_fid is not null then update feedback set done = true where id = p_fid; end if;
+  else
+    delete from access_grant where course = p_course and (id = p_id
+      or id in (select a.old_id from id_alias a where a.new_id = p_id)
+      or p_id in (select a.old_id from id_alias a where a.new_id = id));
+  end if;
+  return true;
+end $$;
+revoke all on function public.admin_grant(text, text, text, boolean, bigint) from public;
+grant execute on function public.admin_grant(text, text, text, boolean, bigint) to anon;
+
+-- every grant, with the child's name and class (from their results rows, else from their last suggestion)
+create or replace function public.admin_access(p_code text) returns jsonb
+language plpgsql security definer set search_path = public as $$
+begin
+  if not admin_ok(p_code) then return null; end if;
+  return coalesce((select jsonb_agg(jsonb_build_object('id', g.id, 'course', g.course, 'at', g.granted_at,
+      'name', coalesce((select r.name from results r where r.id = g.id or r.id like g.id || '~%' order by (r.id = g.id) desc, r.updated desc limit 1),
+                       (select f.name from feedback f where f.sender = g.id order by f.id desc limit 1)),
+      'cls', coalesce((select r.cls from results r where r.id = g.id or r.id like g.id || '~%' order by (r.id = g.id) desc, r.updated desc limit 1),
+                      (select f.cls from feedback f where f.sender = g.id order by f.id desc limit 1)))
+    order by g.granted_at desc) from access_grant g), '[]'::jsonb);
+end $$;
+revoke all on function public.admin_access(text) from public;
+grant execute on function public.admin_access(text) to anon;
+
+-- the owner screen also needs the sender of each suggestion and the courses already open to them
+drop function if exists public.admin_feedback(text);
+create function public.admin_feedback(p_code text)
+returns table(id bigint, created_at timestamptz, name text, cls text, subject text, kind text, screen text, body text,
+              done boolean, imgs int, msgs jsonb, last_at timestamptz, sender text, acc text[])
+language plpgsql security definer set search_path = public as $$
+begin
+  if not admin_ok(p_code) then return; end if;
+  return query select f.id, f.created_at, f.name, f.cls, f.subject, f.kind, f.screen, f.body, f.done,
+    (select count(*)::int from feedback_img i where i.fid = f.id),
+    coalesce((select jsonb_agg(jsonb_build_object('a', m.from_admin, 't', m.body, 'at', m.created_at, 'seen', m.seen) order by m.id)
+              from feedback_msg m where m.fid = f.id), '[]'::jsonb),
+    greatest(f.created_at, (select max(m.created_at) from feedback_msg m where m.fid = f.id)),
+    f.sender, my_access(f.sender)
+    from feedback f order by 12 desc limit 300;
+end $$;
+revoke all on function public.admin_feedback(text) from public;
+grant execute on function public.admin_feedback(text) to anon;

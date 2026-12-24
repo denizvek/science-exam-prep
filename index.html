@@ -600,6 +600,9 @@ th{background:var(--cs,var(--bg2));font-weight:800}
 
 /* options */
 .opts{display:flex;flex-direction:column;gap:8px}
+.gpic{background:#fff;border-radius:14px;padding:8px;text-align:center;overflow-x:auto}.gpic img{max-width:100%;height:auto;max-height:260px}
+.gopts{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.gopts .opt{flex-direction:column;align-items:center;padding:6px;gap:4px;background:#fff;color:#222}.gopts .opt img{width:100%;max-width:110px;height:auto}
+.gopts .opt.wrong{opacity:.45}.gopts .opt .k{background:#e6ebf5;color:#223}.glet{display:grid;grid-template-columns:repeat(auto-fit,minmax(48px,1fr));gap:8px}.glet .opt{justify-content:center;font-size:1.4rem;font-weight:800;padding:10px 0}.glet .opt .k{display:none}.gboard{display:inline-flex;flex-direction:column;gap:6px;padding:8px;border:2px solid #555;background:#fff}.gbrow{display:flex;gap:6px;justify-content:center;direction:rtl}
 .opts.two{display:grid;grid-template-columns:1fr 1fr}
 .opt{text-align:start;font-weight:700;padding:13px 16px;border-radius:14px;border:2px solid var(--line);background:var(--surface);display:flex;gap:10px;align-items:center}
 .opt .k{width:26px;height:26px;flex:none;border-radius:8px;background:var(--bg2);display:grid;place-items:center;font-size:.85rem;font-family:var(--display)}
@@ -4705,6 +4708,17 @@ const MATH_G2=(()=>{
     fill:(f,v)=>f.num?f.a.some(x=>{const p=parse(v),y=parse(x);return p&&y&&p.n*y.d===y.n*p.d}):null}
 })();
 /* MATH_G2:END */
+/* GIFTED_G2B:START */
+/* GRADE 2 · preparation for the gifted screening test, stage B – a LOCKED course (owner, Dec 2026: "do not open the material to everyone;
+   whoever wants access sends a message to the admin, and I open it for that user").
+   The content is not in this file: this repository is public, so the questions, answers and pictures are published only encrypted
+   (g2b/*.bin, built by content/gifted-g2b/build-g2b.mjs from the private source, see vault.mjs). The app gets the key from the server
+   (course_key) only for a profile the owner approved (access_grant) or with the admin code, decrypts the bundle and merges it here (g2bLoad). */
+const GIFTED_G2B={math:true,free:true,gifted:true,locked:"ב:gifted2",pack:"g2b/",
+  steps:[["learn","📖 לומדים"],["quiz","✏️ בוחן יומי"]],dims:{g:"מחוננים שלב ב׳"},
+  days:[],content:{},sims:{},specialDays:{},TITLES:{},HINT:{},L:{},DIM:{},QB:[],
+  eq:()=>false,parse:()=>null,answerText:q=>q.right,genSeeded:()=>null,gen:()=>null,fill:()=>null};
+/* GIFTED_G2B:END */
 /* GEO_G5:START */
 /* GEO_G5: grade-5 geography – the chapter on maps (owner's request, Dec 2026: "the material for the coming quiz", from the
    workbook pages: the age of discoveries, three travellers, ancient maps, today's maps (5 stages), satellite pictures,
@@ -21670,6 +21684,7 @@ const COURSES={
       english:{subject:"אנגלית",icon:"🇬🇧",brand:"מבחן באנגלית",title:"Unit 1 – מילים, דקדוק, הבנת הנקרא וכתיבה",WORLDS:WORLDS_EN,LESSON_VER:{},CARDS:CARDS_EN,QB:QB_EN,QB2:QB2_EN,PASSAGES:PASSAGES_EN},
       math:{subject:"מתמטיקה",icon:"🔢",brand:"מבחן במתמטיקה",title:"הכנה למבחן במתמטיקה – כיתה ו׳",kind:"daily",DATA:MATH_G6,WORLDS:[],CARDS:{},QB:[],QB2:[],LESSON_VER:{}}},
  "ב":{gifted:{subject:"מחוננים",icon:"🧠",brand:"הכנה למבחן מחוננים",title:"הכנה למבחן מחוננים – שלב א׳",WORLDS:WORLDS_G2,LESSON_VER:{},CARDS:CARDS_G2,QB:[...QB_G2,...READ_P_G2,...GEN_P_G2],QB2:[...QB2_G2,...READ_E_G2,...GEN_E_G2],PASSAGES:PASSAGES_G2},
+      gifted2:{subject:"מחוננים שלב ב׳",icon:"🧩",brand:"הכנה למחוננים – שלב ב׳",title:"הכנה למבחן מחוננים – שלב ב׳",kind:"daily",DATA:GIFTED_G2B,WORLDS:[],CARDS:{},QB:[],QB2:[],LESSON_VER:{}},
       english:{subject:"אנגלית",icon:"🐝",brand:"אנגלית ראשונה",title:"אנגלית ראשונה – אותיות, מילים ומשפטים",kind:"path",WORLDS:[],CARDS:{},QB:[],QB2:[],LESSON_VER:{}},
       math:{subject:"חשבון",icon:"🔢",brand:"חשבון ברמת כיתה ג׳",title:"חשבון – דפי תרגול ברמת כיתה ג׳",kind:"daily",DATA:MATH_G2,WORLDS:[],CARDS:{},QB:[],QB2:[],LESSON_VER:{}}}
 };
@@ -22364,7 +22379,7 @@ function wgEnd(){const X=WG;clearInterval(X.tick);WG=null;const t=Math.round((Da
   confetti();scrollTo(0,0);bindNav();document.getElementById("wgagain").onclick=()=>wgStart(X.set);document.getElementById("wgsets").onclick=wgMenu}
 /* ---------- 💡 suggestions to improve the app (owner, Dec 2026): sent to the server, read on the owner's 📬 screen (admin code) ---------- */
 const FB_KINDS=[["idea","💡","רעיון לשיפור"],["bug","🐞","דיווח על תקלה"],["question","❓","טעות בשאלה או בתשובה"]];
-const FB_SUBJ={science:"מדעים",english:"אנגלית",enpath:"אנגלית בשלבים",hebrew:"שפה",math:"מתמטיקה",gifted:"מחוננים"};
+const FB_SUBJ={science:"מדעים",english:"אנגלית",enpath:"אנגלית בשלבים",hebrew:"שפה",math:"מתמטיקה",gifted:"מחוננים",gifted2:"מחוננים שלב ב׳"};
 const ADM=()=>ls.get("adminCode","");
 /* email alert for every new suggestion (Web3Forms; its access key is public by design – it only sends to the owner's address). Empty = off. */
 const W3F_KEY="";
@@ -23541,6 +23556,7 @@ function hLx(key,i){const l=HD.lashon[key],qs=l.questions,r=HP().lx[key]||(HP().
     document.getElementById("hb").onclick=()=>hLx(key,i-1);document.getElementById("hn").onclick=()=>{scrollTo(0,0);hLx(key,i+1)}};
   draw()}
 function hGo(n){const d=hDay(n);SCREEN="hday";scrollTo(0,0);
+  if(HD.gifted&&d.type==="learn")return gDay(n,"learn");
   if(HD.math)return d.type==="learn"?mLearn(n):d.type==="sim"?hSimIntro(n):mSpecial(n);
   if(d.type==="learn")return hLearn(n,"words");
   if(d.type==="sim")return hSimIntro(n);
@@ -23942,7 +23958,7 @@ function mFmt0(t){return esc(t).replace(/[\da-c(\[][\da-c,.\s×÷+−=()\[\]\/�
     if(/[\d)\]]\?$/.test(m)){post="?";m=m.slice(0,-1)}   // a question mark that ends the sentence stays outside
     while(m.endsWith(")")&&c(m,")")>c(m,"(")){post=")"+post;m=m.slice(0,-1).trimEnd()}while(m.startsWith("(")&&c(m,"(")>c(m,")")){pre+="(";m=m.slice(1)}
     if(/^[a-c]$/.test(m))return m;return `${pre}<bdi dir="ltr" class="mxp">${m}</bdi>${post}`}).replace(/\[(\d+) (\d+)\/(\d+)\]/g,(_,w,n,d)=>`<span class="mfr">${w}<span class="fr"><b>${n}</b><i>${d}</i></span></span>`).replace(/\[(\d+|\?)\/(\d+|\?)\]/g,(_,n,d)=>`<span class="fr"><b>${n}</b><i>${d}</i></span>`)}
-function mPic(q){return `${q.svg||""}${q.vert?`<div class="mvert"><div>${esc(q.vert[0])}</div><div>${esc(q.vert[2])} ${esc(q.vert[1])}</div></div>`:""}${q.x?`<div class="mx">${mFmt(q.x)}</div>`:""}`}
+function mPic(q){return `${q.img?`<div class="gpic"><img src="${q.img}" alt="השאלה בתמונה" loading="lazy"></div>`:""}${q.svg||""}${q.vert?`<div class="mvert"><div>${esc(q.vert[0])}</div><div>${esc(q.vert[2])} ${esc(q.vert[1])}</div></div>`:""}${q.x?`<div class="mx"${/[א-ת]/.test(q.x)?' style="direction:rtl;white-space:pre-wrap"':""}>${mFmt(q.x)}</div>`:""}`}
 /* column work (כפל במאונך / חיבור וחיסור במאונך): rows of digits aligned to the right, carries small above, revealed step by step */
 function mColumns(rows,width){return `<div class="mcol" dir="ltr">${rows.map(r=>`<div class="mrow${r.line?" mline":""}${r.small?" msmall":""}${r.dim?" mdim":""}">${Array.from({length:width},(_,k)=>{const c=(r.t||"").padStart(width," ")[k];return `<span>${c===" "?"":esc(c)}</span>`}).join("")}${r.note?`<em dir="rtl">${mFmt(r.note)}</em>`:""}</div>`).join("")}</div>`}
 function mWork(w,shown){
@@ -24058,6 +24074,19 @@ function mLesson(n,topic,back){const L=HD.L[topic];let shown=0;
 /* a practice sheet: one page, an exercise from every topic; each exercise has its own answer box, a hint on a mistake (never the answer),
    "another exercise" after 2 tries, and "📖 הסבר" (the topic's explanation, then back to the same exercise). Done = every exercise solved. */
 function mLearn(n){const d=hDay(n);return mSheet(n,d.list,null)}
+/* gifted stage B (grade ב): a day = 📖 learning (our own examples, solved step by step after the child answers) → ✏️ the daily quiz (mSheet) */
+function gDay(n,step){const d=hDay(n),rec=HP().days[n]||(HP().days[n]={});
+  if(step==="quiz")return mSheet(n,d.list,`<div class="hsteps"><span>📖 לומדים</span><i>←</i><span class="on">✏️ בוחן יומי</span></div><p class="small muted" style="margin:0">שאלה או שתיים מכל נושא. טעיתם? יש רמז, ואפשר לנסות שוב. לא בטוחים איך? לוחצים על <b>📖 הסבר</b>.</p>`);
+  const ld=rec.ld||(rec.ld={}),wrong={};
+  root.innerHTML=hShell(n,"learn",`<p class="small muted" style="margin:0">לפני הבוחן – כמה דוגמאות. נסו לפתור, ואחר כך תראו איך פותרים שלב אחרי שלב.</p>${d.learn.map((_,k)=>`<div class="mcard" id="gl${k}"></div>`).join("")}
+    <div class="row between"><span></span><button class="btn primary" id="gq">לבוחן היומי ←</button></div>`);
+  bindNav();hTick();document.getElementById("gq").onclick=()=>{scrollTo(0,0);gDay(n,"quiz")};
+  const card=k=>{const x=d.learn[k],el=document.getElementById("gl"+k),ok=ld[k],w=wrong[k]||new Set();
+    el.innerHTML=`<span class="small" style="font-weight:800;color:var(--primary)">דוגמה ${k+1} · ${esc(HD.TITLES[x.topic])}</span><p class="qtext" style="margin:6px 0">${mFmt(x.q)}</p>${x.svg?`<div class="gpic">${x.svg}</div>`:""}${x.x?`<div class="mx"${/[א-ת]/.test(x.x)?' style="direction:rtl;white-space:pre-wrap"':""}>${mFmt(x.x)}</div>`:""}
+      <div class="opts${x.os?" gopts":""}">${x.o.map((o,j)=>`<button class="opt${ok&&o===x.right?" right":w.has(j)?" wrong":""}" data-go="${j}" ${ok||w.has(j)?"disabled":""}><span class="k">${"אבגדהו"[j]}</span>${x.os?x.os[j]:mFmt(o)}</button>`).join("")}</div>
+      ${ok?`<div class="fb good" style="display:block"><b>✓ נכון! ככה פותרים:</b><ol class="msteps">${x.how.map((t,i)=>`<li><b>שלב ${["ראשון","שני","שלישי","רביעי","חמישי"][i]}:</b> ${mFmt(t)}</li>`).join("")}</ol></div>`:w.size?`<div class="fb bad" style="display:block">לא מדויק – נסו שוב.<span class="ex">💡 ${esc(HD.HINT[x.topic])}</span></div>`:""}`;
+    el.querySelectorAll("[data-go]").forEach(b=>b.onclick=()=>{const j=+b.dataset.go;if(x.o[j]===x.right){ld[k]=1;save()}else{w.add(j);wrong[k]=w}card(k)})};
+  d.learn.forEach((_,k)=>card(k))}
 function mSheet(n,list,intro,scrollTo_){
   const rec=HP().days[n]||(HP().days[n]={}),ws=rec.ws||(rec.ws={}),tries={};
   const idh=[...String(me&&me.id||"x")].reduce((a,c)=>(a*31+c.charCodeAt(0))>>>0,7);
@@ -24080,7 +24109,7 @@ function mSheet(n,list,intro,scrollTo_){
     el.innerHTML=`<div class="row between" style="flex-wrap:nowrap"><span class="small" style="font-weight:800;color:var(--primary)">${k+1}. ${esc(q.num||HD.TITLES[q.topic])}${list[k].level===2?" · ⭐ אתגר":""}</span><span class="row" style="gap:6px;flex-wrap:nowrap">${st?"":`<button class="btn ghost" data-scr style="padding:4px 10px;min-height:0;font-size:.85rem">${SCR[skey(k)]&&SCR[skey(k)].open?"✖️ לסגור טיוטה":"📝 טיוטה"}</button>`}<button class="btn ghost" data-les style="padding:4px 10px;min-height:0;font-size:.85rem">📖 הסבר</button></span></div>
       <p class="qtext" style="margin:6px 0">${mFmt(q.q)}</p>${mPic(q)}<div data-scrhost></div>
       ${st?`<div class="fb good" style="display:block">✓ ${st===1?"נכון!":"נכון – אחרי תיקון"}${ws[k].dd?`<span class="ex">💡 מספר עשרוני זה נכון. בשאלות של שברים כותבים בדרך כלל מספר מעורב: ${mFmt(HD.answerText(q))}</span>`:""}<span class="ex">${mFmt(q.e||"")}</span>${q.work?`<div style="margin-top:6px">${mWork(q.work,9)}</div>`:""}</div>`
-        :`${q.type==="mc"?`<div class="opts">${q.o.map((o,j)=>`<button class="opt${(el._wrong||new Set()).has(j)?" wrong":""}" data-mo="${j}" ${(el._wrong||new Set()).has(j)?"disabled":""}><span class="k">${"אבגד"[j]}</span>${mFmt(o)}</button>`).join("")}</div>`
+        :`${q.type==="mc"?`<div class="opts${q.oi?" gopts":q.o.every(o=>/^[א-ו]$/.test(o))?" glet":""}">${q.o.map((o,j)=>`<button class="opt${(el._wrong||new Set()).has(j)?" wrong":""}" data-mo="${j}" ${(el._wrong||new Set()).has(j)?"disabled":""}><span class="k">${"אבגדהו"[j]}</span>${q.oi?`<img src="${q.oi[j]}" alt="תשובה ${"אבגדהו"[j]}" loading="lazy">`:mFmt(o)}</button>`).join("")}</div>`
           :q.type==="fill"?`<div class="stack" style="gap:8px">${q.fields.map((f,j)=>`<label class="row" style="flex-wrap:nowrap;gap:8px;align-items:center"><span style="flex:0 0 40%">${esc(f.l)}</span><input class="input" data-mf="${j}" dir="ltr" autocomplete="off" inputmode="numeric" style="text-align:center"></label>`).join("")}</div><button class="btn primary block" data-chk>בדיקה ✓</button>`
           :`<div class="row" style="flex-wrap:nowrap;gap:8px"><input class="input" data-mi dir="ltr" autocomplete="off" inputmode="text" placeholder="התשובה" style="font-size:1.25rem;text-align:center;flex:1"><button class="btn primary" data-chk>בדיקה</button></div>${mTip(q)?`<p class="small muted" style="margin:4px 0 0">${mTip(q)}</p>`:""}`}
         ${t?`<div class="fb bad" style="display:block">לא מדויק – נסו שוב.<span class="ex">💡 ${mFmt(q.hint||"")}</span>${t>=2?`<div class="actions">${list[k].q?"":`<button class="btn ghost" data-again>🔄 תרגיל אחר מאותו סוג</button>`}<button class="btn ghost" data-les2>📖 להסבר</button></div>`:""}</div>`:""}`}`;
