@@ -25314,7 +25314,14 @@ function gInp(q){const p=q.inp,u=p.u?`<b>${esc(p.u)}</b>`:"";
     :p.k==="f"?`<span class="row" dir="ltr" style="gap:8px;flex-wrap:nowrap">${p.w?gNi(0,"",70,"שלמים"):""}<span class="gfr">${gNi(1,"",70,"מונה")}<i></i>${gNi(2,"",70,"מכנה")}</span></span>`+u
     :p.k==="t"?`<span class="row" dir="ltr" style="gap:6px;flex-wrap:nowrap">${gNi(0,"שעה",76,"שעה")}<b>:</b>${gNi(1,"דקות",76,"דקות")}</span>`
     :`<span class="stack" style="gap:8px">${p.a.map((_,i)=>`<label class="row" style="gap:8px;flex-wrap:nowrap">${p.r?gNi(i,"",80)+`<b>${esc(p.l[i])}</b>`:`<b class="gnl">${mFmt(p.l[i])}</b>`+gNi(i,"",80)}</label>`).join("")}</span>`}
-    <button class="btn primary" data-nchk>בדיקה ✓</button></div>`}
+    <button class="btn primary" data-nchk>בדיקה ✓</button></div><p class="small muted gfmt" style="margin:2px 0 0">✏️ ${mFmt(gFmt(p))}</p>`}
+/* how to write the answer, with an example (owner, 25.12.2026); the example is never the answer itself */
+function gFmt(p){if(p.k==="n")return `כותבים מספר בספרות${p.u?", בלי מילים":""}. לדוגמה: ${p.a===25?40:25}`;
+  if(p.k==="t")return `כותבים שעה, ואחריה דקות. לדוגמה: ${p.h%12===9&&p.m===30?"8:20":"9:30"}`;
+  if(p.k==="f"){const h=p.n*2===p.d;return p.w?`כותבים מספר שלם, ולידו שבר. לדוגמה: [${p.w===2?3:2} ${h?"1/4":"1/2"}]`:`כותבים שבר: מספר למעלה ומספר למטה. לדוגמה: ${h?"[2/5]":"[1/2]"}`}
+  if(p.r)return `כותבים מספר בכל תיבה. לדוגמה: ${p.a[0]===3&&p.a[1]===50?"2":"3"} ${p.l[0]} ו־50 ${p.l[1]}`;
+  if(p.set)return "כותבים מספר אחד בכל תיבה, ולא משנה באיזה סדר. לדוגמה: 10 ו־20";
+  return "כותבים מספר אחד בכל תיבה. לדוגמה: 25"}
 /* the right answer in the form the child wrote it */
 const gShow=q=>{const p=q.inp;return p.k==="n"&&p.u&&p.a>1&&!/\d/.test(q.right)?`${p.a} ${p.u}`:p.k==="n"&&p.u==="דקות"&&/\//.test(q.right)?`${p.a} דקות`:q.right};
 function gInpOk(p,v){const eq=(a,b)=>a===b;
