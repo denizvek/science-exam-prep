@@ -1,0 +1,51 @@
+/* the episode player: a dark room, the picture as large as the window allows, everything else under or over it */
+.ip{--night:#071a2c;--deep:#04101c;--gold:#f6c667;--mist:#c3d6e2;--tile:#12334d;--good:#1c8a57;
+ position:relative;width:100%;height:100%;display:grid;grid-template-rows:minmax(0,1fr) auto;background:var(--deep);color:#fff;font-size:18px;line-height:1.45;overflow:hidden}
+.ip *{box-sizing:border-box}.ip [hidden]{display:none!important}
+.ip :where(p,h2,ol){margin:0;padding:0;font-family:inherit;color:inherit;background:none;list-style:none}
+.ip button{font:inherit;color:inherit;cursor:pointer;border:0}
+.ip button:focus-visible{outline:3px solid #8fe3ff;outline-offset:2px}
+.ip svg{width:22px;height:22px;fill:currentColor;flex:none;display:block}.ip svg.thin{fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.ip-stage{position:relative;container-type:size;overflow:hidden}
+.ip-stage video{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;visibility:hidden}
+.ip-stage video.on{visibility:visible}
+.ip-cap{position:absolute;inset-inline:0;bottom:max(2.5cqh,calc(50cqh - 28.125cqw + 2.5cqh));padding-inline:5%;text-align:center;pointer-events:none;text-shadow:0 0 5px #000,0 2px 3px #000,0 0 14px #000;display:grid;gap:.3cqh}
+.ip-en{font-weight:700;font-size:clamp(17px,min(4.4cqh,2.6cqw),40px);line-height:1.25}
+.ip-he{font-size:clamp(15px,min(3.6cqh,2.1cqw),32px);line-height:1.3;color:#e9eef2}
+.ip-help .ip-en{font-size:clamp(21px,min(6.4cqh,3.8cqw),60px)}.ip-help .ip-he{font-size:clamp(17px,min(4.6cqh,2.8cqw),44px)}
+.ip-bar{display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:10px 14px calc(10px + env(safe-area-inset-bottom,0px));background:var(--night)}
+.ip-bar button{min-height:46px;padding:0 14px;border-radius:12px;background:#1d4766;display:flex;align-items:center;gap:9px;font-size:16px;font-weight:600}
+.ip-bar button:hover:enabled{background:#275b81}.ip-bar button:disabled{opacity:.45;cursor:default}
+.ip-bar .ip-pp{padding:0;width:50px;justify-content:center;background:var(--gold);color:var(--night)}.ip-bar .ip-pp:hover:enabled{background:#ffd989}
+.ip-slow .ip-again{box-shadow:inset 0 0 0 2px var(--gold)}
+.ip-dots{display:flex;gap:5px;margin-inline-start:auto}.ip-dots li{width:20px;height:7px;border-radius:4px;background:#2c4c64}.ip-dots .done{background:var(--mist)}.ip-dots .on{background:var(--gold)}
+.ip-x{position:absolute;top:max(12px,env(safe-area-inset-top,0px));inset-inline-end:12px;z-index:3;width:46px;height:46px;border-radius:50%;background:#04101cd9;display:grid;place-items:center}
+.ip-x:hover{background:#1d4766}
+/* the cards between the parts lie over the darkened last picture */
+.ip-sheet{position:absolute;inset:0;z-index:2;overflow:auto;display:flex;flex-direction:column;align-items:center;justify-content:safe center;gap:14px;padding:60px 5% 24px;text-align:center;background:#071a2ce8;backdrop-filter:blur(9px)}
+.ip-sheet{scrollbar-width:thin;scrollbar-color:#4c7d9f transparent}
+.ip-sheet h2{font-size:clamp(25px,min(6.4cqh,4cqw),46px);line-height:1.2;font-weight:700;text-wrap:balance;max-width:24ch}
+.ip-sheet small{font-size:16px;color:var(--gold);font-weight:700}
+.ip-intro{font-size:clamp(19px,min(4cqh,2.4cqw),28px);line-height:1.45;max-width:36ch;text-wrap:pretty}
+.ip-q{font-size:clamp(18px,min(3.8cqh,2.3cqw),26px);color:var(--mist)}
+.ip-words{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;width:min(100%,820px)}
+.ip-word{position:relative;padding:0 0 12px;border-radius:16px;background:var(--tile);overflow:hidden;display:grid;justify-items:center;line-height:1.25;transition:transform .2s,box-shadow .2s}
+.ip-word img{width:100%;aspect-ratio:4/3;object-fit:cover;display:block;margin-bottom:9px}
+.ip-word b{font-size:clamp(19px,min(4.4cqh,2.6cqw),30px)}.ip-word span{font-size:clamp(16px,min(3.4cqh,2cqw),21px);color:var(--mist)}
+.ip-word svg{position:absolute;top:8px;inset-inline-start:8px;width:34px;height:34px;padding:7px;border-radius:50%;background:#04101cc9}
+.ip-word:hover{box-shadow:0 0 0 3px #4c7d9f}.ip-word.now{box-shadow:0 0 0 4px var(--gold);transform:translateY(-3px)}
+.ip .ip-main{min-height:56px;padding:0 30px;border-radius:16px;background:var(--gold);color:var(--night);font-size:21px;font-weight:700;display:flex;align-items:center;gap:10px}.ip .ip-main:hover{background:#ffd989}
+.ip-options{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;width:min(100%,900px);margin-top:4px}
+.ip-options button{flex:1 1 200px;max-width:290px;min-height:92px;padding:12px 16px;border-radius:16px;background:var(--tile);box-shadow:inset 0 0 0 2px #4c7d9f;display:grid;align-content:center;gap:3px;line-height:1.25}
+.ip-options b{font-size:clamp(19px,min(4cqh,2.3cqw),26px)}.ip-options span{font-size:17px;color:var(--mist)}
+.ip-options button:hover:enabled{background:#1b4767}.ip-choice .ip-options button{box-shadow:inset 0 0 0 3px var(--gold)}
+.ip-options .yes{background:var(--good)!important;box-shadow:inset 0 0 0 3px #7df0b0!important}.ip-choice .ip-options .yes{background:#8a5a10!important;box-shadow:inset 0 0 0 3px var(--gold)!important}.ip-options .yes span{color:#fff}
+.ip-options .off,.ip-options .no{opacity:.42}.ip-options .no b{text-decoration:line-through}.ip-options button:disabled{cursor:default}
+.ip-say{min-height:1.5em;font-weight:700;color:var(--gold)}
+.ip-row{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}.ip-soft{min-height:46px;padding:0 16px;border-radius:12px;background:#0f2b41;display:flex;align-items:center;gap:8px;font-size:16px;font-weight:600}.ip-soft:hover{background:#1d4766}
+@media(max-width:620px){.ip-words{gap:8px}.ip-word{border-radius:13px;padding-bottom:9px}.ip-word svg{width:28px;height:28px;padding:5px;top:5px;inset-inline-start:5px}.ip-options button{flex:1 1 100%;max-width:none;min-height:64px}.ip-sheet{padding:64px 16px 18px;gap:12px}.ip-bar{padding-inline:10px}.ip-bar button{padding:0 11px;font-size:15px}.ip-dots li{width:13px}
+ /* a phone held upright: the captions go under the picture, large and clear of it */
+ .ip-cap{bottom:auto;top:calc(50cqh + 28.125cqw + 10px)}}
+/* a phone on its side: the bar gives its place to the card */
+@media(max-height:480px){.ip:not(.ip-run) .ip-bar{display:none}.ip-sheet{padding-block:12px;gap:9px}.ip-intro{font-size:18px;max-width:70ch}.ip-word img{aspect-ratio:2/1}.ip-options button{min-height:58px}.ip-bar{padding-block:5px}.ip .ip-main{min-height:46px}}
+@media(prefers-reduced-motion:reduce){.ip-word{transition:none}}

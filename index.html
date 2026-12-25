@@ -801,6 +801,7 @@ textarea.input{min-height:110px;resize:vertical;font-size:.95rem}
 <div id="root"></div>
 <div id="fx"></div>
 <script type="application/json" id="board">{"rows":[],"updated":0}</script>
+<script>window.ISLAND_PROMO={enabled:/github\.io$|^localhost$/.test(location.hostname),code:"series/",v:1,media:"/lost-island-media/lost-island/s01e01/v2/",vote:"s01e01"}</script><script src="series/series.js?v=1"></script>
 <script id="app">
 "use strict";
 /* ============================================================
@@ -23606,6 +23607,7 @@ async function fbStats(days){
     <div class="row" style="gap:8px;flex-wrap:wrap">${tile(act.length?Math.round(sum(D,"kids")/act.length):0,"ילדים ביום (ממוצע)","בימים עם פעילות")}${tile(stMin(tot),"זמן למידה בסך הכול")}${tile(stMin(avg(tot,sum(D,"kids"))),"ממוצע לילד ביום")}${tile(S.season_kids,"ילדים השנה",Object.entries(S.season_by_grade||{}).sort().map(([g,n])=>`${ST_G[g]||g}: ${n}`).join(" · "))}</div>
     ${stBars(D.map(d=>d.kids),D.map(d=>d.d.slice(8)+"."+(+d.d.slice(5,7))),v=>v,"👧 כמה ילדים למדו בכל יום")}
     ${stBars(D.map(d=>d.minutes),D.map(d=>d.d.slice(8)+"."+(+d.d.slice(5,7))),stShort,"⏱ כמה זמן למדו בכל יום (כל הילדים יחד)")}
+    <div id="islandStats"></div>
     <h2 style="margin:0">לפי יום</h2>
     ${D.slice().reverse().filter(d=>d.kids).map(d=>`<div class="stack" style="gap:3px;border:1px solid var(--line);border-radius:12px;padding:8px 10px">
       <div class="row between" style="flex-wrap:wrap;gap:4px"><b>${stDay(d.d)}</b><span>👧 ${d.kids} · ⏱ ${stMin(d.minutes)}</span></div>
@@ -23620,6 +23622,7 @@ async function fbStats(days){
     ${(S.top||[]).map((c,i)=>`<div class="row between" style="gap:6px;flex-wrap:wrap;border-bottom:1px solid var(--line);padding:4px 0"><span>${i+1}. <b>${esc(c.name||"")}</b> · ${esc(c.cls||"")}</span><span class="small">⏱ ${stMin(c.minutes)} · ${c.days===1?"יום אחד":c.days+" ימים"}</span></div>`).join("")}
     <p class="small muted">הנתונים נאספים מ־17.12.2026, כך שימים קודמים ריקים. לא נספרים: פרופילי הורים, צפייה בחומר של כיתה אחרת, ושורות מוסתרות. "ילדים" = ילדים שונים (ילד שלמד שני מקצועות נספר פעם אחת ביום). זמן למידה = הזמן שהאפליקציה פתוחה ופעילה.</p>
   </section>`;
+  window.IslandSeries?.stats(document.getElementById("islandStats"));
   bindNav();fbAdmBind();root.querySelectorAll("[data-days]").forEach(b=>b.onclick=()=>fbStats(+b.dataset.days));
 }
 function adminLogin(){
@@ -23676,6 +23679,7 @@ function home(){
     pr.roleSynced=true;ls.set("profiles",profiles)},5000)}
   if(!me.role)setTimeout(askRole,0);
   else if(me.role==="kid"&&!me.clsOk)setTimeout(confirmClass,0);
+  else if(window.IslandSeries?.launch(me))ENTRY_DONE=true;   // the series: its launch page opens once by itself, before "what do we learn today"
   else if(SUBJECTS(GRADE).length>1&&(()=>{try{return sessionStorage.getItem("subjPicked")!==me.id}catch(e){return false}})()){ENTRY_DONE=true;setTimeout(pickSubject,0)}
   else if(NOEXAM)ENTRY_DONE=true;
   else if(!ENTRY_DONE){let t=0;try{t=+sessionStorage.getItem("entryQ")||0}catch(e){}
@@ -23703,6 +23707,7 @@ function home(){
     <a class="btn primary block" style="text-align:center;text-decoration:none" href="${moveLink()}" target="_blank" rel="noopener">מעבר לאתר החדש עם ההתקדמות שלי ←</a>
     <p class="small muted">מעכשיו כדאי להיכנס רק מהכתובת: denizvek.github.io/science-exam-prep</p>
   </section>`}
+  <div id="series-link"></div>
   ${contCard(nx)}
   <div class="hts">${tiles.map(([k,h])=>`<button class="ht" data-tile="${k}" aria-expanded="${TILE===k}" aria-controls="tp-${k}">${h}</button>`).join("")}</div>
   <section ${hid("my")}><div class="panel">
@@ -23746,6 +23751,7 @@ function home(){
     <div class="row" style="flex-wrap:wrap"><button class="btn xp" data-nav="refresh" style="flex:1;min-width:150px">🎯 החזרה האישית שלי</button><button class="btn primary" data-nav="classlike:fill" style="flex:1;min-width:150px">📝 כמו במבחן בכיתה</button>${COURSE.LIT?`<button class="btn primary" data-nav="world:lsum:litx" style="flex:1;min-width:150px">✍️ שאלות מבחן ומבחנים לדוגמה</button>`:""}</div>
   </section>`;
   bindNav();
+  window.IslandSeries?.attach(me);
   {const c=document.getElementById("contGo");if(c&&nx&&nx.go)c.onclick=nx.go}
   root.querySelectorAll("[data-tile]").forEach(t=>t.onclick=()=>{TILE=TILE===t.dataset.tile?null:t.dataset.tile;
     root.querySelectorAll("[data-tile]").forEach(x=>{const on=x.dataset.tile===TILE;x.setAttribute("aria-expanded",on);const pn=document.getElementById("tp-"+x.dataset.tile);if(pn)pn.hidden=!on});
