@@ -614,7 +614,7 @@ th{background:var(--cs,var(--bg2));font-weight:800}
 :root[data-theme="dark"] .vn{--v1:#338ced;--v2:#e76624;--v3:#00a888}
 .vleg{display:flex;flex-wrap:wrap;justify-content:center;gap:8px 20px;margin:4px 0 10px;font-weight:700}.vleg span{display:inline-flex;align-items:center;gap:8px}.vleg b{display:grid;place-items:center;width:28px;height:28px;border-radius:50%;color:#10172e;font-size:1rem}
 .gopts.gv .opt svg{max-width:190px}.gans svg.vn{width:150px;max-height:none}
-.opt.gright{border:3px solid var(--good)!important;box-shadow:0 0 0 3px var(--good-soft)}.ggd{margin:0 0 8px;padding:8px 12px;border-radius:12px;background:var(--bg2);line-height:1.5}.gpic{background:#fff;border-radius:14px;padding:8px;text-align:center;overflow-x:auto}.gpic img{max-width:100%;height:auto;max-height:260px}
+.opt.gright{border:3px solid var(--good)!important;box-shadow:0 0 0 3px var(--good-soft)}.hsay{float:left;margin:0 8px 6px 0;padding:6px 14px;min-height:40px;font-size:.95rem}.hsay~.stack,.hsay~.fold{clear:both}.stack>.hsay{float:none;align-self:flex-start;margin:0}.hsay.on{background:var(--primary);color:#fff}.rdnow{background:var(--gold-soft,rgba(255,200,60,.25));border-radius:8px;box-shadow:0 0 0 4px var(--gold-soft,rgba(255,200,60,.25))}.ggd{margin:0 0 8px;padding:8px 12px;border-radius:12px;background:var(--bg2);line-height:1.5}.gpic{background:#fff;border-radius:14px;padding:8px;text-align:center;overflow-x:auto}.gpic img{max-width:100%;height:auto;max-height:260px}
 .gopts{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.gopts .opt{flex-direction:column;align-items:center;padding:6px;gap:4px;background:#fff;color:#222}.gopts .opt img{width:100%;max-width:110px;height:auto}
 .gopts .opt.wrong{opacity:.45}.gopts .opt .k{background:#e6ebf5;color:#223}.glet{display:grid;grid-template-columns:repeat(auto-fit,minmax(48px,1fr));gap:8px}.glet .opt{justify-content:center;font-size:1.4rem;font-weight:800;padding:10px 0}.glet .opt .k{display:none}.gboard{display:inline-flex;flex-direction:column;gap:6px;padding:8px;border:2px solid #555;background:#fff}.gbrow{display:flex;gap:6px;justify-content:center;direction:rtl}
 .gopts:has(>.opt:nth-child(4):last-child){grid-template-columns:repeat(2,1fr)}@media (min-width:700px){.gopts:has(>.opt:nth-child(4):last-child){grid-template-columns:repeat(4,1fr)}.gopts:has(>.opt:nth-child(5)){grid-template-columns:repeat(6,1fr)}.gopts:has(>.opt:nth-child(5):last-child){grid-template-columns:repeat(5,1fr)}}
@@ -4824,7 +4824,7 @@ const MATH_G2=(()=>{
    The content is not in this file: this repository is public, so the questions, answers and pictures are published only encrypted
    (g2b/*.bin, built by content/gifted-g2b/build-g2b.mjs from the private source, see vault.mjs). The app gets the key from the server
    (course_key) only for a profile the owner approved (access_grant) or with the admin code, decrypts the files and fills this object (g2bLoad). */
-const GIFTED_G2B={math:true,free:true,gifted:true,nobank:true,locked:"ב:gifted2",ready:false,path:"g2b/",ver:"e7a461564f",
+const GIFTED_G2B={math:true,free:true,gifted:true,nobank:true,locked:"ב:gifted2",ready:false,path:"g2b/",ver:"8b420b35e1",
   days:Array.from({length:100},(_,i)=>({day:i+1,type:"learn",title:"",learn:[],list:[]})),   // the titles and questions come with the decrypted file
   exams:{},content:{},sims:{},specialDays:{},dims:{},TITLES:{},HINT:{},L:{},
   eq:()=>false,parse:()=>null,answerText:q=>q.right,genSeeded:()=>null,gen:()=>null,fill:()=>null};
@@ -24043,6 +24043,29 @@ function say(lines,slow,onLine){
   list.forEach((t,k)=>{const u=new SpeechSynthesisUtterance(String(t).replace(/^(To|Subject):/,"$1 -"));u.lang="en-US";u.rate=slow?0.65:0.9;if(v)u.voice=v;
     if(onLine){u.onstart=()=>onLine(k);if(k===list.length-1)u.onend=()=>onLine(-1)}speechSynthesis.speak(u)});
 }
+/* 🔊 Hebrew: reads an explanation aloud (owner, 25.12.2026: grade ב children read, but not fast yet). The device's own Hebrew voice; heBtn() goes
+   inside a [data-read] element and reads it part by part – the part being read is marked; buttons, pictures and closed folds are skipped. */
+let HE_SEQ=0,HE_B=null;const heBtn=()=>SAY_OK&&GRADE==="ב"?`<button type="button" class="btn ghost hsay" data-hsay>🔊 להשמיע</button>`:"";
+function heVoice(){const v=speechSynthesis.getVoices().filter(x=>/^(he|iw)\b/i.test(x.lang.replace("_","-")));return v.find(x=>/google|premium|enhanced|natural/i.test(x.name))||v[0]||null}
+const heText=s=>s.replace(/[\u2066-\u2069\u200e\u200f\u2060]/g,"").replace(/\p{Extended_Pictographic}|\ufe0f|\u200d|[✓✗←→]/gu," ").replace(/_{2,}/g," מה ").replace(/(\d)\s*[−–-]\s*(?=\d)/g,"$1 פחות ").replace(/(\d)\s*:\s+(?=\d)/g,"$1 חלקי ").replace(/×/g," כפול ").replace(/\+/g," ועוד ").replace(/=/g," שווה ").replace(/\s:\s|\s[–−]\s/g,", ").replace(/־/g," ").replace(/\s+/g," ").trim();
+function heParts(root){const out=[],B="p,li,div,summary,h2,h3";const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT);let n;
+  while(n=w.nextNode()){const p=n.parentElement;if(!n.data.trim()||p.closest("button,svg,script,.optno,[hidden]"))continue;const f=p.closest("details:not([open])");if(f&&root.contains(f))continue;
+    const fr=p.closest(".fr"),el=p.closest(B)||root,t=fr?(p.tagName==="I"?" חלקי "+n.data+" ":" "+n.data):n.data,l=out[out.length-1],br=n.previousSibling&&n.previousSibling.nodeName==="BR"?". ":"";
+    if(l&&l.el===el)l.t+=br+t;else out.push({el,t})}
+  return out.map(x=>({el:x.el,t:heText(x.t)})).filter(x=>/[א-ת\d]/.test(x.t))}
+function heStop(){HE_SEQ++;try{speechSynthesis.cancel()}catch(e){}document.querySelectorAll(".rdnow").forEach(x=>x.classList.remove("rdnow"));if(HE_B){HE_B.classList.remove("on");HE_B.textContent="🔊 להשמיע";HE_B=null}}
+function heSay(b){const same=HE_B===b;heStop();if(same)return;const box=b.closest("[data-read]");if(!box)return;const seq=HE_SEQ,v=heVoice();HE_B=b;b.classList.add("on");b.textContent="⏹ לעצור";let started=false;
+  const no=()=>{heStop();toast("אין במכשיר הזה קול בעברית. אפשר להוסיף אותו בהגדרות המכשיר: המרת טקסט לדיבור")};
+  if(!v&&speechSynthesis.getVoices().length&&!/android/i.test(navigator.userAgent))return no();   // Android can speak Hebrew also when the voice is not listed
+  const L=heParts(box).flatMap(x=>(x.t.replace(/^([א-ו])\. /,"$1, ").match(/[^.!?]+[.!?]*/g)||[x.t]).map(t=>({el:x.el,t:t.trim()})).filter(y=>/[א-ת\d]/.test(y.t)));
+  const go=i=>{if(seq!==HE_SEQ)return;document.querySelectorAll(".rdnow").forEach(x=>x.classList.remove("rdnow"));if(i>=L.length||!b.isConnected)return heStop();
+    const u=new SpeechSynthesisUtterance(L[i].t);u.lang="he-IL";u.rate=.9;if(v)u.voice=v;HE_U=u;if(L[i].el!==box)L[i].el.classList.add("rdnow");
+    u.onstart=()=>{started=true};u.onend=()=>go(i+1);u.onerror=e=>{if(seq!==HE_SEQ||/cancel|interrupt/.test(e.error||""))return;started?go(i+1):no()};speechSynthesis.speak(u)};
+  const tick=setInterval(()=>{if(seq!==HE_SEQ)return clearInterval(tick);if(!b.isConnected){clearInterval(tick);heStop()}},300);   // the card changed or the child left the page
+  setTimeout(()=>{if(seq===HE_SEQ&&!started)no()},6000);go(0)}
+let HE_U=null;   // kept, so that the browser does not drop the utterance (and its onend) while it is spoken
+document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest("[data-hsay]");if(b){e.preventDefault();e.stopPropagation();heSay(b)}});
+if(SAY_OK)addEventListener("pagehide",heStop);
 if(SAY_OK)try{speechSynthesis.getVoices();speechSynthesis.onvoiceschanged=()=>speechSynthesis.getVoices()}catch(e){}
 document.addEventListener("click",e=>{
   const b=e.target.closest("[data-say],[data-listen],[data-hidetext]");if(!b)return;
@@ -25239,12 +25262,12 @@ function scrDraw(body,S,fs){
   sel();requestAnimationFrame(paint);
 }
 /* lesson: points + a worked example, step by step */
-function mLesson(n,topic,back,q){const L=HD.L[topic];let shown=0;const W=q&&(q.w||q.gl);   // W: gifted stage B, a word question – first the words themselves, then how to solve
+function mLesson(n,topic,back,q){const L=HD.L[topic];let shown=0;const W=q&&(q.w||q.gl||q.od);   // W: gifted stage B, a word or general-knowledge question – first the words themselves, then how to solve
 
-  const draw=()=>{root.innerHTML=hShell(n,null,`<span class="pill primary" style="align-self:flex-start">📖 הסבר: ${esc(W&&q.w?q.w[0]:L.title||HD.TITLES[topic])}</span>${W?gWords(q)+`<details class="fold" ${shown?"open":""}><summary><b>🧭 איך פותרים שאלות כאלה?</b></summary><div class="stack" style="padding-bottom:10px">`:""}<ul class="points">${L.pts.map(t=>`<li><span>${mFmt(t)}</span></li>`).join("")}</ul>
+  const draw=()=>{root.innerHTML=hShell(n,null,`<div class="stack" data-read>${heBtn()}<span class="pill primary" style="align-self:flex-start">📖 הסבר: ${esc(W&&q.w?q.w[0]:L.title||HD.TITLES[topic])}</span>${W?gWords(q)+`<details class="fold" ${shown?"open":""}><summary><b>🧭 איך פותרים שאלות כאלה?</b></summary><div class="stack" style="padding-bottom:10px">`:""}<ul class="points">${L.pts.map(t=>`<li><span>${mFmt(t)}</span></li>`).join("")}</ul>
       <div class="check"><span class="lbl">דוגמה פתורה</span>${L.ex.work?mWork(L.ex.work,shown):/[א-ת]/.test(L.ex.x)&&!/^(seq|pairs|table|nums):| {4}/.test(L.ex.x)?`<p class="qtext" style="text-align:center">${mFmt(L.ex.x)}</p>`:mX(L.ex.x)}${L.ex.svg||""}
         <ol class="msteps">${L.ex.steps.slice(0,shown).map((t,k)=>`<li><b>שלב ${["ראשון","שני","שלישי","רביעי","חמישי","שישי"][k]}:</b> ${mFmt(t)}</li>`).join("")}</ol>
-        ${shown<L.ex.steps.length?`<button class="btn ghost" id="mstep">${shown?"השלב הבא ←":"להראות את הפתרון שלב אחרי שלב ←"}</button>`:`<div class="fb good"><b>התשובה: ${mFmt(L.ex.a)}</b>${L.ex.asvg?`<span class="gans">${L.ex.asvg}</span>`:""}</div>`}</div>${W?"</div></details>":""}
+        ${shown<L.ex.steps.length?`<button class="btn ghost" id="mstep">${shown?"השלב הבא ←":"להראות את הפתרון שלב אחרי שלב ←"}</button>`:`<div class="fb good"><b>התשובה: ${mFmt(L.ex.a)}</b>${L.ex.asvg?`<span class="gans">${L.ex.asvg}</span>`:""}</div>`}</div>${W?"</div></details>":""}</div>
       <div class="row between"><span></span><button class="btn primary" id="hn">${HD.gifted?"חזרה לשאלות":"חזרה לתרגילים"} ←</button></div>`);
     bindNav();hTick();const st=document.getElementById("mstep");if(st)st.onclick=()=>{shown++;draw()};
     document.getElementById("hn").onclick=()=>back?back():mLearn(n)};draw()}
@@ -25266,7 +25289,7 @@ async function g2bLoad(){
     const z=await g2bGet("m.bin"),D=JSON.parse(await new Response(new Blob([z]).stream().pipeThrough(new DecompressionStream("gzip"))).text());
     const pic=v=>v?`<div class="gpic">${v}</div>`:"",O=x=>x.o||[...LETS.slice(0,x.n)];
     const gd=c=>(D.GUIDE||{})[c]||[];   // matrices: where to look (rows / columns / around the hole)
-    const Q=Object.fromEntries(Object.entries(D.Q).map(([id,x])=>{const o=O(x);return [id,{id,type:"mc",keep:true,topic:x.t,dim:x.d,q:x.q,x:x.x,svg:pic(x.s),os:x.os,im:x.im,ois:x.oi,o,right:o[x.r],e:x.e,gd:gd(x.g)[0],w:x.w,gl:x.gl,hint:gd(x.g)[1]||(x.w?"משפט לדוגמה: "+x.w[2][0]:D.HINT[x.t]),u:x.u}]}));
+    const Q=Object.fromEntries(Object.entries(D.Q).map(([id,x])=>{const o=O(x);return [id,{id,type:"mc",keep:true,topic:x.t,dim:x.d,q:x.q,x:x.x,svg:pic(x.s),os:x.os,im:x.im,ois:x.oi,o,right:o[x.r],e:x.e,gd:gd(x.g)[0],w:x.w,gl:x.gl,od:x.od,hint:gd(x.g)[1]||(x.w?"משפט לדוגמה: "+x.w[2][0]:D.HINT[x.t]),u:x.u}]}));
     Object.assign(HD,{TITLES:D.TITLES,HINT:D.HINT,dims:D.DIMS,L:D.L});
     D.days.forEach((d,i)=>Object.assign(HD.days[i],{title:d.t,learn:d.l.map(x=>{const o=O(x);return {topic:x.t,q:x.q,x:x.x,svg:pic(x.s),os:x.os,o,right:o[x.r],how:x.h,gd:gd(x.g)[0],hint:gd(x.g)[1]}}),list:d.q.map(id=>({topic:Q[id].topic,q:Q[id]}))}));
     HD.exams=Object.fromEntries(Object.entries(D.exams).map(([k,e])=>[k,{title:e.t,label:"⏱ סימולציה · מחוננים שלב ב׳",minutes:e.m,after:e.a,passages:[],questions:e.q.map(id=>Q[id]),
@@ -25281,10 +25304,12 @@ const gPackOf=n=>Math.ceil(n/10);
 function g2bPack(n){const p=gPackOf(n);return G2B_P[p]||(G2B_P[p]=g2bGet(`p${p}.bin`).then(b=>{const h=new DataView(b.buffer,b.byteOffset).getUint32(0,true),H=JSON.parse(new TextDecoder().decode(b.subarray(4,4+h))),U={};
     for(const [k,[o,l,t]] of Object.entries(H))U[k]=URL.createObjectURL(new Blob([b.subarray(4+h+o,4+h+o+l)],{type:t}));
     HD.days.slice((p-1)*10,p*10).forEach(d=>d.list.forEach(({q})=>{if(q.im)q.img=U[q.im];if(q.ois)q.oi=q.ois.map(x=>U[x])}));G2B_OK.add(p)}).catch(e=>{delete G2B_P[p];throw e}))}
+/* general knowledge: every option explained, so the child learns also from the wrong ones (owner, 25.12.2026) */
+const gOpts=(q,noq)=>`${noq?"":`<p class="qtext" style="margin:0">${mFmt(q.q)}</p>`}<div class="stack" style="gap:8px">${q.o.map((o,j)=>`<div class="fb" style="background:var(--bg2);color:var(--ink);display:block"><b>${LETS[j]}. ${mFmt(o)}</b><br>${mFmt(q.od[j])}</div>`).join("")}</div>`;
 /* the words of a question: the asked word with an explanation and sentences, and short meanings of the harder words around it */
-function gWords(q){return `${q.w?`<p style="margin:0;font-size:1.08rem;line-height:1.7">${esc(q.w[1])}</p><div class="check"><span class="lbl">משפטים לדוגמה</span><ul class="points">${q.w[2].map(t=>`<li><span>${esc(t)}</span></li>`).join("")}</ul></div>`:""}${q.gl?`<div class="fb" style="background:var(--bg2);display:block"><b>📚 ${q.w?"עוד מילים בשאלה":"מה פירוש המילים?"}</b><div class="stack" style="gap:6px;margin-top:6px">${q.gl.map(([w,m])=>`<div><b>${esc(w)}</b> – ${esc(m)}</div>`).join("")}</div></div>`:""}`}
+function gWords(q){return `${q.od?gOpts(q):""}${q.w?`<p style="margin:0;font-size:1.08rem;line-height:1.7">${esc(q.w[1])}</p><div class="check"><span class="lbl">משפטים לדוגמה</span><ul class="points">${q.w[2].map(t=>`<li><span>${esc(t)}</span></li>`).join("")}</ul></div>`:""}${q.gl?`<div class="fb" style="background:var(--bg2);display:block"><b>📚 ${q.w?"עוד מילים בשאלה":"מה פירוש המילים?"}</b><div class="stack" style="gap:6px;margin-top:6px">${q.gl.map(([w,m])=>`<div><b>${esc(w)}</b> – ${esc(m)}</div>`).join("")}</div></div>`:""}`}
 /* 🤷 "I don't know": the daily quiz is for learning (owner, 25.12.2026) – the whole explanation with the answer; then the child marks it */
-function gTeach(q){return `<div class="fb good gteach" style="display:block"><b>📖 בואו נלמד:</b><div class="stack" style="gap:8px;margin-top:6px;color:var(--ink)">${gWords(q)}<div>${mFmt(q.e||"")}</div></div>
+function gTeach(q){return `<div class="fb good gteach" style="display:block" data-read>${heBtn()}<b>📖 בואו נלמד:</b><div class="stack" style="gap:8px;margin-top:6px;color:var(--ink)">${q.od?gOpts(q,1):gWords(q)}<div>${mFmt(q.e||"")}</div></div>
   <p style="margin:8px 0 0"><b>התשובה מסומנת במסגרת ירוקה. קראו את ההסבר, ואז לחצו עליה.</b></p></div>`}
 const gGuide=q=>q.gd?`<p class="ggd">${esc(q.gd).replace(/\*\*(.+?)\*\*/g,"<b>$1</b>")}</p>`:"";
 /* draw a screen that needs pictures: at once when they are here, else after a short "loading" */
@@ -25304,10 +25329,10 @@ function gDay(n,step,at){const d=hDay(n),rec=HP().days[n]||(HP().days[n]={}),ld=
   bindNav();hTick();gBindTabs(n);document.getElementById("gq").onclick=()=>{scrollTo(0,0);gDay(n,"quiz")};
   const card=k=>{const x=d.learn[k],el=document.getElementById("gl"+k),ok=ld[k],w=wrong[k]||new Set();
     el.innerHTML=`<span class="small" style="font-weight:800;color:var(--primary)">דוגמה ${k+1} · ${esc(HD.TITLES[x.topic])}</span>
-      <details class="fold gtip" ${n<=10&&!ok?"open":""}><summary class="small"><b>📖 איך ניגשים לשאלה כזאת?</b></summary><ul class="points">${HD.L[x.topic].pts.map(t=>`<li><span>${mFmt(t)}</span></li>`).join("")}</ul></details>
+      <details class="fold gtip" ${n<=10&&!ok?"open":""}><summary class="small"><b>📖 איך ניגשים לשאלה כזאת?</b></summary><div data-read>${heBtn()}<ul class="points">${HD.L[x.topic].pts.map(t=>`<li><span>${mFmt(t)}</span></li>`).join("")}</ul></div></details>
       <p class="qtext" style="margin:6px 0">${mFmt(x.q)}</p>${gGuide(x)}${mPic(x)}
       <div class="opts${mOptCls(x)}">${x.o.map((o,j)=>`<button class="opt${ok&&o===x.right?" right":w.has(j)?" wrong":""}" data-go="${j}" ${ok||w.has(j)?"disabled":""}>${mOptIn(x,j,o)}</button>`).join("")}</div>
-      ${ok?`<div class="fb good" style="display:block"><b>${seen.has(k)?"📖 ככה פותרים:":"✓ נכון! ככה פותרים:"}</b><ol class="msteps">${x.how.map((t,i)=>`<li><b>שלב ${["ראשון","שני","שלישי","רביעי","חמישי"][i]}:</b> ${mFmt(t)}</li>`).join("")}</ol></div>`:w.size?`<div class="fb bad" style="display:block">לא מדויק – נסו שוב.<span class="ex">💡 ${esc(x.hint||HD.HINT[x.topic])}</span></div>`:""}${ok?"":`<button class="btn ghost block" data-idk style="margin-top:8px">🤷 לא יודע/ת – תלמדו אותי</button>`}`;
+      ${ok?`<div class="fb good" style="display:block" data-read>${heBtn()}<b>${seen.has(k)?"📖 ככה פותרים:":"✓ נכון! ככה פותרים:"}</b><ol class="msteps">${x.how.map((t,i)=>`<li><b>שלב ${["ראשון","שני","שלישי","רביעי","חמישי"][i]}:</b> ${mFmt(t)}</li>`).join("")}</ol></div>`:w.size?`<div class="fb bad" style="display:block" data-read>${heBtn()}לא מדויק – נסו שוב.<span class="ex">💡 ${esc(x.hint||HD.HINT[x.topic])}</span></div>`:""}${ok?"":`<button class="btn ghost block" data-idk style="margin-top:8px">🤷 לא יודע/ת – תלמדו אותי</button>`}`;
     const ik=el.querySelector("[data-idk]");if(ik)ik.onclick=()=>{ld[k]=1;seen.add(k);save();card(k)};
     el.querySelectorAll("[data-go]").forEach(b=>b.onclick=()=>{const j=+b.dataset.go;if(x.o[j]===x.right){ld[k]=1;save()}else{w.add(j);wrong[k]=w}card(k)})};
   d.learn.forEach((_,k)=>card(k))}
@@ -25376,12 +25401,12 @@ function mSheet(n,list,intro,scrollTo_){
   const card=k=>{const el=document.getElementById("mc"+k),q=qs[k],st=ws[k]&&ws[k].st,t=tries[k]||0,help=HD.gifted&&!st&&ws[k]&&ws[k].h;
     el.innerHTML=`<div class="row between" style="flex-wrap:nowrap"><span class="small" style="font-weight:800;color:var(--primary)">${k+1}. ${esc(q.num||HD.TITLES[q.topic])}${list[k].level===2?" · ⭐ אתגר":""}</span><span class="row" style="gap:6px;flex-wrap:nowrap">${st||!gScr(q)?"":`<button class="btn ghost" data-scr style="padding:4px 10px;min-height:0;font-size:.85rem">${SCR[skey(k)]&&SCR[skey(k)].open?"✖️ לסגור טיוטה":"📝 טיוטה"}</button>`}<button class="btn ghost" data-les style="padding:4px 10px;min-height:0;font-size:.85rem">📖 הסבר</button></span></div>
       <p class="qtext" style="margin:6px 0">${mFmt(q.q)}</p>${gGuide(q)}${mPic(q)}${q.u&&ADM()?`<div class="fb bad" style="display:block">⚠️ לבדיקת המנהל (הילדים לא רואים): סימנתי תשובה ${LETS[q.o.indexOf(q.right)]}. ${esc(q.u)}</div>`:""}<div data-scrhost></div>
-      ${st?`<div class="fb good" style="display:block">✓ ${st===1?"נכון!":ws[k].h?"למדתם משהו חדש!":"נכון – אחרי תיקון"}${q.osw?mAnsPic(q,q.right):HD.gifted?mAnsPic(q,q.right)||` <b>${LETS[q.o.indexOf(q.right)]}${/^[א-ו]$/.test(q.right)?"":". "+mFmt(q.right)}</b>`:""}${ws[k].dd?`<span class="ex">💡 מספר עשרוני זה נכון. בשאלות של שברים כותבים בדרך כלל מספר מעורב: ${mFmt(HD.answerText(q))}</span>`:""}<span class="ex">${mFmt(q.e||"")}</span>${q.work?`<div style="margin-top:6px">${mWork(q.work,9)}</div>`:""}</div>`
+      ${st?`<div class="fb good" style="display:block" data-read>${heBtn()}✓ ${st===1?"נכון!":ws[k].h?"למדתם משהו חדש!":"נכון – אחרי תיקון"}${q.osw?mAnsPic(q,q.right):HD.gifted?mAnsPic(q,q.right)||` <b>${LETS[q.o.indexOf(q.right)]}${/^[א-ו]$/.test(q.right)?"":". "+mFmt(q.right)}</b>`:""}${ws[k].dd?`<span class="ex">💡 מספר עשרוני זה נכון. בשאלות של שברים כותבים בדרך כלל מספר מעורב: ${mFmt(HD.answerText(q))}</span>`:""}<span class="ex">${mFmt(q.e||"")}</span>${q.work?`<div style="margin-top:6px">${mWork(q.work,9)}</div>`:""}${q.od?`<details class="fold" style="margin-top:8px;color:var(--ink)"><summary class="small"><b>📚 מה עם שאר התשובות?</b></summary>${gOpts(q,1)}</details>`:""}</div>`
         :`${q.type==="mc"?`<div class="opts${mOptCls(q)}">${q.o.map((o,j)=>`<button class="opt${(el._wrong||new Set()).has(j)?" wrong":help&&o===q.right?" gright":""}" data-mo="${j}" ${(el._wrong||new Set()).has(j)?"disabled":""}>${mOptIn(q,j,o)}</button>`).join("")}</div>`
           :q.type==="fill"?`<div class="stack" style="gap:8px">${q.fields.map((f,j)=>`<label class="row" style="flex-wrap:nowrap;gap:8px;align-items:center"><span style="flex:0 0 40%">${esc(f.l)}</span><input class="input" data-mf="${j}" dir="ltr" autocomplete="off" inputmode="numeric" style="text-align:center"></label>`).join("")}</div><button class="btn primary block" data-chk>בדיקה ✓</button>`
           :`<div class="row" style="flex-wrap:nowrap;gap:8px"><input class="input" data-mi dir="ltr" autocomplete="off" inputmode="text" placeholder="התשובה" style="font-size:1.25rem;text-align:center;flex:1"><button class="btn primary" data-chk>בדיקה</button></div>${mTip(q)?`<p class="small muted" style="margin:4px 0 0">${mTip(q)}</p>`:""}`}
         ${help?gTeach(q):HD.gifted?`<button class="btn ghost block" data-idk style="margin-top:8px">🤷 לא יודע/ת – תלמדו אותי</button>`:""}
-        ${t&&!help?`<div class="fb bad" style="display:block">לא מדויק – נסו שוב.<span class="ex">💡 ${mFmt(q.hint||"")}</span>${t>=2?`<div class="actions">${list[k].q?"":`<button class="btn ghost" data-again>🔄 תרגיל אחר מאותו סוג</button>`}<button class="btn ghost" data-les2>📖 להסבר</button></div>`:""}</div>`:""}`}`;
+        ${t&&!help?`<div class="fb bad" style="display:block" data-read>${heBtn()}לא מדויק – נסו שוב.<span class="ex">💡 ${mFmt(q.hint||"")}</span>${t>=2?`<div class="actions">${list[k].q?"":`<button class="btn ghost" data-again>🔄 תרגיל אחר מאותו סוג</button>`}<button class="btn ghost" data-les2>📖 להסבר</button></div>`:""}</div>`:""}`}`;
     el.querySelector("[data-les]").onclick=()=>lesson(q.les||q.topic,k);
     const sk=skey(k),sb=el.querySelector("[data-scr]"),sh=el.querySelector("[data-scrhost]");if(!st&&SCR[sk]&&SCR[sk].open)scratchPad(sh,sk,q);
     if(sb)sb.onclick=()=>{const S=SCR[sk]||(SCR[sk]=scrNew(q));S.open=!S.open;card(k)};
