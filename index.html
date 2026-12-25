@@ -23759,7 +23759,6 @@ function home(){
   const ss=document.getElementById("subjSel");if(ss)ss.onchange=()=>{if(isLocked(me.id,GRADE,ss.value)){const x=ss.value;ss.value=SUBJECT;return lockOpen(GRADE,x)}
     clearTimeout(syncT);sendSync();setSubj(me.id,ss.value);try{sessionStorage.setItem("subjPicked",me.id)}catch(e){}location.reload()};
   const gs=document.getElementById("gradeSel");if(gs)gs.onchange=()=>{const g=gs.value,own=gradeOf(me.cls);if(g===GRADE)return;
-    if(g!==own&&!confirm(`לעבור לחומר של כיתה ${g}׳?\nאפשר לקרוא, ללמוד ולתרגל – אבל זה לא נספר: אין ציונים, לא מופיעים בטבלאות ואין קרבות.\nההתקדמות שלך בכיתה ${own}׳ נשמרת.`)){gs.value=GRADE;return}
     clearTimeout(syncT);sendSync();setView(me.id,g,own);location.reload()};
   const mg=document.getElementById("myGrade");if(mg)mg.onclick=()=>{setView(me.id,null);location.reload()};
 }
