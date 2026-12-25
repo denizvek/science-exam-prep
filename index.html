@@ -801,7 +801,6 @@ textarea.input{min-height:110px;resize:vertical;font-size:.95rem}
 <div id="root"></div>
 <div id="fx"></div>
 <script type="application/json" id="board">{"rows":[],"updated":0}</script>
-<script>window.ISLAND_PROMO={enabled:/github\.io$|^localhost$/.test(location.hostname),code:"series/",v:7,media:"/lost-island-media/lost-island/s01e01/v2/",vote:"s01e01"}</script><script src="series/series.js?v=7"></script>
 <script id="app">
 "use strict";
 /* ============================================================
@@ -23589,16 +23588,6 @@ function stBars(vals,labels,fmt,title){const mx=Math.max(1,...vals);
     <div class="stbars" style="display:flex;align-items:flex-end;gap:2px;height:140px;border-bottom:1px solid var(--line);direction:ltr">${vals.map((v,i)=>`<div title="${esc(labels[i])}: ${fmt(v)}" style="flex:1;min-width:0;height:100%;display:flex;flex-direction:column;justify-content:flex-end;align-items:center">
       ${v&&(vals.length<=8||v===mx)?`<span class="small" style="font-size:.7rem;color:var(--ink)">${fmt(v)}</span>`:""}<div style="width:100%;max-width:28px;height:${v?Math.max(3,Math.round(v/mx*110)):0}px;background:var(--primary);border-radius:4px 4px 0 0"></div></div>`).join("")}</div>
     <div style="display:flex;gap:2px;direction:ltr">${labels.map((l,i)=>`<span class="small muted" style="flex:1;min-width:0;text-align:center;font-size:.65rem;overflow:hidden;white-space:nowrap">${i%Math.ceil(vals.length/7)===0||i===vals.length-1?esc(l):""}</span>`).join("")}</div></figure>`}
-/* who is in the app right now: at the top of the statistics, refreshed every 30 seconds while the screen is open */
-async function stNow(){
-  const box=document.getElementById("nowOn");if(!box)return;
-  if(document.visibilityState==="visible"){
-    const L=await rpc("admin_online",{p_code:ADM()});if(!box.isConnected)return;
-    if(Array.isArray(L))box.innerHTML=`<h2 style="margin:0">🟢 עכשיו באפליקציה: ${L.length===1?"ילד אחד":L.length+" ילדים"}</h2>
-      ${L.map(k=>`<div class="row between" style="gap:4px 10px;flex-wrap:wrap;border-bottom:1px solid var(--line);padding:6px 0"><span>${AVATARS.includes(k.av)?k.av:"🙂"} <b>${esc(k.name||"ללא שם")}</b> · ${esc(k.cls||"")}</span><span class="small">${k.film?"🏝️ בפרק של האי האבוד":"📚 "+esc(stCourse(k.course))} · היום ${stMin(+k.today||0)}</span></div>`).join("")||`<p class="muted" style="margin:0">אף ילד לא באפליקציה כרגע.</p>`}
-      <p class="small muted" style="margin:0">מתעדכן לבד כל חצי דקה. ילד נשאר ברשימה עד שתי דקות אחרי הפעילות האחרונה. הורים לא מופיעים.</p>`;
-    else if(!box.innerHTML)box.innerHTML=`<p class="muted" style="margin:0">לא הצלחתי לבדוק מי באפליקציה עכשיו. מנסה שוב בעוד חצי דקה.</p>`}
-  setTimeout(()=>{if(box.isConnected)stNow()},30000)}
 async function fbStats(days){
   const code=ADM();if(!code)return home();SCREEN="fbstats";days=days||14;
   root.innerHTML=`${topbar("home")}<section class="panel stack"><h1>📊 סטטיסטיקה</h1>${fbAdmTabs("stats")}<p class="muted">טוען…</p></section>`;bindNav();fbAdmBind();
@@ -23610,15 +23599,13 @@ async function fbStats(days){
   const hrs=(S.hours||[]).map(Number);
   root.innerHTML=`${topbar("home")}<section class="panel stack">
     <h1>📊 סטטיסטיקה</h1>${fbAdmTabs("stats")}
-    <div id="nowOn" class="stack" style="gap:6px;border:1px solid var(--line);border-radius:14px;padding:12px"><p class="muted" style="margin:0">בודק מי באפליקציה עכשיו…</p></div>
     <div class="row" style="gap:6px;flex-wrap:wrap">${[7,14,30,90].map(n=>`<button class="btn ${n===days?"primary":"ghost"}" data-days="${n}" style="min-height:0;padding:5px 12px">${n} ימים</button>`).join("")}</div>
     <h2 style="margin:0">היום</h2>
-    <div class="row" style="gap:8px;flex-wrap:wrap">${tile(T.kids,"ילדים למדו")}${tile(stMin(T.minutes),"זמן למידה")}${tile(stMin(avg(T.minutes,T.kids)),"ממוצע לילד")}</div>
+    <div class="row" style="gap:8px;flex-wrap:wrap">${tile(T.kids,"ילדים למדו")}${tile(stMin(T.minutes),"זמן למידה")}${tile(stMin(avg(T.minutes,T.kids)),"ממוצע לילד")}${tile(S.online,"מחוברים עכשיו")}</div>
     <h2 style="margin:0">${days} הימים האחרונים</h2>
     <div class="row" style="gap:8px;flex-wrap:wrap">${tile(act.length?Math.round(sum(D,"kids")/act.length):0,"ילדים ביום (ממוצע)","בימים עם פעילות")}${tile(stMin(tot),"זמן למידה בסך הכול")}${tile(stMin(avg(tot,sum(D,"kids"))),"ממוצע לילד ביום")}${tile(S.season_kids,"ילדים השנה",Object.entries(S.season_by_grade||{}).sort().map(([g,n])=>`${ST_G[g]||g}: ${n}`).join(" · "))}</div>
     ${stBars(D.map(d=>d.kids),D.map(d=>d.d.slice(8)+"."+(+d.d.slice(5,7))),v=>v,"👧 כמה ילדים למדו בכל יום")}
     ${stBars(D.map(d=>d.minutes),D.map(d=>d.d.slice(8)+"."+(+d.d.slice(5,7))),stShort,"⏱ כמה זמן למדו בכל יום (כל הילדים יחד)")}
-    <div id="islandStats"></div>
     <h2 style="margin:0">לפי יום</h2>
     ${D.slice().reverse().filter(d=>d.kids).map(d=>`<div class="stack" style="gap:3px;border:1px solid var(--line);border-radius:12px;padding:8px 10px">
       <div class="row between" style="flex-wrap:wrap;gap:4px"><b>${stDay(d.d)}</b><span>👧 ${d.kids} · ⏱ ${stMin(d.minutes)}</span></div>
@@ -23633,7 +23620,6 @@ async function fbStats(days){
     ${(S.top||[]).map((c,i)=>`<div class="row between" style="gap:6px;flex-wrap:wrap;border-bottom:1px solid var(--line);padding:4px 0"><span>${i+1}. <b>${esc(c.name||"")}</b> · ${esc(c.cls||"")}</span><span class="small">⏱ ${stMin(c.minutes)} · ${c.days===1?"יום אחד":c.days+" ימים"}</span></div>`).join("")}
     <p class="small muted">הנתונים נאספים מ־17.12.2026, כך שימים קודמים ריקים. לא נספרים: פרופילי הורים, צפייה בחומר של כיתה אחרת, ושורות מוסתרות. "ילדים" = ילדים שונים (ילד שלמד שני מקצועות נספר פעם אחת ביום). זמן למידה = הזמן שהאפליקציה פתוחה ופעילה.</p>
   </section>`;
-  stNow();window.IslandSeries?.stats(document.getElementById("islandStats"));
   bindNav();fbAdmBind();root.querySelectorAll("[data-days]").forEach(b=>b.onclick=()=>fbStats(+b.dataset.days));
 }
 function adminLogin(){
@@ -23690,7 +23676,6 @@ function home(){
     pr.roleSynced=true;ls.set("profiles",profiles)},5000)}
   if(!me.role)setTimeout(askRole,0);
   else if(me.role==="kid"&&!me.clsOk)setTimeout(confirmClass,0);
-  else if(window.IslandSeries?.launch(me))ENTRY_DONE=true;   // the series: its launch page opens once by itself, before "what do we learn today"
   else if(SUBJECTS(GRADE).length>1&&(()=>{try{return sessionStorage.getItem("subjPicked")!==me.id}catch(e){return false}})()){ENTRY_DONE=true;setTimeout(pickSubject,0)}
   else if(NOEXAM)ENTRY_DONE=true;
   else if(!ENTRY_DONE){let t=0;try{t=+sessionStorage.getItem("entryQ")||0}catch(e){}
@@ -23718,7 +23703,6 @@ function home(){
     <a class="btn primary block" style="text-align:center;text-decoration:none" href="${moveLink()}" target="_blank" rel="noopener">מעבר לאתר החדש עם ההתקדמות שלי ←</a>
     <p class="small muted">מעכשיו כדאי להיכנס רק מהכתובת: denizvek.github.io/science-exam-prep</p>
   </section>`}
-  <div id="series-link"></div>
   ${contCard(nx)}
   <div class="hts">${tiles.map(([k,h])=>`<button class="ht" data-tile="${k}" aria-expanded="${TILE===k}" aria-controls="tp-${k}">${h}</button>`).join("")}</div>
   <section ${hid("my")}><div class="panel">
@@ -23762,7 +23746,6 @@ function home(){
     <div class="row" style="flex-wrap:wrap"><button class="btn xp" data-nav="refresh" style="flex:1;min-width:150px">🎯 החזרה האישית שלי</button><button class="btn primary" data-nav="classlike:fill" style="flex:1;min-width:150px">📝 כמו במבחן בכיתה</button>${COURSE.LIT?`<button class="btn primary" data-nav="world:lsum:litx" style="flex:1;min-width:150px">✍️ שאלות מבחן ומבחנים לדוגמה</button>`:""}</div>
   </section>`;
   bindNav();
-  window.IslandSeries?.attach(me);
   {const c=document.getElementById("contGo");if(c&&nx&&nx.go)c.onclick=nx.go}
   root.querySelectorAll("[data-tile]").forEach(t=>t.onclick=()=>{TILE=TILE===t.dataset.tile?null:t.dataset.tile;
     root.querySelectorAll("[data-tile]").forEach(x=>{const on=x.dataset.tile===TILE;x.setAttribute("aria-expanded",on);const pn=document.getElementById("tp-"+x.dataset.tile);if(pn)pn.hidden=!on});
@@ -25648,12 +25631,17 @@ function shareText(){
   return `🔬 ${me.name} (${me.cls}) · ${COURSE.brand||"מבחן ב"+COURSE.subject}\n📈 מד למידה: ${m}%\n${FREE?`${HD.gifted?"🧩 ימים":"🧮 דפים"} שסיימתי: ${hDoneCount()} מתוך ${HD.days.length}${b!=null?` · נכון בניסיון ראשון: ${b}%`:""}`:b!=null?`📝 ציון במבחן: ${b} (ניסיונות: ${P.exam.attempts})`:"📝 עוד לא נגשתי למבחן"}\n\n✅ התוצאה המאומתת:\n${APP_URL}#${tok}`;
 }
 /* 📤 sharing the result of a day, a simulation or a practice exam (owner, Dec 2026): which questions were wrong and on which try everything was right.
-   Never the right answers; gifted stage B sends only numbers and topics (its questions are not public). */
+   Never the right answers; gifted stage B sends the question too (owner, 25.12.2026); a picture cannot go into a text message, so it is only mentioned. */
 document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest("[data-shday]");if(b&&/^\d+$/.test(b.dataset.shday)&&HD)shQuiz(+b.dataset.shday)});
 function shBind(f,v=""){root.querySelectorAll(`[data-shday="${v}"]`).forEach(b=>b.onclick=f)}
 const shIso=t=>`\u2066${t}\u2069`;   // keeps an exercise left-to-right inside Hebrew text
-function shTxt(q,max){if(!max||HD.gifted)return "";const d=document.createElement("div");
-  if(HD.math){d.innerHTML=mFmt(q.q)+(q.vert?" "+mFmt(`${q.vert[0]} ${q.vert[2]} ${q.vert[1]}`):"")+(q.x?" "+mFmt(q.x):"");
+/* the expression of a stage B question as plain text: series, pairs, tables, word analogies; and the options where the question is about them */
+function shX(q){const x=(q.x||"").replace(/_{2,}/g,"?"),m=x.match(/^(seq|nums|pairs|table):(.*)$/),c=s=>s.split(",").join(", ");
+  const t=!x?"":m?`<bdi>${m[1]==="pairs"?m[2].split(";").map(p=>`(${c(p)})`).join(" "):m[1]==="table"?m[2].split(";").map(c).join(" | "):c(m[2].replace(/;/g,","))}</bdi>`:/[א-ת]/.test(x)?`„${esc(x.replace(/ {3,}/g," · "))}”`:mFmt(x);
+  const pic=q.im||q.svg||q.os||q.ois,opt=!pic&&!q.inp&&!x&&q.o&&(q.topic==="groups"||/באיזה תרגיל|מהמספרים הבאים|איזה מספר מתחלק/.test(q.q));
+  return (t?" "+t:"")+(opt?` (${q.o.map(o=>mFmt(o)).join(" / ")})`:"")+(pic?" 🖼️ (שאלה עם תמונה)":"")}
+function shTxt(q,max){if(!max)return "";const d=document.createElement("div");
+  if(HD.math){d.innerHTML=mFmt(q.q)+(q.vert?" "+mFmt(`${q.vert[0]} ${q.vert[2]} ${q.vert[1]}`):"")+(HD.gifted?shX(q):q.x?" "+mFmt(q.x):"");
     d.querySelectorAll(".fr").forEach(f=>f.replaceWith(` ${f.querySelector("b").textContent}/${f.querySelector("i").textContent}`));d.querySelectorAll(".mfr").forEach(f=>f.replaceWith(f.closest("bdi")?f.textContent:shIso(f.textContent)));
     d.querySelectorAll("bdi").forEach(b=>b.replaceWith(shIso(b.textContent.trim())))}
   else if(HD.en){const L=q.q.replace(/<svg[\s\S]*?<\/svg>/g,"").split(/<br>|<\/p>|<\/div>/).map(x=>{d.innerHTML=x;return d.textContent.trim()}).filter(x=>/[A-Za-z]{2}/.test(x)&&!/[א-ת]/.test(x));   // the last English line = the question itself, after the instructions
@@ -25675,12 +25663,13 @@ function shSim(n,X,s,rec){const bad=hMissed(s,rec),i=(rec.fx||[]).indexOf(1);
 function shOpenDay(n,list){const ok=list.filter(q=>{const o=HP().open[q.id];return o&&o.rewritten&&o.ticks.every(Boolean)});
   shOpen(max=>`${shHead(hDay(n).title,n)}\n\n✅ שאלות פתוחות ששוכתבו לתשובה מלאה: ${ok.length}${ok.length?"\n"+ok.map((q,k)=>shLine(k+1,q,max)).join("\n"):""}`)}
 /* the preview: the phone's share menu, WhatsApp or copy. A long list gets shorter question texts, so the WhatsApp link stays short enough */
-function shOpen(make){if(document.querySelector(".role"))return;let t="";for(const max of [90,45,0]){t=make(max)+`\n\n${APP_URL}`;if(encodeURIComponent(t).length<6000)break}
+function shOpen(make){if(document.querySelector(".role"))return;let w="";for(const max of HD&&HD.gifted?[240,120,90,65,45,30,0]:[90,45,0]){w=make(max)+`\n\n${APP_URL}`;if(encodeURIComponent(w).length<6000)break}
+  const t=HD&&HD.gifted?make(240)+`\n\n${APP_URL}`:w;   // w = the WhatsApp link, t = what is shown, copied and shared: in stage B always the full questions
   const d=document.createElement("div");d.className="role psheet";
   d.innerHTML=`<div role="dialog" aria-modal="true" aria-label="שיתוף התוצאה"><div class="row between"><h2 style="margin:0">📤 שיתוף התוצאה</h2><button class="pclose" data-x aria-label="סגירה">✕</button></div>
     <p class="small muted" style="margin:0">כך תיראה ההודעה:</p><textarea class="input" id="shmsg" dir="rtl" readonly style="min-height:min(42vh,320px);font-size:.95rem;line-height:1.6">${esc(t)}</textarea>
-    <a class="btn wa block" style="justify-content:center;text-decoration:none" href="https://wa.me/?text=${encodeURIComponent(t)}" target="_blank" rel="noopener">${WA_SVG} שליחה בווטסאפ</a>
-    ${navigator.share?`<button class="btn primary block" data-s>📤 שיתוף באפליקציה אחרת</button>`:""}<button class="btn ghost block" data-c>העתקת ההודעה</button></div>`;
+    <a class="btn wa block" style="justify-content:center;text-decoration:none" href="https://wa.me/?text=${encodeURIComponent(w)}" target="_blank" rel="noopener">${WA_SVG} שליחה בווטסאפ</a>
+    ${w!==t?`<p class="small muted" style="margin:0">ההודעה ארוכה, ולכן בכפתור הווטסאפ השאלות יקוצרו. כדי לשלוח הכול: העתיקו והדביקו בווטסאפ.</p>`:""}${navigator.share?`<button class="btn primary block" data-s>📤 שיתוף באפליקציה אחרת</button>`:""}<button class="btn ghost block" data-c>העתקת ההודעה</button></div>`;
   document.body.appendChild(d);const end=()=>{d.remove();removeEventListener("keydown",key)},key=e=>{if(e.key==="Escape")end()};addEventListener("keydown",key);
   d.onclick=e=>{if(e.target===d)end()};d.querySelector("[data-x]").onclick=end;
   const s=d.querySelector("[data-s]");if(s)s.onclick=()=>navigator.share({text:t}).catch(()=>{});
