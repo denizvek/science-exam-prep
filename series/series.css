@@ -117,3 +117,4 @@ html:has(dialog.isle[open]){overflow:hidden}
 .isle-nums{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}.isle-nums div{flex:1 1 120px;display:grid;gap:2px;padding:10px;border:1px solid var(--line);border-radius:14px;text-align:center}.isle-nums b{font-size:1.6rem}.isle-nums span{font-size:16px}
 .isle-wait label,.isle-wait p{grid-column:1/-1;margin:0}.isle-ideas .isle-wait{margin:0}
 .isle .isle-edit{justify-self:start;min-height:44px;padding:0;border:0;background:none;color:var(--gold);font:inherit;font-size:16px;cursor:pointer;text-decoration:underline;text-underline-offset:4px}
+.isle-links{display:flex;gap:22px}.isle-wait .isle-no{background:#b3372f}

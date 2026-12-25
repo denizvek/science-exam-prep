@@ -141,7 +141,7 @@ function pretend(action,idea,body){
   else{const id=Date.now();m.end??=id+SPAN;m.sent.push(id);m.ideas.push({id,text:body,ok:false,n:0})}
  }else if(action==='vote')m.mine=idea
  else if(action==='approve'||action==='edit'){if(action==='approve'&&ok>=MAX)error='full';else if(body.length<5||/https?:|@|www[.]|\d{5}/i.test(body))error='invalid';else{if(body!==it.text){it.was??=it.text;it.text=body}if(action==='approve')it.ok=true}}
- else if(action==='reject'){m.ideas=m.ideas.filter(i=>i!==it);if(!m.ideas.length)m.end=null}
+ else if(action==='reject'||action==='delete'){m.ideas=m.ideas.filter(i=>i!==it);if(!m.ideas.length)m.end=null}
  put(K,JSON.stringify(m))
  if(error)return{error}
  const votes=i=>i.n+(m.mine===i.id?1:0),live=m.ideas.filter(i=>i.ok)
@@ -186,7 +186,7 @@ async function board(action='list',idea=null,body=null){
   main.append(el('p',null,win?'ההצבעה הסתיימה, והרעיון הזה הופך לפרק הבא:':'ההצבעה הסתיימה בלי קולות. את הפרק הבא נכתוב אנחנו.'))
   if(win)main.append(el('p','isle-win',win.text))
  }else{
-  main.append(el('p',null,r.manager?'אישרת '+r.approved+' מתוך '+MAX+' רעיונות.':r.closes_at?'הרעיון עם הכי הרבה קולות יהפוך לפרק. אפשר לשנות את הבחירה עד הסגירה.':'הרעיון עם הכי הרבה קולות יהפוך לפרק. ברגע שיישלח הרעיון הראשון, יתחיל לכולם שעון של שלושה ימים.'))
+  main.append(el('p',null,r.manager?'אישרת '+r.approved+' מתוך '+MAX+' רעיונות.':ideas.length?'לחצו על הרעיון שהכי אהבתם, והקול שלכם נספר מיד. לכל אחד קול אחד, ואפשר להעביר אותו לרעיון אחר עד הסגירה. הרעיון עם הכי הרבה קולות יהפוך לפרק.':r.closes_at?'הרעיון עם הכי הרבה קולות יהפוך לפרק.':'הרעיון עם הכי הרבה קולות יהפוך לפרק. ברגע שיישלח הרעיון הראשון, יתחיל לכולם שעון של שלושה ימים.'))
   if(r.closes_at)watch3(r,main)
  }
  main.append(say)
@@ -198,8 +198,9 @@ async function board(action='list',idea=null,body=null){
   if(!still){row.setAttribute('aria-pressed',String(i.mine));row.onclick=()=>board('vote',i.id)}
   list.append(row)
   if(r.manager&&!r.closed){
-   const fix=el('div','isle-wait'),b=el('button','isle-edit','לשנות את הנוסח');b.type='button';row.append(b)
-   const show=()=>{b.remove();const t=editor(fix,i),save=el('button','isle-yes','לשמור'),no=el('button',null,'לבטל');save.onclick=()=>board('edit',i.id,t.value.trim());no.onclick=()=>{fixes.delete(i.id);board()};fix.append(save,no);row.after(fix);return t}
+   const fix=el('div','isle-wait'),b=el('button','isle-edit','לשנות את הנוסח'),del=el('button','isle-edit','למחוק'),links=el('div','isle-links');links.append(b,del);row.append(links)
+   const show=()=>{links.remove();const t=editor(fix,i),save=el('button','isle-yes','לשמור'),no=el('button',null,'לבטל');save.onclick=()=>board('edit',i.id,t.value.trim());no.onclick=()=>{fixes.delete(i.id);board()};fix.append(save,no);row.after(fix);return t}
+   del.onclick=()=>{links.remove();const yes=el('button','isle-no','כן, למחוק'),no=el('button',null,'לא');fix.append(el('p',null,'למחוק את הרעיון?'+(i.votes?' הוא כבר קיבל '+count(i.votes)+', והילדים האלה יוכלו לבחור רעיון אחר.':' הילדים כבר לא יראו אותו.')),yes,no);yes.onclick=()=>board('delete',i.id);no.onclick=()=>board();row.after(fix);no.focus()}
    b.onclick=()=>show().focus();if(fixes.has(i.id))show()
   }
  }
@@ -223,6 +224,7 @@ async function board(action='list',idea=null,body=null){
   }else main.append(el('p','isle-small','נבחרו חמישה רעיונות, ועכשיו מצביעים.'))
  }
  foot(main)
+ if(action==='vote'&&!problem)say.textContent='הקול שלך נספר!'
  if(action==='vote')list.querySelector('.mine')?.focus({preventScroll:true})
  if(demo){
   const bar=el('div','isle-test');bar.append(el('span',null,'לבדיקה בלבד:'))

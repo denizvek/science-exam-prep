@@ -116,3 +116,11 @@ begin
 end $$;
 revoke all on function public.island_result(text) from public;
 grant execute on function public.island_result(text) to anon,authenticated;
+
+-- The owner, 25.12.2026: Claude checks each idea, corrects its wording and spelling, and publishes it without the owner's approval.
+-- The child's own words are kept in "original". Not reachable from the app: only the project's own connection may call it.
+-- Body: migration lost_island_edit_and_publish_ideas. island_edit(p_idea bigint, p_action 'publish'|'reject', p_text) returns jsonb.
+alter table public.island_idea add column if not exists original text;
+
+-- island_board above is the version of the launch. The current one (the manager corrects the wording: approve with a text, edit) is in the migration lost_island_manager_edits_wording.
+-- Also in migrations: lost_island_manager_removes_idea (action delete; island_settle counts only approved ideas).
