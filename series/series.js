@@ -136,13 +136,14 @@ function pretend(action,idea,body){
  if(action==='week')m.end=Date.now()-1
  const closed=!!m.end&&m.end<=Date.now(),ok=m.ideas.filter(i=>i.ok).length,it=m.ideas.find(i=>i.id===idea)
  let error
- if(['submit','vote','approve','reject'].includes(action)&&closed)error='closed'
+ if(['submit','vote','unvote','approve','reject'].includes(action)&&closed)error='closed'
  else if(action==='submit'){
   if(ok>=MAX)error='full'
   else if(body.length<5||/https?:|@|www[.]|\d{5}/i.test(body))error='invalid'
   else if(m.sent.length>=3)error='limit'
   else{const id=Date.now();m.end??=id+SPAN;m.sent.push(id);m.ideas.push({id,text:body,ok:false,n:0})}
  }else if(action==='vote')m.mine=idea
+ else if(action==='unvote')m.mine=null
  else if(action==='approve'||action==='edit'){if(action==='approve'&&ok>=MAX)error='full';else if(body.length<5||/https?:|@|www[.]|\d{5}/i.test(body))error='invalid';else{if(body!==it.text){it.was??=it.text;it.text=body}if(action==='approve')it.ok=true}}
  else if(action==='reject'||action==='delete'){m.ideas=m.ideas.filter(i=>i!==it);if(!m.ideas.length)m.end=null}
  put(K,JSON.stringify(m))
@@ -158,7 +159,7 @@ const ask=async(action,idea=null,body=null)=>demo?pretend(action,idea,body)
 const foot=main=>{if(!after)return;const {mode}=after,row=el('div','isle-foot'),again=el('button','isle-go isle-soft','לראות שוב את הפרק, ולבחור אחרת'),out=el('button','isle-later','לחזור ללמוד');again.onclick=()=>watch(mode);out.onclick=leave;row.append(again,out);main.append(row)}
 const el=(tag,cls,text)=>{const e=document.createElement(tag);if(cls)e.className=cls;if(text!=null)e.textContent=text;return e}
 const count=n=>n===1?'קול אחד':n===0?'אין עדיין קולות':n+' קולות'
-let turn=0
+let turn=0,typed=''
 const fixes=new Map(),LONG=600
 // a box that grows with its text, and says how much room is left; the note goes right after it
 function roomy(t){
@@ -174,11 +175,12 @@ function editor(row,i){
 async function board(action='list',idea=null,body=null){
  if(!box){dialog('isle-vote').setAttribute('aria-labelledby','isle-h');box.showModal()}
  const room=box
- const mine=++turn,draft=box.querySelector('form textarea')?.value||''
+ const mine=++turn,box0=box.querySelector('form textarea');if(box0)typed=box0.value
  let r=await ask(action,idea,body),problem=null
  if(r&&!r.error&&idea&&action!=='vote')fixes.delete(idea)
  if(!r||r.error){problem=r?ERR[r.error]||ERR.closed:'אין תשובה מהשרת. נסו שוב בעוד רגע.';if(action!=='list')r=await ask('list')}
  if(box!==room||mine!==turn)return
+ if(action==='submit'&&!problem)typed=''
  const x=el('button','isle-x','×');x.setAttribute('aria-label','סגירה');x.onclick=leave
  const main=el('div','isle-text');box.replaceChildren(x,main)
  if(after)ending(main)
@@ -194,7 +196,7 @@ async function board(action='list',idea=null,body=null){
   main.append(el('p',null,win?'ההצבעה הסתיימה, והרעיון הזה הופך לפרק הבא:':'ההצבעה הסתיימה בלי קולות. את הפרק הבא נכתוב אנחנו.'))
   if(win)main.append(el('p','isle-win',win.text))
  }else{
-  main.append(el('p',null,r.manager?'אישרת '+r.approved+' מתוך '+MAX+' רעיונות.':ideas.length?'לחצו על הרעיון שהכי אהבתם, והקול שלכם נספר מיד. לכל אחד קול אחד, ואפשר להעביר אותו לרעיון אחר עד הסגירה. הרעיון עם הכי הרבה קולות יהפוך לפרק.':r.closes_at?'הרעיון עם הכי הרבה קולות יהפוך לפרק.':'הרעיון עם הכי הרבה קולות יהפוך לפרק. ברגע שיישלח הרעיון הראשון, יתחיל לכולם שעון של שלושה ימים.'))
+  main.append(el('p',null,r.manager?'אישרת '+r.approved+' מתוך '+MAX+' רעיונות.':ideas.length?'לחצו על הרעיון שהכי אהבתם, והקול שלכם נספר מיד. לכל אחד קול אחד, ועד הסגירה אפשר להעביר אותו לרעיון אחר או לבטל. הרעיון עם הכי הרבה קולות יהפוך לפרק.':r.closes_at?'הרעיון עם הכי הרבה קולות יהפוך לפרק.':'הרעיון עם הכי הרבה קולות יהפוך לפרק. ברגע שיישלח הרעיון הראשון, יתחיל לכולם שעון של שלושה ימים.'))
   if(r.closes_at)watch3(r,main)
  }
  main.append(say)
@@ -205,6 +207,7 @@ async function board(action='list',idea=null,body=null){
   row.append(el('b',null,i.text),el('span',null,(i.mine?'הבחירה שלך, ':'')+count(i.votes)))
   if(!still){row.setAttribute('aria-pressed',String(i.mine));row.onclick=()=>board('vote',i.id)}
   list.append(row)
+  if(i.mine&&!still){const off=el('button','isle-edit','לבטל את ההצבעה שלי');off.onclick=()=>board('unvote');list.append(off)}
   if(r.manager&&!r.closed){
    const fix=el('div','isle-wait'),b=el('button','isle-edit','לשנות את הנוסח'),del=el('button','isle-edit','למחוק'),links=el('div','isle-links');links.append(b,del);row.append(links)
    const show=()=>{links.remove();const t=editor(fix,i),save=el('button','isle-yes','לשמור'),no=el('button',null,'לבטל');save.onclick=()=>board('edit',i.id,t.value.trim());no.onclick=()=>{fixes.delete(i.id);board()};fix.append(save,no);row.after(fix);return t}
@@ -223,10 +226,13 @@ async function board(action='list',idea=null,body=null){
  }else if(!r.closed){
   if(action==='submit'&&!problem)say.textContent='הרעיון נשלח! הוא יופיע כאן אחרי אישור ותיקון כתיב.'
   else if(r.pending&&!problem)say.textContent='הרעיון שלך מחכה לאישור.'
-  if(r.approved<MAX){
+  if(action==='unvote'&&!problem)say.textContent='ההצבעה בוטלה. '+(r.approved<MAX?'אפשר לבחור רעיון אחר, או לכתוב רעיון משלך.':'אפשר לבחור רעיון אחר.')
+  // a child either votes or sends an idea: the box comes back when the vote is cancelled
+  if(r.approved<MAX&&ideas.some(i=>i.mine))main.append(el('p','isle-small','יש לך רעיון משלך? בטלו את ההצבעה, ואז אפשר לכתוב אותו.'))
+  else if(r.approved<MAX){
    const f=el('form'),l=el('label',null,'יש לך רעיון אחר?'),t=el('textarea')
    t.minLength=5;t.required=true;t.rows=5;t.placeholder='למשל: הם מוצאים דלת סודית מתחת למפל'
-   if(problem)t.value=draft
+   t.value=typed
    l.append(t);roomy(t);f.append(l,el('p','isle-small','בלי שמות ובלי פרטים אישיים.'),el('button','isle-go','לשלוח את הרעיון'))
    f.onsubmit=e=>{e.preventDefault();board('submit',null,t.value.trim())};main.append(f)
   }else main.append(el('p','isle-small','נבחרו חמישה רעיונות, ועכשיו מצביעים.'))

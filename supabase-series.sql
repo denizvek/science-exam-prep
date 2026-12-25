@@ -126,3 +126,4 @@ alter table public.island_idea add column if not exists original text;
 -- Also in migrations: lost_island_manager_removes_idea (action delete; island_settle counts only approved ideas).
 -- Also: admin_online_now, admin_online_two_episodes (who is in the app now: admin_online(p_code), island_watch.seen_at, island_seen step 'here').
 -- Also: lost_island_ideas_up_to_600_characters (an idea may have 5 to 600 characters, not 240).
+-- Also: lost_island_cancel_vote (island_board action 'unvote': a child takes the vote back; the page then shows the idea box again).
