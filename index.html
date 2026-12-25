@@ -614,7 +614,7 @@ th{background:var(--cs,var(--bg2));font-weight:800}
 :root[data-theme="dark"] .vn{--v1:#338ced;--v2:#e76624;--v3:#00a888}
 .vleg{display:flex;flex-wrap:wrap;justify-content:center;gap:8px 20px;margin:4px 0 10px;font-weight:700}.vleg span{display:inline-flex;align-items:center;gap:8px}.vleg b{display:grid;place-items:center;width:28px;height:28px;border-radius:50%;color:#10172e;font-size:1rem}
 .gopts.gv .opt svg{max-width:190px}.gans svg.vn{width:150px;max-height:none}
-.gpic{background:#fff;border-radius:14px;padding:8px;text-align:center;overflow-x:auto}.gpic img{max-width:100%;height:auto;max-height:260px}
+.ggd{margin:0 0 8px;padding:8px 12px;border-radius:12px;background:var(--bg2);line-height:1.5}.gpic{background:#fff;border-radius:14px;padding:8px;text-align:center;overflow-x:auto}.gpic img{max-width:100%;height:auto;max-height:260px}
 .gopts{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.gopts .opt{flex-direction:column;align-items:center;padding:6px;gap:4px;background:#fff;color:#222}.gopts .opt img{width:100%;max-width:110px;height:auto}
 .gopts .opt.wrong{opacity:.45}.gopts .opt .k{background:#e6ebf5;color:#223}.glet{display:grid;grid-template-columns:repeat(auto-fit,minmax(48px,1fr));gap:8px}.glet .opt{justify-content:center;font-size:1.4rem;font-weight:800;padding:10px 0}.glet .opt .k{display:none}.gboard{display:inline-flex;flex-direction:column;gap:6px;padding:8px;border:2px solid #555;background:#fff}.gbrow{display:flex;gap:6px;justify-content:center;direction:rtl}
 .gopts:has(>.opt:nth-child(4):last-child){grid-template-columns:repeat(2,1fr)}@media (min-width:700px){.gopts:has(>.opt:nth-child(4):last-child){grid-template-columns:repeat(4,1fr)}.gopts:has(>.opt:nth-child(5)){grid-template-columns:repeat(6,1fr)}.gopts:has(>.opt:nth-child(5):last-child){grid-template-columns:repeat(5,1fr)}}
@@ -4824,7 +4824,7 @@ const MATH_G2=(()=>{
    The content is not in this file: this repository is public, so the questions, answers and pictures are published only encrypted
    (g2b/*.bin, built by content/gifted-g2b/build-g2b.mjs from the private source, see vault.mjs). The app gets the key from the server
    (course_key) only for a profile the owner approved (access_grant) or with the admin code, decrypts the files and fills this object (g2bLoad). */
-const GIFTED_G2B={math:true,free:true,gifted:true,nobank:true,locked:"ב:gifted2",ready:false,path:"g2b/",ver:"165e03f797",
+const GIFTED_G2B={math:true,free:true,gifted:true,nobank:true,locked:"ב:gifted2",ready:false,path:"g2b/",ver:"9a2faca379",
   days:Array.from({length:100},(_,i)=>({day:i+1,type:"learn",title:"",learn:[],list:[]})),   // the titles and questions come with the decrypted file
   exams:{},content:{},sims:{},specialDays:{},dims:{},TITLES:{},HINT:{},L:{},
   eq:()=>false,parse:()=>null,answerText:q=>q.right,genSeeded:()=>null,gen:()=>null,fill:()=>null};
@@ -25264,9 +25264,10 @@ async function g2bLoad(){
   try{G2B_K=await crypto.subtle.importKey("raw",new Uint8Array((hex.match(/../g)||[]).map(x=>parseInt(x,16))),"AES-GCM",false,["decrypt"]).catch(()=>{throw new Error("key")});
     const z=await g2bGet("m.bin"),D=JSON.parse(await new Response(new Blob([z]).stream().pipeThrough(new DecompressionStream("gzip"))).text());
     const pic=v=>v?`<div class="gpic">${v}</div>`:"",O=x=>x.o||[...LETS.slice(0,x.n)];
-    const Q=Object.fromEntries(Object.entries(D.Q).map(([id,x])=>{const o=O(x);return [id,{id,type:"mc",keep:true,topic:x.t,dim:x.d,q:x.q,x:x.x,svg:pic(x.s),os:x.os,im:x.im,ois:x.oi,o,right:o[x.r],e:x.e,hint:D.HINT[x.t],u:x.u}]}));
+    const gd=c=>(D.GUIDE||{})[c]||[];   // matrices: where to look (rows / columns / around the hole)
+    const Q=Object.fromEntries(Object.entries(D.Q).map(([id,x])=>{const o=O(x);return [id,{id,type:"mc",keep:true,topic:x.t,dim:x.d,q:x.q,x:x.x,svg:pic(x.s),os:x.os,im:x.im,ois:x.oi,o,right:o[x.r],e:x.e,gd:gd(x.g)[0],hint:gd(x.g)[1]||D.HINT[x.t],u:x.u}]}));
     Object.assign(HD,{TITLES:D.TITLES,HINT:D.HINT,dims:D.DIMS,L:D.L});
-    D.days.forEach((d,i)=>Object.assign(HD.days[i],{title:d.t,learn:d.l.map(x=>{const o=O(x);return {topic:x.t,q:x.q,x:x.x,svg:pic(x.s),os:x.os,o,right:o[x.r],how:x.h}}),list:d.q.map(id=>({topic:Q[id].topic,q:Q[id]}))}));
+    D.days.forEach((d,i)=>Object.assign(HD.days[i],{title:d.t,learn:d.l.map(x=>{const o=O(x);return {topic:x.t,q:x.q,x:x.x,svg:pic(x.s),os:x.os,o,right:o[x.r],how:x.h,gd:gd(x.g)[0],hint:gd(x.g)[1]}}),list:d.q.map(id=>({topic:Q[id].topic,q:Q[id]}))}));
     HD.exams=Object.fromEntries(Object.entries(D.exams).map(([k,e])=>[k,{title:e.t,label:"⏱ סימולציה · מחוננים שלב ב׳",minutes:e.m,after:e.a,passages:[],questions:e.q.map(id=>Q[id]),
       intro:"כמו במבחן: שאלות מכל הסוגים, בלי רמזים ובלי הסברים. לא יודעים? מסמנים את השאלה, ממשיכים, וחוזרים אליה בסוף."}]));
     HD.ready=true;G2B_ST=""}
@@ -25279,6 +25280,7 @@ const gPackOf=n=>Math.ceil(n/10);
 function g2bPack(n){const p=gPackOf(n);return G2B_P[p]||(G2B_P[p]=g2bGet(`p${p}.bin`).then(b=>{const h=new DataView(b.buffer,b.byteOffset).getUint32(0,true),H=JSON.parse(new TextDecoder().decode(b.subarray(4,4+h))),U={};
     for(const [k,[o,l,t]] of Object.entries(H))U[k]=URL.createObjectURL(new Blob([b.subarray(4+h+o,4+h+o+l)],{type:t}));
     HD.days.slice((p-1)*10,p*10).forEach(d=>d.list.forEach(({q})=>{if(q.im)q.img=U[q.im];if(q.ois)q.oi=q.ois.map(x=>U[x])}));G2B_OK.add(p)}).catch(e=>{delete G2B_P[p];throw e}))}
+const gGuide=q=>q.gd?`<p class="ggd">${esc(q.gd).replace(/\*\*(.+?)\*\*/g,"<b>$1</b>")}</p>`:"";
 /* draw a screen that needs pictures: at once when they are here, else after a short "loading" */
 let G_AT=0;
 function gWith(days,n,draw){const at=++G_AT,need=[...new Set(days.map(gPackOf))].filter(p=>!G2B_OK.has(p));if(!need.length)return draw();
@@ -25297,9 +25299,9 @@ function gDay(n,step,at){const d=hDay(n),rec=HP().days[n]||(HP().days[n]={}),ld=
   const card=k=>{const x=d.learn[k],el=document.getElementById("gl"+k),ok=ld[k],w=wrong[k]||new Set();
     el.innerHTML=`<span class="small" style="font-weight:800;color:var(--primary)">דוגמה ${k+1} · ${esc(HD.TITLES[x.topic])}</span>
       <details class="fold gtip" ${n<=10&&!ok?"open":""}><summary class="small"><b>📖 איך ניגשים לשאלה כזאת?</b></summary><ul class="points">${HD.L[x.topic].pts.map(t=>`<li><span>${mFmt(t)}</span></li>`).join("")}</ul></details>
-      <p class="qtext" style="margin:6px 0">${mFmt(x.q)}</p>${mPic(x)}
+      <p class="qtext" style="margin:6px 0">${mFmt(x.q)}</p>${gGuide(x)}${mPic(x)}
       <div class="opts${mOptCls(x)}">${x.o.map((o,j)=>`<button class="opt${ok&&o===x.right?" right":w.has(j)?" wrong":""}" data-go="${j}" ${ok||w.has(j)?"disabled":""}>${mOptIn(x,j,o)}</button>`).join("")}</div>
-      ${ok?`<div class="fb good" style="display:block"><b>✓ נכון! ככה פותרים:</b><ol class="msteps">${x.how.map((t,i)=>`<li><b>שלב ${["ראשון","שני","שלישי","רביעי","חמישי"][i]}:</b> ${mFmt(t)}</li>`).join("")}</ol></div>`:w.size?`<div class="fb bad" style="display:block">לא מדויק – נסו שוב.<span class="ex">💡 ${esc(HD.HINT[x.topic])}</span></div>`:""}`;
+      ${ok?`<div class="fb good" style="display:block"><b>✓ נכון! ככה פותרים:</b><ol class="msteps">${x.how.map((t,i)=>`<li><b>שלב ${["ראשון","שני","שלישי","רביעי","חמישי"][i]}:</b> ${mFmt(t)}</li>`).join("")}</ol></div>`:w.size?`<div class="fb bad" style="display:block">לא מדויק – נסו שוב.<span class="ex">💡 ${esc(x.hint||HD.HINT[x.topic])}</span></div>`:""}`;
     el.querySelectorAll("[data-go]").forEach(b=>b.onclick=()=>{const j=+b.dataset.go;if(x.o[j]===x.right){ld[k]=1;save()}else{w.add(j);wrong[k]=w}card(k)})};
   d.learn.forEach((_,k)=>card(k))}
 /* the end of a daily quiz (or of "fix my mistakes") */
@@ -25366,7 +25368,7 @@ function mSheet(n,list,intro,scrollTo_){
   root.querySelectorAll("[data-lt]").forEach(b=>b.onclick=()=>lesson(b.dataset.lt,null));
   const card=k=>{const el=document.getElementById("mc"+k),q=qs[k],st=ws[k]&&ws[k].st,t=tries[k]||0;
     el.innerHTML=`<div class="row between" style="flex-wrap:nowrap"><span class="small" style="font-weight:800;color:var(--primary)">${k+1}. ${esc(q.num||HD.TITLES[q.topic])}${list[k].level===2?" · ⭐ אתגר":""}</span><span class="row" style="gap:6px;flex-wrap:nowrap">${st||!gScr(q)?"":`<button class="btn ghost" data-scr style="padding:4px 10px;min-height:0;font-size:.85rem">${SCR[skey(k)]&&SCR[skey(k)].open?"✖️ לסגור טיוטה":"📝 טיוטה"}</button>`}<button class="btn ghost" data-les style="padding:4px 10px;min-height:0;font-size:.85rem">📖 הסבר</button></span></div>
-      <p class="qtext" style="margin:6px 0">${mFmt(q.q)}</p>${mPic(q)}${q.u&&ADM()?`<div class="fb bad" style="display:block">⚠️ לבדיקת המנהל (הילדים לא רואים): סימנתי תשובה ${LETS[q.o.indexOf(q.right)]}. ${esc(q.u)}</div>`:""}<div data-scrhost></div>
+      <p class="qtext" style="margin:6px 0">${mFmt(q.q)}</p>${gGuide(q)}${mPic(q)}${q.u&&ADM()?`<div class="fb bad" style="display:block">⚠️ לבדיקת המנהל (הילדים לא רואים): סימנתי תשובה ${LETS[q.o.indexOf(q.right)]}. ${esc(q.u)}</div>`:""}<div data-scrhost></div>
       ${st?`<div class="fb good" style="display:block">✓ ${st===1?"נכון!":"נכון – אחרי תיקון"}${q.osw?mAnsPic(q,q.right):HD.gifted?mAnsPic(q,q.right)||` <b>${LETS[q.o.indexOf(q.right)]}${/^[א-ו]$/.test(q.right)?"":". "+mFmt(q.right)}</b>`:""}${ws[k].dd?`<span class="ex">💡 מספר עשרוני זה נכון. בשאלות של שברים כותבים בדרך כלל מספר מעורב: ${mFmt(HD.answerText(q))}</span>`:""}<span class="ex">${mFmt(q.e||"")}</span>${q.work?`<div style="margin-top:6px">${mWork(q.work,9)}</div>`:""}</div>`
         :`${q.type==="mc"?`<div class="opts${mOptCls(q)}">${q.o.map((o,j)=>`<button class="opt${(el._wrong||new Set()).has(j)?" wrong":""}" data-mo="${j}" ${(el._wrong||new Set()).has(j)?"disabled":""}>${mOptIn(q,j,o)}</button>`).join("")}</div>`
           :q.type==="fill"?`<div class="stack" style="gap:8px">${q.fields.map((f,j)=>`<label class="row" style="flex-wrap:nowrap;gap:8px;align-items:center"><span style="flex:0 0 40%">${esc(f.l)}</span><input class="input" data-mf="${j}" dir="ltr" autocomplete="off" inputmode="numeric" style="text-align:center"></label>`).join("")}</div><button class="btn primary block" data-chk>בדיקה ✓</button>`

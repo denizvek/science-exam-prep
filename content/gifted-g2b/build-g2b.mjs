@@ -8,7 +8,7 @@ import {key,bundle} from "./vault.mjs";
 const HERE=path.dirname(fileURLToPath(import.meta.url)),SRC=path.join(HERE,"private"),OUT=path.resolve(HERE,"..","..","g2b");
 if(!fs.existsSync(path.join(SRC,"src","plan.mjs"))){console.error("private/ is missing – run: G2B_KEY=… node content/gifted-g2b/vault.mjs unpack");process.exit(1)}
 const load=f=>import(pathToFileURL(path.join(SRC,"src",f)).href);
-const {build}=await load("plan.mjs"),{TITLES,HINT,DIMS,L}=await load("lessons.mjs"),{days,exams}=build();
+const {build}=await load("plan.mjs"),{TITLES,HINT,DIMS,L}=await load("lessons.mjs"),{GUIDE}=await load("guide.mjs"),{days,exams}=build();
 const bad=[],PACK=10,LET="אבגדהו";
 /* ---------- checks ---------- */
 const owner=JSON.parse(fs.readFileSync(path.join(SRC,"classes.json"),"utf8")).map(c=>c.id),used=days.flatMap(d=>d.list).filter(q=>!q.own).map(q=>q.id);
@@ -19,13 +19,15 @@ for(const q of all){if(ids.has(q.id))bad.push("id twice "+q.id);ids.add(q.id);
   if(q.o.length<2||q.o.length>6||new Set(q.o).size!==q.o.length||!q.o.includes(q.right))bad.push("options "+q.id);
   if(q.os&&(q.os.length!==q.o.length||new Set(q.os).size!==q.os.length))bad.push("picture options "+q.id)}
 for(const d of days)for(const x of d.learn)if(!x.how||!x.how.length||x.how.length>5||new Set(x.o).size!==x.o.length||!x.o.includes(x.right)||!TITLES[x.topic])bad.push("example on day "+d.day);
+for(const x of [...all,...days.flatMap(d=>d.learn)])if((x.topic==="matrix")!==!!GUIDE[x.g])bad.push("matrix without a direction "+(x.id||x.q));
 if(bad.length){console.error(bad.join("\n"));process.exit(1)}
 /* ---------- output ---------- */
 const K=key(),lock=b=>{const iv=crypto.createHmac("sha256",K).update(b).digest().subarray(0,12),c=crypto.createCipheriv("aes-256-gcm",K,iv);return Buffer.concat([iv,c.update(b),c.final(),c.getAuthTag()])};   // the same content gives the same file (no needless changes in git)
 const png=n=>fs.readFileSync(path.join(SRC,"crops",n+".png"));
-const slim=q=>({t:q.topic,d:q.dim,q:q.q,...(q.x?{x:q.x}:{}),...(q.svg?{s:q.svg}:{}),...(q.os?{os:q.os}:{}),...(q.img?{im:q.img}:{}),...(q.oi?{oi:q.oi}:{}),...(q.img&&q.oi||q.os||q.o.every((o,i)=>o===LET[i])?{n:q.o.length}:{o:q.o}),r:q.o.indexOf(q.right),e:q.e,...(q.unsure?{u:q.unsure.replace(/^unsure:\s*/,"")}:{})});
-const ex=x=>({t:x.topic,q:x.q,...(x.x?{x:x.x}:{}),...(x.svg?{s:x.svg}:{}),...(x.os?{os:x.os,n:x.o.length}:{o:x.o}),r:x.o.indexOf(x.right),h:x.how});
-const data={TITLES,HINT,DIMS,L,Q:Object.fromEntries(all.map(q=>[q.id,slim(q)])),days:days.map(d=>({t:d.title,l:d.learn.map(ex),q:d.list.map(q=>q.id)})),
+const inExam=new Set(Object.values(exams).flatMap(e=>e.qs).map(q=>q.id));   // the simulations show no direction, like a real test
+const slim=q=>({t:q.topic,d:q.dim,q:q.q,...(q.g&&!inExam.has(q.id)?{g:q.g}:{}),...(q.x?{x:q.x}:{}),...(q.svg?{s:q.svg}:{}),...(q.os?{os:q.os}:{}),...(q.img?{im:q.img}:{}),...(q.oi?{oi:q.oi}:{}),...(q.img&&q.oi||q.os||q.o.every((o,i)=>o===LET[i])?{n:q.o.length}:{o:q.o}),r:q.o.indexOf(q.right),e:q.e,...(q.unsure?{u:q.unsure.replace(/^unsure:\s*/,"")}:{})});
+const ex=x=>({t:x.topic,q:x.q,...(x.g?{g:x.g}:{}),...(x.x?{x:x.x}:{}),...(x.svg?{s:x.svg}:{}),...(x.os?{os:x.os,n:x.o.length}:{o:x.o}),r:x.o.indexOf(x.right),h:x.how});
+const data={TITLES,HINT,GUIDE,DIMS,L,Q:Object.fromEntries(all.map(q=>[q.id,slim(q)])),days:days.map(d=>({t:d.title,l:d.learn.map(ex),q:d.list.map(q=>q.id)})),
   exams:Object.fromEntries(Object.entries(exams).map(([k,e])=>[k,{t:e.title,m:e.minutes,a:e.after,q:e.qs.map(q=>q.id)}]))};
 fs.mkdirSync(OUT,{recursive:true});const files={"m.bin":lock(zlib.gzipSync(JSON.stringify(data),{level:9}))};
 for(let p=1;p<=Math.ceil(days.length/PACK);p++){const names=[...new Set(days.slice((p-1)*PACK,p*PACK).flatMap(d=>d.list).flatMap(q=>[...(q.img?[q.img]:[]),...(q.oi||[])]))].sort();
