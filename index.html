@@ -802,8 +802,8 @@ textarea.input{min-height:110px;resize:vertical;font-size:.95rem}
    ============================================================ */
 const APP_URL="https://denizvek.github.io/science-exam-prep/";   // shares always point to the GitHub site
 const EXAM_UNLOCK=100;
-/* owner (Dec 2026): the English final exam is open to every child, whatever the learning meter (other subjects: only at 100%) */
-const examOpen=()=>meter()>=EXAM_UNLOCK||isParent()||(SUBJECT==="english"&&!NOEXAM);
+/* owner (Dec 2026): the final exam is open to every child, whatever the learning meter, in English and in every course with OPEN_EXAM (geography); other subjects: only at 100% */
+const examOpen=()=>meter()>=EXAM_UNLOCK||isParent()||((SUBJECT==="english"||!!COURSE.OPEN_EXAM)&&!NOEXAM);
 /* Supabase project that stores every child's progress for the shared table (supabase.sql). Empty = off. */
 const SUPA_URL="https://feoomirbcgyypvueaonc.supabase.co";
 const SUPA_KEY="eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImZlb29taXJiY2d5eXB2dWVhb25jIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTQwNDEwMzQsImV4cCI6MjEwOTYxNzAzNH0.unCbvDnsCbwTBUzSbw2lAOiWQHGrTC49cdtiS1SDzVY";   // the public "anon" key – safe in the page; the database only allows save_result() and reading results_public
@@ -22602,7 +22602,7 @@ const COURSES={
  "ה":{science:{subject:"מדעים",icon:"🔬",title:"מתכות, סלעים ומלחים",WORLDS:WORLDS_G5,LESSON_VER:LESSON_VER_G5,CARDS:CARDS_G5,QB:QB_G5,QB2:QB2_G5},
       hebrew:{subject:"שפה",icon:"📖",brand:"מבחן ארצי בשפה",title:"הכנה למבחן הארצי בשפה",kind:"daily",DATA:HEBREW_G5,WORLDS:[],CARDS:{},QB:[],QB2:[],LESSON_VER:{}},
       math:{subject:"מתמטיקה",icon:"🔢",brand:"מבחן במתמטיקה",title:"הכנה למבחן במתמטיקה",kind:"daily",DATA:MATH_G5,WORLDS:[],CARDS:{},QB:[],QB2:[],LESSON_VER:{}},
-      geo:{subject:"גאוגרפיה",icon:"🗺️",brand:"בוחן בגאוגרפיה",title:"מפות – מהעבר ועד היום",WORLDS:GEO_G5.WORLDS,LESSON_VER:{},CARDS:GEO_G5.CARDS,QB:GEO_G5.QB,QB2:GEO_G5.QB2,LIKE:GEO_G5.LIKE},
+      geo:{subject:"גאוגרפיה",icon:"🗺️",brand:"בוחן בגאוגרפיה",title:"מפות – מהעבר ועד היום",WORLDS:GEO_G5.WORLDS,LESSON_VER:{},CARDS:GEO_G5.CARDS,QB:GEO_G5.QB,QB2:GEO_G5.QB2,LIKE:GEO_G5.LIKE,EXAM_Q:28,OPEN_EXAM:true},
       english:{subject:"אנגלית",icon:"🇬🇧",brand:"מבחן באנגלית",title:"אנגלית – מילים, כינויי גוף, כתיבה והאזנה",WORLDS:ENGLISH_G5.WORLDS,LESSON_VER:{},CARDS:ENGLISH_G5.CARDS,QB:ENGLISH_G5.QB,QB2:ENGLISH_G5.QB2,PASSAGES:ENGLISH_G5.PASSAGES,EXAM_Q:ENGLISH_G5.EXAM_Q,EN5:ENGLISH_G5},
       enpath:{subject:"אנגלית בשלבים",icon:"🚀",brand:"אנגלית בשלבים",title:"אנגלית בשלבים – מילים, דקדוק, קריאה והאזנה",kind:"path",PATHC:ENGLISH_G5_PATH,PASSAGES:ENGLISH_G5.PASSAGES,EN5:ENGLISH_G5,WORLDS:[],CARDS:{},QB:[],QB2:[],LESSON_VER:{}}},
  "ו":{science:{subject:"מדעים",icon:"🔬",title:"האנרגיה שסביבנו",WORLDS:WORLDS_G6,LESSON_VER:{},CARDS:CARDS_G6,QB:QB_G6,QB2:QB2_G6},
@@ -22936,7 +22936,7 @@ function onboarding(){
     <div class="showcase">
       <span class="pill xp">כיתות ${GRADES.map(g=>g+"׳").join(" · ")}</span>
       <h1>לומדים, מתרגלים, ומגיעים מוכנים למבחן.</h1>
-      <p>לומדים שיעור אחרי שיעור, משננים בכרטיסיות, מתרגלים, ומד הלמידה מתמלא. רק כשמגיעים ל-100% נפתח המבחן המסכם, ואפשר לנסות שוב עד שמגיעים לציון שרוצים.</p>
+      <p>לומדים שיעור אחרי שיעור, משננים בכרטיסיות, מתרגלים, ומד הלמידה מתמלא. ברוב המקצועות המבחן המסכם נפתח כשמגיעים ל-100%, ואפשר לנסות שוב עד שמגיעים לציון שרוצים.</p>
       <div class="mini3">${WORLDS.slice(0,3).map(w=>ILL[w.art]()).join("")}</div>
     </div>
     <form class="panel stack" id="pf">
