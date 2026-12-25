@@ -58,7 +58,7 @@ button.isle-idea:hover{border-color:#4c7d9f}
 .isle-vote textarea{display:block;width:100%;margin:8px 0 6px;padding:11px 13px;border:0;border-radius:12px;background:#fff;color:#0b2236;font:inherit;font-weight:400;resize:vertical}
 .isle .isle-small{font-size:16px;color:var(--mist)}
 .isle-vote .isle-go{margin-top:12px}
-.isle-wait{display:grid;grid-template-columns:1fr auto auto;gap:8px;align-items:center;padding:12px 16px;border-radius:14px;background:#102a40;margin-bottom:8px}
+.isle-wait{display:grid;grid-template-columns:1fr auto;gap:8px;align-items:center;padding:12px 16px;border-radius:14px;background:#102a40;margin-bottom:8px}
 .isle-wait button,.isle-test button{min-height:44px;padding:0 16px;border:0;border-radius:12px;background:#1d4766;color:#fff;font:inherit;cursor:pointer}
 .isle-wait .isle-yes{background:var(--gold);color:var(--night);font-weight:700}
 .isle-wait button:disabled{opacity:.45;cursor:default}
@@ -115,3 +115,5 @@ html:has(dialog.isle[open]){overflow:hidden}
 .isle .isle-clock{margin-top:12px;padding:12px 18px;border-radius:14px;background:#102a40;color:var(--gold);font-weight:700;font-size:21px;font-variant-numeric:tabular-nums;text-align:center;max-width:none}
 .isle-tick{font-style:normal;font-weight:700;color:#f6c667;font-variant-numeric:tabular-nums;font-size:16px}
 .isle-nums{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}.isle-nums div{flex:1 1 120px;display:grid;gap:2px;padding:10px;border:1px solid var(--line);border-radius:14px;text-align:center}.isle-nums b{font-size:1.6rem}.isle-nums span{font-size:16px}
+.isle-wait label,.isle-wait p{grid-column:1/-1;margin:0}.isle-ideas .isle-wait{margin:0}
+.isle .isle-edit{justify-self:start;min-height:44px;padding:0;border:0;background:none;color:var(--gold);font:inherit;font-size:16px;cursor:pointer;text-decoration:underline;text-underline-offset:4px}

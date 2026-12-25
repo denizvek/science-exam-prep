@@ -140,14 +140,14 @@ function pretend(action,idea,body){
   else if(m.sent.length>=3)error='limit'
   else{const id=Date.now();m.end??=id+SPAN;m.sent.push(id);m.ideas.push({id,text:body,ok:false,n:0})}
  }else if(action==='vote')m.mine=idea
- else if(action==='approve'){if(ok>=MAX)error='full';else it.ok=true}
+ else if(action==='approve'||action==='edit'){if(action==='approve'&&ok>=MAX)error='full';else if(body.length<5||/https?:|@|www[.]|\d{5}/i.test(body))error='invalid';else{if(body!==it.text){it.was??=it.text;it.text=body}if(action==='approve')it.ok=true}}
  else if(action==='reject'){m.ideas=m.ideas.filter(i=>i!==it);if(!m.ideas.length)m.end=null}
  put(K,JSON.stringify(m))
  if(error)return{error}
  const votes=i=>i.n+(m.mine===i.id?1:0),live=m.ideas.filter(i=>i.ok)
  const best=[...live].sort((a,b)=>votes(b)-votes(a)||a.id-b.id)[0]
  return{closed,now:new Date().toISOString(),closes_at:m.end&&new Date(m.end).toISOString(),winner:closed&&best?best.id:null,manager:boss,approved:live.length,
-  pending:m.ideas.some(i=>!i.ok&&m.sent.includes(i.id)),ideas:m.ideas.filter(i=>i.ok||boss).map(i=>({id:i.id,text:i.text,ok:i.ok,votes:votes(i),mine:m.mine===i.id}))}
+  pending:m.ideas.some(i=>!i.ok&&m.sent.includes(i.id)),ideas:m.ideas.filter(i=>i.ok||boss).map(i=>({id:i.id,text:i.text,ok:i.ok,votes:votes(i),mine:m.mine===i.id,...(boss&&i.was?{was:i.was}:{})}))}
 }
 const ask=async(action,idea=null,body=null)=>demo?pretend(action,idea,body)
  :await rpc('island_board',{p_episode:cfg.vote,p_me:me?.id,p_action:action,p_idea:idea,p_body:body,p_code:ADM()||null})
@@ -156,12 +156,19 @@ const foot=main=>{if(!after)return;const {mode}=after,row=el('div','isle-foot'),
 const el=(tag,cls,text)=>{const e=document.createElement(tag);if(cls)e.className=cls;if(text!=null)e.textContent=text;return e}
 const count=n=>n===1?'קול אחד':n===0?'אין עדיין קולות':n+' קולות'
 let turn=0
+const fixes=new Map()
+// the manager's text box for one idea; the child's own words stay visible under it once they were changed
+function editor(row,i){
+ const l=el('label',null,'נוסח הרעיון'),t=el('textarea');t.maxLength=240;t.rows=4;t.value=fixes.get(i.id)??i.text;t.oninput=()=>fixes.set(i.id,t.value)
+ l.append(t);row.append(l);if(i.was)row.append(el('p','isle-small','במקור: '+i.was));return t
+}
 
 async function board(action='list',idea=null,body=null){
  if(!box){dialog('isle-vote').setAttribute('aria-labelledby','isle-h');box.showModal()}
  const room=box
- const mine=++turn,draft=box.querySelector('textarea')?.value||''
+ const mine=++turn,draft=box.querySelector('form textarea')?.value||''
  let r=await ask(action,idea,body),problem=null
+ if(r&&!r.error&&idea&&action!=='vote')fixes.delete(idea)
  if(!r||r.error){problem=r?ERR[r.error]||ERR.closed:'אין תשובה מהשרת. נסו שוב בעוד רגע.';if(action!=='list')r=await ask('list')}
  if(box!==room||mine!==turn)return
  const x=el('button','isle-x','×');x.setAttribute('aria-label','סגירה');x.onclick=leave
@@ -170,7 +177,7 @@ async function board(action='list',idea=null,body=null){
  const h=el(after?'h3':'h2',after?'isle-next':null,'מה יקרה בפרק הבא?');if(!after)h.id='isle-h';main.append(h)
  if(r?.error==='auth'&&typeof me!=='undefined'&&me.role==='parent')problem='הילדים מציעים ומצביעים מהפרופיל שלהם.'
  const say=el('p','isle-say',problem);say.setAttribute('role','status')
- const watch3=async(c,to)=>{const e=el('p','isle-clock');e.setAttribute('role','timer');to.append(e);clock(e,c,t=>'ההצבעה נסגרת בעוד '+t,()=>{stateAt=0;if(!box?.querySelector('textarea')?.value)board()})}
+ const watch3=async(c,to)=>{const e=el('p','isle-clock');e.setAttribute('role','timer');to.append(e);clock(e,c,t=>'ההצבעה נסגרת בעוד '+t,()=>{stateAt=0;if(!box?.querySelector('form textarea')?.value)board()})}
  if(!r||r.error){main.append(say);const spot=el('div');main.append(spot);status().then(c=>{if(c?.state==='open'&&c.closes_at)watch3(c,spot)});return foot(main)}
  if(action!=='list')stateAt=0
  const ideas=r.ideas.filter(i=>i.ok),waiting=r.ideas.filter(i=>!i.ok),top=Math.max(1,...ideas.map(i=>i.votes))
@@ -190,17 +197,22 @@ async function board(action='list',idea=null,body=null){
   row.append(el('b',null,i.text),el('span',null,(i.mine?'הבחירה שלך, ':'')+count(i.votes)))
   if(!still){row.setAttribute('aria-pressed',String(i.mine));row.onclick=()=>board('vote',i.id)}
   list.append(row)
+  if(r.manager&&!r.closed){
+   const fix=el('div','isle-wait'),b=el('button','isle-edit','לשנות את הנוסח');b.type='button';row.append(b)
+   const show=()=>{b.remove();const t=editor(fix,i),save=el('button','isle-yes','לשמור'),no=el('button',null,'לבטל');save.onclick=()=>board('edit',i.id,t.value.trim());no.onclick=()=>{fixes.delete(i.id);board()};fix.append(save,no);row.after(fix);return t}
+   b.onclick=()=>show().focus();if(fixes.has(i.id))show()
+  }
  }
  if(!ideas.length&&!r.closed)list.append(el('p',null,r.closes_at?'הרעיונות הראשונים יופיעו כאן אחרי אישור.':'עוד אין רעיונות. אולי שלך יהיה הראשון?'))
  if(r.manager&&!r.closed){
   main.append(el('h3',null,waiting.length?'מחכים לאישור שלך':'אין רעיונות שמחכים לאישור'))
   for(const i of waiting){
-   const row=el('div','isle-wait'),yes=el('button','isle-yes','לאשר'),no=el('button',null,'לדחות')
-   yes.disabled=r.approved>=MAX;yes.onclick=()=>board('approve',i.id);no.onclick=()=>board('reject',i.id)
-   row.append(el('p',null,i.text),yes,no);main.append(row)
+   const row=el('div','isle-wait'),t=editor(row,i),yes=el('button','isle-yes','לאשר ולפרסם'),no=el('button',null,'לדחות')
+   yes.disabled=r.approved>=MAX;yes.onclick=()=>board('approve',i.id,t.value.trim());no.onclick=()=>board('reject',i.id)
+   row.append(yes,no);main.append(row)
   }
  }else if(!r.closed){
-  if(action==='submit'&&!problem)say.textContent='הרעיון נשלח! הוא יופיע כאן אחרי אישור.'
+  if(action==='submit'&&!problem)say.textContent='הרעיון נשלח! הוא יופיע כאן אחרי אישור ותיקון כתיב.'
   else if(r.pending&&!problem)say.textContent='הרעיון שלך מחכה לאישור.'
   if(r.approved<MAX){
    const f=el('form'),l=el('label',null,'יש לך רעיון אחר?'),t=el('textarea')
