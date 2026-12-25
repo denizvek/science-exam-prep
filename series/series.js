@@ -159,11 +159,16 @@ const foot=main=>{if(!after)return;const {mode}=after,row=el('div','isle-foot'),
 const el=(tag,cls,text)=>{const e=document.createElement(tag);if(cls)e.className=cls;if(text!=null)e.textContent=text;return e}
 const count=n=>n===1?'קול אחד':n===0?'אין עדיין קולות':n+' קולות'
 let turn=0
-const fixes=new Map()
+const fixes=new Map(),LONG=600
+// a box that grows with its text, and says how much room is left; the note goes right after it
+function roomy(t){
+ const n=el('span','isle-small isle-left'),fit=()=>{n.textContent=t.value.length+' מתוך '+LONG+' תווים';t.style.height='auto';if(t.scrollHeight)t.style.height=t.scrollHeight+'px'}
+ t.maxLength=LONG;t.addEventListener('input',fit);t.after(n);n.textContent=t.value.length+' מתוך '+LONG+' תווים';requestAnimationFrame(fit)
+}
 // the manager's text box for one idea; the child's own words stay visible under it once they were changed
 function editor(row,i){
- const l=el('label',null,'נוסח הרעיון'),t=el('textarea');t.maxLength=240;t.rows=4;t.value=fixes.get(i.id)??i.text;t.oninput=()=>fixes.set(i.id,t.value)
- l.append(t);row.append(l);if(i.was)row.append(el('p','isle-small','במקור: '+i.was));return t
+ const l=el('label',null,'נוסח הרעיון'),t=el('textarea');t.rows=4;t.value=fixes.get(i.id)??i.text;t.oninput=()=>fixes.set(i.id,t.value)
+ l.append(t);roomy(t);row.append(l);if(i.was)row.append(el('p','isle-small','במקור: '+i.was));return t
 }
 
 async function board(action='list',idea=null,body=null){
@@ -220,9 +225,9 @@ async function board(action='list',idea=null,body=null){
   else if(r.pending&&!problem)say.textContent='הרעיון שלך מחכה לאישור.'
   if(r.approved<MAX){
    const f=el('form'),l=el('label',null,'יש לך רעיון אחר?'),t=el('textarea')
-   t.maxLength=240;t.minLength=5;t.required=true;t.rows=2;t.placeholder='למשל: הם מוצאים דלת סודית מתחת למפל'
+   t.minLength=5;t.required=true;t.rows=5;t.placeholder='למשל: הם מוצאים דלת סודית מתחת למפל'
    if(problem)t.value=draft
-   l.append(t);f.append(l,el('p','isle-small','בלי שמות ובלי פרטים אישיים.'),el('button','isle-go','לשלוח את הרעיון'))
+   l.append(t);roomy(t);f.append(l,el('p','isle-small','בלי שמות ובלי פרטים אישיים.'),el('button','isle-go','לשלוח את הרעיון'))
    f.onsubmit=e=>{e.preventDefault();board('submit',null,t.value.trim())};main.append(f)
   }else main.append(el('p','isle-small','נבחרו חמישה רעיונות, ועכשיו מצביעים.'))
  }

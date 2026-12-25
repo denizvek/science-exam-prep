@@ -118,3 +118,4 @@ html:has(dialog.isle[open]){overflow:hidden}
 .isle-wait label,.isle-wait p{grid-column:1/-1;margin:0}.isle-ideas .isle-wait{margin:0}
 .isle .isle-edit{justify-self:start;min-height:44px;padding:0;border:0;background:none;color:var(--gold);font:inherit;font-size:16px;cursor:pointer;text-decoration:underline;text-underline-offset:4px}
 .isle-links{display:flex;gap:22px}.isle-wait .isle-no{background:#b3372f}
+.isle-vote textarea{overflow:hidden}.isle .isle-left{display:block;font-weight:400}
