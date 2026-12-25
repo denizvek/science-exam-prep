@@ -22,6 +22,9 @@ function report(step,mode){
  const id=who();if(step&&!seen('saw.'+step+'.'+id))put(KEY+'saw.'+step+'.'+id,mode)
  for(const s of ['start','end']){const k='saw.'+s+'.'+id,m=get(KEY+k);if(m&&m!=='ok')tell(id,s,m).then(r=>{if(r===true)put(KEY+k,'ok')})}
 }
+// a child who watches does not touch the screen, and the app then takes them for gone: tell the server that they are here (for the owner's "who is in the app now")
+let told=0
+setInterval(()=>{if(cfg.vote&&box&&Date.now()-told>44000&&document.visibilityState==='visible'&&who()&&me.role!=='parent'&&[...box.querySelectorAll('video:not(.isle-loop)')].some(v=>!v.paused&&!v.ended)){told=Date.now();tell(who(),'here',null).catch(()=>{})}},10000)
 // while a page of the series is open the app must not redraw or reload itself (it does both on its home screen)
 const hold=on=>{try{if(on){if(SCREEN==='home')SCREEN='island'}else if(SCREEN==='island'){SCREEN='home';home()}}catch{}}
 

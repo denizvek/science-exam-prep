@@ -801,7 +801,7 @@ textarea.input{min-height:110px;resize:vertical;font-size:.95rem}
 <div id="root"></div>
 <div id="fx"></div>
 <script type="application/json" id="board">{"rows":[],"updated":0}</script>
-<script>window.ISLAND_PROMO={enabled:/github\.io$|^localhost$/.test(location.hostname),code:"series/",v:3,media:"/lost-island-media/lost-island/s01e01/v2/",vote:"s01e01"}</script><script src="series/series.js?v=3"></script>
+<script>window.ISLAND_PROMO={enabled:/github\.io$|^localhost$/.test(location.hostname),code:"series/",v:4,media:"/lost-island-media/lost-island/s01e01/v2/",vote:"s01e01"}</script><script src="series/series.js?v=4"></script>
 <script id="app">
 "use strict";
 /* ============================================================
@@ -23589,6 +23589,16 @@ function stBars(vals,labels,fmt,title){const mx=Math.max(1,...vals);
     <div class="stbars" style="display:flex;align-items:flex-end;gap:2px;height:140px;border-bottom:1px solid var(--line);direction:ltr">${vals.map((v,i)=>`<div title="${esc(labels[i])}: ${fmt(v)}" style="flex:1;min-width:0;height:100%;display:flex;flex-direction:column;justify-content:flex-end;align-items:center">
       ${v&&(vals.length<=8||v===mx)?`<span class="small" style="font-size:.7rem;color:var(--ink)">${fmt(v)}</span>`:""}<div style="width:100%;max-width:28px;height:${v?Math.max(3,Math.round(v/mx*110)):0}px;background:var(--primary);border-radius:4px 4px 0 0"></div></div>`).join("")}</div>
     <div style="display:flex;gap:2px;direction:ltr">${labels.map((l,i)=>`<span class="small muted" style="flex:1;min-width:0;text-align:center;font-size:.65rem;overflow:hidden;white-space:nowrap">${i%Math.ceil(vals.length/7)===0||i===vals.length-1?esc(l):""}</span>`).join("")}</div></figure>`}
+/* who is in the app right now: at the top of the statistics, refreshed every 30 seconds while the screen is open */
+async function stNow(){
+  const box=document.getElementById("nowOn");if(!box)return;
+  if(document.visibilityState==="visible"){
+    const L=await rpc("admin_online",{p_code:ADM()});if(!box.isConnected)return;
+    if(Array.isArray(L))box.innerHTML=`<h2 style="margin:0">🟢 עכשיו באפליקציה: ${L.length===1?"ילד אחד":L.length+" ילדים"}</h2>
+      ${L.map(k=>`<div class="row between" style="gap:4px 10px;flex-wrap:wrap;border-bottom:1px solid var(--line);padding:6px 0"><span>${AVATARS.includes(k.av)?k.av:"🙂"} <b>${esc(k.name||"ללא שם")}</b> · ${esc(k.cls||"")}</span><span class="small">${k.film?"🏝️ בפרק של האי האבוד":"📚 "+esc(stCourse(k.course))} · היום ${stMin(+k.today||0)}</span></div>`).join("")||`<p class="muted" style="margin:0">אף ילד לא באפליקציה כרגע.</p>`}
+      <p class="small muted" style="margin:0">מתעדכן לבד כל חצי דקה. ילד נשאר ברשימה עד שתי דקות אחרי הפעילות האחרונה. הורים לא מופיעים.</p>`;
+    else if(!box.innerHTML)box.innerHTML=`<p class="muted" style="margin:0">לא הצלחתי לבדוק מי באפליקציה עכשיו. מנסה שוב בעוד חצי דקה.</p>`}
+  setTimeout(()=>{if(box.isConnected)stNow()},30000)}
 async function fbStats(days){
   const code=ADM();if(!code)return home();SCREEN="fbstats";days=days||14;
   root.innerHTML=`${topbar("home")}<section class="panel stack"><h1>📊 סטטיסטיקה</h1>${fbAdmTabs("stats")}<p class="muted">טוען…</p></section>`;bindNav();fbAdmBind();
@@ -23600,9 +23610,10 @@ async function fbStats(days){
   const hrs=(S.hours||[]).map(Number);
   root.innerHTML=`${topbar("home")}<section class="panel stack">
     <h1>📊 סטטיסטיקה</h1>${fbAdmTabs("stats")}
+    <div id="nowOn" class="stack" style="gap:6px;border:1px solid var(--line);border-radius:14px;padding:12px"><p class="muted" style="margin:0">בודק מי באפליקציה עכשיו…</p></div>
     <div class="row" style="gap:6px;flex-wrap:wrap">${[7,14,30,90].map(n=>`<button class="btn ${n===days?"primary":"ghost"}" data-days="${n}" style="min-height:0;padding:5px 12px">${n} ימים</button>`).join("")}</div>
     <h2 style="margin:0">היום</h2>
-    <div class="row" style="gap:8px;flex-wrap:wrap">${tile(T.kids,"ילדים למדו")}${tile(stMin(T.minutes),"זמן למידה")}${tile(stMin(avg(T.minutes,T.kids)),"ממוצע לילד")}${tile(S.online,"מחוברים עכשיו")}</div>
+    <div class="row" style="gap:8px;flex-wrap:wrap">${tile(T.kids,"ילדים למדו")}${tile(stMin(T.minutes),"זמן למידה")}${tile(stMin(avg(T.minutes,T.kids)),"ממוצע לילד")}</div>
     <h2 style="margin:0">${days} הימים האחרונים</h2>
     <div class="row" style="gap:8px;flex-wrap:wrap">${tile(act.length?Math.round(sum(D,"kids")/act.length):0,"ילדים ביום (ממוצע)","בימים עם פעילות")}${tile(stMin(tot),"זמן למידה בסך הכול")}${tile(stMin(avg(tot,sum(D,"kids"))),"ממוצע לילד ביום")}${tile(S.season_kids,"ילדים השנה",Object.entries(S.season_by_grade||{}).sort().map(([g,n])=>`${ST_G[g]||g}: ${n}`).join(" · "))}</div>
     ${stBars(D.map(d=>d.kids),D.map(d=>d.d.slice(8)+"."+(+d.d.slice(5,7))),v=>v,"👧 כמה ילדים למדו בכל יום")}
@@ -23622,7 +23633,7 @@ async function fbStats(days){
     ${(S.top||[]).map((c,i)=>`<div class="row between" style="gap:6px;flex-wrap:wrap;border-bottom:1px solid var(--line);padding:4px 0"><span>${i+1}. <b>${esc(c.name||"")}</b> · ${esc(c.cls||"")}</span><span class="small">⏱ ${stMin(c.minutes)} · ${c.days===1?"יום אחד":c.days+" ימים"}</span></div>`).join("")}
     <p class="small muted">הנתונים נאספים מ־17.12.2026, כך שימים קודמים ריקים. לא נספרים: פרופילי הורים, צפייה בחומר של כיתה אחרת, ושורות מוסתרות. "ילדים" = ילדים שונים (ילד שלמד שני מקצועות נספר פעם אחת ביום). זמן למידה = הזמן שהאפליקציה פתוחה ופעילה.</p>
   </section>`;
-  window.IslandSeries?.stats(document.getElementById("islandStats"));
+  stNow();window.IslandSeries?.stats(document.getElementById("islandStats"));
   bindNav();fbAdmBind();root.querySelectorAll("[data-days]").forEach(b=>b.onclick=()=>fbStats(+b.dataset.days));
 }
 function adminLogin(){
