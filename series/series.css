@@ -119,3 +119,4 @@ html:has(dialog.isle[open]){overflow:hidden}
 .isle .isle-edit{justify-self:start;min-height:44px;padding:0;border:0;background:none;color:var(--gold);font:inherit;font-size:16px;cursor:pointer;text-decoration:underline;text-underline-offset:4px}
 .isle-links{display:flex;gap:22px}.isle-wait .isle-no{background:#b3372f}
 .isle-vote textarea{overflow:hidden}.isle .isle-left{display:block;font-weight:400}
+.isle-poll h3{margin:14px 0 4px}.isle-poll .isle-row{display:flex;justify-content:space-between;gap:12px;padding:8px 0;border-bottom:1px solid var(--line)}.isle-poll .isle-row span{min-width:0;overflow-wrap:anywhere}.isle-poll .isle-row b{white-space:nowrap}

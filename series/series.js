@@ -200,11 +200,11 @@ async function board(action='list',idea=null,body=null){
   if(r.closes_at)watch3(r,main)
  }
  main.append(say)
- const list=el('div','isle-ideas');main.append(list)
+ const list=el('div','isle-ideas'),cells=new Map();main.append(list)
  for(const i of r.closed?[...ideas].sort((a,b)=>b.votes-a.votes||a.id-b.id):ideas){
   const still=r.closed||r.manager,row=el(still?'div':'button','isle-idea'+(i.mine?' mine':''))
   row.style.setProperty('--part',i.votes/top*100+'%')
-  row.append(el('b',null,i.text),el('span',null,(i.mine?'הבחירה שלך, ':'')+count(i.votes)))
+  const sum=el('span',null,(i.mine?'הבחירה שלך, ':'')+count(i.votes));row.append(el('b',null,i.text),sum);cells.set(i.id,[row,sum])
   if(!still){row.setAttribute('aria-pressed',String(i.mine));row.onclick=()=>board('vote',i.id)}
   list.append(row)
   if(i.mine&&!still){const off=el('button','isle-edit','לבטל את ההצבעה שלי');off.onclick=()=>board('unvote');list.append(off)}
@@ -237,6 +237,16 @@ async function board(action='list',idea=null,body=null){
    f.onsubmit=e=>{e.preventDefault();board('submit',null,t.value.trim())};main.append(f)
   }else main.append(el('p','isle-small','נבחרו חמישה רעיונות, ועכשיו מצביעים.'))
  }
+ // the votes of the others arrive every half a minute; only the numbers change, so nothing jumps and nothing typed is lost
+ const pulse=()=>setTimeout(async()=>{
+  if(box!==room||mine!==turn)return
+  const now=document.visibilityState==='visible'?await ask('list').catch(()=>null):null
+  if(box!==room||mine!==turn)return
+  const up=now?.ideas?.filter(i=>i.ok)||[],most=Math.max(1,...up.map(i=>i.votes))
+  for(const i of up){const c=cells.get(i.id);if(c){c[0].style.setProperty('--part',i.votes/most*100+'%');c[1].textContent=(i.mine?'הבחירה שלך, ':'')+count(i.votes)}}
+  pulse()
+ },30000)
+ if(!r.closed)pulse()
  foot(main)
  if(action==='vote'&&!problem)say.textContent='הקול שלך נספר!'
  if(action==='vote')list.querySelector('.mine')?.focus({preventScroll:true})
@@ -270,6 +280,21 @@ return {
   for(const [n,label] of [[r.started,'ילדים התחילו לראות'],[r.finished,'ראו עד הסוף'],[pc(r.finished,r.started),'מהמתחילים הגיעו לסוף'],[r.help,'מהם בחרו "עם עזרה"']]){const d=el('div');d.append(el('b',null,n),el('span',null,label));row.append(d)}
   spot.append(el('h2',null,'🏝️ האי האבוד, פרק 1'),row)
   for(const [g,v] of Object.entries(r.grades||{}).sort())spot.append(el('p',null,'כיתה '+g+'׳: '+v.started+' התחילו, '+v.finished+' ראו עד הסוף'))
+  const poll=el('div','isle-poll');spot.append(poll)
+  const draw=async()=>{
+   const v=document.visibilityState==='visible'?await ask('list').catch(()=>null):null;if(!spot.isConnected)return
+   if(v?.ideas){
+    const ok=v.ideas.filter(i=>i.ok).sort((a,b)=>b.votes-a.votes||a.id-b.id),wait=v.ideas.length-ok.length,all=ok.reduce((s,i)=>s+i.votes,0)
+    poll.replaceChildren(el('h3',null,'הצבעות לפרק הבא: '+all))
+    for(const i of ok){const d=el('div','isle-row');d.append(el('span',null,i.text),el('b',null,count(i.votes)));poll.append(d)}
+    if(!ok.length)poll.append(el('p',null,'עוד אין רעיונות שאושרו.'))
+    if(wait)poll.append(el('p',null,(wait===1?'רעיון אחד מחכה':wait+' רעיונות מחכים')+' לאישור שלך, בכרטיס "מה יקרה בפרק הבא?".'))
+    poll.append(el('p','small muted',v.closed?'ההצבעה הסתיימה.':'מתעדכן לבד כל חצי דקה.'))
+    if(v.closed)return
+   }
+   setTimeout(()=>{if(spot.isConnected)draw()},30000)
+  }
+  draw()
   spot.append(el('p','small muted','כל ילד נספר פעם אחת. הורים לא נספרים. ההתחלה נספרת מתחילת הפרק עצמו, אחרי הפרומו.'))
  },
  // the card on the home page, for watching again
