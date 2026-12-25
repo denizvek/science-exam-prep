@@ -25631,12 +25631,17 @@ function shareText(){
   return `🔬 ${me.name} (${me.cls}) · ${COURSE.brand||"מבחן ב"+COURSE.subject}\n📈 מד למידה: ${m}%\n${FREE?`${HD.gifted?"🧩 ימים":"🧮 דפים"} שסיימתי: ${hDoneCount()} מתוך ${HD.days.length}${b!=null?` · נכון בניסיון ראשון: ${b}%`:""}`:b!=null?`📝 ציון במבחן: ${b} (ניסיונות: ${P.exam.attempts})`:"📝 עוד לא נגשתי למבחן"}\n\n✅ התוצאה המאומתת:\n${APP_URL}#${tok}`;
 }
 /* 📤 sharing the result of a day, a simulation or a practice exam (owner, Dec 2026): which questions were wrong and on which try everything was right.
-   Never the right answers; gifted stage B sends only numbers and topics (its questions are not public). */
+   Never the right answers; gifted stage B sends the question too (owner, 25.12.2026); a picture cannot go into a text message, so it is only mentioned. */
 document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest("[data-shday]");if(b&&/^\d+$/.test(b.dataset.shday)&&HD)shQuiz(+b.dataset.shday)});
 function shBind(f,v=""){root.querySelectorAll(`[data-shday="${v}"]`).forEach(b=>b.onclick=f)}
 const shIso=t=>`\u2066${t}\u2069`;   // keeps an exercise left-to-right inside Hebrew text
-function shTxt(q,max){if(!max||HD.gifted)return "";const d=document.createElement("div");
-  if(HD.math){d.innerHTML=mFmt(q.q)+(q.vert?" "+mFmt(`${q.vert[0]} ${q.vert[2]} ${q.vert[1]}`):"")+(q.x?" "+mFmt(q.x):"");
+/* the expression of a stage B question as plain text: series, pairs, tables, word analogies; and the options where the question is about them */
+function shX(q){const x=(q.x||"").replace(/_{2,}/g,"?"),m=x.match(/^(seq|nums|pairs|table):(.*)$/),c=s=>s.split(",").join(", ");
+  const t=!x?"":m?`<bdi>${m[1]==="pairs"?m[2].split(";").map(p=>`(${c(p)})`).join(" "):m[1]==="table"?m[2].split(";").map(c).join(" | "):c(m[2].replace(/;/g,","))}</bdi>`:/[א-ת]/.test(x)?`„${esc(x.replace(/ {3,}/g," · "))}”`:mFmt(x);
+  const pic=q.im||q.svg||q.os||q.ois,opt=!pic&&!q.inp&&!x&&q.o&&(q.topic==="groups"||/באיזה תרגיל|מהמספרים הבאים|איזה מספר מתחלק/.test(q.q));
+  return (t?" "+t:"")+(opt?` (${q.o.map(o=>mFmt(o)).join(" / ")})`:"")+(pic?" 🖼️ (שאלה עם תמונה)":"")}
+function shTxt(q,max){if(!max)return "";const d=document.createElement("div");
+  if(HD.math){d.innerHTML=mFmt(q.q)+(q.vert?" "+mFmt(`${q.vert[0]} ${q.vert[2]} ${q.vert[1]}`):"")+(HD.gifted?shX(q):q.x?" "+mFmt(q.x):"");
     d.querySelectorAll(".fr").forEach(f=>f.replaceWith(` ${f.querySelector("b").textContent}/${f.querySelector("i").textContent}`));d.querySelectorAll(".mfr").forEach(f=>f.replaceWith(f.closest("bdi")?f.textContent:shIso(f.textContent)));
     d.querySelectorAll("bdi").forEach(b=>b.replaceWith(shIso(b.textContent.trim())))}
   else if(HD.en){const L=q.q.replace(/<svg[\s\S]*?<\/svg>/g,"").split(/<br>|<\/p>|<\/div>/).map(x=>{d.innerHTML=x;return d.textContent.trim()}).filter(x=>/[A-Za-z]{2}/.test(x)&&!/[א-ת]/.test(x));   // the last English line = the question itself, after the instructions
@@ -25658,12 +25663,13 @@ function shSim(n,X,s,rec){const bad=hMissed(s,rec),i=(rec.fx||[]).indexOf(1);
 function shOpenDay(n,list){const ok=list.filter(q=>{const o=HP().open[q.id];return o&&o.rewritten&&o.ticks.every(Boolean)});
   shOpen(max=>`${shHead(hDay(n).title,n)}\n\n✅ שאלות פתוחות ששוכתבו לתשובה מלאה: ${ok.length}${ok.length?"\n"+ok.map((q,k)=>shLine(k+1,q,max)).join("\n"):""}`)}
 /* the preview: the phone's share menu, WhatsApp or copy. A long list gets shorter question texts, so the WhatsApp link stays short enough */
-function shOpen(make){if(document.querySelector(".role"))return;let t="";for(const max of [90,45,0]){t=make(max)+`\n\n${APP_URL}`;if(encodeURIComponent(t).length<6000)break}
+function shOpen(make){if(document.querySelector(".role"))return;let w="";for(const max of HD&&HD.gifted?[240,120,90,65,45,30,0]:[90,45,0]){w=make(max)+`\n\n${APP_URL}`;if(encodeURIComponent(w).length<6000)break}
+  const t=HD&&HD.gifted?make(240)+`\n\n${APP_URL}`:w;   // w = the WhatsApp link, t = what is shown, copied and shared: in stage B always the full questions
   const d=document.createElement("div");d.className="role psheet";
   d.innerHTML=`<div role="dialog" aria-modal="true" aria-label="שיתוף התוצאה"><div class="row between"><h2 style="margin:0">📤 שיתוף התוצאה</h2><button class="pclose" data-x aria-label="סגירה">✕</button></div>
     <p class="small muted" style="margin:0">כך תיראה ההודעה:</p><textarea class="input" id="shmsg" dir="rtl" readonly style="min-height:min(42vh,320px);font-size:.95rem;line-height:1.6">${esc(t)}</textarea>
-    <a class="btn wa block" style="justify-content:center;text-decoration:none" href="https://wa.me/?text=${encodeURIComponent(t)}" target="_blank" rel="noopener">${WA_SVG} שליחה בווטסאפ</a>
-    ${navigator.share?`<button class="btn primary block" data-s>📤 שיתוף באפליקציה אחרת</button>`:""}<button class="btn ghost block" data-c>העתקת ההודעה</button></div>`;
+    <a class="btn wa block" style="justify-content:center;text-decoration:none" href="https://wa.me/?text=${encodeURIComponent(w)}" target="_blank" rel="noopener">${WA_SVG} שליחה בווטסאפ</a>
+    ${w!==t?`<p class="small muted" style="margin:0">ההודעה ארוכה, ולכן בכפתור הווטסאפ השאלות יקוצרו. כדי לשלוח הכול: העתיקו והדביקו בווטסאפ.</p>`:""}${navigator.share?`<button class="btn primary block" data-s>📤 שיתוף באפליקציה אחרת</button>`:""}<button class="btn ghost block" data-c>העתקת ההודעה</button></div>`;
   document.body.appendChild(d);const end=()=>{d.remove();removeEventListener("keydown",key)},key=e=>{if(e.key==="Escape")end()};addEventListener("keydown",key);
   d.onclick=e=>{if(e.target===d)end()};d.querySelector("[data-x]").onclick=end;
   const s=d.querySelector("[data-s]");if(s)s.onclick=()=>navigator.share({text:t}).catch(()=>{});
