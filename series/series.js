@@ -2,7 +2,8 @@
 // Same hooks as before (IslandSeries.launch / attach), so index.html needs no other change.
 // window.ISLAND_PROMO = {enabled, code: folder of these files (series.css, player.js, player.css, words.js, words.css), v: their version,
 //  media: folder of the episode (story.json, media/, media/promo.mp4, promo.jpg, card.jpg = wide picture of the team that fades to #071a2c on its right, hero.mp4 = short silent loop), vote, demo}
-// The way of a child: launch page -> the promo (once) -> episode 1 -> end page with the words of the episode and the vote.
+// The way of a child: at the first visit the short film in Hebrew (hello_he.mp4) starts by itself -> a question: episode 1 now, or go on learning -> the episode -> end page with the words and the vote.
+// The card on the home page opens the launch page: the promo and the two ways to watch.
 window.IslandSeries=(()=>{
 const cfg=window.ISLAND_PROMO||{}
 const demo=cfg.demo===true||/^(localhost|127\.0\.0\.1)$/.test(location.hostname)
@@ -25,6 +26,19 @@ function report(step,mode){
 // a child who watches does not touch the screen, and the app then takes them for gone: tell the server that they are here (for the owner's "who is in the app now")
 let told=0
 setInterval(()=>{if(cfg.vote&&box&&Date.now()-told>44000&&document.visibilityState==='visible'&&who()&&me.role!=='parent'&&[...box.querySelectorAll('video:not(.isle-loop)')].some(v=>!v.paused&&!v.ended)){told=Date.now();tell(who(),'here',null).catch(()=>{})}},10000)
+// the steps of a visit, for the owner's statistics: how far each child got and where they stopped (a number for each step, no name). Kept until the server has them.
+function step(name,sec=0){
+ if(!cfg.vote||!who()||me.role==='parent')return
+ const id=who(),k=KEY+'steps.'+id,all=()=>{try{return JSON.parse(get(k))||{}}catch{return{}}}
+ if(name){const m=all(),o=m[name];if(!o||sec>o[0]){m[name]=[sec,0];put(k,JSON.stringify(m))}}
+ for(const [n,[s,ok]] of Object.entries(all()))if(!ok)(demo?(console.debug('island_step',n,s),Promise.resolve(true)):rpc('island_step',{p_episode:cfg.vote,p_me:id,p_step:n,p_sec:s})).then(r=>{if(r!==true)return;const m=all();if(m[n]&&m[n][0]===s){m[n][1]=1;put(k,JSON.stringify(m))}})
+}
+// where the film is now: whoever closes the whole page in the middle leaves no other trace
+setInterval(()=>{
+ if(!box)return
+ const v=box.querySelector('.isle-film');if(v&&!v.paused&&!v.ended)step(v.dataset.step,Math.floor(v.currentTime))
+ if(film)step('film',box.querySelectorAll('.ip-dots .done').length+1)
+},3000)
 // while a page of the series is open the app must not redraw or reload itself (it does both on its home screen)
 const hold=on=>{try{if(on){if(SCREEN==='home')SCREEN='island'}else if(SCREEN==='island'){SCREEN='home';home()}}catch{}}
 
@@ -45,6 +59,50 @@ function dialog(cls){
  document.body.append(box);return box
 }
 
+const WAYS=`<div class="isle-ways">
+   <button data-mode="help"><b>עם עזרה</b><span>לפני כל חלק הסבר קצר בעברית ושלוש מילים עם תמונה וקול. הכתוביות גדולות, ואפשר לשמוע כל משפט שוב לאט.</span></button>
+   <button data-mode="film"><b>רגיל, בלי עזרה</b><span>הסרט כמו שהוא, עם כתוביות. הוא עוצר רק לשאלות ולבחירות.</span></button>
+  </div>`
+// ---------- the first visit: the three friends say in Hebrew what the series is (36 seconds), then one question
+function hello(){
+ dialog('isle-hello').setAttribute('aria-label','סרטון קצר בעברית על הסדרה האי האבוד')
+ box.innerHTML=`
+ <div class="isle-screen on">
+  <video class="isle-film" data-step="hello" playsinline preload="auto" poster="${media('hello_he.jpg')}" src="${media('hello_he.mp4')}"></video>
+  <button class="isle-sound" hidden><span aria-hidden="true"></span><b>לשמוע אותנו</b></button>
+ </div>
+ <button class="isle-skip">דילוג</button>`
+ const v=box.querySelector('video'),sound=box.querySelector('.isle-sound'),mine=box
+ // a browser may refuse sound before the first touch: then the film runs silently with its captions, and the big button starts it again with sound
+ const loud=()=>{sound.hidden=true;v.muted=false;v.currentTime=0;v.play().catch(()=>{sound.hidden=false})}
+ sound.onclick=loud
+ v.onended=()=>{step('hello_end');question()}
+ v.onerror=()=>{if(box===mine)question()}
+ box.querySelector('.isle-skip').onclick=()=>{const s=Math.floor(v.currentTime);step('hello',s);step('hello_shut',s);question()}
+ box.showModal();step('hello')
+ v.play().catch(()=>{if(box!==mine)return;sound.hidden=false;v.muted=true;v.play().catch(()=>{})})
+}
+function question(){
+ dialog('isle-ask').setAttribute('aria-labelledby','isle-h')
+ box.innerHTML=`
+ <div class="isle-screen"><img src="${media('promo.jpg')}" alt=""><div class="isle-title"><p dir="ltr" lang="en">THE LOST ISLAND</p></div></div>
+ <div class="isle-text">
+  <h2 id="isle-h">לראות עכשיו את הפרק הראשון?</h2>
+  <p>הפרק באנגלית קלה, נמשך בערך 6 דקות, ובדרך אתם עונים על שאלות ובוחרים מה יקרה.</p>
+  <button class="isle-go isle-yes1">כן, לראות את פרק 1</button>
+  <button class="isle-go isle-no1">להמשיך ללמוד, ואת הפרק אחר כך</button>
+  <p class="isle-small">הפרק יחכה לכם בדף הבית.</p>
+ </div>`
+ const text=box.querySelector('.isle-text')
+ box.querySelector('.isle-no1').onclick=()=>{step('later');leave()}
+ box.querySelector('.isle-yes1').onclick=()=>{
+  step('yes');text.innerHTML='<h2 id="isle-h">איך תרצו לראות?</h2>'+WAYS
+  text.querySelectorAll('[data-mode]').forEach(b=>b.onclick=()=>watch(b.dataset.mode));text.querySelector('[data-mode]').focus({preventScroll:true})
+ }
+ load().catch(()=>{})
+ box.showModal();box.scrollTop=0;box.querySelector('.isle-yes1').focus({preventScroll:true})
+}
+
 // ---------- the launch page: what the series is, the promo, and two ways to watch episode 1
 function open(){
  dialog('isle-launch').setAttribute('aria-labelledby','isle-h')
@@ -58,25 +116,22 @@ function open(){
  <div class="isle-text">
   <p class="isle-lead">סדרת הרפתקה חדשה באנגלית, בעשרה פרקים, לכל הכיתות. נועם, מאיה ואיתן מוצאים מפה של אי שלא מופיע באף מפה אחרת, ואתם יוצאים איתם לדרך.</p>
   <ul class="isle-how"><li><b>עונים על שאלות</b>הסרט עוצר ושואל אתכם</li><li><b>בוחרים מה יקרה</b>לכל בחירה סצנה משלה</li><li><b>מצביעים על ההמשך</b>הרעיון המנצח הופך לפרק</li></ul>
-  <h3>איך תרצו לראות את פרק 1?</h3>${seen('promo')?'':'<p class="isle-small isle-order">קודם הפרומו לעונה, ומיד אחריו מתחיל הפרק.</p>'}
-  <div class="isle-ways">
-   <button data-mode="help"><b>עם עזרה</b><span>לפני כל חלק הסבר קצר בעברית ושלוש מילים עם תמונה וקול. הכתוביות גדולות, ואפשר לשמוע כל משפט שוב לאט.</span></button>
-   <button data-mode="film"><b>רגיל, בלי עזרה</b><span>הסרט כמו שהוא, עם כתוביות. הוא עוצר רק לשאלות ולבחירות.</span></button>
-  </div>
+  <h3>איך תרצו לראות את פרק 1?</h3>
+  ${WAYS}
   <button class="isle-later">אחר כך</button>
  </div>`
  const screen=box.querySelector('.isle-screen'),loop=box.querySelector('.isle-loop'),play=box.querySelector('.isle-play')
  play.onclick=()=>{
-  const v=document.createElement('video');v.className='isle-film';v.playsInline=true;v.controls=true;v.poster=media('promo.jpg');v.src=media('media/promo.mp4')
+  const v=document.createElement('video');v.className='isle-film';v.dataset.step='promo';v.playsInline=true;v.controls=true;v.poster=media('promo.jpg');v.src=media('media/promo.mp4')
   const stop=()=>{if(document.fullscreenElement)document.exitFullscreen();v.remove();screen.classList.remove('on');loop.play().catch(()=>{})}
-  v.onended=()=>{stop();remember('promo');box.querySelector('.isle-order')?.remove();play.querySelector('b').textContent='לראות שוב את הפרומו';const h=box.querySelector('h3');h.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth',block:'start'});box.querySelector('[data-mode]').focus({preventScroll:true})}
+  v.onended=()=>{stop();remember('promo');step('promo_end');play.querySelector('b').textContent='לראות שוב את הפרומו';const h=box.querySelector('h3');h.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth',block:'start'});box.querySelector('[data-mode]').focus({preventScroll:true})}
   v.onerror=()=>{stop();play.disabled=true;play.querySelector('b').textContent='הפרומו לא נטען';play.querySelector('i').textContent='נסו שוב מאוחר יותר'}
-  loop.pause();screen.append(v);screen.classList.add('on');v.focus();v.play().catch(()=>{})
+  loop.pause();step('promo');screen.append(v);screen.classList.add('on');v.focus();v.play().catch(()=>{})
  }
  box.querySelectorAll('[data-mode]').forEach(b=>b.onclick=()=>watch(b.dataset.mode))
  load().catch(()=>{})
  box.querySelector('.isle-x').onclick=box.querySelector('.isle-later').onclick=leave
- box.showModal();box.scrollTop=0;(box.querySelector('[data-mode]')||play).focus({preventScroll:true})
+ step('open');box.showModal();box.scrollTop=0;(box.querySelector('[data-mode]')||play).focus({preventScroll:true})
 }
 
 // ---------- the episode fills the window
@@ -88,11 +143,11 @@ async function watch(mode){
  const room=dialog('isle-room');room.setAttribute('aria-label','האי האבוד, פרק 1');room.showModal()
  if(!ready)try{await load()}catch{leave();return}
  if(box!==room)return
- if(seen('promo'))report('start',mode)
- film=IslandPlayer.open(room,{base:media(''),mode,id:who(),intro:seen('promo')?'':'promo.mp4',onIntro:()=>{remember('promo');report('start',mode)},onClose:open,onEnd:()=>finish(mode)})
+ report('start',mode);step('film',1)
+ film=IslandPlayer.open(room,{base:media(''),mode,id:who(),onClose:open,onEnd:()=>finish(mode)})
 }
 // after the episode: the words, and the vote for the next one
-function finish(mode){if(!seen('done.'+who()))report('end',mode);remember('done.'+who());dialog('isle-vote isle-after').setAttribute('aria-labelledby','isle-h');after={mode}
+function finish(mode){step('film_end');if(!seen('done.'+who()))report('end',mode);remember('done.'+who());dialog('isle-vote isle-after').setAttribute('aria-labelledby','isle-h');after={mode}
  const main=el('div','isle-text');box.append(main);ending(main);main.append(el('h3','isle-next','מה יקרה בפרק הבא?'),el('p',null,'רק רגע...'));box.showModal();board()}
 function words(then){
  const room=dialog('isle-room');room.setAttribute('aria-label','המילים של פרק 1');room.showModal()
@@ -263,12 +318,14 @@ const css=document.createElement('link');css.rel='stylesheet';css.href=code('ser
 const available=()=>demo||cfg.enabled===true
 const first=()=>{mem.clear();if(disk)for(const k of Object.keys(disk))if(k.startsWith(KEY))disk.removeItem(k)}
 return {
- // called when the app opens; true = the launch page takes the place of the app's other entry messages.
- // Everybody (every grade, parents too) sees it by itself once; it counts as seen when it is closed, not when the app reloads under it.
+ // called when the app opens; true = the film takes the place of the app's other entry messages.
+ // Everybody (every grade, parents too) sees it by itself once, except a child who already started the episode, or saw the promo and closed the launch page here.
+ // It counts as seen when it ended or was skipped. Whoever closed the whole app in the middle gets it again, three times at most.
  launch(me){
   if(box)return true
-  if(!available()||seen(me.id))return false
-  setTimeout(()=>{if(box)return;open();first1=me.id},350)
+  const n=+get(KEY+'hello.n.'+me.id)||0
+  if(!available()||n>2||seen('hello.'+me.id)||seen('saw.start.'+me.id)||seen('done.'+me.id)||seen('promo')&&seen(me.id))return false
+  setTimeout(()=>{if(box)return;put(KEY+'hello.n.'+me.id,n+1);hello();first1='hello.'+me.id},350)
   return true
  },
  // the owner's statistics screen of the app: how many children saw the episode, and how many to its end
@@ -295,7 +352,22 @@ return {
    setTimeout(()=>{if(spot.isConnected)draw()},30000)
   }
   draw()
-  spot.append(el('p','small muted','כל ילד נספר פעם אחת. הורים לא נספרים. ההתחלה נספרת מתחילת הפרק עצמו, אחרי הפרומו.'))
+  const w=demo?{hello:20,hello_end:11,hello_left:9,hello_sec:7,yes:8,later:5,later_film:1,silent:6,promo:3,promo_end:1,promo_sec:22,film:9,film_end:6,film_part:4}:boss()?await rpc('island_steps',{p_episode:cfg.vote,p_code:ADM()}):null
+  if(!spot.isConnected)return
+  if(w){
+   const list=el('div','isle-poll'),line=(a,b)=>{const d=el('div','isle-row');d.append(el('span',null,a),el('b',null,b));list.append(d)}
+   list.append(el('h3',null,'איפה הילדים עוצרים'))
+   if(!w.hello&&!w.promo&&!w.film)list.append(el('p',null,'עוד אין נתונים. הרישום התחיל ב-26 בדצמבר.'))
+   else{
+    line('הסרטון בעברית נפתח',w.hello);line('ראו אותו עד הסוף',w.hello_end)
+    line('עצרו באמצע'+(w.hello_left?', חצי מהם עד שנייה '+w.hello_sec:''),w.hello_left)
+    line('בחרו לראות את הפרק',w.yes);line('בחרו ללמוד קודם, ועוד לא ראו',w.later);line('בחרו ללמוד קודם, וחזרו לראות',w.later_film);line('יצאו בלי לבחור',w.silent)
+    line('לחצו על הפרומו המלא',w.promo);if(w.promo>w.promo_end)line('עצרו את הפרומו באמצע, חצי מהם עד שנייה '+w.promo_sec,w.promo-w.promo_end)
+    line('התחילו את הפרק',w.film);line('הגיעו לסוף הפרק',w.film_end);if(w.film>w.film_end)line('עצרו באמצע הפרק, חצי מהם עד חלק '+w.film_part,w.film-w.film_end)
+   }
+   spot.append(list)
+  }
+  spot.append(el('p','small muted','כל ילד נספר פעם אחת. הורים לא נספרים.'))
  },
  // the card on the home page, for watching again
  attach(me){
@@ -312,7 +384,7 @@ return {
    status().then(r=>{if(!r)return;if(r.state==='closed')s.textContent='ההצבעה הסתיימה. לראות מי ניצח';else if(r.closes_at){const e=document.createElement('i');e.className='isle-tick';s.after(e);clock(e,r,t=>'נסגרת בעוד '+t,()=>{stateAt=0;s.textContent='ההצבעה הסתיימה. לראות מי ניצח';e.remove()})}})
    if(boss()&&!demo)ask('list').then(r=>{const w=r?.ideas?.filter(i=>!i.ok).length;if(w)s.textContent=w===1?'רעיון אחד מחכה לאישור שלך':w+' רעיונות מחכים לאישור שלך'})
   }
-  el.append(pair);report()
+  el.append(pair);report();step()
   if(cfg.demo){ // only in the simulation
    const r=document.createElement('button');r.className='isle-first';r.textContent='הדמיה: להיכנס שוב כמו בפעם הראשונה';r.onclick=()=>{first();location.reload()};el.append(r)
   }

@@ -120,3 +120,19 @@ html:has(dialog.isle[open]){overflow:hidden}
 .isle-links{display:flex;gap:22px}.isle-wait .isle-no{background:#b3372f}
 .isle-vote textarea{overflow:hidden}.isle .isle-left{display:block;font-weight:400}
 .isle-poll h3{margin:14px 0 4px}.isle-poll .isle-row{display:flex;justify-content:space-between;gap:12px;padding:8px 0;border-bottom:1px solid var(--line)}.isle-poll .isle-row span{min-width:0;overflow-wrap:anywhere}.isle-poll .isle-row b{white-space:nowrap}
+/* the first visit: the film in Hebrew, then the question */
+.isle.isle-hello{width:min(96vw,calc(82dvh*16/9),1100px);overflow:hidden}
+.isle-hello .isle-screen{aspect-ratio:16/9;height:auto}
+.isle-sound{position:absolute;inset:0;z-index:4;width:100%;border:0;background:#04101c66;color:#fff;font:inherit;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:14px;text-shadow:0 2px 8px #000}
+.isle-sound[hidden]{display:none}
+.isle-sound span{width:72px;height:72px;border-radius:50%;background:var(--gold);display:grid;place-items:center;box-shadow:0 6px 22px #0008}
+.isle-sound span::before{content:"";margin-left:5px;border-left:22px solid var(--night);border-block:14px solid transparent}
+.isle-sound b{font-size:24px}
+.isle .isle-skip{display:block;margin:0 auto;min-height:52px;padding:0 28px;border:0;background:none;color:var(--mist);font:inherit;cursor:pointer;text-decoration:underline;text-underline-offset:4px}
+.isle.isle-ask{width:min(94vw,620px)}
+.isle-ask .isle-screen{aspect-ratio:21/9}.isle-ask .isle-screen img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.isle .isle-yes1{background:var(--gold);color:var(--night);min-height:58px;font-size:21px}.isle .isle-yes1:hover{background:#ffd989}
+.isle .isle-no1{margin-top:10px}.isle-ask .isle-small{margin-top:10px!important;text-align:center;max-width:none!important}
+.isle-ask .isle-ways{margin-top:14px}
+@media(max-width:620px){.isle-ask .isle-title{padding:0 18px 10px}}
+@media(max-height:520px) and (orientation:landscape){.isle.isle-hello:not(.isle-vote){display:block;width:min(96vw,calc(78dvh*16/9))}.isle-hello .isle-screen.on{height:auto;aspect-ratio:16/9}.isle-ask .isle-screen{height:100%;aspect-ratio:auto}}
