@@ -23200,14 +23200,14 @@ function setSubj(id,subj){const m=subjMap();m[id]=subj;try{localStorage.setItem(
 const SEASON=(d=>d.getMonth()>=8?d.getFullYear():d.getFullYear()-1)(new Date());
 const SEASON_START=new Date(SEASON,8,1);
 const COURSES={
- "ה":{science:{subject:"מדעים",icon:"🔬",title:"מתכות, סלעים ומלחים",WORLDS:WORLDS_G5,LESSON_VER:LESSON_VER_G5,CARDS:CARDS_G5,QB:QB_G5,QB2:QB2_G5},
+ "ה":{science:{past:true,subject:"מדעים",icon:"🔬",title:"מתכות, סלעים ומלחים",WORLDS:WORLDS_G5,LESSON_VER:LESSON_VER_G5,CARDS:CARDS_G5,QB:QB_G5,QB2:QB2_G5},
       hebrew:{subject:"שפה",icon:"📖",brand:"מבחן ארצי בשפה",title:"הכנה למבחן הארצי בשפה",kind:"daily",DATA:HEBREW_G5,WORLDS:[],CARDS:{},QB:[],QB2:[],LESSON_VER:{}},
       math:{subject:"מתמטיקה",icon:"🔢",brand:"מבחן במתמטיקה",title:"הכנה למבחן במתמטיקה",kind:"daily",DATA:MATH_G5,WORLDS:[],CARDS:{},QB:[],QB2:[],LESSON_VER:{}},
       geo:{subject:"גאוגרפיה",icon:"🗺️",brand:"בוחן בגאוגרפיה",title:"מפות – מהעבר ועד היום",WORLDS:GEO_G5.WORLDS,LESSON_VER:{},CARDS:GEO_G5.CARDS,QB:GEO_G5.QB,QB2:GEO_G5.QB2,LIKE:GEO_G5.LIKE,EXAM_Q:28,OPEN_EXAM:true},
       english:{subject:"אנגלית",icon:"🇬🇧",brand:"מבחן באנגלית",title:"אנגלית – מילים, כינויי גוף, כתיבה והאזנה",WORLDS:ENGLISH_G5.WORLDS,LESSON_VER:{},CARDS:ENGLISH_G5.CARDS,QB:ENGLISH_G5.QB,QB2:ENGLISH_G5.QB2,PASSAGES:ENGLISH_G5.PASSAGES,EXAM_Q:ENGLISH_G5.EXAM_Q,EN5:ENGLISH_G5},
       enpath:{subject:"אנגלית בשלבים",icon:"🚀",brand:"אנגלית בשלבים",title:"אנגלית בשלבים – מילים, דקדוק, קריאה והאזנה",kind:"path",PATHC:ENGLISH_G5_PATH,PASSAGES:ENGLISH_G5.PASSAGES,EN5:ENGLISH_G5,WORLDS:[],CARDS:{},QB:[],QB2:[],LESSON_VER:{}}},
- "ו":{science:{subject:"מדעים",icon:"🔬",title:"האנרגיה שסביבנו",WORLDS:WORLDS_G6,LESSON_VER:{},CARDS:CARDS_G6,QB:QB_G6,QB2:QB2_G6},
-      english:{subject:"אנגלית",icon:"🇬🇧",brand:"מבחן באנגלית",title:"Unit 1 – מילים, דקדוק, הבנת הנקרא וכתיבה",WORLDS:WORLDS_EN,LESSON_VER:{},CARDS:CARDS_EN,QB:QB_EN,QB2:QB2_EN,PASSAGES:PASSAGES_EN},
+ "ו":{science:{past:true,subject:"מדעים",icon:"🔬",title:"האנרגיה שסביבנו",WORLDS:WORLDS_G6,LESSON_VER:{},CARDS:CARDS_G6,QB:QB_G6,QB2:QB2_G6},
+      english:{past:true,subject:"אנגלית",icon:"🇬🇧",brand:"מבחן באנגלית",title:"Unit 1 – מילים, דקדוק, הבנת הנקרא וכתיבה",WORLDS:WORLDS_EN,LESSON_VER:{},CARDS:CARDS_EN,QB:QB_EN,QB2:QB2_EN,PASSAGES:PASSAGES_EN},
       math:{subject:"מתמטיקה",icon:"🔢",brand:"מבחן במתמטיקה",title:"הכנה למבחן במתמטיקה – כיתה ו׳",kind:"daily",DATA:MATH_G6,WORLDS:[],CARDS:{},QB:[],QB2:[],LESSON_VER:{}},
       gifted6:{subject:"מחוננים",icon:"🧠",brand:"הכנה למבחן מחוננים",title:"הכנה למבחן מחוננים – עולים לכיתה ז׳",kind:"daily",DATA:GIFTED_G6,WORLDS:[],CARDS:{},QB:[],QB2:[],LESSON_VER:{}}},
  "ב":{gifted:{subject:"מחוננים",icon:"🧠",brand:"הכנה למבחן מחוננים",title:"הכנה למבחן מחוננים – שלב א׳",WORLDS:WORLDS_G2,LESSON_VER:{},CARDS:CARDS_G2,QB:[...QB_G2,...READ_P_G2,...GEN_P_G2],QB2:[...QB2_G2,...READ_E_G2,...GEN_E_G2],PASSAGES:PASSAGES_G2},
@@ -23224,11 +23224,21 @@ function setCourseKey(id,course,k,adm){const m=keyMap(),x=m[id]||(m[id]={});if(k
 const lockOf=(g,s)=>{const c=(COURSES[g]||{})[s];return (c&&c.DATA&&c.DATA.locked)||null};
 const isLocked=(id,g,s)=>!!lockOf(g,s)&&!courseKey(id,lockOf(g,s));
 const LOCKED=Object.entries(COURSES).flatMap(([g,S])=>Object.keys(S).filter(s=>lockOf(g,s)).map(s=>({g,s,c:lockOf(g,s)})));
-const courseTitle=g=>Object.values(COURSES[g])[0].title;
-const firstSubj=g=>Object.keys(COURSES[g])[0];
-const subjOf=(id,g)=>{const s=subjMap()[id];return COURSES[g][s]&&!isLocked(id,g,s)?s:firstSubj(g)};
-const SUBJECT=(()=>{let a="";try{a=JSON.parse(localStorage.getItem("sci1:active")||'""')}catch(e){}return subjOf(a,GRADE)})();   // progress of each subject is stored under its own key (see pkey)
-const SUBJECTS=g=>Object.keys(COURSES[g]);
+const firstSubj=g=>Object.keys(COURSES[g])[0];   // also decides which server row has the plain id (SID) – never reorder COURSES
+/* owner, 26.12.2026: grades ה and ו open on math at every visit, without "what do we learn today"; the subject list on the home page switches.
+   past:true in COURSES = the test is over: the course stays with all its progress, folded behind "📦 מבחנים שעברו" (pastSheet) */
+const DEF_SUBJ={"ה":"math","ו":"math"};
+const defSubj=g=>DEF_SUBJ[g]||firstSubj(g);
+const courseTitle=g=>COURSES[g][defSubj(g)].title;
+const subjOf=(id,g)=>{const s=subjMap()[id];return COURSES[g][s]&&!isLocked(id,g,s)?s:defSubj(g)};
+/* a new visit, another profile or another grade: start from the grade's default subject. true = the subject was changed now */
+function enterDef(id){
+  try{const S=sessionStorage;if(!id||S.getItem("subjPicked")===id&&S.getItem("subjGrade")===GRADE)return false;
+    S.setItem("subjGrade",GRADE);if(!DEF_SUBJ[GRADE])return false;
+    S.setItem("subjPicked",id);setSubj(id,DEF_SUBJ[GRADE]);return true}catch(e){return false}}
+const SUBJECT=(()=>{let a="";try{a=JSON.parse(localStorage.getItem("sci1:active")||'""')}catch(e){}enterDef(a);return subjOf(a,GRADE)})();   // progress of each subject is stored under its own key (see pkey)
+const SUBJECTS=g=>{const a=Object.keys(COURSES[g]),d=defSubj(g);return [d,...a.filter(x=>x!==d)]};
+const PAST=g=>SUBJECTS(g).filter(x=>COURSES[g][x].past&&!(g===GRADE&&x===SUBJECT));   // folded in the list; the one being studied is shown as usual
 /* the id this child has on the server for the subject being studied: the first subject of the grade keeps the plain id,
    every other subject gets its own row ("<id>~english"), so each subject has its own tables, podium and duels */
 const SID=()=>me.id+(SUBJECT===firstSubj(gradeOf(me.cls))?"":"~"+SUBJECT);
@@ -23772,6 +23782,14 @@ function e2NextStep(){
 }
 function contCard(nx){if(!nx)return "";const inner=`<span class="cth" aria-hidden="true">${nx.th}</span><span class="ctx"><span class="ck">${nx.k}</span><b>${esc(nx.t)}</b>${nx.s?`<small>${nx.s}</small>`:""}</span>`;
   return nx.go?`<button class="cont" id="contGo">${inner}<span class="cbtn">${nx.b}</span></button>`:`<div class="cont">${inner}</div>`}
+/* courses whose test is over: kept with the progress, opened from here */
+function pastSheet(){
+  const el=dialog(`<div style="font-size:2.2rem;text-align:center">📦</div><h2>מבחנים שעברו</h2>
+    <p class="why" style="text-align:center">החומר וההתקדמות שלך נשמרו. אפשר לחזור אליהם מתי שרוצים.</p>
+    <div class="stack">${PAST(GRADE).map(x=>{const c=COURSES[GRADE][x];return `<button class="pick" data-past="${x}"><span class="ic">${c.icon||"📘"}</span><span><b>${c.subject}</b>${c.title}</span></button>`}).join("")}<button class="btn ghost block" data-x>סגירה</button></div>`);
+  el.querySelector("[data-x]").onclick=()=>el.remove();el.onclick=e=>{if(e.target===el)el.remove()};
+  el.querySelectorAll("[data-past]").forEach(b=>b.onclick=()=>{clearTimeout(syncT);sendSync();setSubj(me.id,b.dataset.past);location.reload()});
+}
 function pickSubject(){
   if(document.querySelector(".role"))return;
   const el=document.createElement("div");el.className="role picks";el.setAttribute("role","dialog");el.setAttribute("aria-modal","true");
@@ -24199,6 +24217,7 @@ function home(){
     setParentOnServer(pr,pr.role==="parent");
     if(pr.role==="kid"&&pr.clsOk)fetch(SUPA_URL+"/rest/v1/rpc/confirm_class",{method:"POST",headers:SUPA_H,body:JSON.stringify({p_id:pr.id,p_old:pr.cls,p_new:pr.cls}),keepalive:true}).catch(()=>{});
     pr.roleSynced=true;ls.set("profiles",profiles)},5000)}
+  if(enterDef(me.id)&&SUBJECT!==DEF_SUBJ[GRADE])return location.reload();
   if(!me.role)setTimeout(askRole,0);
   else if(me.role==="kid"&&!me.clsOk)setTimeout(confirmClass,0);
   else if(window.IslandSeries?.launch(me))ENTRY_DONE=true;   // the series: its launch page opens once by itself, before "what do we learn today"
@@ -24217,7 +24236,7 @@ function home(){
   const hid=k=>`class="tpanel" id="tp-${k}" ${TILE===k?"":"hidden"}`;
   root.innerHTML=`${topbar(null,ADM()?`<button class="hbtn tbtn" id="fbAdm" title="הודעות (מנהל)" aria-label="הודעות (מנהל)">📬<span class="hbadge" id="fbAdmN"></span></button>`:"")}
   <div class="hbar">
-    <div class="hsel" role="group" aria-label="חומר הלימוד"><label class="hsl hsg"><select id="gradeSel" aria-label="כיתה">${GRADES.map(g=>`<option value="${g}" ${g===GRADE?"selected":""}>כיתה ${g}׳${g===gradeOf(me.cls)?" 🎒":""}</option>`).join("")}</select></label>${SUBJECTS(GRADE).length>1?`<label class="hsl"><select id="subjSel" aria-label="מקצוע">${SUBJECTS(GRADE).map(x=>`<option value="${x}" ${x===SUBJECT?"selected":""}>${isLocked(me.id,GRADE,x)?"🔒":COURSES[GRADE][x].icon||""} ${COURSES[GRADE][x].subject}</option>`).join("")}</select></label>`:""}</div>
+    <div class="hsel" role="group" aria-label="חומר הלימוד"><label class="hsl hsg"><select id="gradeSel" aria-label="כיתה">${GRADES.map(g=>`<option value="${g}" ${g===GRADE?"selected":""}>כיתה ${g}׳${g===gradeOf(me.cls)?" 🎒":""}</option>`).join("")}</select></label>${SUBJECTS(GRADE).length>1?`<label class="hsl"><select id="subjSel" aria-label="מקצוע">${SUBJECTS(GRADE).filter(x=>!PAST(GRADE).includes(x)).map(x=>`<option value="${x}" ${x===SUBJECT?"selected":""}>${isLocked(me.id,GRADE,x)?"🔒":COURSES[GRADE][x].icon||""} ${COURSES[GRADE][x].subject}</option>`).join("")}${PAST(GRADE).length?`<option value="~past">📦 מבחנים שעברו</option>`:""}</select></label>`:""}</div>
     <button class="hbtn" id="fbGo" title="הצעה או תקלה" aria-label="הצעה או תקלה">💡<span class="hbt">הצעה או תקלה</span></button></div>
   ${VISITING()?`<section class="panel stack" style="border:2px solid var(--en2)">
     <h2>👀 את/ה בחומר של כיתה ${GRADE}׳</h2>
@@ -24284,7 +24303,8 @@ function home(){
   root.querySelectorAll("[data-redo]").forEach(b=>b.onclick=()=>{const [w,i]=b.dataset.redo.split(":");lesson(w,+i);scrollTo(0,0)});
   root.querySelectorAll("[data-pid]").forEach(b=>b.onclick=()=>switchTo(b.dataset.pid));
   document.getElementById("addp").onclick=()=>{me=null;P=blank();onboarding()};
-  const ss=document.getElementById("subjSel");if(ss)ss.onchange=()=>{if(isLocked(me.id,GRADE,ss.value)){const x=ss.value;ss.value=SUBJECT;return lockOpen(GRADE,x)}
+  const ss=document.getElementById("subjSel");if(ss)ss.onchange=()=>{if(ss.value==="~past"){ss.value=SUBJECT;return pastSheet()}
+    if(isLocked(me.id,GRADE,ss.value)){const x=ss.value;ss.value=SUBJECT;return lockOpen(GRADE,x)}
     clearTimeout(syncT);sendSync();setSubj(me.id,ss.value);try{sessionStorage.setItem("subjPicked",me.id)}catch(e){}location.reload()};
   const gs=document.getElementById("gradeSel");if(gs)gs.onchange=()=>{const g=gs.value,own=gradeOf(me.cls);if(g===GRADE)return;
     clearTimeout(syncT);sendSync();setView(me.id,g,own);location.reload()};
