@@ -4202,7 +4202,7 @@ const MATH_G5=(()=>{
   const answerText=qq=>typeof qq.a==="number"?N(qq.a):ft(qq.a);
   const genSeeded=(topic,level,seed,t)=>{const old=R;R=seeded(seed);try{const g=G[topic](level,t);g.topic=topic;g.dim=DIM[topic];g.id="s"+seed;return g}finally{R=old}};
   const gen=(topic,level,t)=>{const g=G[topic](level,t);g.topic=topic;g.dim=DIM[topic];g.id="g"+Math.random().toString(36).slice(2,9);return g};
-  return {math:true,openSims:true,testDate:"2026-12-29",dims:{arith:"ארבע פעולות חשבון",frac:"שברים",geo:"גאומטריה",data:"בעיות ודיאגרמות"},days,content:{},sims,
+  return {math:true,openAll:true,testDate:"2026-12-29",dims:{arith:"ארבע פעולות חשבון",frac:"שברים",geo:"גאומטריה",data:"בעיות ודיאגרמות"},days,content:{},sims,
     specialDays:{},
     TITLES,DIM,L:{...L,...BK_L},book:BOOK,gen,genSeeded,eq,parse,answerText,ft,fa,
     fill:(f,v)=>f.num?f.a.some(x=>{const p=parse(v),y=parse(x);return p&&y&&p.n*y.d===y.n*p.d}):null}
@@ -25128,10 +25128,8 @@ const hNewQ=d=>{const ws=(HP().days[d.day]||{}).ws,ok=ws&&d.list?d.list.filter((
 const hToday=()=>localDay();
 const hDateOf=iso=>{const t=new Date(iso);return t.getFullYear()+"-"+String(t.getMonth()+1).padStart(2,"0")+"-"+String(t.getDate()).padStart(2,"0")};
 function hOpen(n){
-  if(n===1||hDone(n)||isParent()||!HD.math||(HD.gifted&&ADM()))return true;   // owner, Dec 2026: every Hebrew day is open to every child
-  if(HD.openSims&&hDay(n).type==="sim")return true;   // owner, 27.12.2026: the grade ה math simulations are open to every child
+  if(n===1||hDone(n)||isParent()||!HD.math||HD.openAll||(HD.gifted&&ADM()))return true;   // owner, Dec 2026: every Hebrew day is open to every child; 27.12.2026: every day of grade ה math too (openAll)
   const prev=HP().days[n-1];if(!prev||!prev.done)return false;
-  if(HD.openSims&&n>2&&hDay(n-1).type==="sim"&&!hDone(n-2))return false;   // a simulation done early does not open the day after it
   if(HD.free)return true;   // free practice: a sheet opens as soon as the one before it is finished
   return hToday()>=hDay(n).date||hDateOf(prev.doneAt)<hToday();
 }
@@ -26027,15 +26025,16 @@ function mSheet(n,list,intro,scrollTo_){
   if(scrollTo_!=null){const el=document.getElementById("mc"+scrollTo_);if(el)el.scrollIntoView({block:"start"})}
 }
 /* weak-topics day and final review: a sheet from the topics with the most mistakes (sheets and simulations) */
-function mWeakTopics(n,k){const all=Object.keys(HD.TITLES),cnt={};all.forEach(t=>cnt[t]=(HP().mt[t]||0));
+function mWeakTopics(n,k,rec){const all=Object.keys(HD.TITLES),cnt={};all.forEach(t=>cnt[t]=(HP().mt[t]||0));
   for(const r of Object.values(HP().sims))for(const [id,a] of Object.entries(r.answers||{})){const q=HQ[id];if(q&&q.topic&&hScore(q,a)[0]<hScore(q,a)[1])cnt[q.topic]=(cnt[q.topic]||0)+2}
+  if(rec)rec.wn=all.some(t=>cnt[t]>0)?1:0;   // 0 = opened before any mistake: the page says so
   return all.slice().sort((a,b)=>(cnt[b]||0)-(cnt[a]||0)||all.indexOf(a)-all.indexOf(b)).slice(0,k)}
 /* the topics are chosen when the first exercise is tried and then stay (rec.wk): a later mistake must not change the sheet under exercises already solved */
-function mSpecial(n){const d=hDay(n),fin=d.type==="final",rec=HP().days[n]||(HP().days[n]={}),weak=rec.wk&&Object.keys(rec.ws||{}).length?rec.wk:(rec.wk=mWeakTopics(n,fin?5:4));
+function mSpecial(n){const d=hDay(n),fin=d.type==="final",rec=HP().days[n]||(HP().days[n]={}),weak=rec.wk&&Object.keys(rec.ws||{}).length?rec.wk:(rec.wk=mWeakTopics(n,fin?5:4,rec));
   const list=fin?[...weak.flatMap(t=>[{topic:t,level:2},{topic:t,level:2}]),...Object.keys(HD.TITLES).filter(t=>!weak.includes(t)).slice(0,5).map(t=>({topic:t,level:2}))]
     :weak.flatMap(t=>[{topic:t,level:1},{topic:t,level:2},{topic:t,level:2}]);
   if(d.extra)list.push(...d.extra.filter(x=>!list.some(y=>y.topic===x.topic)));   // grade ה math (owner, Dec 2026): the daily thinking questions
-  mSheet(n,list,`<div class="fb" style="background:var(--bg2);display:block">${fin&&HD.free?"<b>דף האלופים!</b> תרגילים קשים מהנושאים שבהם היו לך הכי הרבה טעויות, ועוד תרגיל מכמה נושאים נוספים. קראו כל שאלה פעמיים, ובדקו כל תשובה.":fin?"<b>חזרה אחרונה לפני המבחן.</b> תרגילים קשים מהנושאים שבהם היו לך הכי הרבה טעויות, ועוד תרגיל מכמה נושאים נוספים. טיפ: קראו כל שאלה פעמיים, ובדקו כל תשובה באומדן.":`<b>${HD.free?"עכשיו":"היום"} מחזקים את הנושאים החלשים</b> – אלה שבהם היו הכי הרבה טעויות בדפי התרגול${HD.free?"":" ובסימולציה"}.`}<br>${weak.map(t=>`• ${esc(HD.TITLES[t])}`).join("<br>")}</div>`)}
+  mSheet(n,list,`<div class="fb" style="background:var(--bg2);display:block">${rec.wn===0?`<b>${fin?HD.free?"דף האלופים!":"חזרה אחרונה לפני המבחן.":"מחזקים נושאים."}</b> עוד אין טעויות שלפיהן אפשר לבחור נושאים, אז הנה תרגילים מכמה נושאים. קראו כל שאלה פעמיים, ובדקו כל תשובה.`:fin&&HD.free?"<b>דף האלופים!</b> תרגילים קשים מהנושאים שבהם היו לך הכי הרבה טעויות, ועוד תרגיל מכמה נושאים נוספים. קראו כל שאלה פעמיים, ובדקו כל תשובה.":fin?"<b>חזרה אחרונה לפני המבחן.</b> תרגילים קשים מהנושאים שבהם היו לך הכי הרבה טעויות, ועוד תרגיל מכמה נושאים נוספים. טיפ: קראו כל שאלה פעמיים, ובדקו כל תשובה באומדן.":`<b>${HD.free?"עכשיו":"היום"} מחזקים את הנושאים החלשים</b> – אלה שבהם היו הכי הרבה טעויות בדפי התרגול${HD.free?"":" ובסימולציה"}.`}<br>${weak.map(t=>`• ${esc(HD.TITLES[t])}`).join("<br>")}</div>`)}
 
 /* ============================================================
    DUELS: two children online, the same question at the same time; the server decides who was first
