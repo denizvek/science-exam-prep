@@ -657,7 +657,7 @@ const MATH_G5=(()=>{
   const answerText=qq=>typeof qq.a==="number"?N(qq.a):ft(qq.a);
   const genSeeded=(topic,level,seed,t)=>{const old=R;R=seeded(seed);try{const g=G[topic](level,t);g.topic=topic;g.dim=DIM[topic];g.id="s"+seed;return g}finally{R=old}};
   const gen=(topic,level,t)=>{const g=G[topic](level,t);g.topic=topic;g.dim=DIM[topic];g.id="g"+Math.random().toString(36).slice(2,9);return g};
-  return {math:true,testDate:"2026-12-29",dims:{arith:"ארבע פעולות חשבון",frac:"שברים",geo:"גאומטריה",data:"בעיות ודיאגרמות"},days,content:{},sims,
+  return {math:true,openSims:true,testDate:"2026-12-29",dims:{arith:"ארבע פעולות חשבון",frac:"שברים",geo:"גאומטריה",data:"בעיות ודיאגרמות"},days,content:{},sims,
     specialDays:{},
     TITLES,DIM,L:{...L,...BK_L},book:BOOK,gen,genSeeded,eq,parse,answerText,ft,fa,
     fill:(f,v)=>f.num?f.a.some(x=>{const p=parse(v),y=parse(x);return p&&y&&p.n*y.d===y.n*p.d}):null}
