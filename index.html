@@ -5335,7 +5335,7 @@ function init(){if(D.ready)return;seen.clear();for(const k in used)delete used[k
     syllog:{x:"list:כל החתולים בחצר אפורים;מיצי הוא חתול בחצר",steps:["כל חתול בחצר הוא אפור, ומיצי הוא חתול בחצר.","לכן מיצי חייב להיות אפור.","לא נובע שכל חיה אפורה בחצר היא חתול: אולי יש שם גם יונה אפורה."],a:"מיצי אפור."},
     wodd:{x:"txt:ורד, חמנית, ברוש, נרקיס, צבעוני",steps:["ורד, חמנית, נרקיס וצבעוני הם פרחים.","ברוש הוא עץ.","בודקים: החוק ״פרח״ נכון לכל ארבע האחרות. מתאים!"],a:"ברוש"}};
   for(const t of Object.keys(TITLES))D.L[t]=EX[t]?{pts:PTS[t],ex:EX[t]}:lx(t,{pts:PTS[t]},1,0)}
-const D={math:true,free:true,gifted:true,nobank:true,dec:true,open6:true,ready:false,init,used,V,days:Array.from({length:DAYS},(_,i)=>({day:i+1,type:"learn",title:"",learn:[],list:[]})),
+const D={math:true,free:true,gifted:true,nobank:true,dec:true,open6:true,meterQ:true,ready:false,init,used,V,days:Array.from({length:DAYS},(_,i)=>({day:i+1,type:"learn",title:"",learn:[],list:[]})),
   exams:{},content:{},sims:{},specialDays:{},dims,TITLES,HINT,L:{},eq:()=>false,parse:()=>null,answerText:q=>q.right,genSeeded:()=>null,gen:()=>null,fill:()=>null};
 return D})();
 /* GIFTED_G6:END */
@@ -23328,7 +23328,10 @@ function worldMeter(wid){
   const L=w.lessons.filter(l=>lessonDone(l.id)).length/w.lessons.length;
   return Math.floor(100*(.5*L+.3*C+.2*Pr)+1e-9);
 }
-const meter=()=>DAILY?Math.floor(hDoneCount()/COURSE.DATA.days.length*100):PATH?e2Meter():(MW=>Math.floor(MW.reduce((s,w)=>s+worldMeter(w.id),0)/MW.length))(WORLDS.filter(w=>!w.exams));
+/* DATA.meterQ (owner, 27.12.2026, gifted grade ו): the learning meter counts solved questions of the daily quizzes, not finished days. 100% only when all are solved */
+const qCount=()=>{const D=COURSE.DATA.days,H=HP().days;return [D.reduce((s,d)=>s+(hDone(d.day)?d.list.length:d.list.filter((_,k)=>((H[d.day]||{}).ws||{})[k]?.st).length),0),D.reduce((s,d)=>s+d.list.length,0)]};
+const qMeter=()=>{const [n,t]=qCount();return n?Math.max(1,Math.floor(n/t*100)):0};
+const meter=()=>DAILY&&COURSE.DATA.meterQ?qMeter():DAILY?Math.floor(hDoneCount()/COURSE.DATA.days.length*100):PATH?e2Meter():(MW=>Math.floor(MW.reduce((s,w)=>s+worldMeter(w.id),0)/MW.length))(WORLDS.filter(w=>!w.exams));
 const lessonsDone=()=>DAILY?hDoneCount():PATH?e2DoneCount():WORLDS.reduce((s,w)=>s+w.lessons.filter(l=>lessonDone(l.id)).length,0);
 const lessonsTotal=WORLDS.reduce((s,w)=>s+w.lessons.length,0);
 function statusOf(m,best){
@@ -25956,7 +25959,7 @@ function gPlanHTML(){
   HD.days.forEach(d=>{const ws=(HP().days[d.day]||{}).ws||{};d.list.forEach(({q},k)=>{const w=ws[k];if(!w||!w.st&&!w.m)return;const t=T[q.dim]||(T[q.dim]=[0,0]);t[1]++;if(w.st===1)t[0]++})});
   const U=ADM()?HD.days.flatMap(d=>d.list.map(({q},k)=>[d.day,k,q])).filter(x=>x[2].u):[];
   return `<section class="panel stack"><div class="row between"><h2>🗺️ ${HD.days.length} הימים שלי</h2><span class="pill xp">יום אחרי יום, בקצב שלך</span></div>
-    <div class="row"><span class="pill good">✅ ${done.length}/${HD.days.length}</span><span class="pill">🔥 רצף ${hStreak()}</span></div>
+    <div class="row">${HD.meterQ?`<span class="pill good">✏️ ${qCount().join("/")} שאלות</span>`:""}<span class="pill good">✅ ${done.length}/${HD.days.length}${HD.meterQ?" ימים":""}</span><span class="pill">🔥 רצף ${hStreak()}</span></div>
     ${done.length?`<details class="hfold" id="hfold" ${fo?"open":""}><summary>✅ ${done.length===1?"יום אחד הושלם":done.length+" ימים הושלמו"}<span class="hfoldb">${fo?"▴ לסגור":"▾ להציג"}</span></summary><div class="hmap">${done.map(tile).join("")}</div></details>`:""}
     <div class="hmap">${near.map(tile).join("")}</div>
     ${far.length?`<details class="hfold gfar"><summary>${isParent()||ADM()?"📅":"🔒"} עוד ${far.length===1?"יום אחד":far.length+" ימים"}<span class="hfoldb">▾ להציג</span></summary><div class="hmap">${far.map(tile).join("")}</div></details>`:""}
@@ -26194,7 +26197,7 @@ const findHandle=o=>{const r=(LIVE||[]).find(x=>x.name===o.name&&x.cls===o.cls);
 /* ---------- sharing to the parent ---------- */
 function shareText(){
   const tok=makeToken(),m=meter(),b=P.exam.best;
-  return `🔬 ${me.name} (${me.cls}) · ${COURSE.brand||"מבחן ב"+COURSE.subject}\n📈 מד למידה: ${m}%\n${FREE?`${HD.gifted?"🧩 ימים":"🧮 דפים"} שסיימתי: ${hDoneCount()} מתוך ${HD.days.length}${b!=null?` · נכון בניסיון ראשון: ${b}%`:""}`:b!=null?`📝 ציון במבחן: ${b} (ניסיונות: ${P.exam.attempts})`:"📝 עוד לא נגשתי למבחן"}\n\n✅ התוצאה המאומתת:\n${APP_URL}#${tok}`;
+  return `🔬 ${me.name} (${me.cls}) · ${COURSE.brand||"מבחן ב"+COURSE.subject}\n📈 מד למידה: ${m}%\n${FREE?`${HD.gifted?"🧩 ימים":"🧮 דפים"} שסיימתי: ${hDoneCount()} מתוך ${HD.days.length}${HD.meterQ?` · ✏️ שאלות: ${qCount().join(" מתוך ")}`:""}${b!=null?` · נכון בניסיון ראשון: ${b}%`:""}`:b!=null?`📝 ציון במבחן: ${b} (ניסיונות: ${P.exam.attempts})`:"📝 עוד לא נגשתי למבחן"}\n\n✅ התוצאה המאומתת:\n${APP_URL}#${tok}`;
 }
 /* 📤 sharing the result of a day, a simulation or a practice exam (owner, Dec 2026): which questions were wrong and on which try everything was right.
    Never the right answers; gifted stage B sends the question too (owner, 25.12.2026); a picture cannot go into a text message, so it is only mentioned. */

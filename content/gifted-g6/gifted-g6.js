@@ -291,7 +291,7 @@ function init(){if(D.ready)return;seen.clear();for(const k in used)delete used[k
     syllog:{x:"list:כל החתולים בחצר אפורים;מיצי הוא חתול בחצר",steps:["כל חתול בחצר הוא אפור, ומיצי הוא חתול בחצר.","לכן מיצי חייב להיות אפור.","לא נובע שכל חיה אפורה בחצר היא חתול: אולי יש שם גם יונה אפורה."],a:"מיצי אפור."},
     wodd:{x:"txt:ורד, חמנית, ברוש, נרקיס, צבעוני",steps:["ורד, חמנית, נרקיס וצבעוני הם פרחים.","ברוש הוא עץ.","בודקים: החוק ״פרח״ נכון לכל ארבע האחרות. מתאים!"],a:"ברוש"}};
   for(const t of Object.keys(TITLES))D.L[t]=EX[t]?{pts:PTS[t],ex:EX[t]}:lx(t,{pts:PTS[t]},1,0)}
-const D={math:true,free:true,gifted:true,nobank:true,dec:true,open6:true,ready:false,init,used,V,days:Array.from({length:DAYS},(_,i)=>({day:i+1,type:"learn",title:"",learn:[],list:[]})),
+const D={math:true,free:true,gifted:true,nobank:true,dec:true,open6:true,meterQ:true,ready:false,init,used,V,days:Array.from({length:DAYS},(_,i)=>({day:i+1,type:"learn",title:"",learn:[],list:[]})),
   exams:{},content:{},sims:{},specialDays:{},dims,TITLES,HINT,L:{},eq:()=>false,parse:()=>null,answerText:q=>q.right,genSeeded:()=>null,gen:()=>null,fill:()=>null};
 return D})();
 if(typeof module!=="undefined")module.exports=GIFTED_G6;
