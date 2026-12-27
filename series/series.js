@@ -323,6 +323,7 @@ return {
  // It counts as seen when it ended or was skipped. Whoever closed the whole app in the middle gets it again, three times at most.
  launch(me){
   if(box)return true
+  if(!cfg.auto)return false // the owner, 27.12.2026: the film never opens by itself for anybody; the card on the home page stays
   const n=+get(KEY+'hello.n.'+me.id)||0
   if(!available()||n>2||seen('hello.'+me.id)||seen('saw.start.'+me.id)||seen('done.'+me.id)||seen('promo')&&seen(me.id))return false
   setTimeout(()=>{if(box)return;put(KEY+'hello.n.'+me.id,n+1);hello();first1='hello.'+me.id},350)
