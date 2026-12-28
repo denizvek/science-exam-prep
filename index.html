@@ -24014,14 +24014,17 @@ function sendSync(){
   const args={p_id:d.id,p_name:d.name,p_cls:d.cls,p_av:d.av,p_meter:d.meter,p_lessons:d.lessons,p_best:d.best,p_attempts:d.attempts,p_covered:d.covered,p_minutes:d.minutes,p_correct:d.correct,p_today_minutes:d.todayMin,p_today:d.today};
   try{fetch(SUPA_URL+"/rest/v1/rpc/save_result",{method:"POST",headers:SUPA_H,body:JSON.stringify(args),keepalive:true}).then(r=>{if(!r.ok)lastSent="";LIVE=null}).catch(()=>{lastSent=""})}catch(e){lastSent=""}
 }
-addEventListener("visibilitychange",()=>{if(document.visibilityState==="hidden"){clearTimeout(syncT);sendSync()}});
+addEventListener("visibilitychange",()=>{if(document.visibilityState==="hidden"){clearTimeout(syncT);sendSync();if(isParent()&&P.today&&Date.now()-lastAct<60000)parentPing()}});
 /* ---------- learning time: counts only while the page is visible and the child did something in the last minute ---------- */
 let lastAct=Date.now();
 ["pointerdown","keydown","scroll","touchstart"].forEach(e=>addEventListener(e,()=>{lastAct=Date.now()},{passive:true,capture:true}));
 const localDay=()=>{const t=new Date();return t.getFullYear()+"-"+String(t.getMonth()+1).padStart(2,"0")+"-"+String(t.getDate()).padStart(2,"0")};
 /* ---------- "learning now": a heartbeat while the child is active, and the green dots refresh without redrawing ---------- */
 const activeNow=()=>!!me&&document.visibilityState==="visible"&&Date.now()-lastAct<60000;
-function ping(){if(LIVE_ON&&activeNow()&&!isParent())fetch(SUPA_URL+"/rest/v1/rpc/ping",{method:"POST",headers:SUPA_H,body:JSON.stringify({p_id:SID()}),keepalive:true}).catch(()=>{})}
+/* owner, 28.12.2026: a parent account is in no table, but the owner's statistics show who learned from it and how long (name, class, subject, minutes of today – nothing else) */
+function parentPing(){if(!LIVE_ON||!me||!isParent()||VISITING()||needPick())return;
+  fetch(SUPA_URL+"/rest/v1/rpc/parent_ping",{method:"POST",headers:SUPA_H,body:JSON.stringify({p_id:SID(),p_name:me.name,p_cls:me.cls,p_av:me.av,p_minutes:P.today&&P.today.d===localDay()?Math.round(P.today.s/60):0,p_day:localDay()}),keepalive:true}).catch(()=>{})}
+function ping(){if(activeNow()&&isParent())return parentPing();if(LIVE_ON&&activeNow()&&!isParent())fetch(SUPA_URL+"/rest/v1/rpc/ping",{method:"POST",headers:SUPA_H,body:JSON.stringify({p_id:SID()}),keepalive:true}).catch(()=>{})}
 function refreshOnline(){
   if(!LIVE_ON||!me||document.visibilityState!=="visible")return;
   fetch(SUPA_URL+"/rest/v1/results_public?select=*&order=updated.desc&limit=1000",{headers:SUPA_H}).then(r=>r.ok?r.json():null).then(d=>{if(!Array.isArray(d))return;
@@ -24286,7 +24289,7 @@ async function startSync(){
 }
 setTimeout(()=>{startSync();setTimeout(()=>{if(!STATE_READY){STATE_READY=true;queueSync()}},8000)},300);
 const ROLE_KID=`<span class="ic">🎒</span><span><b>אני תלמיד/ה</b>לומד/ת למבחן. ההתקדמות שלי נשמרת ומופיעה בטבלת ההישגים.</span>`;
-const ROLE_PARENT=`<span class="ic">👨‍👩‍👧</span><span><b>אני הורה</b>לא אופיע בטבלה. אוכל לראות את ההישגים של כולם ולעבור על כל השיעורים, הכרטיסיות והמבחן – בלי חובה להשלים קודם את הלמידה.</span>`;
+const ROLE_PARENT=`<span class="ic">👨‍👩‍👧</span><span><b>אני הורה</b>לא אופיע בטבלה (רק מנהל האפליקציה רואה את השם ואת זמן הלמידה). אוכל לראות את ההישגים של כולם ולעבור על כל השיעורים, הכרטיסיות והמבחן – בלי חובה להשלים קודם את הלמידה.</span>`;
 function askRole(){
   if(document.querySelector(".role"))return;
   const el=document.createElement("div");el.className="role";el.setAttribute("role","dialog");el.setAttribute("aria-modal","true");
@@ -24729,7 +24732,7 @@ async function fbAcc(){
   bindNav();fbAdmBind();root.querySelectorAll("[data-close]").forEach(b=>b.onclick=()=>fbGrant(b,b.dataset.close,b.dataset.c,false,null,fbAcc))}
 /* usage statistics (owner only) */
 const ST_G={"ב":"ב׳","ה":"ה׳","ו":"ו׳","ז":"ז׳"};
-const stCourse=c=>{const [g,s]=String(c).split(":");return `${FB_SUBJ[s]||s} – כיתה ${ST_G[g]||g}`};
+const stCourse=c=>{const [g,s]=String(c).split(":");return `${FB_SUBJ[s]||s}${c==="ה:science"?" (חומר קודם)":""} – כיתה ${ST_G[g]||g}`};
 const stMin=m=>m>=60?`${Math.floor(m/60)} ש׳ ${m%60?(m%60)+" ד׳":""}`.trim():`${m} ד׳`;
 const stShort=m=>m>=60?(Math.round(m/6)/10)+"ש׳":m+"ד׳";
 const stDay=d=>{const x=new Date(d+"T12:00:00");return x.toLocaleDateString("he-IL",{weekday:"short",day:"numeric",month:"numeric"})};
@@ -24742,16 +24745,28 @@ function stBars(vals,labels,fmt,title){const mx=Math.max(1,...vals);
 async function stNow(){
   const box=document.getElementById("nowOn");if(!box)return;
   if(document.visibilityState==="visible"){
-    const L=await rpc("admin_online",{p_code:ADM()});if(!box.isConnected)return;
+    const [L,PR]=await Promise.all([rpc("admin_online",{p_code:ADM()}),rpc("admin_parents",{p_code:ADM(),p_days:1})]);if(!box.isConnected)return;
+    const PO=PR&&Array.isArray(PR.online)?PR.online:[];
     if(Array.isArray(L))box.innerHTML=`<h2 style="margin:0">🟢 עכשיו באפליקציה: ${L.length===1?"ילד אחד":L.length+" ילדים"}</h2>
       ${L.map(k=>`<div class="row between" style="gap:4px 10px;flex-wrap:wrap;border-bottom:1px solid var(--line);padding:6px 0"><span>${AVATARS.includes(k.av)?k.av:"🙂"} <b>${esc(k.name||"ללא שם")}</b> · ${esc(k.cls||"")}</span><span class="small">${k.film?"🏝️ בפרק של האי האבוד":"📚 "+esc(stCourse(k.course))} · היום ${stMin(+k.today||0)}</span></div>`).join("")||`<p class="muted" style="margin:0">אף ילד לא באפליקציה כרגע.</p>`}
-      <p class="small muted" style="margin:0">מתעדכן לבד כל חצי דקה. ילד נשאר ברשימה עד שתי דקות אחרי הפעילות האחרונה. הורים לא מופיעים.</p>`;
+      ${PO.length?`<b>👨‍👩‍👧 ועוד מחשבון הורה: ${PO.length}</b>${PO.map(k=>`<div class="row between" style="gap:4px 10px;flex-wrap:wrap;border-bottom:1px solid var(--line);padding:6px 0"><span>${AVATARS.includes(k.av)?k.av:"🙂"} <b>${esc(k.name||"ללא שם")}</b> · ${esc(k.cls||"")}</span><span class="small">📚 ${esc(stCourse(k.course))} · היום ${stMin(+k.today||0)}</span></div>`).join("")}`:""}
+      <p class="small muted" style="margin:0">מתעדכן לבד כל חצי דקה. ילד נשאר ברשימה עד שתי דקות אחרי הפעילות האחרונה.</p>`;
     else if(!box.innerHTML)box.innerHTML=`<p class="muted" style="margin:0">לא הצלחתי לבדוק מי באפליקציה עכשיו. מנסה שוב בעוד חצי דקה.</p>`}
   setTimeout(()=>{if(box.isConnected)stNow()},30000)}
+/* children (and parents) who learn from an account marked as a parent: a part of its own, not mixed into the children's numbers */
+function stParents(R,days){
+  const head=`<h2 style="margin:0">👨‍👩‍👧 לומדים מחשבון הורה</h2>`;
+  if(!R||!Array.isArray(R.people))return head+`<p class="muted" style="margin:0">לא הצלחתי לטעון את הנתונים של חשבונות ההורה.</p>`;
+  const T=R.days.find(d=>d.d===R.today)||{kids:0,minutes:0},n=k=>k===1?"חשבון אחד":k+" חשבונות";
+  return `${head}<p class="small muted" style="margin:0">חשבונות שסומנו "אני הורה". אי אפשר לדעת אם לומד בהם ילד או הורה. הם לא מופיעים בטבלת ההישגים. נאסף מ־28.12.2026.</p>
+    ${R.people.length?`<p style="margin:0">היום: <b>${n(T.kids)}</b>, ${stMin(T.minutes)} · ב־${days} הימים האחרונים: <b>${n(R.people.length)}</b>, ${stMin(R.people.reduce((s,p)=>s+p.minutes,0))}</p>
+    ${R.people.map(p=>`<div class="stack" style="gap:2px;border:1px solid var(--line);border-radius:12px;padding:8px 10px"><div class="row between" style="gap:4px;flex-wrap:wrap"><span><b>${esc(p.name||"ללא שם")}</b> · ${esc(p.cls||"")}</span><span class="small">⏱ ${stMin(p.minutes)} · ${p.days===1?"יום אחד":p.days+" ימים"}</span></div>
+      ${Object.entries(p.courses||{}).sort((x,y)=>y[1]-x[1]).map(([c,m])=>`<div class="small">📚 ${esc(stCourse(c))}: ${stMin(m)}</div>`).join("")}<span class="small muted">פעילות אחרונה: ${stDay(p.last)}</span></div>`).join("")}
+    ${R.days.length>1?`<b>לפי יום</b>${R.days.slice().reverse().map(d=>`<div class="row between" style="gap:6px;border-bottom:1px solid var(--line);padding:4px 0"><span>${stDay(d.d)}</span><span class="small">${n(d.kids)} · ⏱ ${stMin(d.minutes)}</span></div>`).join("")}`:""}`:`<p class="muted" style="margin:0">עוד לא נאסף זמן למידה מחשבון הורה.</p>`}`}
 async function fbStats(days){
   const code=ADM();if(!code)return home();SCREEN="fbstats";days=days||14;
   root.innerHTML=`${topbar("home")}<section class="panel stack"><h1>📊 סטטיסטיקה</h1>${fbAdmTabs("stats")}<p class="muted">טוען…</p></section>`;bindNav();fbAdmBind();
-  const S=await rpc("admin_stats",{p_code:code,p_days:days});if(SCREEN!=="fbstats")return;
+  const [S,PR]=await Promise.all([rpc("admin_stats",{p_code:code,p_days:days}),rpc("admin_parents",{p_code:code,p_days:days})]);if(SCREEN!=="fbstats")return;
   if(!S||!Array.isArray(S.days)){root.querySelector(".panel p").textContent="אין חיבור לשרת, או שקוד המנהל לא תקף.";return}
   const D=S.days,T=D[D.length-1]||{kids:0,minutes:0},act=D.filter(d=>d.kids),sum=(a,k)=>a.reduce((s,x)=>s+(x[k]||0),0);
   const avg=(m,k)=>k?Math.round(m/k):0,tot=sum(D,"minutes");
@@ -24780,7 +24795,8 @@ async function fbStats(days){
     ${(S.classes||[]).map(c=>`<div class="row between" style="gap:6px;flex-wrap:wrap;border-bottom:1px solid var(--line);padding:4px 0"><b>${esc(c.cls||"")}</b><span class="small">👧 ${c.kids} · ⏱ ${stMin(c.minutes)} · ממוצע ${stMin(avg(c.minutes,c.kids))}</span></div>`).join("")}
     <h2 style="margin:0">🏅 הכי הרבה זמן למידה</h2>
     ${(S.top||[]).map((c,i)=>`<div class="row between" style="gap:6px;flex-wrap:wrap;border-bottom:1px solid var(--line);padding:4px 0"><span>${i+1}. <b>${esc(c.name||"")}</b> · ${esc(c.cls||"")}</span><span class="small">⏱ ${stMin(c.minutes)} · ${c.days===1?"יום אחד":c.days+" ימים"}</span></div>`).join("")}
-    <p class="small muted">הנתונים נאספים מ־17.12.2026, כך שימים קודמים ריקים. לא נספרים: פרופילי הורים, צפייה בחומר של כיתה אחרת, ושורות מוסתרות. "ילדים" = ילדים שונים (ילד שלמד שני מקצועות נספר פעם אחת ביום). זמן למידה = הזמן שהאפליקציה פתוחה ופעילה.</p>
+    ${stParents(PR,days)}
+    <p class="small muted">הנתונים נאספים מ־17.12.2026, כך שימים קודמים ריקים. חשבונות הורה מופיעים רק בחלק שלהם ולא במספרים של הילדים. לא נספרים: צפייה בחומר של כיתה אחרת, ושורות מוסתרות. "ילדים" = ילדים שונים (ילד שלמד שני מקצועות נספר פעם אחת ביום). זמן למידה = הזמן שהאפליקציה פתוחה ופעילה.</p>
   </section>`;
   stNow();window.IslandSeries?.stats(document.getElementById("islandStats"));
   bindNav();fbAdmBind();root.querySelectorAll("[data-days]").forEach(b=>b.onclick=()=>fbStats(+b.dataset.days));
