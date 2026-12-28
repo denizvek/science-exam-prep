@@ -297,3 +297,69 @@ begin
 end $$;
 revoke all on function public.admin_feedback(text) from public;
 grant execute on function public.admin_feedback(text) to anon;
+
+-- 4) Parent accounts in the owner's statistics (owner, 28.12.2026: "show me also the children who learn from an account
+-- that is marked as a parent"). A parent profile still never writes to results, so it is in no table, podium or duel:
+-- the app only reports name, class, subject and today's minutes here, and only the admin code can read them.
+create table if not exists public.parent_day (
+  d date not null,
+  id text not null,                    -- <profile>[~subject], like results.id
+  name text not null,
+  cls text,
+  av text,
+  minutes int not null default 0,
+  seen_at timestamptz not null default now(),
+  primary key (d, id)
+);
+alter table public.parent_day enable row level security;
+revoke all on public.parent_day from anon, authenticated;
+
+create or replace function public.parent_ping(p_id text, p_name text, p_cls text, p_av text, p_minutes int, p_day date) returns void
+language plpgsql security definer set search_path = public as $$
+declare
+  v_day date := (now() at time zone 'Asia/Jerusalem')::date;
+  v_min int := case when p_day = v_day then least(greatest(coalesce(p_minutes, 0), 0), 1440) else 0 end;
+begin
+  if length(coalesce(p_id, '')) < 8 or length(trim(coalesce(p_name, ''))) < 2 then return; end if;
+  insert into parent_day as t (d, id, name, cls, av, minutes, seen_at)
+  values (v_day, left(p_id, 40), left(trim(p_name), 40), left(p_cls, 10), left(p_av, 8), v_min, now())
+  on conflict on constraint parent_day_pkey do update set
+    name = excluded.name, cls = excluded.cls, av = excluded.av, minutes = greatest(t.minutes, excluded.minutes), seen_at = now();
+end $$;
+revoke all on function public.parent_ping(text, text, text, text, int, date) from public;
+grant execute on function public.parent_ping(text, text, text, text, int, date) to anon;
+
+create or replace function public.admin_parents(p_code text, p_days int default 14) returns jsonb
+language plpgsql security definer set search_path = public as $$
+declare
+  today date := (now() at time zone 'Asia/Jerusalem')::date;
+  d0 date := today - (least(greatest(coalesce(p_days, 14), 1), 90) - 1);
+  r jsonb;
+begin
+  if not coalesce(admin_ok(p_code), false) then return null; end if;
+  with a as (   -- what the app reports, and the days a profile learned as a child before it was marked as a parent
+    select d, id, name, cls, minutes from parent_day where d >= d0 and minutes > 0
+    union all
+    select u.d, u.id, x.name, u.cls, u.minutes from usage_day u join results x on x.id = u.id
+    where u.d >= d0 and u.minutes > 0 and x.is_parent and not x.hidden),
+  u as (select d, id, split_part(id, '~', 1) kid, max(name) name, max(cls) cls, max(minutes) minutes,
+               grade_of(max(cls)) || ':' || coalesce(subject_of(id), first_subject(grade_of(max(cls)))) course
+        from a group by d, id),
+  k as (select kid, (array_agg(name order by d desc))[1] name, (array_agg(cls order by d desc))[1] cls,
+               sum(minutes) m, count(distinct d) dn, max(d) last from u group by kid),
+  kc as (select kid, jsonb_object_agg(course, m) c from (select kid, course, sum(minutes) m from u group by kid, course) y group by kid),
+  l as (select distinct on (split_part(id, '~', 1)) * from parent_day where seen_at > now() - interval '2 minutes' order by split_part(id, '~', 1), seen_at desc)
+  select jsonb_build_object(
+    'today', today,
+    'online', (select coalesce(jsonb_agg(jsonb_build_object('name', l.name, 'cls', l.cls, 'av', l.av,
+        'course', grade_of(l.cls) || ':' || coalesce(subject_of(l.id), first_subject(grade_of(l.cls))),
+        'today', (select coalesce(sum(p.minutes), 0) from parent_day p where p.d = today and split_part(p.id, '~', 1) = split_part(l.id, '~', 1))) order by l.name), '[]') from l),
+    'days', (select coalesce(jsonb_agg(jsonb_build_object('d', d, 'kids', n, 'minutes', m) order by d), '[]')
+             from (select d, count(distinct kid) n, sum(minutes) m from u group by d) x),
+    'people', (select coalesce(jsonb_agg(jsonb_build_object('name', k.name, 'cls', k.cls, 'minutes', k.m, 'days', k.dn, 'last', k.last, 'courses', kc.c) order by k.m desc), '[]')
+               from k join kc using (kid))
+  ) into r;
+  return r;
+end $$;
+revoke all on function public.admin_parents(text, int) from public;
+grant execute on function public.admin_parents(text, int) to anon;
