@@ -24441,7 +24441,7 @@ const LOCKED=Object.entries(COURSES).flatMap(([g,S])=>Object.keys(S).filter(s=>l
 const firstSubj=g=>Object.keys(COURSES[g])[0];   // also decides which server row has the plain id (SID) – never reorder COURSES
 /* owner, 26.12.2026: grades ה and ו open on math at every visit, without "what do we learn today"; the subject list on the home page switches.
    past:true in COURSES = the test is over: the course stays with all its progress, folded behind "📦 מבחנים שעברו" (pastSheet) */
-const DEF_SUBJ={"ה":"math","ו":"math"};
+const DEF_SUBJ={"ה":"math","ו":"math","ז":"sci7"};   // ז: science (owner, 29.12.2026)
 const defSubj=g=>DEF_SUBJ[g]||firstSubj(g);
 const courseTitle=g=>COURSES[g][defSubj(g)].title;
 const subjOf=(id,g)=>{const s=subjMap()[id];return COURSES[g][s]&&!isLocked(id,g,s)?s:defSubj(g)};
