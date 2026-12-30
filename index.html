@@ -24504,6 +24504,7 @@ function mergeP(a,b){
     lastRun:!ea.lastRun?eb.lastRun:!eb.lastRun?ea.lastRun:(eb.lastRun.at||0)>(ea.lastRun.at||0)?eb.lastRun:ea.lastRun};
   out.time=max(a.time,b.time);if(b.today&&a.today&&b.today.d===a.today.d)out.today={d:a.today.d,s:max(a.today.s,b.today.s)};else if(!a.today)out.today=b.today;
   if(b.duelTry&&!a.duelTry)out.duelTry=b.duelTry;
+  if(a.duels||b.duels){out.duels={...(b.duels||{}),...(a.duels||{})};for(const k in out.duels)if((a.duels||{})[k]===0||(b.duels||{})[k]===0)out.duels[k]=0}   // 0 = ended without a point, not counted
   if(a.e2||b.e2)out.e2=e2Merge(a.e2,b.e2);
   if(a.h||b.h){
     /* owner can cancel a child's practice exam / simulation (Dec 2026): h.reset[key] = ISO time, set on the server. Each side that has not
@@ -25465,7 +25466,7 @@ function home(){
   const m=meter(),best=P.exam.best,[st,stc]=statusOf(m,best),open=examOpen();
   const rows=boardRows(),nx=nextStep(),onN=rows.filter(r=>r.online).length,duelOn=!(isParent()||VISITING()||NOEXAM),games=WG_ON(),balloons=GRADE==="ב"&&SUBJECT==="english";
   const tiles=[["my",`<span class="tring" style="--p:${m}" aria-hidden="true"><span class="num">${m}%</span></span><b>ההישגים שלי</b><small>${PATH?`⭐ ${E2P().stars} כוכבים`:best!=null?`ציון ${best}`:"מד הלמידה"}</small>`],
-    ...(duelOn?[["duel",`<span class="tic" aria-hidden="true">⚔️</span><b>חדר קרבות</b><small id="duelN" data-def="${meter()>=EXAM_UNLOCK?"מי אונליין?":P.duelTry?"🔒 נעול":"קרב ניסיון"}"></small>`]]:[]),
+    ...(duelOn?[["duel",`<span class="tic" aria-hidden="true">⚔️</span><b>חדר קרבות</b><small id="duelN" data-def="${duelLeft()===Infinity?"מי אונליין?":duelLeft()?duelLeftTxt():`🔒 ב-${duelNext()}% למידה`}"></small>`]]:[]),
     ["board",`<span class="tic" aria-hidden="true">🏆</span><b>טבלת ההישגים</b><small>${onN?`🟢 ${onN} לומדים עכשיו`:"כל הכיתות"}</small>`],
     ...(games?[["games",`<span class="tic" aria-hidden="true">🎮</span><b>משחקים</b><small>${balloons?"בלונים · התאמה":"משחק התאמה"}</small>`]]:[])];
   if(TILE&&!tiles.some(t=>t[0]===TILE))TILE=null;
@@ -25499,7 +25500,7 @@ function home(){
     </div>
   </div>
   </div></section>
-  ${duelOn?`<section ${hid("duel")}><div class="panel stack"><p class="small muted">מזמינים ילד/ה שאונליין עכשיו לקרב: אותה שאלה מופיעה לשניכם, מי שעונה נכון ראשון מקבל נקודה, והראשון/ה ל-${DUEL_TARGET} מנצח/ת. תשובה לא נכונה נועלת אותך בשאלה הזו. בטבלה מופיעים רק ניצחונות.</p>${meter()>=EXAM_UNLOCK?"":`<div class="fb ${P.duelTry?"bad":"good"}" style="margin:0">${P.duelTry?`🔒 קרב הניסיון שלך נוצל. הקרבות ייפתחו כשתסיימו ללמוד את כל החומר (מד הלמידה ${meter()}% מתוך 100%).`:"⚔️ הקרבות פתוחים למי שסיים/ה ללמוד את כל החומר. עד אז – יש לך קרב ניסיון אחד."}</div>`}<div id="duelList" class="stack"></div></div></section>`:""}
+  ${duelOn?`<section ${hid("duel")}><div class="panel stack"><p class="small muted">מזמינים ילד/ה שאונליין עכשיו לקרב: אותה שאלה מופיעה לשניכם, מי שעונה נכון ראשון מקבל נקודה, והראשון/ה ל-${DUEL_TARGET} מנצח/ת. תשובה לא נכונה נועלת אותך בשאלה הזו. בטבלה מופיעים רק ניצחונות.</p>${duelLeft()===Infinity?"":`<div class="fb ${duelLeft()?"good":"bad"}" style="margin:0;display:block">${duelLeft()?`⚔️ אפשר לצאת עכשיו לקרב! ${duelLeftTxt()}.`:`🔒 ${duelUsed()?"כבר השתמשת בקרבות שנפתחו לך עד עכשיו. ":""}הקרב ${duelUsed()?"הבא":"הראשון"} ייפתח כשמד הלמידה יגיע ל-${duelNext()}% (עכשיו: ${meter()}%).`}${duelSteps()}</div>`}<div id="duelList" class="stack"></div></div></section>`:""}
   <section ${hid("board")}><div class="panel stack">
     <div class="row" style="justify-content:flex-end"><button class="btn ghost" data-nav="board">לכל הטבלה</button></div>
     ${rows.length?leaderboard(rows,true):`<p class="muted">${LIVE_ON?"הטבלה עוד ריקה. ברגע שמישהו יתחיל ללמוד, הוא יופיע כאן.":"הטבלה עוד ריקה. שלחו להורה את ההתקדמות, והיא תתווסף לטבלה שכולם רואים."}</p>`}
@@ -27330,7 +27331,7 @@ function drawDuelList(){
   if(n)n.textContent=others.length?`🟢 ${others.length} אונליין`:(n.dataset.def||"");
   box.innerHTML=others.length?others.map(r=>`<div class="row between" style="flex-wrap:nowrap;border:1px solid var(--line);border-radius:14px;padding:8px 10px">
       <span class="nm" style="font-weight:800;display:flex;align-items:center;gap:8px;min-width:0"><span class="av">${r.av}</span><span class="nmt">${esc(r.name)} <span class="small muted">${esc(r.cls)}</span>${rankBadge(r.wins)}</span></span>
-      <button class="btn xp" data-duel="${esc(r.handle)}" style="padding:8px 12px;flex:none">⚔️ לקרב</button></div>`).join("")
+      ${r.meter!=null&&r.meter<DUEL_STEPS[0]?`<span class="small muted" style="flex:none">🔒 עוד לא נפתח</span>`:`<button class="btn xp" data-duel="${esc(r.handle)}" style="padding:8px 12px;flex:none">⚔️ לקרב</button>`}</div>`).join("")
     :`<p class="muted" style="text-align:center">כרגע אין ילדים אונליין. כשמישהו יתחבר, הוא יופיע כאן 🟢</p>`;
   box.querySelectorAll("[data-duel]").forEach(b=>b.onclick=()=>duelInvite(b.dataset.duel,b));
 }
@@ -27357,14 +27358,21 @@ async function loadDuelHistory(){
     <p class="small muted">ההפסדים מופיעים רק כאן, אצלך. בטבלת ההישגים מופיעים רק ניצחונות.</p>`
     :`<p class="muted">עוד לא השתתפת בקרבות. אפשר להזמין חבר/ה מ"חדר הקרבות" בדף הבית ⚔️</p>`}`;
 }
-/* duels are for children who finished learning all the material (meter 100%); before that, one duel to try it out */
-const duelOk=()=>meter()>=EXAM_UNLOCK||!P.duelTry;
+/* owner, 30.12.2026: the learning meter opens the duels – the first at 15%, a second at 45%, a third at 70%, no limit from 100%.
+   Each subject counts by itself. P.duels[id] = 1: a duel that began; 0: it ended without a point (not counted). P.duelTry = the one trial duel of the old rule */
+const DUEL_STEPS=[15,45,70];
+const duelUsed=()=>{const d=P.duels||{};return Object.values(d).filter(Boolean).length+(P.duelTry&&!(P.duelTry in d)?1:0)};
+const duelLeft=()=>{const m=meter();return m>=EXAM_UNLOCK?Infinity:Math.max(0,DUEL_STEPS.filter(x=>m>=x).length-duelUsed())};
+const duelNext=()=>DUEL_STEPS[duelUsed()]||EXAM_UNLOCK;
+const duelOk=()=>duelLeft()>0;
+const duelLeftTxt=()=>duelLeft()===1?"נשאר לך קרב אחד":`נשארו לך ${duelLeft()} קרבות`;
+const duelSteps=()=>`<span class="small" style="display:block;margin-top:6px">${["קרב ראשון","קרב שני","קרב שלישי"].map((t,i)=>`${duelUsed()>i?"✅":meter()>=DUEL_STEPS[i]?"⚔️":"🔒"} ${t} – מ-${DUEL_STEPS[i]}% למידה`).join("<br>")}<br>🔒 בלי הגבלה – ב-100% למידה</span>`;
 function duelLocked(inviter){
   if(document.querySelector(".role"))return;
   const el=document.createElement("div");el.className="role";el.setAttribute("role","alertdialog");
   el.innerHTML=`<div style="text-align:center"><div style="font-size:2.6rem">🔒⚔️</div><h2>הקרבות מחכים לך!</h2>
     ${inviter?`<p><b>${esc(inviter)}</b> הזמין/ה אותך לקרב.</p>`:""}
-    <p class="why">את קרב הניסיון כבר עשית 💪 אפשר להמשיך בקרבות רק אחרי שמסיימים ללמוד את כל החומר – כשמד הלמידה מגיע ל-100%.</p>
+    <p class="why">${duelUsed()?"כבר השתמשת בקרבות שנפתחו לך עד עכשיו 💪 הקרב הבא ייפתח":"הקרב הראשון ייפתח"} כשמד הלמידה יגיע ל-${duelNext()}%${duelNext()===EXAM_UNLOCK?", ומשם אין הגבלה על מספר הקרבות":""}.</p>
     <div class="bar" style="--c:var(--xp)"><i style="width:${meter()}%"></i></div><p class="small" style="font-weight:800">מד הלמידה שלך: ${meter()}%</p>
     <button class="btn primary block" id="dlGo">להמשיך ללמוד ←</button></div>`;
   document.body.appendChild(el);el.querySelector("#dlGo").onclick=()=>el.remove();
@@ -27378,6 +27386,11 @@ async function duelInbox(){
   if(r.invite&&DUEL_INVITE_SHOWN!==r.invite.id&&!document.querySelector(".role"))showInvite(r.invite);
 }
 setInterval(duelInbox,4000);
+/* the old rule also counted an invitation that was declined: ask the server once what became of that trial duel, and give it back if it never began */
+async function duelTryFix(){const id=P&&P.duelTry;if(!id||!canDuel()||id in(P.duels||{}))return;const p=P,st=await rpc("duel_state",{p_me:SID(),p_duel:id});
+  if(!st||p!==P||!st.status||st.status==="gone"||st.status==="invited")return;(P.duels=P.duels||{})[id]=st.status==="done"||st.status==="active"?1:0;save();
+  const box=document.getElementById("duelList");if(box&&SCREEN==="home"&&TILE==="duel"&&!document.querySelector(".role"))home()}
+setTimeout(duelTryFix,2500);
 function showInvite(inv){
   DUEL_INVITE_SHOWN=inv.id;if(!duelOk()){rpc("duel_respond",{p_me:SID(),p_duel:inv.id,p_accept:false});return duelLocked(inv.name)}document.querySelectorAll(".cheer").forEach(e=>e.remove());
   const el=document.createElement("div");el.className="role";el.setAttribute("role","alertdialog");
@@ -27407,7 +27420,8 @@ async function duelPoll(){
   const box=document.getElementById("duelBox");if(!box)return;
   if(st.status==="gone"){box.innerHTML=`<p>הקרב לא נמצא.</p><button class="btn primary" id="dHome">לדף הבית</button>`;box.querySelector("#dHome").onclick=duelExit;clearInterval(duelTimer);return}
   const o=st.opp,m=st.me;
-  if(st.status!=="invited"&&!P.duelTry&&meter()<EXAM_UNLOCK){P.duelTry=DUEL_ID;save()}
+  if(st.status==="active"||st.status==="done"){if((P.duels||{})[DUEL_ID]===undefined&&P.duelTry!==DUEL_ID&&meter()<EXAM_UNLOCK){(P.duels=P.duels||{})[DUEL_ID]=1;save()}}
+  else if(st.status==="abandoned"&&((P.duels||{})[DUEL_ID]||P.duelTry===DUEL_ID)){(P.duels=P.duels||{})[DUEL_ID]=0;save()}
   if(st.status==="invited"){
     if(duelView.shownFor!=="wait"){duelView.shownFor="wait";box.innerHTML=`<div style="text-align:center;font-size:2.4rem">⏳</div><h2 style="text-align:center">מחכים ש${esc(o.name)} יאשר/תאשר…</h2>
       <p class="muted" style="text-align:center">ההזמנה נשלחה. אם לא יאשרו תוך כחצי דקה, היא תפוג.</p><div id="dWaitInfo"></div><button class="btn ghost block" id="dCancel">ביטול ההזמנה</button>`;
@@ -27436,7 +27450,7 @@ async function duelPoll(){
       <div class="row" style="justify-content:center"><button class="btn xp" id="dAgain">⚔️ קרב חוזר</button><button class="btn ghost" id="dHome">לדף הבית</button></div>`;
     if(win){confetti();setTimeout(fireworks,400)}
     box.querySelector("#dHome").onclick=duelExit;
-    box.querySelector("#dAgain").onclick=async()=>{let h=duelView.oppHandle||findHandle(o);
+    box.querySelector("#dAgain").onclick=async()=>{if(!duelOk())return duelLocked();let h=duelView.oppHandle||findHandle(o);
       if(!h){const d=await fetch(SUPA_URL+"/rest/v1/results_public?select=*&limit=1000",{headers:SUPA_H}).then(r=>r.ok?r.json():null).catch(()=>null);if(Array.isArray(d)){LIVE=d.map(liveRow).filter(sameCourse);h=findHandle(o)}}
       if(!h)return toast("לא מצאנו את "+o.name+" – נסו מחדר הקרבות");clearInterval(duelTimer);SCREEN="";duelInvite(h)};
     return;
