@@ -201,6 +201,11 @@ grant execute on function public.admin_stats(text, int) to anon;
 --   To cancel: update results set state = reset_clean(jsonb_set(state,'{h,reset}', coalesce(state->'h'->'reset','{}') ||
 --     jsonb_build_object('ex8', to_char(now() at time zone 'utc','YYYY-MM-DD"T"HH24:MI:SS"Z"'))), state) where id = '<id>~hebrew';
 
+-- 1.1.2027: a key 'day<N>' cancels a whole day of a daily course (migration reset_whole_day): reset_clean has one more step
+--   after the simDraft line; a day finished again after the reset stays:
+--     if v_k ~ '^day.+$' then v_at := v_s->'h'->'days'->substr(v_k, 4)->>'doneAt';
+--       if v_at is null or v_at::timestamptz <= v_t::timestamptz then v_s := v_s #- array['h','days',substr(v_k, 4)]; end if; end if;
+
 -- 3) Locked courses (owner, Dec 2026): grade ב "מחוננים שלב ב׳" opens only for profiles the owner approves on the admin screen.
 -- The course content is published encrypted (g2b/*.bin); course_key holds its key and gives it only to approved profiles
 -- (or with the admin code). Tables have RLS on and no policies: reached only through the functions below.

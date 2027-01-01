@@ -25108,6 +25108,7 @@ function mergeP(a,b){
       for(const [k,t] of Object.entries(RS)){if(done[k]===t)continue;const T=Date.parse(t),m=/^ex(\d+)$/.exec(k),pre=m?"e"+m[1]+"-":null;
         if(x.sims&&x.sims[k]&&!(Date.parse(x.sims[k].at)>T))delete x.sims[k];
         if(x.simDraft&&x.simDraft[k]&&!((+x.simDraft[k].start||0)>T))delete x.simDraft[k];
+        const dm=/^day(.+)$/.exec(k);if(dm&&x.days&&x.days[dm[1]]&&!(Date.parse(x.days[dm[1]].doneAt)>T))delete x.days[dm[1]];   // "day5" = a whole day (owner, 1.1.2027); done again later = stays
         if(pre)for(const f of ["mistakes","open"])for(const q of Object.keys(x[f]||{}))if(q.startsWith(pre))delete x[f][q];
         done[k]=t}return x};
     const ha=clean(a.h),hb=clean(b.h),h=out.h={reset:RS,resetDone:{...hb.resetDone,...ha.resetDone},days:{...(hb.days||{})},sims:{...(hb.sims||{}),...(ha.sims||{})},mistakes:{...(hb.mistakes||{}),...(ha.mistakes||{})},open:{...(hb.open||{})}};
@@ -25478,7 +25479,7 @@ async function startSync(){
       if(ls.get("active","")===o)ls.set("active",n)}
     ls.set("profiles",profiles);return location.reload()}
   // 2) what this child learned on other devices
-  if(me&&!isParent()&&!VISITING()){const st=await rpc("get_state",{p_id:SID()});if(st&&typeof st==="object"){P=mergeP(P,st);ls.set(pkey(me.id),P)}}
+  if(me&&!isParent()&&!VISITING()){const st=await rpc("get_state",{p_id:SID()});if(st&&typeof st==="object"){P=mergeP(P,st);if(FREE&&(HD.days||[]).length)hFreeScore();ls.set(pkey(me.id),P)}}
   STATE_READY=true;queueSync();if(SCREEN==="home")home();
   setTimeout(()=>fbInbox(),2500);lockSync();
 }
@@ -26968,9 +26969,11 @@ function hOpen(n){
 const hDayName=iso=>{const d=new Date(iso+"T12:00:00");return "א ב ג ד ה ו ש".split(" ")[d.getDay()]+"׳ "+d.getDate()+"."+(d.getMonth()+1)};
 const hSimRec=()=>HD.days.filter(d=>d.type==="sim").map(d=>({d,r:HP().sims[d.sim]})).filter(x=>x.r);
 const hBestSim=()=>{const l=hSimRec();return l.length?Math.max(...l.map(x=>x.r.total)):null};
+/* free practice: the score = exercises right on the first try, of the finished days */
+function hFreeScore(){const ws=HD.days.map(d=>HP().days[d.day]).filter(x=>x&&x.done&&x.ws).flatMap(x=>Object.values(x.ws));
+  P.exam.best=ws.length?Math.round(ws.filter(w=>w.st===1).length/ws.length*100):null;P.exam.attempts=hDoneCount()}
 function hMarkDone(n){const r=HP().days[n]||(HP().days[n]={});if(!r.done){r.done=true;r.doneAt=new Date().toISOString()}
-  if(HD.free){const ws=HD.days.map(d=>HP().days[d.day]).filter(x=>x&&x.done&&x.ws).flatMap(x=>Object.values(x.ws));   // free practice: the score = exercises right on the first try
-    P.exam.best=ws.length?Math.round(ws.filter(w=>w.st===1).length/ws.length*100):null;P.exam.attempts=hDoneCount();save();return}
+  if(HD.free){hFreeScore();save();return}
   P.exam.best=hBestSim();P.exam.attempts=hSimRec().length;save()}
 function hMistake(qid,day){if(HD&&HD.nobank)return;HP().mistakes[qid]={wrongOnDay:day,due:[day+2,day+7]}}
 function hReviewRight(qid){const m=HP().mistakes[qid];if(!m)return;m.due.shift();if(!m.due.length)delete HP().mistakes[qid]}
